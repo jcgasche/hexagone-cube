@@ -1,0 +1,27 @@
+{
+ "iv05": {
+  "publisher": "M. Ivaldi and C. Vibes, Intermodal and Intramodal Competition in Passenger Rail Transport, working paper, March 2005 (Journal of Transport Economics and Policy, 2008)",
+  "about": "The model of competition between train, plane and car: equations 5, 6, 8 and 9, the calibration in four steps, the values of tables 2 and 3 for Cologne to Berlin",
+  "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=637242"
+ },
+ "iv07": {
+  "publisher": "M. Ivaldi and C. Vibes, Analyse coût-bénéfice dans un contexte de concurrence intermodale et intramodale, Économie et prévision 178-179, 2007",
+  "about": "The same model used to value a new line: an express train at 220 km/h between Cologne and Berlin cuts the non-travellers by 29% (business) and 54% (leisure)",
+  "url": "https://shs.cairn.info/revue-economie-et-prevision-1-2007-2-page-41"
+ },
+ "emp19": {
+  "publisher": "Ministry for the ecological transition, statistics office, national mobility survey 2019",
+  "about": "Trips over 80 km: 72% by car, 14% by train, 9% by plane",
+  "url": "https://www.statistiques.developpement-durable.gouv.fr/comment-les-francais-voyagent-ils-en-2019-resultats-de-lenquete-mobilite-des-personnes"
+ },
+ "art_od26": {
+  "publisher": "Autorité de régulation des transports, decision 2026-055 of 9 July 2026 on the data collected from passenger rail operators",
+  "about": "Every operator reports its passengers and revenue by origin and destination, each half-year from 2026",
+  "url": "https://www.autorite-transports.fr/wp-content/uploads/2026/07/decision-2026-055-collecte-ef-voyageurs_vnc.pdf"
+ },
+ "eurostat_rapa": {
+  "publisher": "Eurostat, railway passengers by region of boarding and alighting (table tran_r_rapa)",
+  "about": "Rail passengers between regions, every five years, supplied for France by the ministry's statistics office",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_r_rapa/default/table?lang=en&category=rail.rail_pa"
+ }
+}

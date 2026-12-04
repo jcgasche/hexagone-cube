@@ -446,5 +446,10 @@
  "pt_pest": "Ligne P : 3,8 % de voyageurs en plus par an de 2010 à 2015",
  "pt_cdgx": "CDG Express : objectif de 6 à 8 millions de voyageurs par an ; un train toutes les 15 minutes, 152 par jour, 32 km sans arrêt ; 13 rames de 240 à 420 places ; 25 euros",
  "pt_cdgx_site": "Mise en service du CDG Express le 28 mars 2027 : 20 minutes sans arrêt depuis la gare de l’Est ; plus de 72 millions de passagers à Paris-Charles de Gaulle en 2025",
- "idfm_r_days": "Trains de la ligne R terminus ou origine gare de Lyon : 80 le mardi 3 novembre 2026, 32 le samedi 7 novembre et 33 le dimanche 8 novembre ; 5 arrivent gare de Lyon dans leurs 60 minutes les plus chargées"
+ "idfm_r_days": "Trains de la ligne R terminus ou origine gare de Lyon : 80 le mardi 3 novembre 2026, 32 le samedi 7 novembre et 33 le dimanche 8 novembre ; 5 arrivent gare de Lyon dans leurs 60 minutes les plus chargées",
+ "iv05": "Le modèle de concurrence entre le train, l’avion et la voiture : équations 5, 6, 8 et 9, le calage en quatre étapes, les valeurs des tableaux 2 et 3 pour Cologne-Berlin",
+ "iv07": "Le même modèle utilisé pour évaluer une ligne nouvelle : un train express à 220 km/h entre Cologne et Berlin réduit les non-voyageurs de 29 % (affaires) et de 54 % (loisirs)",
+ "emp19": "Voyages de plus de 80 km : 72 % en voiture, 14 % en train, 9 % en avion",
+ "art_od26": "Chaque opérateur déclare ses voyageurs et ses recettes par origine et destination, chaque semestre à partir de 2026",
+ "eurostat_rapa": "Voyageurs ferroviaires entre régions, tous les cinq ans, fournis pour la France par le service statistique du ministère"
 }

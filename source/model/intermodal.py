@@ -29,6 +29,8 @@ BUSINESS = 0.25                                     # MISSING: share of business
 CAR = {'low': 0.40, 'central': 0.55, 'high': 0.70}  # MISSING: the car's share of today's travellers on a pair (ASSUMPTION; national share of trips over 80 km is 72 %, EMP 2019)
 FARE = {'leisure': dict(rail=80.0, air=90.0, car=80.0), 'business': dict(rail=120.0, air=180.0, car=110.0)}   # MISSING: fares paid (ASSUMPTION; rail as french.FARE_DOM; car as the paper's)
 FREQ_DEFAULT = (10.0, 16.0)                         # trains a day by Paris today and with the project, where the timetable count was not made (ASSUMPTION)
+CLOSE = 45.0                                        # the train is called close to the plane when its station-to-station time is within this many minutes of the plane door to door (a reading aid, not a result)
+EXAMPLE = 'Bordeaux-Strasbourg'                     # the pair the annex works through
 
 
 def rail_products(a, b, t_fallback):
@@ -125,6 +127,55 @@ def run(car='central', reprice=False, how='recalibrated', freq=True):
     return dict(pairs=rows, total=t)
 
 
+def page(out):
+    """What the annex of the site shows (src/sections/intermodal/data.json): the parameters, the totals of each run and one row per pair,
+    with the plane door to door (french.AIR_DOOR) and rail's share of rail plus air on the published curve (french.SHARE_CURVE)."""
+    main = out['recalibrated']; tot = lambda name, k='central': out[name][k]['total']
+    med = lambda v: sorted(v)[len(v) // 2]
+    rows = {}
+    for i, r in enumerate(main['central']['pairs']):
+        a, b = r['pair']; key = f'{a}-{b}'
+        door = F.AIR_DOOR[0] + (F.CITIES[a][3] + F.CITIES[b][3]) * F.AIR_KM_RATIO / F.AIR_DOOR[1]
+        lo, hi = main['low']['pairs'][i], main['high']['pairs'][i]
+        rows[key] = dict(a=a, b=b, read=r['timetable_read'], today=r['today_min'], proj=r['project_min'], saved=r['today_min'] - r['project_min'], door=door,
+                         gap_today=r['today_min'] - door, gap=r['project_min'] - door,
+                         air=r['air'], rail=r['rail'], car=r['car'], all=r['air'] + r['rail'] + r['car'], rail_new=r['rail_new'], growth=r['rail_growth'],
+                         from_air=r['from_air'], from_air_low=hi['from_air'], from_air_high=lo['from_air'], from_car=r['from_car'], induced=r['induced'],
+                         study_air=out['study']['pairs'][key], curve_today=F.rail_share(r['today_min']), curve_proj=F.rail_share(r['project_min']),
+                         leisure=dict(before=r['leisure']['before'], after=r['leisure']['after'], out_before=r['leisure']['out_before'], out_after=r['leisure']['out_after']))
+    order = sorted(rows, key=lambda k: -rows[k]['rail_new'])
+    t = tot('recalibrated'); cars = {k: tot('recalibrated', k) for k in CAR}
+    el = [r['elasticity_time'] for r in out['recalibrated_time_only']['central']['pairs'] if r['elasticity_time'] is not None]
+    rise = [r['leisure']['rail_price'] - FARE['leisure']['rail'] for r in out['recalibrated_price_reaction']['central']['pairs']]
+    close = [k for k in order if rows[k]['gap'] <= CLOSE]; close0 = [k for k in order if rows[k]['gap_today'] <= CLOSE]
+    lei = lambda k: rows[k]['leisure']
+    FR = json.load(open(os.path.join(HERE, 'outputs', 'french.json')))['cases']['central']; kms = [F.CITIES[r['a']][3] + F.CITIES[r['b']][3] for r in rows.values()]
+    d = dict(
+        par=dict(leisure=dict(SEG['leisure'], speed_eur=SEG['leisure']['speed'] / SEG['leisure']['h']), business=dict(SEG['business'], speed_eur=SEG['business']['speed'] / SEG['business']['h']),
+                 rail_elast=RAIL_ELAST, business_share=BUSINESS, car=CAR, fare=FARE, freq=FREQ_DEFAULT, air_door=F.AIR_DOOR, x_proj=F.X_PROJ, km_min=min(kms), km_max=max(kms), close=CLOSE, study_elast=-F.GC_ELAST),
+        n=dict(pairs=len(rows), read=sum(1 for r in rows.values() if r['read']), est=sum(1 for r in rows.values() if not r['read'])),
+        today=dict(air=t['air'], rail=t['rail'], car=t['car'], all=t['air'] + t['rail'] + t['car'], car_low=cars['low']['car'], car_high=cars['high']['car']),
+        main=dict(rail_new=t['rail_new'], growth=t['rail_growth'], cs=t['cs_meur'],
+                  from_air=t['from_air'], from_car=t['from_car'], induced=t['induced'], share_air=t['share_from_air'], share_car=t['share_from_car'], share_induced=t['share_induced'],
+                  cases={k: dict(car_share=CAR[k], from_air=c['from_air'], from_car=c['from_car'], induced=c['induced'], share_air=c['share_from_air'], share_car=c['share_from_car'],
+                                 share_induced=c['share_induced'], rail_new=c['rail_new']) for k, c in cars.items()}),
+        reaction=dict(growth=tot('recalibrated_price_reaction')['rail_growth'], rail_new=tot('recalibrated_price_reaction')['rail_new'], rise_min=min(rise), rise_max=max(rise)),
+        time_only=dict(growth=tot('recalibrated_time_only')['rail_growth'], el_min=-max(el), el_max=-min(el), el_med=-med(el)),
+        copied=dict(growth=tot('transplanted')['rail_growth'], rail_new=tot('transplanted')['rail_new'], ratio=tot('transplanted')['rail_new'] / t['rail_new']),
+        study=dict(air_switch=out['study']['air_switch'], ratio=out['study']['air_switch'] / t['from_air'], conn=F.N.CONN,
+                   air_share=(FR['pv'][F.AIR_USERS] + FR['pv'][F.AIR_CO2]) / FR['pv_benefits']),   # travellers changing station in Paris today, millions a year (nordest.CONN); share of the plan's benefits that comes from passengers who leave the plane
+        plane=dict(close=len(close), close_today=len(close0), close_air=sum(rows[k]['air'] for k in close), far=len(rows) - len(close), far_air=sum(rows[k]['air'] for k in order if k not in close),
+                   curve_gain=sum(rows[k]['air'] + rows[k]['rail'] for k in order) and sum((rows[k]['air'] + rows[k]['rail']) * (rows[k]['curve_proj'] - rows[k]['curve_today']) for k in order)),
+        # the rule of proportional substitution, on the example pair: of the leisure travellers the train gains, the share each alternative gives
+        ex=dict(key=EXAMPLE, **{g: (lei(EXAMPLE)['before'][g] - lei(EXAMPLE)['after'][g]) / (lei(EXAMPLE)['after']['rail'] - lei(EXAMPLE)['before']['rail']) for g in ('air', 'car')},
+                out=(lei(EXAMPLE)['out_before'] - lei(EXAMPLE)['out_after']) / (lei(EXAMPLE)['after']['rail'] - lei(EXAMPLE)['before']['rail']),
+                rule={g: lei(EXAMPLE)['before'][g] / (1 - lei(EXAMPLE)['before']['rail']) for g in ('air', 'car')}, rule_out=lei(EXAMPLE)['out_before'] / (1 - lei(EXAMPLE)['before']['rail'])),
+        order=order, pairs=rows)
+    os.makedirs(os.path.join(HERE, '..', 'src', 'sections', 'intermodal'), exist_ok=True)
+    json.dump(d, open(os.path.join(HERE, '..', 'src', 'sections', 'intermodal', 'data.json'), 'w'), indent=1, ensure_ascii=False)
+    return d
+
+
 def main():
     out = {'_note': 'Ivaldi and Vibes (2005, 2007) nested logit with price competition, applied to the city pairs of french.AIR_PAIRS. model/intermodal.py',
            'parameters': SEG, 'assumed': dict(business_share=BUSINESS, car_share=CAR, fares=FARE, rail_elasticity=RAIL_ELAST),
@@ -134,6 +185,7 @@ def main():
     study = F.france(1)
     out['study'] = dict(air_switch=study['air_pax'], pairs={'-'.join(a['pair']): a['switch'] for a in study['air']}, elasticity=F.GC_ELAST)
     json.dump(out, open(os.path.join(HERE, 'outputs', 'intermodal.json'), 'w'), indent=1)
+    page(out)
     for name in ('recalibrated', 'recalibrated_price_reaction', 'recalibrated_time_only', 'transplanted', 'transplanted_time_only'):
         for k in CAR:
             t = out[name][k]['total']
