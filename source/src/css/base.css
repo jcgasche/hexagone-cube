@@ -79,6 +79,9 @@ svg text { font-family: var(--body) }
 .contents a[aria-current="page"] + .subs { display: flex }
 .contents .subs a { font-size: 13px; padding: 3px 8px 3px 14px; grid-template-columns: 32px minmax(0, 1fr); color: var(--text) }
 .contents .subs a i { font-size: 12px }
+.contents .subs a.here { background: var(--accent-soft); font-weight: 600 }
+.contents a.sub { padding-left: 18px; font-size: 13.5px }
+.contents .subs a { grid-template-columns: 38px minmax(0, 1fr) }
 main { min-width: 0 }
 .page { scroll-margin-top: var(--bar-h); max-width: 1000px; margin: 0 auto; padding-inline: 28px; padding-block: 48px 96px; display: flex; flex-direction: column; gap: 72px }
 .page > header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 12px }

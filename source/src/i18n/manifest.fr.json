@@ -113,7 +113,23 @@
   "heading_fr": "Ce que rapporte chaque partie du projet, et l’ordre des mises en service"
  },
  "intermodal": {
+  "nav_fr": "Trafic : Ivaldi et Vibes",
+  "heading_fr": "Train, avion et voiture entre les régions : le modèle d’Ivaldi et Vibes appliqué au projet"
+ },
+ "review": {
   "nav_fr": "Bénéfices réexaminés",
-  "heading_fr": "Les bénéfices réexaminés : le trafic, le carbone et le reste (travail en cours)"
+  "heading_fr": "Les bénéfices réexaminés, partie par partie (travail en cours)"
+ },
+ "revisions": {
+  "nav_fr": "Trafic : chiffres et règles",
+  "heading_fr": "Le trafic à travers Paris : les chiffres du rapport, et là où ils devraient être différents"
+ },
+ "carbon": {
+  "nav_fr": "Carbone, pétrole et voiture",
+  "heading_fr": "Carbone, pétrole et voiture : ce que compte le rapport, et ce qui pourrait être différent"
+ },
+ "otherben": {
+  "nav_fr": "Autres bénéfices",
+  "heading_fr": "Autres bénéfices : ce qui reste à examiner"
  }
 }

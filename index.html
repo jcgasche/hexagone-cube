@@ -87,6 +87,9 @@ svg text { font-family: var(--body) }
 .contents a[aria-current="page"] + .subs { display: flex }
 .contents .subs a { font-size: 13px; padding: 3px 8px 3px 14px; grid-template-columns: 32px minmax(0, 1fr); color: var(--text) }
 .contents .subs a i { font-size: 12px }
+.contents .subs a.here { background: var(--accent-soft); font-weight: 600 }
+.contents a.sub { padding-left: 18px; font-size: 13.5px }
+.contents .subs a { grid-template-columns: 38px minmax(0, 1fr) }
 main { min-width: 0 }
 .page { scroll-margin-top: var(--bar-h); max-width: 1000px; margin: 0 auto; padding-inline: 28px; padding-block: 48px 96px; display: flex; flex-direction: column; gap: 72px }
 .page > header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 12px }
@@ -1735,6 +1738,28 @@ body[data-page="presentation"] .menu-btn { display: none }
   #parts .pt-wide th:first-child { min-width: 9rem; }
 }
 
+/* ---- review */
+/* Annex G, review of the benefits. Tables only. */
+#review .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#review .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#review .im-how td, #review .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #review .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#review .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#review .im-range td:nth-child(2) { min-width: 20rem; }
+#review .im-range td, #review .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #review .im-range td:nth-child(2) { min-width: 0; } }
+
+/* ---- revisions */
+/* Annex G, review of the benefits. Tables only. */
+#revisions .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#revisions .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#revisions .im-how td, #revisions .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #revisions .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#revisions .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#revisions .im-range td:nth-child(2) { min-width: 20rem; }
+#revisions .im-range td, #revisions .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #revisions .im-range td:nth-child(2) { min-width: 0; } }
+
 /* ---- intermodal */
 /* Annex: the model of Ivaldi and Vibes on the city pairs. Tables only. */
 #intermodal .im-wide thead th { white-space: normal; vertical-align: bottom; }
@@ -1745,6 +1770,28 @@ body[data-page="presentation"] .menu-btn { display: none }
 #intermodal .im-range td:nth-child(2) { min-width: 20rem; }
 #intermodal .im-range td, #intermodal .im-range th { vertical-align: top; }
 @media (max-width: 560px) { #intermodal .im-range td:nth-child(2) { min-width: 0; } }
+
+/* ---- carbon */
+/* Annex G, review of the benefits. Tables only. */
+#carbon .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#carbon .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#carbon .im-how td, #carbon .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #carbon .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#carbon .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#carbon .im-range td:nth-child(2) { min-width: 20rem; }
+#carbon .im-range td, #carbon .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #carbon .im-range td:nth-child(2) { min-width: 0; } }
+
+/* ---- otherben */
+/* Annex G, review of the benefits. Tables only. */
+#otherben .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#otherben .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#otherben .im-how td, #otherben .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #otherben .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#otherben .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#otherben .im-range td:nth-child(2) { min-width: 20rem; }
+#otherben .im-range td, #otherben .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #otherben .im-range td:nth-child(2) { min-width: 0; } }
 
 </style>
 <!-- Privacy-friendly analytics by Plausible -->
@@ -1815,8 +1862,16 @@ body[data-page="presentation"] .menu-btn { display: none }
     <div class="subs"><a href="#lc.what"><i>E.1</i><span>Ce qui change sur la carte</span></a><a href="#lc.trains"><i>E.2</i><span>Trains : chaque nouvelle ligne en a autant d’un côté que de l’autre, et il faut trois paires de voies entre Châtelet et Nord-Est</span></a><a href="#lc.times"><i>E.3</i><span>Temps de trajet : plus d’heures gagnées qu’avec le projet, moins également réparties</span></a><a href="#lc.load"><i>E.4</i><span>Voyageurs : 34 % de moins dans le tunnel des RER B et D</span></a><a href="#lc.cost"><i>E.5</i><span>Coût : environ 4,9 Md€ de plus que le projet</span></a><a href="#lc.open"><i>E.6</i><span>Ce que dit la comparaison, et ce qu’elle laisse ouvert</span></a></div>
     <a href="#parts"><i>F</i><span>Ce que rapporte chaque partie</span></a>
     <div class="subs"><a href="#parts.split"><i>F.1</i><span>Chaque partie face à son coût : le triangle rapporte 1,59 par euro, le RER F 1,13, le RER G 0,47</span></a><a href="#parts.stages"><i>F.2</i><span>L’ordre des mises en service : le triangle d’abord laisse 19,2 Md€ de gain net, contre 15,0 Md€ pour une seule ouverture en 2040</span></a><a href="#parts.relief"><i>F.3</i><span>RER B et RER D : la place rendue est déjà comptée, et des trains à l’heure ajoutent environ 6,5 M€ par an</span></a><a href="#parts.more"><i>F.4</i><span>Ce que les tunnels pourraient encore accueillir : davantage de TGV, le RER D, le CDG Express, la ligne J</span></a><a href="#parts.limits"><i>F.5</i><span>Sur quoi reposent ces chiffres</span></a></div>
-    <a href="#intermodal"><i>G</i><span>Bénéfices réexaminés</span></a>
-    <div class="subs"><a href="#intermodal.review"><i>G.1</i><span>En bref : ce que couvre le réexamen et ce qu’il trouve à ce stade</span></a><a href="#intermodal.revisions"><i>G.2</i><span>Trafic : les chiffres du rapport, et là où ils devraient être différents</span></a><a href="#intermodal.rules"><i>G.3</i><span>Trafic : le projet compté selon quatre règles</span></a><a href="#intermodal.summary"><i>G.4</i><span>Trafic : le modèle d’Ivaldi et Vibes, en bref</span></a><a href="#intermodal.method"><i>G.5</i><span>Le modèle d’Ivaldi et Vibes</span></a><a href="#intermodal.ours"><i>G.6</i><span>Comment il est appliqué au projet</span></a><a href="#intermodal.results"><i>G.7</i><span>Ce que donne le modèle</span></a><a href="#intermodal.where"><i>G.8</i><span>D’où viennent les nouveaux voyageurs : une règle du modèle, pas une mesure</span></a><a href="#intermodal.plane"><i>G.9</i><span>Le train face à l’avion, liaison par liaison</span></a><a href="#intermodal.missing"><i>G.10</i><span>Les données qui manquent, et qui les détient</span></a><a href="#intermodal.questions"><i>G.11</i><span>Questions aux auteurs</span></a><a href="#intermodal.carbon"><i>G.12</i><span>Carbone, pétrole et voiture : ce que compte le rapport, et ce qui pourrait être différent</span></a><a href="#intermodal.other"><i>G.13</i><span>Autres bénéfices : ce qui reste à examiner</span></a></div>
+    <a href="#review"><i>G</i><span>Bénéfices réexaminés</span></a>
+    <div class="subs"><a href="#review.summary"><i>G.1</i><span>En bref : ce que couvre le réexamen et ce qu’il trouve à ce stade</span></a></div>
+    <a href="#revisions" class="sub"><i>G1</i><span>Trafic : chiffres et règles</span></a>
+    <div class="subs"><a href="#revisions.figures"><i>G1.1</i><span>Trafic : les chiffres du rapport, et là où ils devraient être différents</span></a><a href="#revisions.rules"><i>G1.2</i><span>Trafic : le projet compté selon quatre règles</span></a></div>
+    <a href="#intermodal" class="sub"><i>G2</i><span>Trafic : Ivaldi et Vibes</span></a>
+    <div class="subs"><a href="#intermodal.summary"><i>G2.1</i><span>En bref : la démarche et le résultat</span></a><a href="#intermodal.method"><i>G2.2</i><span>Le modèle d’Ivaldi et Vibes</span></a><a href="#intermodal.ours"><i>G2.3</i><span>Comment il est appliqué au projet</span></a><a href="#intermodal.results"><i>G2.4</i><span>Ce que donne le modèle</span></a><a href="#intermodal.where"><i>G2.5</i><span>D’où viennent les nouveaux voyageurs : une règle du modèle, pas une mesure</span></a><a href="#intermodal.plane"><i>G2.6</i><span>Le train face à l’avion, liaison par liaison</span></a><a href="#intermodal.missing"><i>G2.7</i><span>Les données qui manquent, et qui les détient</span></a><a href="#intermodal.questions"><i>G2.8</i><span>Questions aux auteurs</span></a></div>
+    <a href="#carbon" class="sub"><i>G3</i><span>Carbone, pétrole et voiture</span></a>
+    <div class="subs"><a href="#carbon.counted"><i>G3.1</i><span>Ce que compte le rapport</span></a><a href="#carbon.quantities"><i>G3.2</i><span>Les quantités derrière ces chiffres</span></a><a href="#carbon.differ"><i>G3.3</i><span>Là où ces chiffres pourraient être différents</span></a><a href="#carbon.policies"><i>G3.4</i><span>Face aux autres politiques climatiques</span></a><a href="#carbon.cars"><i>G3.5</i><span>Le trafic des voitures entre villes : ce qui existe, et qui le détient</span></a></div>
+    <a href="#otherben" class="sub"><i>G4</i><span>Autres bénéfices</span></a>
+    <div class="subs"><a href="#otherben.list"><i>G4.1</i><span>Autres bénéfices : ce qui reste à examiner</span></a></div>
     <a href="#method"><i>H</i><span>Méthode et hypothèses</span></a>
     <div class="subs"><a href="#method.access"><i>H.1</i><span>Le modèle d’accès</span></a><a href="#method.traffic"><i>H.2</i><span>Trafic et avantages</span></a><a href="#method.cost"><i>H.3</i><span>Coût</span></a><a href="#method.finance"><i>H.4</i><span>Les deux comptes, le bilan socio-économique et les impôts</span></a><a href="#method.assumptions"><i>H.5</i><span>Les hypothèses qui ne reposent sur aucune donnée</span></a></div>
     <a href="#about"><i>I</i><span>À propos de l’étude</span></a>
@@ -6916,39 +6971,44 @@ python3 model/regiontimes.py export</pre>
 </div>
 
 </section>
-<section class="page" id="intermodal" data-title="Bénéfices réexaminés" hidden>
-<header><span class="eyebrow">Annexe G</span><h1>Les bénéfices réexaminés : le trafic, le carbone et le reste (travail en cours)</h1><p class="lede">Cette annexe réexamine les bénéfices du projet, un sujet à la fois, pour que chacun puisse être vérifié par un spécialiste de ce sujet. C’est un travail en cours : les chiffres ci-dessous sont des résultats préliminaires et ne remplacent pas ceux du rapport. Le premier sujet, le trafic, part d’un modèle publié de concurrence entre le train, l’avion et la voiture, celui de Marc Ivaldi et Catherine Vibes.</p></header>
+<section class="page" id="review" data-title="Bénéfices réexaminés" hidden>
+<header><span class="eyebrow">Annexe G</span><h1>Les bénéfices réexaminés, partie par partie (travail en cours)</h1><p class="lede">Cette annexe réexamine les bénéfices du projet, un sujet à la fois, pour que chacun puisse être vérifié par un spécialiste de ce sujet. C’est un travail en cours : les chiffres ci-dessous sont des résultats préliminaires et ne remplacent pas ceux du rapport. Le premier sujet, le trafic, part d’un modèle publié de concurrence entre le train, l’avion et la voiture, celui de Marc Ivaldi et Catherine Vibes.</p></header>
 
 
-<div class="block" id="intermodal.review">
+<div class="block" id="review.summary">
   <h2><span class="num">G.1</span>En bref : ce que couvre le réexamen et ce qu’il trouve à ce stade</h2>
   <div class="callout warn"><p class="pt"><strong>Travail en cours.</strong> Chaque partie donne le chiffre du rapport, la raison pour laquelle il pourrait être différent, le sens de l’écart et la façon de le vérifier. Un chiffre révisé n’est donné que là où une source publiée l’appuie. Ailleurs, la partie dit ce qu’il faut calculer et avec quelles données.</p></div>
   <div class="tiles">
     <div class="tile"><div class="n">53,3 Md€</div><div class="k">de bénéfices dans le rapport</div><div class="d">tous les bénéfices sur la période, en euros d’aujourd’hui, avant tout coût de construction ; 2,55 Md€ par an</div></div>
-    <div class="tile"><div class="n">48,8 Md€</div><div class="k">avec la première révision du trafic</div><div class="d">la deuxième et la troisième correspondance d’un trajet pèsent moins que la première ; 2,29 Md€ par an</div></div>
+    <div class="tile"><div class="n">48,8 Md€</div><div class="k">avec la lecture basse de l’article britannique</div><div class="d">la deuxième et la troisième correspondance d’un trajet pèsent moins que la première ; 2,29 Md€ par an</div></div>
     <div class="tile"><div class="n">78 %</div><div class="k">des bénéfices ne dépendent pas du trafic nouveau à travers Paris</div><div class="d">il reste 41,5 Md€ avec la règle la plus basse</div></div>
     <div class="tile"><div class="n">3 %</div><div class="k">des bénéfices viennent du carbone et des routes</div><div class="d">1,6 Md€, parce que les règles officielles supposent des voitures sans carbone en 2050</div></div>
   </div>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Partie</th><th>Question</th><th>État</th><th>Qui peut la vérifier</th></tr></thead>
     <tbody>
-      <tr><th><a class="xref" href="#intermodal.revisions"><i class="xnum">G.2</i>Trafic</a></th><td>Combien de voyages nouveaux apparaissent entre les régions quand le changement de gare à Paris disparaît</td><td>Modèle d’Ivaldi et Vibes appliqué ; projet compté selon quatre règles ; une révision faite, les autres listées avec les données qu’elles demandent</td><td>Un économiste de la demande à longue distance</td></tr>
-      <tr><th><a class="xref" href="#intermodal.carbon"><i class="xnum">G.12</i>Carbone, pétrole et voiture</a></th><td>Ce que valent les trajets en voiture et les vols remplacés, et ce que changerait un pétrole plus cher</td><td>Compté avec les règles officielles ; ce qu’elles laissent de côté est indiqué ; les flux de voitures entre villes manquent</td><td>Un économiste de l’énergie et du climat ; les sociétés d’autoroutes pour les flux</td></tr>
-      <tr><th><a class="xref" href="#intermodal.other"><i class="xnum">G.13</i>Autres bénéfices</a></th><td>Ce que le rapport ne compte pas, ou compte à part</td><td>Une liste seulement, rien n’est calculé</td><td>Un spécialiste par ligne</td></tr>
+      <tr><th><a class="xref" href="#revisions"><i class="xnum">G1</i>Trafic</a>, avec <a class="xref" href="#intermodal"><i class="xnum">G2</i>le modèle d’Ivaldi et Vibes</a></th><td>Combien de voyages nouveaux apparaissent entre les régions quand le changement de gare à Paris disparaît</td><td>Modèle d’Ivaldi et Vibes appliqué ; projet compté selon quatre règles ; une lecture basse calculée, les autres révisions listées avec les données qu’elles demandent</td><td>Un économiste de la demande à longue distance</td></tr>
+      <tr><th><a class="xref" href="#carbon"><i class="xnum">G3</i>Carbone, pétrole et voiture</a></th><td>Ce que valent les trajets en voiture et les vols remplacés, et ce que changerait un pétrole plus cher</td><td>Compté avec les règles officielles ; ce qu’elles laissent de côté est indiqué ; les flux de voitures entre villes manquent</td><td>Un économiste de l’énergie et du climat ; les sociétés d’autoroutes pour les flux</td></tr>
+      <tr><th><a class="xref" href="#otherben"><i class="xnum">G4</i>Autres bénéfices</a></th><td>Ce que le rapport ne compte pas, ou compte à part</td><td>Une liste seulement, rien n’est calculé</td><td>Un spécialiste par ligne</td></tr>
     </tbody>
   </table></div>
 </div>
 
-<div class="block" id="intermodal.revisions">
-  <h2><span class="num">G.2</span>Trafic : les chiffres du rapport, et là où ils devraient être différents</h2>
+</section>
+<section class="page" id="revisions" data-title="Trafic : chiffres et règles" hidden>
+<header><span class="eyebrow">Annexe G1</span><h1>Le trafic à travers Paris : les chiffres du rapport, et là où ils devraient être différents</h1><p class="lede">Combien de voyages nouveaux apparaissent entre les régions quand le changement de gare à Paris disparaît : les chiffres du rapport, les raisons pour lesquelles chacun pourrait être différent, et le projet compté selon quatre règles. Travail en cours : des résultats préliminaires, qui ne remplacent pas les chiffres du rapport.</p></header>
+
+
+<div class="block" id="revisions.figures">
+  <h2><span class="num">G1.1</span>Trafic : les chiffres du rapport, et là où ils devraient être différents</h2>
   <p>Le rapport compte 5,2 millions de voyageurs par an qui changent de gare à Paris aujourd’hui, et 16,3 millions une fois les trains traversants, soit +215 %. Chaque ligne ci-dessous reprend un chiffre qui fonde ce compte.</p>
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
     <thead><tr><th>Chiffre</th><th>Dans le rapport</th><th>Pourquoi il pourrait être différent</th><th>Sens</th><th>Chiffre révisé, ou façon de vérifier</th></tr></thead>
     <tbody>
-      <tr class="hl"><th>Plusieurs correspondances sur un même trajet</th><td>Chaque changement de véhicule fait perdre 37 % des voyageurs,<sup class="cite"><a href="#sources.ww" title="La demande augmente d’environ 11 % pour 10 % de temps de parcours en moins ; ajouter une correspondance fait perdre 37 % des voyageurs">91</a></sup> et un trajet à travers Paris en compte 1 à 3. Les pertes se multiplient : trafic ×2,5 pour deux changements supprimés, ×4,0 pour trois</td><td>Le même article trouve que deux correspondances pèsent 62 % de plus qu’une seule, et non le double</td><td>À la baisse</td><td><strong>Révisé :</strong> ×2,1 et ×2,7 ; croissance de +143 % au lieu de +215 %. Les deux phrases de l’article ont été lues dans un extrait et sont à relire dans le texte complet</td></tr>
+      <tr class="hl"><th>Plusieurs correspondances sur un même trajet</th><td>Chaque changement de véhicule fait perdre 37 % des voyageurs,<sup class="cite"><a href="#sources.ww" title="La demande augmente d’environ 11 % pour 10 % de temps de parcours en moins ; ajouter une correspondance fait perdre 37 % des voyageurs">91</a></sup> et un trajet à travers Paris en compte 1 à 3. Les pertes se multiplient : trafic ×2,5 pour deux changements supprimés, ×4,0 pour trois</td><td>Dans un autre de ses modèles, le même article estime que deux correspondances pèsent 62 % de plus qu’une seule, et non le double. Dans le modèle d’où viennent les 37 %, chaque correspondance compte autant</td><td>À la baisse</td><td><strong>Lecture basse :</strong> ×2,1 et ×2,7 ; croissance de +143 % au lieu de +215 %. Les deux lectures viennent du même article ; ses pages de résultats ont été lues dans un extrait automatique et restent à vérifier dans l’original</td></tr>
       <tr><th>Changer de gare n’est pas changer de quai</th><td>Un changement de gare en métro à travers Paris compte comme un changement de train dans une gare britannique</td><td>Une étude britannique plus ancienne estime un changement de gare à 27 minutes contre 9 pour un changement de quai.<sup class="cite"><a href="#sources.wh00" title="Un changement de gare estimé à 27 minutes contre 9 pour un changement de quai dans une étude de 1985 ; la pénalité dépend de la nature de la correspondance : même quai, autre quai ou autre gare">410</a></sup> Le bilan de la ligne d’interconnexion estime une correspondance évitée à Paris à deux heures.<sup class="cite"><a href="#sources.bypass" title="Interconnexion des TGV en Île-de-France : trafic gagné quand le changement de gare dans Paris a disparu ; deux heures de temps équivalent par correspondance évitée ; prévisions comparées aux résultats ; option centrale souterraine écartée">159</a></sup> Les chemins de fer néerlandais ont mesuré 24 minutes pour une correspondance moyenne là où ils en comptaient 10<sup class="cite"><a href="#sources.ns_keizer14" title="Chemins de fer néerlandais : une correspondance vaut 24 minutes en moyenne là où 10 étaient comptées ; les liaisons directes vers Schiphol ont crû de 30 à 100 % de plus que prévu">411</a></sup></td><td>À la hausse</td><td>Non estimé : personne n’a mesuré la perte due à un changement de gare à Paris. À calculer à partir des ventes de billets par paire de villes autour de chaque date de création ou de suppression d’un train direct entre régions (SNCF Voyageurs)</td></tr>
       <tr><th>Prévisions de voyages nouveaux sur des services traversants</th><td>Les voyages nouveaux découlent de la règle ci-dessus</td><td>À Londres, 30 % des voyages de l’Elizabeth line sont nouveaux ou viennent d’ailleurs que des transports en commun, contre 2 % prévus ;<sup class="cite"><a href="#sources.tfl_til23" title="30 % de voyages nouveaux ou venus d’ailleurs que des transports en commun, contre 2 % prévus ; près de 100 000 voyages de plus par jour au début des trains traversants en novembre 2022">334</a></sup> le trafic a augmenté de 80 % entre Reading et Hayes & Harlington une fois les trains traversants.<sup class="cite"><a href="#sources.tfl_eliz24" title="80 % de demande en plus entre Reading et Hayes &amp; Harlington depuis les trains traversants ; 38 % de la demande n’existait pas ou ne peut être rattachée à un autre mode">328</a></sup> Les liaisons directes vers Schiphol ont crû de 30 % à 100 % de plus que prévu<sup class="cite"><a href="#sources.ns_keizer14" title="Chemins de fer néerlandais : une correspondance vaut 24 minutes en moyenne là où 10 étaient comptées ; les liaisons directes vers Schiphol ont crû de 30 à 100 % de plus que prévu">411</a></sup></td><td>À la hausse</td><td>Non estimé : ce sont des liaisons de banlieue et d’aéroport, pas des trajets de quatre heures. Elles montrent que les règles habituelles étaient trop basses pour ce type de trafic, sans donner de chiffre pour le nôtre</td></tr>
-      <tr><th>Les lignes françaises face à leurs prévisions</th><td>Aucune correction</td><td>La ligne d’interconnexion a gagné 6,05 millions de voyageurs contre 8,3 millions prévus ;<sup class="cite"><a href="#sources.bypass" title="Interconnexion des TGV en Île-de-France : trafic gagné quand le changement de gare dans Paris a disparu ; deux heures de temps équivalent par correspondance évitée ; prévisions comparées aux résultats ; option centrale souterraine écartée">159</a></sup> la ligne Nord environ 11,6 millions contre 24,5 ;<sup class="cite"><a href="#sources.loti_nord" title="Trafic gagné par la ligne : environ 11,6 millions de voyageurs contre 24,5 millions prévus">412</a></sup> la ligne Atlantique environ 30 % de moins que prévu<sup class="cite"><a href="#sources.loti_atl" title="Trafic inférieur d’environ 30 % aux prévisions">413</a></sup></td><td>À la baisse</td><td>La règle tirée de la ligne d’interconnexion donne +39 % : c’est la ligne basse du <a class="xref" href="#intermodal.rules"><i class="xnum">G.3</i>tableau des quatre règles</a></td></tr>
+      <tr><th>Les lignes françaises face à leurs prévisions</th><td>Aucune correction</td><td>La ligne d’interconnexion a gagné 6,05 millions de voyageurs contre 8,3 millions prévus ;<sup class="cite"><a href="#sources.bypass" title="Interconnexion des TGV en Île-de-France : trafic gagné quand le changement de gare dans Paris a disparu ; deux heures de temps équivalent par correspondance évitée ; prévisions comparées aux résultats ; option centrale souterraine écartée">159</a></sup> la ligne Nord environ 11,6 millions contre 24,5 ;<sup class="cite"><a href="#sources.loti_nord" title="Trafic gagné par la ligne : environ 11,6 millions de voyageurs contre 24,5 millions prévus">412</a></sup> la ligne Atlantique environ 30 % de moins que prévu<sup class="cite"><a href="#sources.loti_atl" title="Trafic inférieur d’environ 30 % aux prévisions">413</a></sup></td><td>À la baisse</td><td>La règle tirée de la ligne d’interconnexion donne +39 % : c’est la ligne basse du <a class="xref" href="#revisions.rules"><i class="xnum">G1.2</i>tableau des quatre règles</a></td></tr>
       <tr><th>Le temps gagné seul</th><td>Une partie de la règle ci-dessus</td><td>Le modèle d’Ivaldi et Vibes donne +23 % sur ses 19 paires. Il connaît le temps et la fréquence du train, pas le nombre de correspondances</td><td>Plancher</td><td>+26 % avec la réponse au temps retenue par l’étude : la ligne la plus basse du tableau</td></tr>
       <tr><th>Voyageurs qui changent de gare aujourd’hui</th><td>5,2 millions par an, d’après une enquête de 2012 et 2013 mise à l’échelle du trafic TGV d’aujourd’hui</td><td>Les trains entre régions ont crû de 8 % par an contre 4 % pour l’ensemble des TGV de 1999 à 2009.<sup class="cite"><a href="#sources.interco_sud" title="Trains entre régions autour de Paris : 10,2 millions de voyageurs en 1999, 21,9 millions en 2009, dont 17,6 millions dans des trains qui passent par les gares d’Île-de-France et 4,3 millions dans des trains qui évitent la région ; environ 40 % d’entre eux partent de Roissy, de Marne-la-Vallée ou de Massy, ou y arrivent">19</a></sup> L’enquête n’a pas pu être rouverte</td><td>Inconnu</td><td>À vérifier avec un comptage récent par paire de gares (SNCF Gares & Connexions, Île-de-France Mobilités)</td></tr>
       <tr><th>Part des voyageurs qui trouvent un train direct</th><td>La moitié, sur les paires desservies par des trains directs (hypothèse)</td><td>Elle dépend de l’horaire : combien de trains directs reçoit chaque paire de villes</td><td>Inconnu</td><td>À calculer à partir de l’horaire cadencé, paire par paire</td></tr>
@@ -6957,55 +7017,58 @@ python3 model/regiontimes.py export</pre>
   </table></div>
 </div>
 
-<div class="block" id="intermodal.rules">
-  <h2><span class="num">G.3</span>Trafic : le projet compté selon quatre règles</h2>
+<div class="block" id="revisions.rules">
+  <h2><span class="num">G1.2</span>Trafic : le projet compté selon quatre règles</h2>
   <p>Seule la règle des voyages nouveaux à travers Paris change d’une ligne à l’autre ; tout le reste est le projet tel que le bilan économique le compte. Les bénéfices sont la somme sur la période, en euros d’aujourd’hui, avant tout coût de construction.</p>
   <div class="tbl-wrap"><table class="tbl im-wide">
     <thead><tr><th>Règle</th><th class="num">Croissance du trafic à travers Paris</th><th class="num">Voyages nouveaux par an</th><th class="num">Bénéfices, cas central</th><th class="num">Du cas bas au cas haut</th><th class="num">Bénéfices par an</th></tr></thead>
     <tbody>
       <tr><th>Le temps gagné seul</th><td class="num">+26 %</td><td class="num">1,4 millions</td><td class="num">41,5 Md€</td><td class="num">31,6 à 53,8</td><td class="num">1,87 Md€</td></tr>
       <tr><th>Comme compté pour la ligne d’interconnexion</th><td class="num">+39 %</td><td class="num">2,0 millions</td><td class="num">42,3 Md€</td><td class="num">32,4 à 54,6</td><td class="num">1,92 Md€</td></tr>
-      <tr class="hl"><th>Chaque correspondance supprimée, les suivantes pesant moins (première révision)</th><td class="num">+143 %</td><td class="num">7,4 millions</td><td class="num">48,8 Md€</td><td class="num">38,9 à 61,0</td><td class="num">2,29 Md€</td></tr>
+      <tr class="hl"><th>Chaque correspondance supprimée, les suivantes pesant moins (lecture basse)</th><td class="num">+143 %</td><td class="num">7,4 millions</td><td class="num">48,8 Md€</td><td class="num">38,9 à 61,0</td><td class="num">2,29 Md€</td></tr>
       <tr><th>Chaque correspondance supprimée, chacune à plein poids (le rapport)</th><td class="num">+215 %</td><td class="num">11,2 millions</td><td class="num">53,3 Md€</td><td class="num">43,4 à 65,6</td><td class="num">2,55 Md€</td></tr>
     </tbody>
   </table></div>
   <p>Les cas mesurés trouvés à l’étranger se situent entre la première et la troisième ligne : là où une correspondance a été supprimée et le trafic compté, il a augmenté d’un quart jusqu’à doubler. Aucun n’est un changement de gare d’une heure entre deux trains à longue distance, ce qui est le cas de Paris. La révision qui déplacerait le plus le chiffre, la perte réelle due à un changement de gare, tire vers le haut et n’est pas encore mesurée.</p>
 </div>
 
-<div class="block" id="intermodal.summary">
-  <h2><span class="num">G.4</span>Trafic : le modèle d’Ivaldi et Vibes, en bref</h2>
-  <p>Un modèle publié de concurrence entre le train, l’avion et la voiture est appliqué aux 19 paires de villes françaises dont le trajet en train passe par Paris et qui ont un flux aérien compté. Avec les équations des auteurs, le trafic ferroviaire de ces paires augmente de 23 % quand le changement de gare à Paris disparaît. Le modèle ne dit pas d’où viennent ces voyageurs : la répartition entre la voiture, l’avion et les voyages nouveaux découle de parts qu’il a fallu supposer. Les parties ci-dessous disent ce qui vient des auteurs, ce qui vient de nous et ce qui manque, pour que les auteurs puissent dire si la méthode a été comprise.</p>
+</section>
+<section class="page" id="intermodal" data-title="Trafic : Ivaldi et Vibes" hidden>
+<header><span class="eyebrow">Annexe G2</span><h1>Train, avion et voiture entre les régions : le modèle d’Ivaldi et Vibes appliqué au projet</h1><p class="lede">Cette annexe applique un modèle publié de concurrence entre le train, l’avion et la voiture, celui de Marc Ivaldi et Catherine Vibes, aux 19 liaisons entre villes françaises dont le trajet en train passe par Paris et dont le trafic aérien est compté. Avec leurs équations, le trafic ferroviaire de ces liaisons augmente de 23 % quand le changement de gare dans Paris disparaît. Le modèle ne dit pas d’où viennent ces voyageurs&nbsp;: la répartition entre voiture, avion et nouveaux déplacements découle de parts que nous avons dû supposer. L’annexe indique ce qui vient des auteurs, ce qui vient de nous et ce qui manque, pour que les auteurs puissent dire si leur méthode a été comprise.</p></header>
 
+
+<div class="block" id="intermodal.summary">
+  <h2><span class="num">G2.1</span>En bref : la démarche et le résultat</h2>
   <div class="tiles">
     <div class="tile"><div class="n">+23 %</div><div class="k">de voyageurs en train sur les 19 liaisons</div><div class="d">230 000 de plus par an, pour 0,98 million supposé aujourd’hui</div></div>
     <div class="tile"><div class="n">16 % à 35 %</div><div class="k">d’entre eux quittent l’avion</div><div class="d">37 000 à 80 000 par an ; la règle de l’étude en donne 193 000</div></div>
     <div class="tile"><div class="n">35 % à 56 %</div><div class="k">quittent la voiture, par hypothèse</div><div class="d">la part de la voiture sur chaque marché n’est pas connue ; elle est fixée à 40 %, 55 % ou 70 %</div></div>
     <div class="tile"><div class="n">17&nbsp;M€</div><div class="k">de gain annuel pour les voyageurs</div><div class="d">surplus du consommateur, équation 9 de l’article</div></div>
   </div>
-  <h3><span class="num">G.4.1</span>La démarche, en quatre étapes</h3>
+  <h3><span class="num">G2.1.1</span>La démarche, en quatre étapes</h3>
   <ol>
     <li class="pt"><strong>Une liaison est un marché.</strong> Un voyageur choisit un mode, puis un service à l’intérieur du mode, ou ne voyage pas. C’est le logit emboîté de l’article, avec ses équations reprises telles quelles.<sup class="cite"><a href="#sources.iv05" title="Le modèle de concurrence entre le train, l’avion et la voiture : équations 5, 6, 8 et 9, le calage en quatre étapes, les valeurs des tableaux 2 et 3 pour Cologne-Berlin">414</a></sup></li>
     <li class="pt"><strong>Le modèle est calé sur la situation d’aujourd’hui.</strong> Ses constantes sont fixées pour qu’il redonne les voyageurs d’aujourd’hui, par mode, sur chaque liaison. Les passagers aériens sont comptés ;<sup class="cite"><a href="#sources.dgac25" title="Passagers aériens entre villes françaises en 2025 : 8,2 millions entre les régions, par paire de villes">206</a></sup> les voyageurs en train et en voiture ne sont pas publiés par liaison et sont supposés ici.</li>
     <li class="pt"><strong>Le projet entre comme un meilleur service ferroviaire.</strong> Le trajet avec changement de gare dans Paris devient un train direct, plus rapide et plus fréquent, comme le train express de l’article de 2007 des auteurs.<sup class="cite"><a href="#sources.iv07" title="Le même modèle utilisé pour évaluer une ligne nouvelle : un train express à 220 km/h entre Cologne et Berlin réduit les non-voyageurs de 29 % (affaires) et de 54 % (loisirs)">415</a></sup></li>
     <li class="pt"><strong>Le modèle donne les nouvelles parts de marché.</strong> On en tire les voyageurs que gagne le train, ce que perd chaque mode, les nouveaux déplacements et le gain des voyageurs, avec et sans réaction des prix.</li>
   </ol>
-  <h3><span class="num">G.4.2</span>Le résultat</h3>
+  <h3><span class="num">G2.1.2</span>Le résultat</h3>
   <p>L’ampleur du gain du train est la partie solide&nbsp;: +23 %, dont +18 % par le seul temps de parcours. C’est une réponse au temps un peu plus forte que celle de l’étude (une élasticité de −1,5 pour la liaison médiane, contre −1,0).</p>
-  <p>L’origine des nouveaux voyageurs n’est pas un résultat. Dans ce modèle, le train prend à l’avion, à la voiture et aux non-voyageurs en proportion de leurs parts d’aujourd’hui (<a class="xref" href="#intermodal.where"><i class="xnum">G.8</i>la règle est exposée plus bas</a>). Comme la part de la voiture est supposée, la part des nouveaux voyageurs du train qui quittent la voiture l’est aussi.</p>
+  <p>L’origine des nouveaux voyageurs n’est pas un résultat. Dans ce modèle, le train prend à l’avion, à la voiture et aux non-voyageurs en proportion de leurs parts d’aujourd’hui (<a class="xref" href="#intermodal.where"><i class="xnum">G2.5</i>la règle est exposée plus bas</a>). Comme la part de la voiture est supposée, la part des nouveaux voyageurs du train qui quittent la voiture l’est aussi.</p>
   <p>Moins de passagers quittent l’avion que ne le compte l’étude&nbsp;: 57 000 par an contre 193 000. Les passagers qui quittent l’avion font 2 % des bénéfices du projet&nbsp;: l’enjeu est faible, mais le sens de l’écart est noté.</p>
-  <div class="callout warn"><p>Trois chiffres décident de la réponse et nous manquent&nbsp;: les voyageurs en train par liaison, les voyageurs en voiture par liaison et la part des personnes qui ne voyagent pas. Ils sont listés, avec ceux qui les détiennent, dans <a class="xref" href="#intermodal.missing"><i class="xnum">G.10</i>la partie sur les données manquantes</a>.</p></div>
+  <div class="callout warn"><p>Trois chiffres décident de la réponse et nous manquent&nbsp;: les voyageurs en train par liaison, les voyageurs en voiture par liaison et la part des personnes qui ne voyagent pas. Ils sont listés, avec ceux qui les détiennent, dans <a class="xref" href="#intermodal.missing"><i class="xnum">G2.7</i>la partie sur les données manquantes</a>.</p></div>
 </div>
 
 <div class="block" id="intermodal.method">
-  <h2><span class="num">G.5</span>Le modèle d’Ivaldi et Vibes</h2>
+  <h2><span class="num">G2.2</span>Le modèle d’Ivaldi et Vibes</h2>
   <p>Le modèle a été construit pour la liaison Cologne-Berlin, où la Deutsche Bahn, quatre compagnies aériennes et la voiture sont en concurrence.<sup class="cite"><a href="#sources.iv05" title="Le modèle de concurrence entre le train, l’avion et la voiture : équations 5, 6, 8 et 9, le calage en quatre étapes, les valeurs des tableaux 2 et 3 pour Cologne-Berlin">414</a></sup> Il est fait pour des cas comme le nôtre. Les auteurs l’écrivent ainsi (en anglais dans le texte)&nbsp;: «&nbsp;As a set of consistent data collected on a regular basis is not available here, we cannot proceed to the statistical estimation [...]. We propose instead to calibrate it&nbsp;».</p>
-  <h3><span class="num">G.5.1</span>Le choix du voyageur</h3>
+  <h3><span class="num">G2.2.1</span>Le choix du voyageur</h3>
   <p>Chaque voyageur choisit un mode (fer, air, route), puis un service à l’intérieur du mode. Il peut aussi «&nbsp;decide not to make the trip&nbsp;»&nbsp;: c’est l’alternative extérieure, et le marché est l’ensemble des personnes «&nbsp;potentially interested in making the trip&nbsp;». Les voyageurs d’affaires et de loisirs forment deux marchés séparés. L’utilité du service <var>j</var> est sa qualité moins son prix, <var>V<sub>j</sub></var> = <var>ψ<sub>j</sub></var> − <var>h</var> <var>p<sub>j</sub></var>.</p>
   <div class="formula"><span class="f-label">La demande (équation 5 de l’article)</span><div class="f-math"><span class="cl">ln <var>s<sub>j</sub></var> − ln <var>s</var><sub>0</sub><span class="op">=</span><var>ψ<sub>j</sub></var> − <var>h</var> <var>p<sub>j</sub></var> + <var>σ</var> ln <var>s<sub>j|g</sub></var></span></div><p class="f-note"><var>s<sub>j</sub></var>&nbsp;: part du service <var>j</var> parmi les voyageurs potentiels ; <var>s</var><sub>0</sub>&nbsp;: part de ceux qui ne voyagent pas ; <var>s<sub>j|g</sub></var>&nbsp;: part de <var>j</var> dans son mode <var>g</var> ; <var>ψ<sub>j</sub></var>&nbsp;: qualité ; <var>p<sub>j</sub></var>&nbsp;: prix ; <var>h</var>&nbsp;: sensibilité au prix ; <var>σ</var>&nbsp;: ressemblance des services d’un même mode, entre 0 et 1.</p></div>
   <div class="formula"><span class="f-label">Élasticité-prix propre (équation 6)</span><div class="f-math"><span class="cl"><var>η<sub>j</sub></var><span class="op">=</span><var>h</var> <var>p<sub>j</sub></var> <span class="op">×</span>( <var>s<sub>j</sub></var> − <span class="frac"><span>1</span><span>1 − <var>σ</var></span></span> + <span class="frac"><span><var>σ</var></span><span>1 − <var>σ</var></span></span> <var>s<sub>j|g</sub></var> )</span></div><p class="f-note">Avec un seul service dans un mode (<var>s<sub>j|g</sub></var> = 1), elle vaut <var>η</var> = − <var>h</var> <var>p</var> (1 − <var>s</var>).</p></div>
   <div class="formula"><span class="f-label">Prix de chaque opérateur (équation 8)</span><div class="f-math"><span class="cl"><var>p<sub>j</sub></var><span class="op">=</span><var>c<sub>j</sub></var> + <span class="frac"><span>1 − <var>σ</var></span><span><var>h</var> (1 − <var>σ</var> <var>s<sub>j|g</sub></var> − (1 − <var>σ</var>) <var>s<sub>j</sub></var>)</span></span></span></div><p class="f-note">Les opérateurs fixent leurs prix les uns face aux autres (équilibre de Bertrand-Nash) ; <var>c<sub>j</sub></var> est le coût marginal d’un voyageur.</p></div>
   <div class="formula"><span class="f-label">Gain des voyageurs (équation 9)</span><div class="f-math"><span class="cl"><var>CS</var><span class="op">=</span><span class="frac"><span>1</span><span><var>h</var></span></span> ln( 1 + <span class="op">∑</span><sub><var>g</var></sub> <var>D<sub>g</sub></var><sup>1 − <var>σ</var></sup> )</span><span class="cl">avec <var>D<sub>g</sub></var><span class="op">=</span><span class="op">∑</span><sub><var>j</var> dans <var>g</var></sub> exp( <span class="frac"><span><var>ψ<sub>j</sub></var> − <var>h</var> <var>p<sub>j</sub></var></span><span>1 − <var>σ</var></span></span> )</span></div><p class="f-note">En euros par voyageur potentiel ; le gain d’un projet est la variation de <var>CS</var>.</p></div>
-  <h3><span class="num">G.5.2</span>Le calage</h3>
+  <h3><span class="num">G2.2.2</span>Le calage</h3>
   <p>L’article procède en quatre étapes (son annexe 3). D’abord <var>h</var> et <var>σ</var> sont obtenus en inversant les élasticités de l’équation 6, avec des élasticités tirées autour des valeurs d’une revue de la littérature (Oum, Waters et Yong, 1990). Puis les coûts marginaux viennent de l’équation 8. Puis la qualité <var>ψ<sub>j</sub></var> de chaque service vient de l’équation 5 et des parts d’aujourd’hui. Enfin, la qualité s’écrit comme une constante propre à l’opérateur plus des poids sur la vitesse, sur 1/fréquence et sur 1/capacité.</p>
   <p>La part des non-voyageurs n’est pas observée. Les auteurs essaient 15&nbsp;%, 30&nbsp;% et 60&nbsp;% et retiennent, d’après les élasticités obtenues, «&nbsp;15% of the business market and 30% of the leisure market&nbsp;».</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
@@ -7019,12 +7082,12 @@ python3 model/regiontimes.py export</pre>
       <tr><th>Élasticité-prix propre de la Deutsche Bahn</th><td class="num">−1,25</td><td class="num">−1,25</td></tr>
     </tbody>
   </table></div>
-  <h3><span class="num">G.5.3</span>Une ligne nouvelle dans le modèle</h3>
+  <h3><span class="num">G2.2.3</span>Une ligne nouvelle dans le modèle</h3>
   <p>L’article de 2007 utilise le modèle pour évaluer une infrastructure&nbsp;: un train express à 220 km/h entre Cologne et Berlin entre comme un service ferroviaire de plus. Les non-voyageurs diminuent de 29&nbsp;% sur le marché affaires et de 54&nbsp;% sur le marché loisirs, et le gain des voyageurs augmente de 18&nbsp;% et de 65&nbsp;%.<sup class="cite"><a href="#sources.iv07" title="Le même modèle utilisé pour évaluer une ligne nouvelle : un train express à 220 km/h entre Cologne et Berlin réduit les non-voyageurs de 29 % (affaires) et de 54 % (loisirs)">415</a></sup> Notre cas a la même forme&nbsp;: un service ferroviaire devient plus rapide et plus fréquent.</p>
 </div>
 
 <div class="block" id="intermodal.ours">
-  <h2><span class="num">G.6</span>Comment il est appliqué au projet</h2>
+  <h2><span class="num">G2.3</span>Comment il est appliqué au projet</h2>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Élément</th><th>Dans l’article</th><th>Ici</th></tr></thead>
     <tbody>
@@ -7041,12 +7104,12 @@ python3 model/regiontimes.py export</pre>
       <tr><th>Le projet</th><td>Un nouveau train express</td><td>Le trajet par Paris perd son changement de gare&nbsp;: les deux parcours plus un arrêt de 20 minutes à Paris, et plus de trains par jour. Les temps et les trains par jour sont lus dans les horaires de la SNCF pour 8 liaisons et estimés pour 11</td></tr>
     </tbody>
   </table></div>
-  <h3 class="sub"><span class="num">G.6.1</span>Pourquoi <var>h</var> est refixé sur chaque liaison</h3>
+  <h3 class="sub"><span class="num">G2.3.1</span>Pourquoi <var>h</var> est refixé sur chaque liaison</h3>
 <p>Avec les valeurs de Cologne-Berlin copiées telles quelles, le trafic ferroviaire augmente de 46 %, soit 1,9 fois le résultat ci-dessus. Leur <var>h</var> vient d’un marché où le train transporte la moitié des voyageurs de loisirs ; sur nos liaisons il en transporte 11 %, par hypothèse. L’article prévient lui-même que ses élasticités «&nbsp;are specific to the Cologne-Berlin city-pair&nbsp;».</p>
 </div>
 
 <div class="block" id="intermodal.results">
-  <h2><span class="num">G.7</span>Ce que donne le modèle</h2>
+  <h2><span class="num">G2.4</span>Ce que donne le modèle</h2>
   <div class="tbl-wrap"><table class="tbl im-wide">
     <thead><tr><th>Les 19 liaisons, par an</th><th class="num">Voiture à 40 % des voyageurs</th><th class="num">Voiture à 55 %</th><th class="num">Voiture à 70 %</th></tr></thead>
     <tbody>
@@ -7059,9 +7122,9 @@ python3 model/regiontimes.py export</pre>
       <tr><th>qui ne voyageaient pas</th><td class="num">70 000 (31 %)</td><td class="num">67 000 (29 %)</td><td class="num">65 000 (28 %)</td></tr>
     </tbody>
   </table></div>
-  <h3 class="sub"><span class="num">G.7.1</span>Avec la réaction des opérateurs</h3>
+  <h3 class="sub"><span class="num">G2.4.1</span>Avec la réaction des opérateurs</h3>
 <p>Quand les prix sont refixés par l’équation 8, le prix du train augmente de 0,2 à 4,2&nbsp;€ sur le marché loisirs, et le trafic ferroviaire augmente de 20 % au lieu de 23 %.</p>
-  <h3 class="sub"><span class="num">G.7.2</span>Par liaison</h3>
+  <h3 class="sub"><span class="num">G2.4.2</span>Par liaison</h3>
 <p>Le tableau prend la voiture à 55 % des voyageurs. La dernière colonne donne les passagers aériens que l’étude fait passer au train avec sa propre règle, la part du train selon le temps de parcours en train.</p>
   <div class="tbl-wrap"><table class="tbl im-wide">
     <thead><tr><th>Voyageurs par an</th><th class="num">Train aujourd’hui, supposé</th><th class="num">Nouveaux voyageurs du train</th><th class="num">Hausse</th><th class="num">Venus de l’avion</th><th class="num">Venus de la voiture</th><th class="num">Nouveaux déplacements</th><th class="num">Venus de l’avion, règle de l’étude</th></tr></thead>
@@ -7091,18 +7154,18 @@ python3 model/regiontimes.py export</pre>
 </div>
 
 <div class="block" id="intermodal.where">
-  <h2><span class="num">G.8</span>D’où viennent les nouveaux voyageurs : une règle du modèle, pas une mesure</h2>
+  <h2><span class="num">G2.5</span>D’où viennent les nouveaux voyageurs : une règle du modèle, pas une mesure</h2>
   <p>Dans ce modèle, chaque mode forme un groupe, et le gain du train est pris à chaque autre choix en proportion de sa part. Aucune donnée sur ceux qui changent de mode n’entre dans le calcul&nbsp;: la réponse est fixée par les parts d’aujourd’hui.</p>
   <div class="formula"><span class="f-label">Parmi les voyageurs que gagne le train, la part qui vient du choix k</span><div class="f-math"><span class="cl"><span class="frac"><span>−Δ<var>s<sub>k</sub></var></span><span>Δ<var>s</var><sub>train</sub></span></span><span class="op">=</span><span class="frac"><span><var>s<sub>k</sub></var></span><span>1 − <var>s</var><sub>train</sub></span></span></span></div><p class="f-note"><var>k</var>&nbsp;: l’avion, la voiture ou ne pas voyager ; parts parmi les voyageurs potentiels, avant le projet. Cela découle de l’équation 5 quand les services des autres modes gardent leur qualité et leur prix.</p></div>
-  <h3 class="sub"><span class="num">G.8.1</span>Bordeaux-Strasbourg, marché loisirs</h3>
+  <h3 class="sub"><span class="num">G2.5.1</span>Bordeaux-Strasbourg, marché loisirs</h3>
 <p>Avant le projet, les voyageurs potentiels se répartissent en train 11 %, avion 20 %, voiture 39 % et non-voyageurs 30 %. La règle donne l’origine des nouveaux voyageurs du train&nbsp;: voiture 43 %, non-voyageurs 34 %, avion 23 %. Le calcul complet du modèle donne les trois mêmes chiffres.</p>
-  <h3 class="sub"><span class="num">G.8.2</span>Ce que cela veut dire</h3>
+  <h3 class="sub"><span class="num">G2.5.2</span>Ce que cela veut dire</h3>
 <p>«&nbsp;La plupart des nouveaux voyageurs du train viennent de la voiture&nbsp;» n’est que l’hypothèse selon laquelle la voiture tient l’essentiel du marché, lue à l’envers. En France, la voiture assure 72&nbsp;% des voyages de plus de 80 km,<sup class="cite"><a href="#sources.emp19" title="Voyages de plus de 80 km : 72 % en voiture, 14 % en train, 9 % en avion">416</a></sup> mais il s’agit ici de liaisons longues, de 810 à 1 420 km en train, où sa part est plus faible et n’est pas publiée. Les 30&nbsp;% de nouveaux déplacements viennent tout droit des 30&nbsp;% de non-voyageurs que l’article a retenus pour l’Allemagne.</p>
   <p>L’avion perd moins ici qu’avec la règle de l’étude pour la même raison&nbsp;: rien dans le modèle ne fait de l’avion un concurrent plus proche du train que ne l’est la voiture.</p>
 </div>
 
 <div class="block" id="intermodal.plane">
-  <h2><span class="num">G.9</span>Le train face à l’avion, liaison par liaison</h2>
+  <h2><span class="num">G2.6</span>Le train face à l’avion, liaison par liaison</h2>
   <p>Ce sont de petits marchés&nbsp;: les 19 liaisons comptent en tout 2,9 millions de passagers aériens par an, et Bordeaux-Strasbourg 109 000, soit environ 300 par jour dans les deux sens. Avec les voyageurs en train et en voiture supposés, ce marché fait environ 370 000 déplacements par an.</p>
   <p>L’avion est compté de porte à porte, à 150 minutes plus une minute par 10 km de vol <span class="tag assume">hypothèse</span> ; le train est compté de gare à gare. Le nombre de liaisons où le train est à moins de 45 minutes de l’avion est de 1 aujourd’hui et de 5 avec le projet ; ces dernières comptent 743 000 passagers aériens par an. Sur les 14 autres, le train reste plus loin derrière.</p>
   <div class="tbl-wrap"><table class="tbl im-wide">
@@ -7130,12 +7193,12 @@ python3 model/regiontimes.py export</pre>
     </tbody>
   </table></div>
   <p class="note">* Temps en train estimés, pas encore lus dans les horaires. La courbe donne la part du train pour un temps de parcours en train donné, d’après des liaisons observées.<sup class="cite"><a href="#sources.hotrails24" title="Le train prend environ 90 % d’une paire de villes à 2 heures, 70 % à 3 heures ; la bascule se fait entre 3 et 5 heures">224</a></sup></p>
-  <h3 class="sub"><span class="num">G.9.1</span>Lecture</h3>
+  <h3 class="sub"><span class="num">G2.6.1</span>Lecture</h3>
 <p>Le projet fait du train un vrai choix face à l’avion sur Bordeaux-Lille, Lyon-Rennes, Bordeaux-Strasbourg, Bordeaux-Lyon et Nantes-Strasbourg. Ce n’est pas le cas sur les liaisons d’environ six heures et plus, comme Lille-Toulouse ou Nantes-Nice. Le principal gain du projet à l’échelle du pays est ailleurs&nbsp;: les 5,2 millions de voyageurs par an qui traversent déjà Paris en train en changeant de gare.</p>
 </div>
 
 <div class="block" id="intermodal.missing">
-  <h2><span class="num">G.10</span>Les données qui manquent, et qui les détient</h2>
+  <h2><span class="num">G2.7</span>Les données qui manquent, et qui les détient</h2>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Donnée manquante</th><th>Supposé ici</th><th>Qui la détient</th></tr></thead>
     <tbody>
@@ -7151,7 +7214,7 @@ python3 model/regiontimes.py export</pre>
 </div>
 
 <div class="block" id="intermodal.questions">
-  <h2><span class="num">G.11</span>Questions aux auteurs</h2>
+  <h2><span class="num">G2.8</span>Questions aux auteurs</h2>
   <ol>
     <li class="pt"><strong>Fixer <var>h</var> sur chaque liaison.</strong> Est-il correct de fixer <var>h</var> à partir d’une seule élasticité-prix propre du train (−1,25) sur chaque marché, et de garder la valeur en euros de la vitesse et de la fréquence trouvée sur Cologne-Berlin ?</li>
     <li class="pt"><strong>L’unité de la vitesse.</strong> Nous lisons le poids de la vitesse par kilomètre par minute, d’après la phrase qui évalue un kilomètre par minute à 58,75 euros. Est-ce exact ?</li>
@@ -7161,8 +7224,13 @@ python3 model/regiontimes.py export</pre>
   </ol>
 </div>
 
-<div class="block" id="intermodal.carbon">
-  <h2><span class="num">G.12</span>Carbone, pétrole et voiture : ce que compte le rapport, et ce qui pourrait être différent</h2>
+</section>
+<section class="page" id="carbon" data-title="Carbone, pétrole et voiture" hidden>
+<header><span class="eyebrow">Annexe G3</span><h1>Carbone, pétrole et voiture : ce que compte le rapport, et ce qui pourrait être différent</h1><p class="lede">Ce que valent les trajets en voiture et les vols que le projet remplace, ce que les règles officielles laissent de côté, et ce que changerait un pétrole plus cher. Travail en cours : des résultats préliminaires, qui ne remplacent pas les chiffres du rapport.</p></header>
+
+
+<div class="block" id="carbon.counted">
+  <h2><span class="num">G3.1</span>Ce que compte le rapport</h2>
   <p>Le rapport donne une valeur aux trajets en voiture et aux vols que les nouveaux voyages en train remplacent, avec les règles de l’État. Ensemble, ils font 1,6 Md€ sur la période, soit 3 % des bénéfices, et le carbone du chantier en reprend 0,4 Md€.</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Poste</th><th class="num">Dans le rapport</th><th class="num">Si les voitures gardent leurs émissions d’aujourd’hui</th></tr></thead>
@@ -7175,27 +7243,44 @@ python3 model/regiontimes.py export</pre>
       <tr class="hl"><th>Total</th><td class="num">1,19 Md€</td><td class="num">4,05 Md€</td></tr>
     </tbody>
   </table></div>
-  <h3><span class="num">G.12.1</span>Les quantités derrière ces chiffres</h3>
+</div>
+
+<div class="block" id="carbon.quantities">
+  <h2><span class="num">G3.2</span>Les quantités derrière ces chiffres</h2>
   <p>Avec le trafic du rapport, le projet retire des routes 697 millions de kilomètres en voiture par an, soit 153 milliers de tonnes de CO2 aux émissions d’aujourd’hui, et 89 milliers de tonnes de vols. Le chantier émet 1,4 million de tonnes, que le projet économise en 6 ans environ aux émissions d’aujourd’hui. Le carburant économisé est d’environ 45 millions de litres par an, en comptant 6,5 litres aux 100 km (hypothèse).</p>
-  <h3><span class="num">G.12.2</span>Là où ces chiffres pourraient être différents</h3>
+</div>
+
+<div class="block" id="carbon.differ">
+  <h2><span class="num">G3.3</span>Là où ces chiffres pourraient être différents</h2>
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
     <thead><tr><th>Chiffre</th><th>Dans le rapport</th><th>Pourquoi il pourrait être différent</th><th>Sens</th><th>Chiffre révisé, ou façon de vérifier</th></tr></thead>
     <tbody>
       <tr><th>Émissions des voitures après 2050</th><td>Les voitures émettent moins chaque année et plus rien à partir de 2050, comme dans le scénario officiel de référence</td><td>Si le parc devient électrique plus lentement, chaque trajet en voiture remplacé garde plus longtemps une valeur carbone</td><td>À la hausse</td><td>Borne haute, voitures aux émissions d’aujourd’hui sur toute la période : +2,9 Md€</td></tr>
       <tr><th>Part des nouveaux voyages en train qui remplacent un trajet en voiture</th><td>25 % (hypothèse)</td><td>Le modèle d’Ivaldi et Vibes donne 35 % à 56 %, à partir d’une part de la voiture elle-même supposée</td><td>À la hausse</td><td>Les postes liés à la voiture seraient multipliés par 1,4 à 2,2. À trancher avec les flux de voitures entre villes, qui manquent</td></tr>
-      <tr><th>Voyages nouveaux à travers Paris</th><td>+215 %</td><td><a class="xref" href="#intermodal.revisions"><i class="xnum">G.2</i>La révision du trafic</a></td><td>À la baisse</td><td>Avec la première révision, le total est de 1,07 Md€ au lieu de 1,19 Md€</td></tr>
+      <tr><th>Voyages nouveaux à travers Paris</th><td>+215 %</td><td><a class="xref" href="#revisions"><i class="xnum">G1</i>La révision du trafic</a></td><td>À la baisse</td><td>Avec la première révision, le total est de 1,07 Md€ au lieu de 1,19 Md€</td></tr>
       <tr><th>Un pétrole plus cher</th><td>Non compté : le prix des carburants reste celui d’aujourd’hui</td><td>Si rouler coûte plus cher, davantage de voyageurs quittent la voiture pour un train devenu direct</td><td>À la hausse</td><td>Non estimé. Il faut les flux de voitures entre villes et la réaction des conducteurs au prix du carburant sur les longs trajets ; un modèle à trois modes, comme celui d’Ivaldi et Vibes, peut alors le donner</td></tr>
       <tr><th>Importations de pétrole</th><td>Non compté : dans la méthode de l’État, le carburant économisé est déjà dans le coût du trajet en voiture</td><td>La facture énergétique de la France était de 45,8 Md€ en 2025, dont les trois quarts pour le pétrole<sup class="cite"><a href="#sources.sdes_energy26" title="Facture énergétique de la France en 2025 : 45,8 Md€, dont les trois quarts pour le pétrole et les biocarburants">419</a></sup></td><td>Faible</td><td>Le carburant économisé représente environ un millième de cette facture. Ce n’est pas un bénéfice à ajouter à cette échelle</td></tr>
     </tbody>
   </table></div>
-  <h3><span class="num">G.12.3</span>Face aux autres politiques climatiques</h3>
+</div>
+
+<div class="block" id="carbon.policies">
+  <h2><span class="num">G3.4</span>Face aux autres politiques climatiques</h2>
   <p>France Stratégie compare les politiques par leur coût pour chaque tonne évitée, face à une valeur de l’action pour le climat de 250 € la tonne en 2030 et de 775 € en 2050. Elle trouve 200 à 270 € la tonne pour la voiture électrique urbaine en 2030 et ne donne pas de chiffre pour le rail, dont elle juge le coût très dépendant du contexte.<sup class="cite"><a href="#sources.fs_abat23" title="Valeur de l’action pour le climat de 250 € la tonne en 2030 et de 775 € en 2050 ; voiture électrique urbaine 200 à 270 € la tonne en 2030 ; pas de chiffre pour le rail, dont les coûts d’infrastructure dépendent du contexte">420</a></sup> Le projet évite environ 243 milliers de tonnes par an : le carbone est l’un de ses bénéfices, pas ce qui le finance.</p>
-  <h3><span class="num">G.12.4</span>Le trafic des voitures entre villes : ce qui existe, et qui le détient</h3>
+</div>
+
+<div class="block" id="carbon.cars">
+  <h2><span class="num">G3.5</span>Le trafic des voitures entre villes : ce qui existe, et qui le détient</h2>
   <p>Les autoroutes à péage ont porté 101,0 milliards de véhicules-kilomètres en 2024, dont 85,9 milliards pour les véhicules légers.<sup class="cite"><a href="#sources.asfa25" title="Trafic des autoroutes à péage en 2024 : 101,0 milliards de véhicules-kilomètres, dont 85,9 milliards pour les véhicules légers">421</a></sup> Les kilomètres en voiture que le projet remplace en font 0,8 %. Les chiffres publiés sont des totaux et des comptages par section de route. Les flux d’une ville à l’autre ne sont pas publiés : les sociétés d’autoroutes les détiennent, puisque chaque passage au péage enregistre une entrée et une sortie, et l’État détient des matrices dans son modèle national. Ce sont les chiffres à demander, aux sociétés et à leur association, au régulateur des transports qui contrôle les concessions, et au ministère.</p>
 </div>
 
-<div class="block" id="intermodal.other">
-  <h2><span class="num">G.13</span>Autres bénéfices : ce qui reste à examiner</h2>
+</section>
+<section class="page" id="otherben" data-title="Autres bénéfices" hidden>
+<header><span class="eyebrow">Annexe G4</span><h1>Autres bénéfices : ce qui reste à examiner</h1><p class="lede">Des bénéfices que le rapport laisse de côté ou compte à part, avec ce qu’il faudrait pour donner un chiffre à chacun. Rien n’est calculé ici.</p></header>
+
+
+<div class="block" id="otherben.list">
+  <h2><span class="num">G4.1</span>Autres bénéfices : ce qui reste à examiner</h2>
   <p>Rien n’est calculé ici. Chaque ligne est un bénéfice que le rapport laisse de côté ou compte à part, avec ce qu’il faudrait pour lui donner un chiffre.</p>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Bénéfice</th><th>Dans le rapport</th><th>Ce qu’il faudrait</th></tr></thead>
@@ -8092,7 +8177,28 @@ window.PTS_I18N = {"exact":{"Previous and next section":"Section précédente et
     const btn = PTS.$('.menu-btn');
     if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.addEventListener('click', function () { const open = document.body.classList.toggle('menu-open'); btn.setAttribute('aria-expanded', String(open)); }); }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    let spyWait = false;                                              // the part being read is marked in the contents
+    function spy() {
+      spyWait = false;
+      const page = pages.filter(function (p) { return !p.hidden; })[0]; if (!page) return;
+      const subs = PTS.$$('.contents .subs a'); if (!subs.length) return;
+      const bar = PTS.$('.topbar'); const line = (bar ? bar.offsetHeight : 0) + 90; let here = null;
+      subs.forEach(function (a) {
+        const id = a.getAttribute('href').slice(1); if (id.split('.')[0] !== page.id) return;
+        const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) here = a;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { const mine = subs.filter(function (a) { return a.getAttribute('href').slice(1).split('.')[0] === page.id && a.offsetParent; }); if (mine.length) here = mine[mine.length - 1]; }
+      subs.forEach(function (a) { a.classList.toggle('here', a === here); });
+      const box = PTS.$('.contents');
+      if (here && box && box.scrollHeight > box.clientHeight) {
+        const r = here.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (r.top < b.top + 8) box.scrollTop -= b.top + 8 - r.top; else if (r.bottom > b.bottom - 8) box.scrollTop += r.bottom - b.bottom + 8;
+      }
+    }
+    window.addEventListener('scroll', function () { if (!spyWait) { spyWait = true; requestAnimationFrame(spy); } }, { passive: true });
+    PTS.spy = spy;
     PTS.go(location.hash || (links[0] && links[0].getAttribute('href')) || '', { silent: true });
+    spy();
   }
   PTS.start = start;      // called once by the last script of the page, after every section has registered
 })();

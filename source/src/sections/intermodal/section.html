@@ -1,61 +1,7 @@
-<p class="lede">This annex reviews the benefits of the plan, one subject at a time, so that each can be checked by a specialist of that subject. It is work in progress: the figures below are preliminary findings and do not replace those of the report. The first subject, traffic, starts from a published model of competition between train, plane and car, that of Marc Ivaldi and Catherine Vibes.</p>
-
-<div class="block" id="intermodal.review">
-  <h2>In short: what the review covers and what it finds so far</h2>
-  <div class="callout warn"><p><strong>Work in progress.</strong> Each part states the figure of the report, the reason it could differ, the direction, and how to check it. A revised figure is given only where a published source supports it. Elsewhere the part says what has to be calculated and with which data.</p></div>
-  <div class="tiles">
-    <div class="tile"><div class="n">€{{ d.intermodal.review.changes.pvb | 1 }}bn</div><div class="k">benefits in the report</div><div class="d">all benefits over the period, in today's money, before any construction cost; €{{ d.intermodal.review.changes.yearly | 2 }}bn a year</div></div>
-    <div class="tile"><div class="n">€{{ d.intermodal.review.second.pvb | 1 }}bn</div><div class="k">with the first revision of traffic</div><div class="d">the second and third changes of a journey weigh less than the first; €{{ d.intermodal.review.second.yearly | 2 }}bn a year</div></div>
-    <div class="tile"><div class="n">{{ d.intermodal.review.fixed | pct }}</div><div class="k">of the benefits do not depend on new traffic across Paris</div><div class="d">€{{ d.intermodal.review.time.pvb | 1 }}bn remain with the lowest rule</div></div>
-    <div class="tile"><div class="n">{{ d.intermodal.review.env_share | pct }}</div><div class="k">of the benefits are carbon and roads</div><div class="d">€{{ d.intermodal.review.changes.env_gain | 1 }}bn, because the official rules take cars to be carbon-free by 2050</div></div>
-  </div>
-  <div class="tbl-wrap"><table class="tbl no-stack im-how">
-    <thead><tr><th>Part</th><th>Question</th><th>State</th><th>Who can check it</th></tr></thead>
-    <tbody>
-      <tr><th><a class="xref" href="#intermodal.revisions">Traffic</a></th><td>How many new journeys appear between the regions when the change of station in Paris disappears</td><td>Model of Ivaldi and Vibes applied; plan counted under four rules; one revision made, others listed with the data they need</td><td>An economist of long-distance demand</td></tr>
-      <tr><th><a class="xref" href="#intermodal.carbon">Carbon, oil and cars</a></th><td>What the cars and flights replaced are worth, and what a dearer oil would change</td><td>Counted with the official rules; stated what they leave out; car flows between cities missing</td><td>An economist of energy and climate; the motorway operators for the flows</td></tr>
-      <tr><th><a class="xref" href="#intermodal.other">Other benefits</a></th><td>What the report does not count, or counts apart</td><td>List only, nothing calculated</td><td>One specialist for each line</td></tr>
-    </tbody>
-  </table></div>
-</div>
-
-<div class="block" id="intermodal.revisions">
-  <h2>Traffic: the figures of the report, and where they should differ</h2>
-  <p>The report counts {{ d.intermodal.review.changes.base | 1 }} million travellers a year who change station in Paris today, and {{ d.intermodal.review.changes.after | 1 }} million once trains run through, that is +{{ d.intermodal.review.changes.growth | pct }}. Each line below takes one figure behind that count.</p>
-  <div class="tbl-wrap"><table class="tbl im-wide im-range">
-    <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
-    <tbody>
-      <tr class="hl"><th>Several changes on one journey</th><td>Each change of vehicle loses {{ d.intermodal.review.par.lost | pct }} of passengers,[[ww]] and a trip across Paris has {{ d.intermodal.review.par.changes_min | 0 }} to {{ d.intermodal.review.par.changes_max | 0 }}. The losses are multiplied: traffic ×{{ d.intermodal.review.mult['2'] | 1 }} for two changes removed, ×{{ d.intermodal.review.mult['3'] | 1 }} for three</td><td>The same paper finds that two changes weigh {{ d.intermodal.review.second_weight | pct }} more than one, not twice as much</td><td>Down</td><td><strong>Revised:</strong> ×{{ d.intermodal.review.mult_second['2'] | 1 }} and ×{{ d.intermodal.review.mult_second['3'] | 1 }}; growth +{{ d.intermodal.review.second.growth | pct }} instead of +{{ d.intermodal.review.changes.growth | pct }}. The two sentences of the paper were read through an extract and are to be read again in full</td></tr>
-      <tr><th>A change of station is not a change of platform</th><td>A change by metro across Paris counts like a change of train inside a British station</td><td>An older British study values a change of station at {{ d.intermodal.review.station_min[1] | 0 }} minutes against {{ d.intermodal.review.station_min[0] | 0 }} for a change of platform.[[wh00]] The review of the Paris bypass line values a change avoided in Paris at two hours.[[bypass]] The Dutch railways measured {{ d.intermodal.review.ns_penalty[1] | 0 }} minutes for an average change where they used {{ d.intermodal.review.ns_penalty[0] | 0 }}[[ns_keizer14]]</td><td>Up</td><td>Not estimated: no one has measured the loss for a change of station in Paris. To calculate from ticket sales by city pair around each date a direct train between regions was created or withdrawn (SNCF Voyageurs)</td></tr>
-      <tr><th>Forecasts of new trips on through services</th><td>New journeys follow from the rule above</td><td>In London, {{ d.intermodal.review.forecast_new[1] | pct }} of the journeys of the Elizabeth line are new or come from outside public transport, against {{ d.intermodal.review.forecast_new[0] | pct }} forecast;[[tfl_til23]] traffic rose {{ d.intermodal.review.reading | pct }} between Reading and Hayes & Harlington once trains ran through.[[tfl_eliz24]] Direct links to Schiphol grew {{ d.intermodal.review.ns_over[0] | pct }} to {{ d.intermodal.review.ns_over[1] | pct }} more than forecast[[ns_keizer14]]</td><td>Up</td><td>Not estimated: these are suburban and airport links, not journeys of four hours. They show that standard rules were too low for this kind of traffic, without giving a figure for ours</td></tr>
-      <tr><th>French lines against their forecasts</th><td>No correction</td><td>The bypass line gained 6.05 million passengers against 8.3 million forecast;[[bypass]] the northern line about 11.6 million against 24.5;[[loti_nord]] the Atlantic line about 30% less than forecast[[loti_atl]]</td><td>Down</td><td>The rule drawn from the bypass line gives +{{ d.intermodal.review.bypass.growth | pct }}: it is the low line of <a class="xref" href="#intermodal.rules">the table of the four rules</a></td></tr>
-      <tr><th>The time saved alone</th><td>Part of the rule above</td><td>The model of Ivaldi and Vibes gives +{{ d.intermodal.main.growth | pct }} on its {{ d.intermodal.n.pairs | 0 }} pairs. It knows the time and the frequency of the train, not the number of changes</td><td>Floor</td><td>+{{ d.intermodal.review.time.growth | pct }} with the study's own response to time: the lowest line of the table</td></tr>
-      <tr><th>Travellers who change station today</th><td>{{ d.intermodal.review.changes.base | 1 }} million a year, from a survey of 2012 and 2013 scaled to today's TGV traffic</td><td>Trains between regions grew 8% a year against 4% for all TGVs from 1999 to 2009.[[interco_sud]] The survey could not be opened again</td><td>Unknown</td><td>To check with a recent count by pair of stations (SNCF Gares & Connexions, Île-de-France Mobilités)</td></tr>
-      <tr><th>Share of travellers who find a direct train</th><td>Half, on the pairs served by direct trains (assumption)</td><td>It depends on the timetable: how many direct trains each pair of cities gets</td><td>Unknown</td><td>To calculate from the hourly timetable, pair by pair</td></tr>
-      <tr><th>Passengers taken from the plane</th><td>{{ round(d.intermodal.study.air_switch, -3) | int }} a year</td><td>The model of Ivaldi and Vibes gives {{ round(d.intermodal.main.cases.high.from_air, -3) | int }} to {{ round(d.intermodal.main.cases.low.from_air, -3) | int }}</td><td>Down</td><td>Small stake: passengers who leave the plane are {{ d.intermodal.study.air_share | pct }} of the benefits</td></tr>
-    </tbody>
-  </table></div>
-</div>
-
-<div class="block" id="intermodal.rules">
-  <h2>Traffic: the plan counted under four rules</h2>
-  <p>Only the rule for new journeys across Paris changes between the lines; everything else is the plan as the economic return counts it. The benefits are the sum over the period, in today's money, before any construction cost.</p>
-  <div class="tbl-wrap"><table class="tbl im-wide">
-    <thead><tr><th>Rule</th><th class="num">Growth of traffic across Paris</th><th class="num">New journeys a year</th><th class="num">Benefits, central case</th><th class="num">Low to high</th><th class="num">Benefits a year</th></tr></thead>
-    <tbody>
-      <tr><th>The time saved alone</th><td class="num">+{{ d.intermodal.review.time.growth | pct }}</td><td class="num">{{ d.intermodal.review.time.new | 1 }} million</td><td class="num">€{{ d.intermodal.review.time.pvb | 1 }}bn</td><td class="num">{{ d.intermodal.review.time.pvb_low | 1 }} to {{ d.intermodal.review.time.pvb_high | 1 }}</td><td class="num">€{{ d.intermodal.review.time.yearly | 2 }}bn</td></tr>
-      <tr><th>As counted for the Paris bypass line</th><td class="num">+{{ d.intermodal.review.bypass.growth | pct }}</td><td class="num">{{ d.intermodal.review.bypass.new | 1 }} million</td><td class="num">€{{ d.intermodal.review.bypass.pvb | 1 }}bn</td><td class="num">{{ d.intermodal.review.bypass.pvb_low | 1 }} to {{ d.intermodal.review.bypass.pvb_high | 1 }}</td><td class="num">€{{ d.intermodal.review.bypass.yearly | 2 }}bn</td></tr>
-      <tr class="hl"><th>Every change removed, later changes weighing less (first revision)</th><td class="num">+{{ d.intermodal.review.second.growth | pct }}</td><td class="num">{{ d.intermodal.review.second.new | 1 }} million</td><td class="num">€{{ d.intermodal.review.second.pvb | 1 }}bn</td><td class="num">{{ d.intermodal.review.second.pvb_low | 1 }} to {{ d.intermodal.review.second.pvb_high | 1 }}</td><td class="num">€{{ d.intermodal.review.second.yearly | 2 }}bn</td></tr>
-      <tr><th>Every change removed, each at full weight (the report)</th><td class="num">+{{ d.intermodal.review.changes.growth | pct }}</td><td class="num">{{ d.intermodal.review.changes.new | 1 }} million</td><td class="num">€{{ d.intermodal.review.changes.pvb | 1 }}bn</td><td class="num">{{ d.intermodal.review.changes.pvb_low | 1 }} to {{ d.intermodal.review.changes.pvb_high | 1 }}</td><td class="num">€{{ d.intermodal.review.changes.yearly | 2 }}bn</td></tr>
-    </tbody>
-  </table></div>
-  <p>The measured cases found abroad lie between the first and the third lines: where a change was removed and traffic was counted, it rose by a quarter to a doubling. None is a change of station of an hour between two long-distance trains, which is the case of Paris. The revision that would move the figure most, the true loss at a change of station, pulls upward and is not yet measured.</p>
-</div>
+<p class="lede">This annex applies a published model of competition between train, plane and car, that of Marc Ivaldi and Catherine Vibes, to the {{ d.intermodal.n.pairs | 0 }} pairs of French cities whose rail route runs through Paris and that have a counted air flow. With their equations, rail traffic on these pairs rises by {{ d.intermodal.main.growth | pct }} when the change of station in Paris disappears. The model does not tell where these passengers come from: the split between car, plane and new trips follows from shares we had to assume. The annex states what is theirs, what is ours and what is missing, so that the authors can say whether the method was understood.</p>
 
 <div class="block" id="intermodal.summary">
-  <h2>Traffic: the model of Ivaldi and Vibes, in short</h2>
-  <p>A published model of competition between train, plane and car is applied to the {{ d.intermodal.n.pairs | 0 }} pairs of French cities whose rail route runs through Paris and that have a counted air flow. With the authors' equations, rail traffic on these pairs rises by {{ d.intermodal.main.growth | pct }} when the change of station in Paris disappears. The model does not tell where these passengers come from: the split between car, plane and new trips follows from shares we had to assume. The parts below state what is theirs, what is ours and what is missing, so that the authors can say whether the method was understood.</p>
-
+  <h2>In short: the approach and the outcome</h2>
   <div class="tiles">
     <div class="tile"><div class="n">+{{ d.intermodal.main.growth | pct }}</div><div class="k">rail passengers on the {{ d.intermodal.n.pairs | 0 }} pairs</div><div class="d">{{ round(d.intermodal.main.rail_new, -3) | int }} more a year, on {{ d.intermodal.today.rail / 1e6 | 2 }} million assumed today</div></div>
     <div class="tile"><div class="n">{{ d.intermodal.main.cases.high.share_air | pct }} to {{ d.intermodal.main.cases.low.share_air | pct }}</div><div class="k">of them leave the plane</div><div class="d">{{ round(d.intermodal.main.cases.high.from_air, -3) | int }} to {{ round(d.intermodal.main.cases.low.from_air, -3) | int }} a year; the study's own rule gives {{ round(d.intermodal.study.air_switch, -3) | int }}</div></div>
@@ -233,52 +179,4 @@
     <li><strong>The origin of new passengers.</strong> With one group per mode, the train takes from the plane and the car in proportion to their shares. Would the authors group plane and train together for long trips, so that the faster train takes more from the plane?</li>
     <li><strong>A faster service or a new one.</strong> We changed the quality of the existing journey by Paris. The 2007 paper adds a new service beside the old one. Which fits a change of station that disappears?</li>
   </ol>
-</div>
-
-<div class="block" id="intermodal.carbon">
-  <h2>Carbon, oil and cars: what the report counts, and what could differ</h2>
-  <p>The report values the car trips and the flights that the new train journeys replace, with the State's rules. Together they come to €{{ d.intermodal.review.changes.env_gain | 1 }}bn over the period, {{ d.intermodal.review.env_share | pct }} of the benefits, and the carbon of the works takes €{{ d.intermodal.review.changes.env.works_cost | 1 }}bn back.</p>
-  <div class="tbl-wrap"><table class="tbl no-stack">
-    <thead><tr><th>Item</th><th class="num">In the report</th><th class="num">If cars keep today's emissions</th></tr></thead>
-    <tbody>
-      <tr><th>Carbon of the car trips replaced by new TGV journeys</th><td class="num">€{{ d.intermodal.review.changes.env.car_new | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.car_new | 2 }}bn</td></tr>
-      <tr><th>Roads: accidents, noise, pollution, congestion</th><td class="num">€{{ d.intermodal.review.changes.env.roads | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.roads | 2 }}bn</td></tr>
-      <tr><th>Carbon of the flights replaced</th><td class="num">€{{ d.intermodal.review.changes.env.air | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.air | 2 }}bn</td></tr>
-      <tr><th>Car trips replaced on journeys round Paris</th><td class="num">€{{ d.intermodal.review.changes.env.car_france | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.car_france | 2 }}bn</td></tr>
-      <tr><th>Carbon emitted by the works</th><td class="num">−€{{ d.intermodal.review.changes.env.works_cost | 2 }}bn</td><td class="num">−€{{ d.intermodal.review.changes.ame.works_cost | 2 }}bn</td></tr>
-      <tr class="hl"><th>Total</th><td class="num">€{{ d.intermodal.review.changes.env_total | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame_total | 2 }}bn</td></tr>
-    </tbody>
-  </table></div>
-  <h3>The quantities behind</h3>
-  <p>With the report's traffic, the plan takes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} million car-kilometres a year off the roads, that is {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} thousand tonnes of CO2 at today's emissions, and {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} thousand tonnes of flights. The works emit {{ d.intermodal.review.works_t / 1e6 | 1 }} million tonnes, which the plan saves back in about {{ d.intermodal.review.payback | 0 }} years at today's emissions. The fuel saved is about {{ d.intermodal.review.changes.litres / 1e6 | 0 }} million litres a year, taking {{ d.intermodal.review.par.litres_100km | 1 }} litres per 100 km (assumption).</p>
-  <h3>Where these figures could differ</h3>
-  <div class="tbl-wrap"><table class="tbl im-wide im-range">
-    <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
-    <tbody>
-      <tr><th>Emissions of cars after 2050</th><td>Cars emit less each year and nothing from 2050, as the official reference has it</td><td>If the fleet turns electric more slowly, each car trip replaced keeps a carbon value for longer</td><td>Up</td><td>Upper bound, cars at today's emissions for the whole period: +€{{ d.intermodal.review.ame_extra | 1 }}bn</td></tr>
-      <tr><th>Share of new rail journeys that replace a car trip</th><td>{{ d.intermodal.review.car_share | pct }} (assumption)</td><td>The model of Ivaldi and Vibes gives {{ d.intermodal.main.cases.low.share_car | pct }} to {{ d.intermodal.main.cases.high.share_car | pct }}, itself from an assumed share of the car</td><td>Up</td><td>The car items would be ×{{ d.intermodal.review.car_factor[0] | 1 }} to ×{{ d.intermodal.review.car_factor[1] | 1 }}. To settle with the car flows between cities, which are missing</td></tr>
-      <tr><th>New journeys across Paris</th><td>+{{ d.intermodal.review.changes.growth | pct }}</td><td><a class="xref" href="#intermodal.revisions">The revision of traffic</a></td><td>Down</td><td>With the first revision the total is €{{ d.intermodal.review.second.env_total | 2 }}bn instead of €{{ d.intermodal.review.changes.env_total | 2 }}bn</td></tr>
-      <tr><th>A dearer oil</th><td>Not counted: fuel prices stay as today</td><td>If driving costs more, more travellers leave the car for a train that has become direct</td><td>Up</td><td>Not estimated. It needs the car flows between cities and the response of drivers to the price of fuel on long trips; a model with the three modes, as that of Ivaldi and Vibes, can then give it</td></tr>
-      <tr><th>Oil imports</th><td>Not counted: in the State's method the fuel saved is already in the cost of the car trip</td><td>France's energy bill was €{{ d.intermodal.review.bill | 1 }}bn in 2025, three quarters of it oil[[sdes_energy26]]</td><td>Small</td><td>The fuel saved is about one thousandth of that bill. It is not a benefit to add at this scale</td></tr>
-    </tbody>
-  </table></div>
-  <h3>Against other climate policies</h3>
-  <p>France Stratégie compares policies by their cost for each tonne avoided, against a value of climate action of €{{ d.intermodal.review.vac['2030'] | 0 }} a tonne in 2030 and €{{ d.intermodal.review.vac['2050'] | 0 }} in 2050. It finds €{{ d.intermodal.review.ev[0] | 0 }} to €{{ d.intermodal.review.ev[1] | 0 }} a tonne for the urban electric car in 2030 and gives no figure for rail, whose cost it calls very dependent on the context.[[fs_abat23]] The plan avoids some {{ d.intermodal.review.changes.avoided_t / 1e3 | 0 }} thousand tonnes a year: carbon is one of its benefits, not what pays for it.</p>
-  <h3>Car traffic between cities: what exists, and who holds it</h3>
-  <p>Toll motorways carried {{ d.intermodal.review.motorway | 1 }} billion vehicle-kilometres in 2024, of which {{ d.intermodal.review.motorway_light | 1 }} billion by light vehicles.[[asfa25]] The car-kilometres the plan replaces are {{ d.intermodal.review.motorway_share * 100 | 1 }}% of the latter. The published figures are totals and counts by section of road. The flows from one city to another are not published: the motorway companies hold them, since each toll transaction records an entry and an exit, and the State holds matrices in its national model. These are the figures to ask for, from the companies and their association, from the transport regulator which oversees the concessions, and from the ministry.</p>
-</div>
-
-<div class="block" id="intermodal.other">
-  <h2>Other benefits: what remains to examine</h2>
-  <p>Nothing here is calculated. Each line is a benefit that the report leaves out or counts apart, with what would be needed to give it a figure.</p>
-  <div class="tbl-wrap"><table class="tbl no-stack im-how">
-    <thead><tr><th>Benefit</th><th>In the report</th><th>What it would take</th></tr></thead>
-    <tbody>
-      <tr><th>Journeys between regions made easier for the regional economies</th><td>Counted apart, outside the headline, as the State's method asks</td><td>A review by an economist of agglomeration effects</td></tr>
-      <tr><th>Protection against a rise in the price of oil</th><td>Not counted</td><td>Car flows between cities and a model with the three modes, as above</td></tr>
-      <tr><th>Trains that keep running when a station is disrupted</th><td>Not counted</td><td>Delay records of the Paris stations by cause, from SNCF Réseau</td></tr>
-      <tr><th>Visitors from abroad who reach the regions without a change in Paris</th><td>Not counted</td><td>Arrivals by airport and Eurostar with their final destination</td></tr>
-      <tr><th>Value of land around the stations, beyond the plots sold</th><td>Only the plots freed are counted</td><td>A study of land prices by a specialist of urban economics</td></tr>
-    </tbody>
-  </table></div>
 </div>

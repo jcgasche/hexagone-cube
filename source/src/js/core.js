@@ -264,7 +264,28 @@
     const btn = PTS.$('.menu-btn');
     if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.addEventListener('click', function () { const open = document.body.classList.toggle('menu-open'); btn.setAttribute('aria-expanded', String(open)); }); }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    let spyWait = false;                                              // the part being read is marked in the contents
+    function spy() {
+      spyWait = false;
+      const page = pages.filter(function (p) { return !p.hidden; })[0]; if (!page) return;
+      const subs = PTS.$$('.contents .subs a'); if (!subs.length) return;
+      const bar = PTS.$('.topbar'); const line = (bar ? bar.offsetHeight : 0) + 90; let here = null;
+      subs.forEach(function (a) {
+        const id = a.getAttribute('href').slice(1); if (id.split('.')[0] !== page.id) return;
+        const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) here = a;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { const mine = subs.filter(function (a) { return a.getAttribute('href').slice(1).split('.')[0] === page.id && a.offsetParent; }); if (mine.length) here = mine[mine.length - 1]; }
+      subs.forEach(function (a) { a.classList.toggle('here', a === here); });
+      const box = PTS.$('.contents');
+      if (here && box && box.scrollHeight > box.clientHeight) {
+        const r = here.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (r.top < b.top + 8) box.scrollTop -= b.top + 8 - r.top; else if (r.bottom > b.bottom - 8) box.scrollTop += r.bottom - b.bottom + 8;
+      }
+    }
+    window.addEventListener('scroll', function () { if (!spyWait) { spyWait = true; requestAnimationFrame(spy); } }, { passive: true });
+    PTS.spy = spy;
     PTS.go(location.hash || (links[0] && links[0].getAttribute('href')) || '', { silent: true });
+    spy();
   }
   PTS.start = start;      // called once by the last script of the page, after every section has registered
 })();

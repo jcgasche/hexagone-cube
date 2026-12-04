@@ -467,7 +467,7 @@ def build(a, lang, out):
     by_url = {}
     numbers, parts, css, js = {}, [], [read(SRC, 'css', 'base.css'), read(SRC, 'css', 'components.css'), read(SRC, 'algorithms', 'algo.css')], [read(SRC, 'js', f) for f in ('core.js', 'charts.js', 'model.js')] + [read(SRC, 'algorithms', 'algo.js')]
     cat = algo_catalogue(); algo_figs = {}
-    chapter = 0; annex = 0
+    chapter = 0; annex = 0; sub = 0
     lent = {x for sec in man['sections'] for x in sec.get('borrows', [])}
     untranslated = []
     for s in secs:
@@ -475,7 +475,8 @@ def build(a, lang, out):
         if s['group'] == 'Presentation': s['label'], s['eyebrow'] = '', ''
         elif s['id'] == 'summary': s['label'], s['eyebrow'] = '', W['summary']
         elif s['group'] == 'Report': chapter += 1; s['label'], s['eyebrow'] = str(chapter), f"{W['chapter']} {chapter}"
-        else: annex += 1; s['label'] = 'ABCDEFGHIJKL'[annex - 1]; s['eyebrow'] = f"{W['annex']} {s['label']}"
+        elif s.get('sub'): sub += 1; s['label'] = 'ABCDEFGHIJKL'[annex - 1] + str(sub); s['eyebrow'] = f"{W['annex']} {s['label']}"      # a page under the annex before it: G1, G2...
+        else: annex += 1; sub = 0; s['label'] = 'ABCDEFGHIJKL'[annex - 1]; s['eyebrow'] = f"{W['annex']} {s['label']}"
         src_name = 'section.html'
         if lang != 'en' and exists(d, 'section.html'):
             if exists(d, f'section.{lang}.html'):
@@ -511,7 +512,8 @@ def build(a, lang, out):
     nav, group, part_nums = [], None, {}
     for s in secs:
         if s['group'] != group: group = s['group']; nav.append(f'    <h4>{GROUP_TITLES[lang].get(group, group)}</h4>' if group != 'Presentation' else '')
-        nav.append(f'    <a href="#{s["id"]}"><i>{s["label"]}</i><span>{html.escape(s["nav"])}</span></a>')
+        subcls = ' class="sub"' if s.get('sub') else ''
+        nav.append(f'    <a href="#{s["id"]}"{subcls}><i>{s["label"]}</i><span>{html.escape(s["nav"])}</span></a>')
         body = s['body'].replace('<!--SOURCES-->', sources_table(numbers, sources, lang))
         body = render_cites(body, numbers, sources, s['id'], problems)
         body = promote_points(mark_points(body))

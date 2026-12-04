@@ -1,0 +1,9 @@
+/* Annex G, review of the benefits. Tables only. */
+#otherben .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#otherben .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#otherben .im-how td, #otherben .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #otherben .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#otherben .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#otherben .im-range td:nth-child(2) { min-width: 20rem; }
+#otherben .im-range td, #otherben .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #otherben .im-range td:nth-child(2) { min-width: 0; } }

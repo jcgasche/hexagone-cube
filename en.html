@@ -87,6 +87,9 @@ svg text { font-family: var(--body) }
 .contents a[aria-current="page"] + .subs { display: flex }
 .contents .subs a { font-size: 13px; padding: 3px 8px 3px 14px; grid-template-columns: 32px minmax(0, 1fr); color: var(--text) }
 .contents .subs a i { font-size: 12px }
+.contents .subs a.here { background: var(--accent-soft); font-weight: 600 }
+.contents a.sub { padding-left: 18px; font-size: 13.5px }
+.contents .subs a { grid-template-columns: 38px minmax(0, 1fr) }
 main { min-width: 0 }
 .page { scroll-margin-top: var(--bar-h); max-width: 1000px; margin: 0 auto; padding-inline: 28px; padding-block: 48px 96px; display: flex; flex-direction: column; gap: 72px }
 .page > header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 12px }
@@ -1735,6 +1738,28 @@ body[data-page="presentation"] .menu-btn { display: none }
   #parts .pt-wide th:first-child { min-width: 9rem; }
 }
 
+/* ---- review */
+/* Annex G, review of the benefits. Tables only. */
+#review .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#review .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#review .im-how td, #review .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #review .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#review .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#review .im-range td:nth-child(2) { min-width: 20rem; }
+#review .im-range td, #review .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #review .im-range td:nth-child(2) { min-width: 0; } }
+
+/* ---- revisions */
+/* Annex G, review of the benefits. Tables only. */
+#revisions .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#revisions .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#revisions .im-how td, #revisions .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #revisions .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#revisions .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#revisions .im-range td:nth-child(2) { min-width: 20rem; }
+#revisions .im-range td, #revisions .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #revisions .im-range td:nth-child(2) { min-width: 0; } }
+
 /* ---- intermodal */
 /* Annex: the model of Ivaldi and Vibes on the city pairs. Tables only. */
 #intermodal .im-wide thead th { white-space: normal; vertical-align: bottom; }
@@ -1745,6 +1770,28 @@ body[data-page="presentation"] .menu-btn { display: none }
 #intermodal .im-range td:nth-child(2) { min-width: 20rem; }
 #intermodal .im-range td, #intermodal .im-range th { vertical-align: top; }
 @media (max-width: 560px) { #intermodal .im-range td:nth-child(2) { min-width: 0; } }
+
+/* ---- carbon */
+/* Annex G, review of the benefits. Tables only. */
+#carbon .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#carbon .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#carbon .im-how td, #carbon .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #carbon .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#carbon .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#carbon .im-range td:nth-child(2) { min-width: 20rem; }
+#carbon .im-range td, #carbon .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #carbon .im-range td:nth-child(2) { min-width: 0; } }
+
+/* ---- otherben */
+/* Annex G, review of the benefits. Tables only. */
+#otherben .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#otherben .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#otherben .im-how td, #otherben .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #otherben .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#otherben .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#otherben .im-range td:nth-child(2) { min-width: 20rem; }
+#otherben .im-range td, #otherben .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #otherben .im-range td:nth-child(2) { min-width: 0; } }
 
 </style>
 <!-- Privacy-friendly analytics by Plausible -->
@@ -1815,8 +1862,16 @@ body[data-page="presentation"] .menu-btn { display: none }
     <div class="subs"><a href="#lc.what"><i>E.1</i><span>What changes on the map</span></a><a href="#lc.trains"><i>E.2</i><span>Trains: each new line has as many on one side as on the other, and Châtelet to Nord-Est needs three pairs of tracks</span></a><a href="#lc.times"><i>E.3</i><span>Travel times: more hours saved than with the plan, less evenly shared</span></a><a href="#lc.load"><i>E.4</i><span>Passengers: 34% fewer in the tunnel of RER B and D</span></a><a href="#lc.cost"><i>E.5</i><span>Cost: about €4.9bn more than the plan</span></a><a href="#lc.open"><i>E.6</i><span>What the comparison says, and what it leaves open</span></a></div>
     <a href="#parts"><i>F</i><span>Return of each part</span></a>
     <div class="subs"><a href="#parts.split"><i>F.1</i><span>Each part against its own cost: the triangle returns 1.59 for each euro, RER F 1.13, RER G 0.47</span></a><a href="#parts.stages"><i>F.2</i><span>The order of the openings: the triangle first leaves €19.2bn of net gain, against €15.0bn for one opening in 2040</span></a><a href="#parts.relief"><i>F.3</i><span>RER B and RER D: the room given back is already counted, and trains on time add about €6.5m a year</span></a><a href="#parts.more"><i>F.4</i><span>What else the tunnels could carry: more TGVs, RER D, CDG Express, line J</span></a><a href="#parts.limits"><i>F.5</i><span>What these figures rest on</span></a></div>
-    <a href="#intermodal"><i>G</i><span>Benefits under review</span></a>
-    <div class="subs"><a href="#intermodal.review"><i>G.1</i><span>In short: what the review covers and what it finds so far</span></a><a href="#intermodal.revisions"><i>G.2</i><span>Traffic: the figures of the report, and where they should differ</span></a><a href="#intermodal.rules"><i>G.3</i><span>Traffic: the plan counted under four rules</span></a><a href="#intermodal.summary"><i>G.4</i><span>Traffic: the model of Ivaldi and Vibes, in short</span></a><a href="#intermodal.method"><i>G.5</i><span>The model of Ivaldi and Vibes</span></a><a href="#intermodal.ours"><i>G.6</i><span>How it is applied to the plan</span></a><a href="#intermodal.results"><i>G.7</i><span>What the model gives</span></a><a href="#intermodal.where"><i>G.8</i><span>Where the new passengers come from: a rule of the model, not a measure</span></a><a href="#intermodal.plane"><i>G.9</i><span>Train against plane, pair by pair</span></a><a href="#intermodal.missing"><i>G.10</i><span>The data that are missing, and who holds them</span></a><a href="#intermodal.questions"><i>G.11</i><span>Questions to the authors</span></a><a href="#intermodal.carbon"><i>G.12</i><span>Carbon, oil and cars: what the report counts, and what could differ</span></a><a href="#intermodal.other"><i>G.13</i><span>Other benefits: what remains to examine</span></a></div>
+    <a href="#review"><i>G</i><span>Benefits under review</span></a>
+    <div class="subs"><a href="#review.summary"><i>G.1</i><span>In short: what the review covers and what it finds so far</span></a></div>
+    <a href="#revisions" class="sub"><i>G1</i><span>Traffic: figures and rules</span></a>
+    <div class="subs"><a href="#revisions.figures"><i>G1.1</i><span>Traffic: the figures of the report, and where they should differ</span></a><a href="#revisions.rules"><i>G1.2</i><span>Traffic: the plan counted under four rules</span></a></div>
+    <a href="#intermodal" class="sub"><i>G2</i><span>Traffic: Ivaldi and Vibes</span></a>
+    <div class="subs"><a href="#intermodal.summary"><i>G2.1</i><span>In short: the approach and the outcome</span></a><a href="#intermodal.method"><i>G2.2</i><span>The model of Ivaldi and Vibes</span></a><a href="#intermodal.ours"><i>G2.3</i><span>How it is applied to the plan</span></a><a href="#intermodal.results"><i>G2.4</i><span>What the model gives</span></a><a href="#intermodal.where"><i>G2.5</i><span>Where the new passengers come from: a rule of the model, not a measure</span></a><a href="#intermodal.plane"><i>G2.6</i><span>Train against plane, pair by pair</span></a><a href="#intermodal.missing"><i>G2.7</i><span>The data that are missing, and who holds them</span></a><a href="#intermodal.questions"><i>G2.8</i><span>Questions to the authors</span></a></div>
+    <a href="#carbon" class="sub"><i>G3</i><span>Carbon, oil and cars</span></a>
+    <div class="subs"><a href="#carbon.counted"><i>G3.1</i><span>What the report counts</span></a><a href="#carbon.quantities"><i>G3.2</i><span>The quantities behind</span></a><a href="#carbon.differ"><i>G3.3</i><span>Where these figures could differ</span></a><a href="#carbon.policies"><i>G3.4</i><span>Against other climate policies</span></a><a href="#carbon.cars"><i>G3.5</i><span>Car traffic between cities: what exists, and who holds it</span></a></div>
+    <a href="#otherben" class="sub"><i>G4</i><span>Other benefits</span></a>
+    <div class="subs"><a href="#otherben.list"><i>G4.1</i><span>Other benefits: what remains to examine</span></a></div>
     <a href="#method"><i>H</i><span>Method and assumptions</span></a>
     <div class="subs"><a href="#method.access"><i>H.1</i><span>The access model</span></a><a href="#method.traffic"><i>H.2</i><span>Traffic and benefits</span></a><a href="#method.cost"><i>H.3</i><span>Cost</span></a><a href="#method.finance"><i>H.4</i><span>The two accounts, the return and taxes</span></a><a href="#method.assumptions"><i>H.5</i><span>Assumptions with no data behind them</span></a></div>
     <a href="#about"><i>I</i><span>About this study</span></a>
@@ -6841,39 +6896,44 @@ python3 model/regiontimes.py export</pre>
 </div>
 
 </section>
-<section class="page" id="intermodal" data-title="Benefits under review" hidden>
-<header><span class="eyebrow">Annex G</span><h1>The benefits under review: traffic, carbon and the rest (work in progress)</h1><p class="lede">This annex reviews the benefits of the plan, one subject at a time, so that each can be checked by a specialist of that subject. It is work in progress: the figures below are preliminary findings and do not replace those of the report. The first subject, traffic, starts from a published model of competition between train, plane and car, that of Marc Ivaldi and Catherine Vibes.</p></header>
+<section class="page" id="review" data-title="Benefits under review" hidden>
+<header><span class="eyebrow">Annex G</span><h1>The benefits under review, part by part (work in progress)</h1><p class="lede">This annex reviews the benefits of the plan, one subject at a time, so that each can be checked by a specialist of that subject. It is work in progress: the figures below are preliminary findings and do not replace those of the report. The first subject, traffic, starts from a published model of competition between train, plane and car, that of Marc Ivaldi and Catherine Vibes.</p></header>
 
 
-<div class="block" id="intermodal.review">
+<div class="block" id="review.summary">
   <h2><span class="num">G.1</span>In short: what the review covers and what it finds so far</h2>
   <div class="callout warn"><p class="pt"><strong>Work in progress.</strong> Each part states the figure of the report, the reason it could differ, the direction, and how to check it. A revised figure is given only where a published source supports it. Elsewhere the part says what has to be calculated and with which data.</p></div>
   <div class="tiles">
     <div class="tile"><div class="n">€53.3bn</div><div class="k">benefits in the report</div><div class="d">all benefits over the period, in today's money, before any construction cost; €2.55bn a year</div></div>
-    <div class="tile"><div class="n">€48.8bn</div><div class="k">with the first revision of traffic</div><div class="d">the second and third changes of a journey weigh less than the first; €2.29bn a year</div></div>
+    <div class="tile"><div class="n">€48.8bn</div><div class="k">with the lower reading of the British paper</div><div class="d">the second and third changes of a journey weigh less than the first; €2.29bn a year</div></div>
     <div class="tile"><div class="n">78%</div><div class="k">of the benefits do not depend on new traffic across Paris</div><div class="d">€41.5bn remain with the lowest rule</div></div>
     <div class="tile"><div class="n">3%</div><div class="k">of the benefits are carbon and roads</div><div class="d">€1.6bn, because the official rules take cars to be carbon-free by 2050</div></div>
   </div>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Part</th><th>Question</th><th>State</th><th>Who can check it</th></tr></thead>
     <tbody>
-      <tr><th><a class="xref" href="#intermodal.revisions"><i class="xnum">G.2</i>Traffic</a></th><td>How many new journeys appear between the regions when the change of station in Paris disappears</td><td>Model of Ivaldi and Vibes applied; plan counted under four rules; one revision made, others listed with the data they need</td><td>An economist of long-distance demand</td></tr>
-      <tr><th><a class="xref" href="#intermodal.carbon"><i class="xnum">G.12</i>Carbon, oil and cars</a></th><td>What the cars and flights replaced are worth, and what a dearer oil would change</td><td>Counted with the official rules; stated what they leave out; car flows between cities missing</td><td>An economist of energy and climate; the motorway operators for the flows</td></tr>
-      <tr><th><a class="xref" href="#intermodal.other"><i class="xnum">G.13</i>Other benefits</a></th><td>What the report does not count, or counts apart</td><td>List only, nothing calculated</td><td>One specialist for each line</td></tr>
+      <tr><th><a class="xref" href="#revisions"><i class="xnum">G1</i>Traffic</a>, with <a class="xref" href="#intermodal"><i class="xnum">G2</i>the model of Ivaldi and Vibes</a></th><td>How many new journeys appear between the regions when the change of station in Paris disappears</td><td>Model of Ivaldi and Vibes applied; plan counted under four rules; a lower reading run, other revisions listed with the data they need</td><td>An economist of long-distance demand</td></tr>
+      <tr><th><a class="xref" href="#carbon"><i class="xnum">G3</i>Carbon, oil and cars</a></th><td>What the cars and flights replaced are worth, and what a dearer oil would change</td><td>Counted with the official rules; stated what they leave out; car flows between cities missing</td><td>An economist of energy and climate; the motorway operators for the flows</td></tr>
+      <tr><th><a class="xref" href="#otherben"><i class="xnum">G4</i>Other benefits</a></th><td>What the report does not count, or counts apart</td><td>List only, nothing calculated</td><td>One specialist for each line</td></tr>
     </tbody>
   </table></div>
 </div>
 
-<div class="block" id="intermodal.revisions">
-  <h2><span class="num">G.2</span>Traffic: the figures of the report, and where they should differ</h2>
+</section>
+<section class="page" id="revisions" data-title="Traffic: figures and rules" hidden>
+<header><span class="eyebrow">Annex G1</span><h1>Traffic across Paris: the figures of the report, and where they should differ</h1><p class="lede">How many new journeys appear between the regions when the change of station in Paris disappears: the figures of the report, the reasons each could differ, and the plan counted under four rules. Work in progress: preliminary findings that do not replace the figures of the report.</p></header>
+
+
+<div class="block" id="revisions.figures">
+  <h2><span class="num">G1.1</span>Traffic: the figures of the report, and where they should differ</h2>
   <p>The report counts 5.2 million travellers a year who change station in Paris today, and 16.3 million once trains run through, that is +215%. Each line below takes one figure behind that count.</p>
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
     <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
     <tbody>
-      <tr class="hl"><th>Several changes on one journey</th><td>Each change of vehicle loses 37% of passengers,<sup class="cite"><a href="#sources.ww" title="Wheat and Wardman, Transportation Research Part A, 2017: Demand rises about 11% for 10% less journey time; adding a change loses 37% of passengers">91</a></sup> and a trip across Paris has 1 to 3. The losses are multiplied: traffic ×2.5 for two changes removed, ×4.0 for three</td><td>The same paper finds that two changes weigh 62% more than one, not twice as much</td><td>Down</td><td><strong>Revised:</strong> ×2.1 and ×2.7; growth +143% instead of +215%. The two sentences of the paper were read through an extract and are to be read again in full</td></tr>
+      <tr class="hl"><th>Several changes on one journey</th><td>Each change of vehicle loses 37% of passengers,<sup class="cite"><a href="#sources.ww" title="Wheat and Wardman, Transportation Research Part A, 2017: Demand rises about 11% for 10% less journey time; adding a change loses 37% of passengers">91</a></sup> and a trip across Paris has 1 to 3. The losses are multiplied: traffic ×2.5 for two changes removed, ×4.0 for three</td><td>In another of its models, the same paper values two changes 62% more than one, not twice as much. In the model the 37% comes from, every change counts the same</td><td>Down</td><td><strong>Lower reading:</strong> ×2.1 and ×2.7; growth +143% instead of +215%. Both readings come from the same paper; its results pages were read through an automatic extract and remain to be checked in the original</td></tr>
       <tr><th>A change of station is not a change of platform</th><td>A change by metro across Paris counts like a change of train inside a British station</td><td>An older British study values a change of station at 27 minutes against 9 for a change of platform.<sup class="cite"><a href="#sources.wh00" title="M. Wardman and J. Hine, Costs of Interchange: A Review of the Literature, Institute for Transport Studies, University of Leeds, working paper 546, 2000: A change of station valued at 27 minutes against 9 for a change of platform in a 1985 study; the penalty depends on whether the change is across a platform, between platforms or between stations">410</a></sup> The review of the Paris bypass line values a change avoided in Paris at two hours.<sup class="cite"><a href="#sources.bypass" title="Réseau ferré de France, ex-post review of the Île-de-France bypass line, 2005: Paris bypass line: traffic gained when the change of station in Paris disappeared; two hours of equivalent time per avoided change; forecast against outturn; central underground option set aside">159</a></sup> The Dutch railways measured 24 minutes for an average change where they used 10<sup class="cite"><a href="#sources.ns_keizer14" title="B. de Keizer, M. Kouwenhoven and F. Hofker, New Insights in Resistance to Interchange, European Transport Conference, 2014 (abstract): Dutch railways: a change is worth 24 minutes on average where 10 were used; direct links to Schiphol grew 30 to 100% more than forecast">411</a></sup></td><td>Up</td><td>Not estimated: no one has measured the loss for a change of station in Paris. To calculate from ticket sales by city pair around each date a direct train between regions was created or withdrawn (SNCF Voyageurs)</td></tr>
       <tr><th>Forecasts of new trips on through services</th><td>New journeys follow from the rule above</td><td>In London, 30% of the journeys of the Elizabeth line are new or come from outside public transport, against 2% forecast;<sup class="cite"><a href="#sources.tfl_til23" title="Transport for London, Travel in London 2023: Elizabeth line travel trends in the first year of operation; figures of September 2022 to January 2023 as reported by TransportXtra, 2 August 2023: 30% of journeys new or from outside public transport, against 2% forecast; a step of almost 100,000 journeys a day when through running began in November 2022">334</a></sup> traffic rose 80% between Reading and Hayes & Harlington once trains ran through.<sup class="cite"><a href="#sources.tfl_eliz24" title="Transport for London, Evidencing the value of the Elizabeth line, December 2024: 80% more demand between Reading and Hayes &amp; Harlington since through running; 38% of demand did not exist before or cannot be traced to another mode">328</a></sup> Direct links to Schiphol grew 30% to 100% more than forecast<sup class="cite"><a href="#sources.ns_keizer14" title="B. de Keizer, M. Kouwenhoven and F. Hofker, New Insights in Resistance to Interchange, European Transport Conference, 2014 (abstract): Dutch railways: a change is worth 24 minutes on average where 10 were used; direct links to Schiphol grew 30 to 100% more than forecast">411</a></sup></td><td>Up</td><td>Not estimated: these are suburban and airport links, not journeys of four hours. They show that standard rules were too low for this kind of traffic, without giving a figure for ours</td></tr>
-      <tr><th>French lines against their forecasts</th><td>No correction</td><td>The bypass line gained 6.05 million passengers against 8.3 million forecast;<sup class="cite"><a href="#sources.bypass" title="Réseau ferré de France, ex-post review of the Île-de-France bypass line, 2005: Paris bypass line: traffic gained when the change of station in Paris disappeared; two hours of equivalent time per avoided change; forecast against outturn; central underground option set aside">159</a></sup> the northern line about 11.6 million against 24.5;<sup class="cite"><a href="#sources.loti_nord" title="Réseau ferré de France, ex-post review of the northern high-speed line, May 2005: Traffic gained by the line: about 11.6 million passengers against 24.5 million forecast">412</a></sup> the Atlantic line about 30% less than forecast<sup class="cite"><a href="#sources.loti_atl" title="Conseil général des ponts et chaussées, opinion on the ex-post review of the Atlantic high-speed line, July 2001: Traffic about 30% below forecast">413</a></sup></td><td>Down</td><td>The rule drawn from the bypass line gives +39%: it is the low line of <a class="xref" href="#intermodal.rules"><i class="xnum">G.3</i>the table of the four rules</a></td></tr>
+      <tr><th>French lines against their forecasts</th><td>No correction</td><td>The bypass line gained 6.05 million passengers against 8.3 million forecast;<sup class="cite"><a href="#sources.bypass" title="Réseau ferré de France, ex-post review of the Île-de-France bypass line, 2005: Paris bypass line: traffic gained when the change of station in Paris disappeared; two hours of equivalent time per avoided change; forecast against outturn; central underground option set aside">159</a></sup> the northern line about 11.6 million against 24.5;<sup class="cite"><a href="#sources.loti_nord" title="Réseau ferré de France, ex-post review of the northern high-speed line, May 2005: Traffic gained by the line: about 11.6 million passengers against 24.5 million forecast">412</a></sup> the Atlantic line about 30% less than forecast<sup class="cite"><a href="#sources.loti_atl" title="Conseil général des ponts et chaussées, opinion on the ex-post review of the Atlantic high-speed line, July 2001: Traffic about 30% below forecast">413</a></sup></td><td>Down</td><td>The rule drawn from the bypass line gives +39%: it is the low line of <a class="xref" href="#revisions.rules"><i class="xnum">G1.2</i>the table of the four rules</a></td></tr>
       <tr><th>The time saved alone</th><td>Part of the rule above</td><td>The model of Ivaldi and Vibes gives +23% on its 19 pairs. It knows the time and the frequency of the train, not the number of changes</td><td>Floor</td><td>+26% with the study's own response to time: the lowest line of the table</td></tr>
       <tr><th>Travellers who change station today</th><td>5.2 million a year, from a survey of 2012 and 2013 scaled to today's TGV traffic</td><td>Trains between regions grew 8% a year against 4% for all TGVs from 1999 to 2009.<sup class="cite"><a href="#sources.interco_sud" title="Réseau ferré de France, Interconnexion Sud public debate, dossier of the project owner, 2010: Trains between regions round Paris: 10.2 million passengers in 1999, 21.9 million in 2009, of which 17.6 million on trains through the Île-de-France stations and 4.3 million on trains that avoid the region; about 40% of them start or end at Roissy, Marne-la-Vallée or Massy">19</a></sup> The survey could not be opened again</td><td>Unknown</td><td>To check with a recent count by pair of stations (SNCF Gares & Connexions, Île-de-France Mobilités)</td></tr>
       <tr><th>Share of travellers who find a direct train</th><td>Half, on the pairs served by direct trains (assumption)</td><td>It depends on the timetable: how many direct trains each pair of cities gets</td><td>Unknown</td><td>To calculate from the hourly timetable, pair by pair</td></tr>
@@ -6882,55 +6942,58 @@ python3 model/regiontimes.py export</pre>
   </table></div>
 </div>
 
-<div class="block" id="intermodal.rules">
-  <h2><span class="num">G.3</span>Traffic: the plan counted under four rules</h2>
+<div class="block" id="revisions.rules">
+  <h2><span class="num">G1.2</span>Traffic: the plan counted under four rules</h2>
   <p>Only the rule for new journeys across Paris changes between the lines; everything else is the plan as the economic return counts it. The benefits are the sum over the period, in today's money, before any construction cost.</p>
   <div class="tbl-wrap"><table class="tbl im-wide">
     <thead><tr><th>Rule</th><th class="num">Growth of traffic across Paris</th><th class="num">New journeys a year</th><th class="num">Benefits, central case</th><th class="num">Low to high</th><th class="num">Benefits a year</th></tr></thead>
     <tbody>
       <tr><th>The time saved alone</th><td class="num">+26%</td><td class="num">1.4 million</td><td class="num">€41.5bn</td><td class="num">31.6 to 53.8</td><td class="num">€1.87bn</td></tr>
       <tr><th>As counted for the Paris bypass line</th><td class="num">+39%</td><td class="num">2.0 million</td><td class="num">€42.3bn</td><td class="num">32.4 to 54.6</td><td class="num">€1.92bn</td></tr>
-      <tr class="hl"><th>Every change removed, later changes weighing less (first revision)</th><td class="num">+143%</td><td class="num">7.4 million</td><td class="num">€48.8bn</td><td class="num">38.9 to 61.0</td><td class="num">€2.29bn</td></tr>
+      <tr class="hl"><th>Every change removed, later changes weighing less (lower reading)</th><td class="num">+143%</td><td class="num">7.4 million</td><td class="num">€48.8bn</td><td class="num">38.9 to 61.0</td><td class="num">€2.29bn</td></tr>
       <tr><th>Every change removed, each at full weight (the report)</th><td class="num">+215%</td><td class="num">11.2 million</td><td class="num">€53.3bn</td><td class="num">43.4 to 65.6</td><td class="num">€2.55bn</td></tr>
     </tbody>
   </table></div>
   <p>The measured cases found abroad lie between the first and the third lines: where a change was removed and traffic was counted, it rose by a quarter to a doubling. None is a change of station of an hour between two long-distance trains, which is the case of Paris. The revision that would move the figure most, the true loss at a change of station, pulls upward and is not yet measured.</p>
 </div>
 
-<div class="block" id="intermodal.summary">
-  <h2><span class="num">G.4</span>Traffic: the model of Ivaldi and Vibes, in short</h2>
-  <p>A published model of competition between train, plane and car is applied to the 19 pairs of French cities whose rail route runs through Paris and that have a counted air flow. With the authors' equations, rail traffic on these pairs rises by 23% when the change of station in Paris disappears. The model does not tell where these passengers come from: the split between car, plane and new trips follows from shares we had to assume. The parts below state what is theirs, what is ours and what is missing, so that the authors can say whether the method was understood.</p>
+</section>
+<section class="page" id="intermodal" data-title="Traffic: Ivaldi and Vibes" hidden>
+<header><span class="eyebrow">Annex G2</span><h1>Train, plane and car between the regions: the model of Ivaldi and Vibes applied to the plan</h1><p class="lede">This annex applies a published model of competition between train, plane and car, that of Marc Ivaldi and Catherine Vibes, to the 19 pairs of French cities whose rail route runs through Paris and that have a counted air flow. With their equations, rail traffic on these pairs rises by 23% when the change of station in Paris disappears. The model does not tell where these passengers come from: the split between car, plane and new trips follows from shares we had to assume. The annex states what is theirs, what is ours and what is missing, so that the authors can say whether the method was understood.</p></header>
 
+
+<div class="block" id="intermodal.summary">
+  <h2><span class="num">G2.1</span>In short: the approach and the outcome</h2>
   <div class="tiles">
     <div class="tile"><div class="n">+23%</div><div class="k">rail passengers on the 19 pairs</div><div class="d">230,000 more a year, on 0.98 million assumed today</div></div>
     <div class="tile"><div class="n">16% to 35%</div><div class="k">of them leave the plane</div><div class="d">37,000 to 80,000 a year; the study's own rule gives 193,000</div></div>
     <div class="tile"><div class="n">35% to 56%</div><div class="k">leave the car, by assumption</div><div class="d">the car's share of each market is not known; it is set at 40%, 55% or 70%</div></div>
     <div class="tile"><div class="n">€17m</div><div class="k">travellers' gain a year</div><div class="d">consumer surplus, the paper's equation 9</div></div>
   </div>
-  <h3><span class="num">G.4.1</span>The approach, in four steps</h3>
+  <h3><span class="num">G2.1.1</span>The approach, in four steps</h3>
   <ol>
     <li class="pt"><strong>One city pair is one market.</strong> A traveller chooses a mode, then a service within the mode, or does not travel. This is the nested logit of the paper, with its equations kept as written.<sup class="cite"><a href="#sources.iv05" title="M. Ivaldi and C. Vibes, Intermodal and Intramodal Competition in Passenger Rail Transport, working paper, March 2005 (Journal of Transport Economics and Policy, 2008): The model of competition between train, plane and car: equations 5, 6, 8 and 9, the calibration in four steps, the values of tables 2 and 3 for Cologne to Berlin">414</a></sup></li>
     <li class="pt"><strong>The model is calibrated on today.</strong> Its constants are set so that it gives back today's passengers by mode on each pair. Air passengers are counted;<sup class="cite"><a href="#sources.dgac25" title="DGAC, statistical bulletin of commercial air traffic 2025, May 2026: Air passengers between French cities in 2025: 8.2 million between the regions, by city pair">206</a></sup> rail and car passengers are not published by pair and are assumed here.</li>
     <li class="pt"><strong>The project enters as a better rail service.</strong> The journey with a change of station in Paris becomes a through train, faster and more frequent, as the express train of the authors' 2007 paper.<sup class="cite"><a href="#sources.iv07" title="M. Ivaldi and C. Vibes, Analyse coût-bénéfice dans un contexte de concurrence intermodale et intramodale, Économie et prévision 178-179, 2007: The same model used to value a new line: an express train at 220 km/h between Cologne and Berlin cuts the non-travellers by 29% (business) and 54% (leisure)">415</a></sup></li>
     <li class="pt"><strong>The model gives the new shares.</strong> From them come the passengers the train gains, what each mode loses, the new trips and the travellers' gain, with and without a reaction of fares.</li>
   </ol>
-  <h3><span class="num">G.4.2</span>The outcome</h3>
+  <h3><span class="num">G2.1.2</span>The outcome</h3>
   <p>The size of the rail gain is the solid part: +23%, and +18% from travel time alone. That is a response to time a little stronger than the one the study uses (an elasticity of −1.5 at the median pair, against −1.0).</p>
-  <p>The origin of the new passengers is not a result. In this model the train takes from the plane, the car and the non-travellers in proportion to their shares today (<a class="xref" href="#intermodal.where"><i class="xnum">G.8</i>the rule is set out below</a>). Since the car's share is assumed, so is the share of new rail passengers who leave the car.</p>
+  <p>The origin of the new passengers is not a result. In this model the train takes from the plane, the car and the non-travellers in proportion to their shares today (<a class="xref" href="#intermodal.where"><i class="xnum">G2.5</i>the rule is set out below</a>). Since the car's share is assumed, so is the share of new rail passengers who leave the car.</p>
   <p>Fewer passengers leave the plane than the study counts: 57,000 a year against 193,000. Passengers who leave the plane are 2% of the benefits of the plan, so the stake is small; the direction is noted.</p>
-  <div class="callout warn"><p>Three figures decide the answer and are missing: rail passengers by city pair, car travellers by city pair, and the share of people who do not travel. They are listed with their holders in <a class="xref" href="#intermodal.missing"><i class="xnum">G.10</i>the part on missing data</a>.</p></div>
+  <div class="callout warn"><p>Three figures decide the answer and are missing: rail passengers by city pair, car travellers by city pair, and the share of people who do not travel. They are listed with their holders in <a class="xref" href="#intermodal.missing"><i class="xnum">G2.7</i>the part on missing data</a>.</p></div>
 </div>
 
 <div class="block" id="intermodal.method">
-  <h2><span class="num">G.5</span>The model of Ivaldi and Vibes</h2>
+  <h2><span class="num">G2.2</span>The model of Ivaldi and Vibes</h2>
   <p>The model was built for the link from Cologne to Berlin, where Deutsche Bahn, four airlines and the car compete.<sup class="cite"><a href="#sources.iv05" title="M. Ivaldi and C. Vibes, Intermodal and Intramodal Competition in Passenger Rail Transport, working paper, March 2005 (Journal of Transport Economics and Policy, 2008): The model of competition between train, plane and car: equations 5, 6, 8 and 9, the calibration in four steps, the values of tables 2 and 3 for Cologne to Berlin">414</a></sup> It is meant for cases like ours. In the authors' words: "As a set of consistent data collected on a regular basis is not available here, we cannot proceed to the statistical estimation [...]. We propose instead to calibrate it".</p>
-  <h3><span class="num">G.5.1</span>The choice</h3>
+  <h3><span class="num">G2.2.1</span>The choice</h3>
   <p>Each traveller picks a mode (rail, air, road), then a service within the mode. Instead of travelling, he or she may "decide not to make the trip": this is the outside alternative, and the market is all the people "potentially interested in making the trip". Business and leisure travellers are two separate markets. The utility of service <var>j</var> is its quality less its price, <var>V<sub>j</sub></var> = <var>ψ<sub>j</sub></var> − <var>h</var> <var>p<sub>j</sub></var>.</p>
   <div class="formula"><span class="f-label">Demand (the paper's equation 5)</span><div class="f-math"><span class="cl">ln <var>s<sub>j</sub></var> − ln <var>s</var><sub>0</sub><span class="op">=</span><var>ψ<sub>j</sub></var> − <var>h</var> <var>p<sub>j</sub></var> + <var>σ</var> ln <var>s<sub>j|g</sub></var></span></div><p class="f-note"><var>s<sub>j</sub></var>: share of service <var>j</var> among potential travellers; <var>s</var><sub>0</sub>: share who do not travel; <var>s<sub>j|g</sub></var>: share of <var>j</var> within its mode <var>g</var>; <var>ψ<sub>j</sub></var>: quality; <var>p<sub>j</sub></var>: price; <var>h</var>: sensitivity to price; <var>σ</var>: how alike the services of one mode are, between 0 and 1.</p></div>
   <div class="formula"><span class="f-label">Own-price elasticity (equation 6)</span><div class="f-math"><span class="cl"><var>η<sub>j</sub></var><span class="op">=</span><var>h</var> <var>p<sub>j</sub></var> <span class="op">×</span>( <var>s<sub>j</sub></var> − <span class="frac"><span>1</span><span>1 − <var>σ</var></span></span> + <span class="frac"><span><var>σ</var></span><span>1 − <var>σ</var></span></span> <var>s<sub>j|g</sub></var> )</span></div><p class="f-note">With one service in a mode (<var>s<sub>j|g</sub></var> = 1) this is <var>η</var> = − <var>h</var> <var>p</var> (1 − <var>s</var>).</p></div>
   <div class="formula"><span class="f-label">Price of each operator (equation 8)</span><div class="f-math"><span class="cl"><var>p<sub>j</sub></var><span class="op">=</span><var>c<sub>j</sub></var> + <span class="frac"><span>1 − <var>σ</var></span><span><var>h</var> (1 − <var>σ</var> <var>s<sub>j|g</sub></var> − (1 − <var>σ</var>) <var>s<sub>j</sub></var>)</span></span></span></div><p class="f-note">Operators set prices against each other (a Bertrand-Nash equilibrium); <var>c<sub>j</sub></var> is the marginal cost of a passenger.</p></div>
   <div class="formula"><span class="f-label">Travellers' gain (equation 9)</span><div class="f-math"><span class="cl"><var>CS</var><span class="op">=</span><span class="frac"><span>1</span><span><var>h</var></span></span> ln( 1 + <span class="op">∑</span><sub><var>g</var></sub> <var>D<sub>g</sub></var><sup>1 − <var>σ</var></sup> )</span><span class="cl">with <var>D<sub>g</sub></var><span class="op">=</span><span class="op">∑</span><sub><var>j</var> in <var>g</var></sub> exp( <span class="frac"><span><var>ψ<sub>j</sub></var> − <var>h</var> <var>p<sub>j</sub></var></span><span>1 − <var>σ</var></span></span> )</span></div><p class="f-note">In euros per potential traveller; the gain of a project is the change of <var>CS</var>.</p></div>
-  <h3><span class="num">G.5.2</span>The calibration</h3>
+  <h3><span class="num">G2.2.2</span>The calibration</h3>
   <p>The paper proceeds in four steps (its appendix 3). First <var>h</var> and <var>σ</var> are found by inverting the elasticities of equation 6, with elasticities drawn around the values of a survey of the literature (Oum, Waters and Yong, 1990). Then marginal costs come from equation 8. Then the quality <var>ψ<sub>j</sub></var> of each service comes from equation 5 and today's shares. Last, quality is written as a constant for the operator plus weights on speed, on 1/frequency and on 1/capacity.</p>
   <p>The share of non-travellers is not observed. The authors try 15%, 30% and 60% and keep, from the elasticities they obtain, "15% of the business market and 30% of the leisure market".</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
@@ -6944,12 +7007,12 @@ python3 model/regiontimes.py export</pre>
       <tr><th>Own-price elasticity of Deutsche Bahn</th><td class="num">−1.25</td><td class="num">−1.25</td></tr>
     </tbody>
   </table></div>
-  <h3><span class="num">G.5.3</span>A new line in the model</h3>
+  <h3><span class="num">G2.2.3</span>A new line in the model</h3>
   <p>The 2007 paper uses the model to value a piece of infrastructure: an express train at 220 km/h between Cologne and Berlin enters as one more rail service. The non-travellers fall by 29% on the business market and by 54% on the leisure market, and the travellers' gain rises by 18% and 65%.<sup class="cite"><a href="#sources.iv07" title="M. Ivaldi and C. Vibes, Analyse coût-bénéfice dans un contexte de concurrence intermodale et intramodale, Économie et prévision 178-179, 2007: The same model used to value a new line: an express train at 220 km/h between Cologne and Berlin cuts the non-travellers by 29% (business) and 54% (leisure)">415</a></sup> Our case has the same form: a rail service gets faster and more frequent.</p>
 </div>
 
 <div class="block" id="intermodal.ours">
-  <h2><span class="num">G.6</span>How it is applied to the plan</h2>
+  <h2><span class="num">G2.3</span>How it is applied to the plan</h2>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Element</th><th>In the paper</th><th>Here</th></tr></thead>
     <tbody>
@@ -6966,12 +7029,12 @@ python3 model/regiontimes.py export</pre>
       <tr><th>The project</th><td>A new express train</td><td>The journey by Paris loses its change of station: the two legs plus a 20-minute stop in Paris, and more trains a day. Times and trains a day are read from SNCF's timetable on 8 pairs and estimated on 11</td></tr>
     </tbody>
   </table></div>
-  <h3 class="sub"><span class="num">G.6.1</span>Why <var>h</var> is set again on each pair</h3>
+  <h3 class="sub"><span class="num">G2.3.1</span>Why <var>h</var> is set again on each pair</h3>
 <p>With the Cologne to Berlin values copied as they are, rail traffic rises by 46%, 1.9 times the result above. Their <var>h</var> comes from a market where the train carries half of the leisure travellers; on our pairs it carries 11% of travellers, as assumed. The paper itself warns that its elasticities "are specific to the Cologne-Berlin city-pair".</p>
 </div>
 
 <div class="block" id="intermodal.results">
-  <h2><span class="num">G.7</span>What the model gives</h2>
+  <h2><span class="num">G2.4</span>What the model gives</h2>
   <div class="tbl-wrap"><table class="tbl im-wide">
     <thead><tr><th>The 19 pairs, a year</th><th class="num">Car at 40% of travellers</th><th class="num">Car at 55%</th><th class="num">Car at 70%</th></tr></thead>
     <tbody>
@@ -6984,9 +7047,9 @@ python3 model/regiontimes.py export</pre>
       <tr><th>who did not travel</th><td class="num">70,000 (31%)</td><td class="num">67,000 (29%)</td><td class="num">65,000 (28%)</td></tr>
     </tbody>
   </table></div>
-  <h3 class="sub"><span class="num">G.7.1</span>With the operators' reaction</h3>
+  <h3 class="sub"><span class="num">G2.4.1</span>With the operators' reaction</h3>
 <p>When prices are set again by equation 8, the train's fare rises by €0.2 to €4.2 on the leisure market, and rail traffic rises by 20% in place of 23%.</p>
-  <h3 class="sub"><span class="num">G.7.2</span>By pair</h3>
+  <h3 class="sub"><span class="num">G2.4.2</span>By pair</h3>
 <p>The table takes the car at 55% of travellers. The last column is the number of air passengers the study moves to the train with its own rule, rail's share by rail time.</p>
   <div class="tbl-wrap"><table class="tbl im-wide">
     <thead><tr><th>Passengers a year</th><th class="num">Rail today, assumed</th><th class="num">New rail passengers</th><th class="num">Growth</th><th class="num">From the plane</th><th class="num">From the car</th><th class="num">New trips</th><th class="num">From the plane, the study's rule</th></tr></thead>
@@ -7016,18 +7079,18 @@ python3 model/regiontimes.py export</pre>
 </div>
 
 <div class="block" id="intermodal.where">
-  <h2><span class="num">G.8</span>Where the new passengers come from: a rule of the model, not a measure</h2>
+  <h2><span class="num">G2.5</span>Where the new passengers come from: a rule of the model, not a measure</h2>
   <p>In this model, each mode is a group, and the train's gain is taken from every other choice in proportion to its share. No data on who switches enters: the answer is fixed by today's shares.</p>
   <div class="formula"><span class="f-label">Of the travellers the train gains, the part that comes from choice k</span><div class="f-math"><span class="cl"><span class="frac"><span>−Δ<var>s<sub>k</sub></var></span><span>Δ<var>s</var><sub>rail</sub></span></span><span class="op">=</span><span class="frac"><span><var>s<sub>k</sub></var></span><span>1 − <var>s</var><sub>rail</sub></span></span></span></div><p class="f-note"><var>k</var>: the plane, the car or not travelling; shares among potential travellers, before the project. It follows from equation 5 when the services of other modes keep their quality and price.</p></div>
-  <h3 class="sub"><span class="num">G.8.1</span>Bordeaux to Strasbourg, leisure market</h3>
+  <h3 class="sub"><span class="num">G2.5.1</span>Bordeaux to Strasbourg, leisure market</h3>
 <p>Before the project the potential travellers are split into train 11%, plane 20%, car 39% and non-travellers 30%. The rule gives the origin of the train's new passengers: car 43%, non-travellers 34%, plane 23%. The model's run gives the same three figures.</p>
-  <h3 class="sub"><span class="num">G.8.2</span>What this means</h3>
+  <h3 class="sub"><span class="num">G2.5.2</span>What this means</h3>
 <p>"Most new rail passengers come from the car" is the assumption that the car has most of the market, read backwards. Nationally the car makes 72% of trips over 80 km,<sup class="cite"><a href="#sources.emp19" title="Ministry for the ecological transition, statistics office, national mobility survey 2019: Trips over 80 km: 72% by car, 14% by train, 9% by plane">416</a></sup> but these are long pairs, 810 to 1,420 km by rail, where its share is lower and not published. The 30% of new trips comes straight from the 30% of non-travellers the paper chose for Germany.</p>
   <p>The plane loses less here than under the study's rule for the same reason: nothing in the model makes the plane a closer rival of the train than the car is.</p>
 </div>
 
 <div class="block" id="intermodal.plane">
-  <h2><span class="num">G.9</span>Train against plane, pair by pair</h2>
+  <h2><span class="num">G2.6</span>Train against plane, pair by pair</h2>
   <p>These are thin markets: the 19 pairs carry 2.9 million air passengers a year in all, and Bordeaux to Strasbourg 109,000, about 300 a day both ways. With the assumed rail and car travellers that market is about 370,000 trips a year.</p>
   <p>The plane is taken door to door at 150 minutes plus one minute per 10 km flown <span class="tag assume">assumption</span>; the train is timed station to station. The number of pairs where the train is within 45 minutes of the plane is 1 today and 5 with the project; these carry 743,000 air passengers a year. On the other 14, the train stays further behind.</p>
   <div class="tbl-wrap"><table class="tbl im-wide">
@@ -7055,12 +7118,12 @@ python3 model/regiontimes.py export</pre>
     </tbody>
   </table></div>
   <p class="note">* Rail times estimated, not yet read from the timetable. The curve gives rail's share at a given rail time, from observed city pairs.<sup class="cite"><a href="#sources.hotrails24" title="Hotrails, rail’s market share against air, 2024: Rail takes about 90% of a city pair at 2 hours, 70% at 3 hours; the switch happens between 3 and 5 hours">224</a></sup></p>
-  <h3 class="sub"><span class="num">G.9.1</span>Reading</h3>
+  <h3 class="sub"><span class="num">G2.6.1</span>Reading</h3>
 <p>The project makes the train a real choice against the plane on Bordeaux to Lille, Lyon to Rennes, Bordeaux to Strasbourg, Bordeaux to Lyon and Nantes to Strasbourg. It does not on the pairs of six hours and more, such as Lille to Toulouse or Nantes to Nice. The main gain of the plan across France is elsewhere: the 5.2 million travellers a year who already cross Paris by train and change station.</p>
 </div>
 
 <div class="block" id="intermodal.missing">
-  <h2><span class="num">G.10</span>The data that are missing, and who holds them</h2>
+  <h2><span class="num">G2.7</span>The data that are missing, and who holds them</h2>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Missing</th><th>Assumed here</th><th>Who holds it</th></tr></thead>
     <tbody>
@@ -7076,7 +7139,7 @@ python3 model/regiontimes.py export</pre>
 </div>
 
 <div class="block" id="intermodal.questions">
-  <h2><span class="num">G.11</span>Questions to the authors</h2>
+  <h2><span class="num">G2.8</span>Questions to the authors</h2>
   <ol>
     <li class="pt"><strong>Setting <var>h</var> on each pair.</strong> Is it sound to fix <var>h</var> from one own-price elasticity of the train (−1.25) on each market, and to keep the value in euros of speed and of frequency found on Cologne to Berlin?</li>
     <li class="pt"><strong>The unit of speed.</strong> We read the weight of speed as per kilometre a minute, from the sentence that values one kilometre a minute at 58.75 euros. Is that right?</li>
@@ -7086,8 +7149,13 @@ python3 model/regiontimes.py export</pre>
   </ol>
 </div>
 
-<div class="block" id="intermodal.carbon">
-  <h2><span class="num">G.12</span>Carbon, oil and cars: what the report counts, and what could differ</h2>
+</section>
+<section class="page" id="carbon" data-title="Carbon, oil and cars" hidden>
+<header><span class="eyebrow">Annex G3</span><h1>Carbon, oil and cars: what the report counts, and what could differ</h1><p class="lede">What the car trips and the flights replaced by the plan are worth, what the official rules leave out, and what a dearer oil would change. Work in progress: preliminary findings that do not replace the figures of the report.</p></header>
+
+
+<div class="block" id="carbon.counted">
+  <h2><span class="num">G3.1</span>What the report counts</h2>
   <p>The report values the car trips and the flights that the new train journeys replace, with the State's rules. Together they come to €1.6bn over the period, 3% of the benefits, and the carbon of the works takes €0.4bn back.</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Item</th><th class="num">In the report</th><th class="num">If cars keep today's emissions</th></tr></thead>
@@ -7100,27 +7168,44 @@ python3 model/regiontimes.py export</pre>
       <tr class="hl"><th>Total</th><td class="num">€1.19bn</td><td class="num">€4.05bn</td></tr>
     </tbody>
   </table></div>
-  <h3><span class="num">G.12.1</span>The quantities behind</h3>
+</div>
+
+<div class="block" id="carbon.quantities">
+  <h2><span class="num">G3.2</span>The quantities behind</h2>
   <p>With the report's traffic, the plan takes 697 million car-kilometres a year off the roads, that is 153 thousand tonnes of CO2 at today's emissions, and 89 thousand tonnes of flights. The works emit 1.4 million tonnes, which the plan saves back in about 6 years at today's emissions. The fuel saved is about 45 million litres a year, taking 6.5 litres per 100 km (assumption).</p>
-  <h3><span class="num">G.12.2</span>Where these figures could differ</h3>
+</div>
+
+<div class="block" id="carbon.differ">
+  <h2><span class="num">G3.3</span>Where these figures could differ</h2>
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
     <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
     <tbody>
       <tr><th>Emissions of cars after 2050</th><td>Cars emit less each year and nothing from 2050, as the official reference has it</td><td>If the fleet turns electric more slowly, each car trip replaced keeps a carbon value for longer</td><td>Up</td><td>Upper bound, cars at today's emissions for the whole period: +€2.9bn</td></tr>
       <tr><th>Share of new rail journeys that replace a car trip</th><td>25% (assumption)</td><td>The model of Ivaldi and Vibes gives 35% to 56%, itself from an assumed share of the car</td><td>Up</td><td>The car items would be ×1.4 to ×2.2. To settle with the car flows between cities, which are missing</td></tr>
-      <tr><th>New journeys across Paris</th><td>+215%</td><td><a class="xref" href="#intermodal.revisions"><i class="xnum">G.2</i>The revision of traffic</a></td><td>Down</td><td>With the first revision the total is €1.07bn instead of €1.19bn</td></tr>
+      <tr><th>New journeys across Paris</th><td>+215%</td><td><a class="xref" href="#revisions"><i class="xnum">G1</i>The revision of traffic</a></td><td>Down</td><td>With the first revision the total is €1.07bn instead of €1.19bn</td></tr>
       <tr><th>A dearer oil</th><td>Not counted: fuel prices stay as today</td><td>If driving costs more, more travellers leave the car for a train that has become direct</td><td>Up</td><td>Not estimated. It needs the car flows between cities and the response of drivers to the price of fuel on long trips; a model with the three modes, as that of Ivaldi and Vibes, can then give it</td></tr>
       <tr><th>Oil imports</th><td>Not counted: in the State's method the fuel saved is already in the cost of the car trip</td><td>France's energy bill was €45.8bn in 2025, three quarters of it oil<sup class="cite"><a href="#sources.sdes_energy26" title="Ministry for the ecological transition, statistics office, key figures on energy, 2026 edition: France’s energy bill in 2025: €45.8bn, three quarters of it oil and biofuels">419</a></sup></td><td>Small</td><td>The fuel saved is about one thousandth of that bill. It is not a benefit to add at this scale</td></tr>
     </tbody>
   </table></div>
-  <h3><span class="num">G.12.3</span>Against other climate policies</h3>
+</div>
+
+<div class="block" id="carbon.policies">
+  <h2><span class="num">G3.4</span>Against other climate policies</h2>
   <p>France Stratégie compares policies by their cost for each tonne avoided, against a value of climate action of €250 a tonne in 2030 and €775 in 2050. It finds €200 to €270 a tonne for the urban electric car in 2030 and gives no figure for rail, whose cost it calls very dependent on the context.<sup class="cite"><a href="#sources.fs_abat23" title="France Stratégie, Les coûts d’abattement en France, summary note of the commission chaired by Patrick Criqui, May 2023: Value of climate action €250 a tonne in 2030 and €775 in 2050; urban electric car €200 to €270 a tonne in 2030; no figure for rail, whose infrastructure costs depend on the context">420</a></sup> The plan avoids some 243 thousand tonnes a year: carbon is one of its benefits, not what pays for it.</p>
-  <h3><span class="num">G.12.4</span>Car traffic between cities: what exists, and who holds it</h3>
+</div>
+
+<div class="block" id="carbon.cars">
+  <h2><span class="num">G3.5</span>Car traffic between cities: what exists, and who holds it</h2>
   <p>Toll motorways carried 101.0 billion vehicle-kilometres in 2024, of which 85.9 billion by light vehicles.<sup class="cite"><a href="#sources.asfa25" title="Association des sociétés françaises d’autoroutes, key figures 2025: Traffic on toll motorways in 2024: 101.0 billion vehicle-km, of which 85.9 billion by light vehicles">421</a></sup> The car-kilometres the plan replaces are 0.8% of the latter. The published figures are totals and counts by section of road. The flows from one city to another are not published: the motorway companies hold them, since each toll transaction records an entry and an exit, and the State holds matrices in its national model. These are the figures to ask for, from the companies and their association, from the transport regulator which oversees the concessions, and from the ministry.</p>
 </div>
 
-<div class="block" id="intermodal.other">
-  <h2><span class="num">G.13</span>Other benefits: what remains to examine</h2>
+</section>
+<section class="page" id="otherben" data-title="Other benefits" hidden>
+<header><span class="eyebrow">Annex G4</span><h1>Other benefits: what remains to examine</h1><p class="lede">Benefits that the report leaves out or counts apart, with what it would take to give each a figure. Nothing here is calculated.</p></header>
+
+
+<div class="block" id="otherben.list">
+  <h2><span class="num">G4.1</span>Other benefits: what remains to examine</h2>
   <p>Nothing here is calculated. Each line is a benefit that the report leaves out or counts apart, with what would be needed to give it a figure.</p>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Benefit</th><th>In the report</th><th>What it would take</th></tr></thead>
@@ -8012,7 +8097,28 @@ window.PTS_DATA = {"airports":{"_note":"Written by model/airports.py from model/
     const btn = PTS.$('.menu-btn');
     if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.addEventListener('click', function () { const open = document.body.classList.toggle('menu-open'); btn.setAttribute('aria-expanded', String(open)); }); }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    let spyWait = false;                                              // the part being read is marked in the contents
+    function spy() {
+      spyWait = false;
+      const page = pages.filter(function (p) { return !p.hidden; })[0]; if (!page) return;
+      const subs = PTS.$$('.contents .subs a'); if (!subs.length) return;
+      const bar = PTS.$('.topbar'); const line = (bar ? bar.offsetHeight : 0) + 90; let here = null;
+      subs.forEach(function (a) {
+        const id = a.getAttribute('href').slice(1); if (id.split('.')[0] !== page.id) return;
+        const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) here = a;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { const mine = subs.filter(function (a) { return a.getAttribute('href').slice(1).split('.')[0] === page.id && a.offsetParent; }); if (mine.length) here = mine[mine.length - 1]; }
+      subs.forEach(function (a) { a.classList.toggle('here', a === here); });
+      const box = PTS.$('.contents');
+      if (here && box && box.scrollHeight > box.clientHeight) {
+        const r = here.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (r.top < b.top + 8) box.scrollTop -= b.top + 8 - r.top; else if (r.bottom > b.bottom - 8) box.scrollTop += r.bottom - b.bottom + 8;
+      }
+    }
+    window.addEventListener('scroll', function () { if (!spyWait) { spyWait = true; requestAnimationFrame(spy); } }, { passive: true });
+    PTS.spy = spy;
     PTS.go(location.hash || (links[0] && links[0].getAttribute('href')) || '', { silent: true });
+    spy();
   }
   PTS.start = start;      // called once by the last script of the page, after every section has registered
 })();

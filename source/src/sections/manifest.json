@@ -26,7 +26,11 @@
     {"id": "rerd",      "group": "Annexes", "nav": "RER D beside RER G",     "heading": "An option: a pair of tracks for RER D in the works of RER G"},
     {"id": "lc",        "group": "Annexes", "nav": "Line L with RER C",      "heading": "A variant: line L joined to RER C south, RER C west joined to line H"},
     {"id": "parts",     "group": "Annexes", "nav": "Return of each part",    "heading": "The return of each part of the plan, and the order of the openings"},
-    {"id": "intermodal","group": "Annexes", "nav": "Benefits under review", "heading": "The benefits under review: traffic, carbon and the rest (work in progress)"},
+    {"id": "review",    "group": "Annexes", "nav": "Benefits under review",  "heading": "The benefits under review, part by part (work in progress)"},
+    {"id": "revisions", "group": "Annexes", "sub": true, "nav": "Traffic: figures and rules", "heading": "Traffic across Paris: the figures of the report, and where they should differ"},
+    {"id": "intermodal","group": "Annexes", "sub": true, "nav": "Traffic: Ivaldi and Vibes", "heading": "Train, plane and car between the regions: the model of Ivaldi and Vibes applied to the plan"},
+    {"id": "carbon",    "group": "Annexes", "sub": true, "nav": "Carbon, oil and cars",   "heading": "Carbon, oil and cars: what the report counts, and what could differ"},
+    {"id": "otherben",  "group": "Annexes", "sub": true, "nav": "Other benefits",         "heading": "Other benefits: what remains to examine"},
     {"id": "method",    "group": "Annexes", "nav": "Method and assumptions", "heading": "How the numbers are made"},
     {"id": "about",     "group": "Annexes", "nav": "About this study",       "heading": "Who wrote it, and how to reuse it"},
     {"id": "sources",   "group": "Annexes", "nav": "Sources",                "heading": "Sources"}

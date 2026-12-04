@@ -1,0 +1,47 @@
+<!-- en: dab57db67f -->
+<p class="lede">Ce que valent les trajets en voiture et les vols que le projet remplace, ce que les règles officielles laissent de côté, et ce que changerait un pétrole plus cher. Travail en cours : des résultats préliminaires, qui ne remplacent pas les chiffres du rapport.</p>
+
+<div class="block" id="carbon.counted">
+  <h2>Ce que compte le rapport</h2>
+  <p>Le rapport donne une valeur aux trajets en voiture et aux vols que les nouveaux voyages en train remplacent, avec les règles de l’État. Ensemble, ils font {{ d.intermodal.review.changes.env_gain | 1 }} Md€ sur la période, soit {{ d.intermodal.review.env_share | pct }} des bénéfices, et le carbone du chantier en reprend {{ d.intermodal.review.changes.env.works_cost | 1 }} Md€.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Poste</th><th class="num">Dans le rapport</th><th class="num">Si les voitures gardent leurs émissions d’aujourd’hui</th></tr></thead>
+    <tbody>
+      <tr><th>Carbone des trajets en voiture remplacés par les nouveaux voyages en TGV</th><td class="num">{{ d.intermodal.review.changes.env.car_new | 2 }} Md€</td><td class="num">{{ d.intermodal.review.changes.ame.car_new | 2 }} Md€</td></tr>
+      <tr><th>Routes : accidents, bruit, pollution, encombrement</th><td class="num">{{ d.intermodal.review.changes.env.roads | 2 }} Md€</td><td class="num">{{ d.intermodal.review.changes.ame.roads | 2 }} Md€</td></tr>
+      <tr><th>Carbone des vols remplacés</th><td class="num">{{ d.intermodal.review.changes.env.air | 2 }} Md€</td><td class="num">{{ d.intermodal.review.changes.ame.air | 2 }} Md€</td></tr>
+      <tr><th>Trajets en voiture remplacés sur les voyages qui contournent Paris</th><td class="num">{{ d.intermodal.review.changes.env.car_france | 2 }} Md€</td><td class="num">{{ d.intermodal.review.changes.ame.car_france | 2 }} Md€</td></tr>
+      <tr><th>Carbone émis par le chantier</th><td class="num">−{{ d.intermodal.review.changes.env.works_cost | 2 }} Md€</td><td class="num">−{{ d.intermodal.review.changes.ame.works_cost | 2 }} Md€</td></tr>
+      <tr class="hl"><th>Total</th><td class="num">{{ d.intermodal.review.changes.env_total | 2 }} Md€</td><td class="num">{{ d.intermodal.review.changes.ame_total | 2 }} Md€</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="carbon.quantities">
+  <h2>Les quantités derrière ces chiffres</h2>
+  <p>Avec le trafic du rapport, le projet retire des routes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} millions de kilomètres en voiture par an, soit {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} milliers de tonnes de CO2 aux émissions d’aujourd’hui, et {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} milliers de tonnes de vols. Le chantier émet {{ d.intermodal.review.works_t / 1e6 | 1 }} million de tonnes, que le projet économise en {{ d.intermodal.review.payback | 0 }} ans environ aux émissions d’aujourd’hui. Le carburant économisé est d’environ {{ d.intermodal.review.changes.litres / 1e6 | 0 }} millions de litres par an, en comptant {{ d.intermodal.review.par.litres_100km | 1 }} litres aux 100 km (hypothèse).</p>
+</div>
+
+<div class="block" id="carbon.differ">
+  <h2>Là où ces chiffres pourraient être différents</h2>
+  <div class="tbl-wrap"><table class="tbl im-wide im-range">
+    <thead><tr><th>Chiffre</th><th>Dans le rapport</th><th>Pourquoi il pourrait être différent</th><th>Sens</th><th>Chiffre révisé, ou façon de vérifier</th></tr></thead>
+    <tbody>
+      <tr><th>Émissions des voitures après 2050</th><td>Les voitures émettent moins chaque année et plus rien à partir de 2050, comme dans le scénario officiel de référence</td><td>Si le parc devient électrique plus lentement, chaque trajet en voiture remplacé garde plus longtemps une valeur carbone</td><td>À la hausse</td><td>Borne haute, voitures aux émissions d’aujourd’hui sur toute la période : +{{ d.intermodal.review.ame_extra | 1 }} Md€</td></tr>
+      <tr><th>Part des nouveaux voyages en train qui remplacent un trajet en voiture</th><td>{{ d.intermodal.review.car_share | pct }} (hypothèse)</td><td>Le modèle d’Ivaldi et Vibes donne {{ d.intermodal.main.cases.low.share_car | pct }} à {{ d.intermodal.main.cases.high.share_car | pct }}, à partir d’une part de la voiture elle-même supposée</td><td>À la hausse</td><td>Les postes liés à la voiture seraient multipliés par {{ d.intermodal.review.car_factor[0] | 1 }} à {{ d.intermodal.review.car_factor[1] | 1 }}. À trancher avec les flux de voitures entre villes, qui manquent</td></tr>
+      <tr><th>Voyages nouveaux à travers Paris</th><td>+{{ d.intermodal.review.changes.growth | pct }}</td><td><a class="xref" href="#revisions">La révision du trafic</a></td><td>À la baisse</td><td>Avec la première révision, le total est de {{ d.intermodal.review.second.env_total | 2 }} Md€ au lieu de {{ d.intermodal.review.changes.env_total | 2 }} Md€</td></tr>
+      <tr><th>Un pétrole plus cher</th><td>Non compté : le prix des carburants reste celui d’aujourd’hui</td><td>Si rouler coûte plus cher, davantage de voyageurs quittent la voiture pour un train devenu direct</td><td>À la hausse</td><td>Non estimé. Il faut les flux de voitures entre villes et la réaction des conducteurs au prix du carburant sur les longs trajets ; un modèle à trois modes, comme celui d’Ivaldi et Vibes, peut alors le donner</td></tr>
+      <tr><th>Importations de pétrole</th><td>Non compté : dans la méthode de l’État, le carburant économisé est déjà dans le coût du trajet en voiture</td><td>La facture énergétique de la France était de {{ d.intermodal.review.bill | 1 }} Md€ en 2025, dont les trois quarts pour le pétrole[[sdes_energy26]]</td><td>Faible</td><td>Le carburant économisé représente environ un millième de cette facture. Ce n’est pas un bénéfice à ajouter à cette échelle</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="carbon.policies">
+  <h2>Face aux autres politiques climatiques</h2>
+  <p>France Stratégie compare les politiques par leur coût pour chaque tonne évitée, face à une valeur de l’action pour le climat de {{ d.intermodal.review.vac['2030'] | 0 }} € la tonne en 2030 et de {{ d.intermodal.review.vac['2050'] | 0 }} € en 2050. Elle trouve {{ d.intermodal.review.ev[0] | 0 }} à {{ d.intermodal.review.ev[1] | 0 }} € la tonne pour la voiture électrique urbaine en 2030 et ne donne pas de chiffre pour le rail, dont elle juge le coût très dépendant du contexte.[[fs_abat23]] Le projet évite environ {{ d.intermodal.review.changes.avoided_t / 1e3 | 0 }} milliers de tonnes par an : le carbone est l’un de ses bénéfices, pas ce qui le finance.</p>
+</div>
+
+<div class="block" id="carbon.cars">
+  <h2>Le trafic des voitures entre villes : ce qui existe, et qui le détient</h2>
+  <p>Les autoroutes à péage ont porté {{ d.intermodal.review.motorway | 1 }} milliards de véhicules-kilomètres en 2024, dont {{ d.intermodal.review.motorway_light | 1 }} milliards pour les véhicules légers.[[asfa25]] Les kilomètres en voiture que le projet remplace en font {{ d.intermodal.review.motorway_share * 100 | 1 }} %. Les chiffres publiés sont des totaux et des comptages par section de route. Les flux d’une ville à l’autre ne sont pas publiés : les sociétés d’autoroutes les détiennent, puisque chaque passage au péage enregistre une entrée et une sortie, et l’État détient des matrices dans son modèle national. Ce sont les chiffres à demander, aux sociétés et à leur association, au régulateur des transports qui contrôle les concessions, et au ministère.</p>
+</div>

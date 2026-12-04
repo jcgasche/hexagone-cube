@@ -1,0 +1,46 @@
+<p class="lede">What the car trips and the flights replaced by the plan are worth, what the official rules leave out, and what a dearer oil would change. Work in progress: preliminary findings that do not replace the figures of the report.</p>
+
+<div class="block" id="carbon.counted">
+  <h2>What the report counts</h2>
+  <p>The report values the car trips and the flights that the new train journeys replace, with the State's rules. Together they come to €{{ d.intermodal.review.changes.env_gain | 1 }}bn over the period, {{ d.intermodal.review.env_share | pct }} of the benefits, and the carbon of the works takes €{{ d.intermodal.review.changes.env.works_cost | 1 }}bn back.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Item</th><th class="num">In the report</th><th class="num">If cars keep today's emissions</th></tr></thead>
+    <tbody>
+      <tr><th>Carbon of the car trips replaced by new TGV journeys</th><td class="num">€{{ d.intermodal.review.changes.env.car_new | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.car_new | 2 }}bn</td></tr>
+      <tr><th>Roads: accidents, noise, pollution, congestion</th><td class="num">€{{ d.intermodal.review.changes.env.roads | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.roads | 2 }}bn</td></tr>
+      <tr><th>Carbon of the flights replaced</th><td class="num">€{{ d.intermodal.review.changes.env.air | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.air | 2 }}bn</td></tr>
+      <tr><th>Car trips replaced on journeys round Paris</th><td class="num">€{{ d.intermodal.review.changes.env.car_france | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.car_france | 2 }}bn</td></tr>
+      <tr><th>Carbon emitted by the works</th><td class="num">−€{{ d.intermodal.review.changes.env.works_cost | 2 }}bn</td><td class="num">−€{{ d.intermodal.review.changes.ame.works_cost | 2 }}bn</td></tr>
+      <tr class="hl"><th>Total</th><td class="num">€{{ d.intermodal.review.changes.env_total | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame_total | 2 }}bn</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="carbon.quantities">
+  <h2>The quantities behind</h2>
+  <p>With the report's traffic, the plan takes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} million car-kilometres a year off the roads, that is {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} thousand tonnes of CO2 at today's emissions, and {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} thousand tonnes of flights. The works emit {{ d.intermodal.review.works_t / 1e6 | 1 }} million tonnes, which the plan saves back in about {{ d.intermodal.review.payback | 0 }} years at today's emissions. The fuel saved is about {{ d.intermodal.review.changes.litres / 1e6 | 0 }} million litres a year, taking {{ d.intermodal.review.par.litres_100km | 1 }} litres per 100 km (assumption).</p>
+</div>
+
+<div class="block" id="carbon.differ">
+  <h2>Where these figures could differ</h2>
+  <div class="tbl-wrap"><table class="tbl im-wide im-range">
+    <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
+    <tbody>
+      <tr><th>Emissions of cars after 2050</th><td>Cars emit less each year and nothing from 2050, as the official reference has it</td><td>If the fleet turns electric more slowly, each car trip replaced keeps a carbon value for longer</td><td>Up</td><td>Upper bound, cars at today's emissions for the whole period: +€{{ d.intermodal.review.ame_extra | 1 }}bn</td></tr>
+      <tr><th>Share of new rail journeys that replace a car trip</th><td>{{ d.intermodal.review.car_share | pct }} (assumption)</td><td>The model of Ivaldi and Vibes gives {{ d.intermodal.main.cases.low.share_car | pct }} to {{ d.intermodal.main.cases.high.share_car | pct }}, itself from an assumed share of the car</td><td>Up</td><td>The car items would be ×{{ d.intermodal.review.car_factor[0] | 1 }} to ×{{ d.intermodal.review.car_factor[1] | 1 }}. To settle with the car flows between cities, which are missing</td></tr>
+      <tr><th>New journeys across Paris</th><td>+{{ d.intermodal.review.changes.growth | pct }}</td><td><a class="xref" href="#revisions">The revision of traffic</a></td><td>Down</td><td>With the first revision the total is €{{ d.intermodal.review.second.env_total | 2 }}bn instead of €{{ d.intermodal.review.changes.env_total | 2 }}bn</td></tr>
+      <tr><th>A dearer oil</th><td>Not counted: fuel prices stay as today</td><td>If driving costs more, more travellers leave the car for a train that has become direct</td><td>Up</td><td>Not estimated. It needs the car flows between cities and the response of drivers to the price of fuel on long trips; a model with the three modes, as that of Ivaldi and Vibes, can then give it</td></tr>
+      <tr><th>Oil imports</th><td>Not counted: in the State's method the fuel saved is already in the cost of the car trip</td><td>France's energy bill was €{{ d.intermodal.review.bill | 1 }}bn in 2025, three quarters of it oil[[sdes_energy26]]</td><td>Small</td><td>The fuel saved is about one thousandth of that bill. It is not a benefit to add at this scale</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="carbon.policies">
+  <h2>Against other climate policies</h2>
+  <p>France Stratégie compares policies by their cost for each tonne avoided, against a value of climate action of €{{ d.intermodal.review.vac['2030'] | 0 }} a tonne in 2030 and €{{ d.intermodal.review.vac['2050'] | 0 }} in 2050. It finds €{{ d.intermodal.review.ev[0] | 0 }} to €{{ d.intermodal.review.ev[1] | 0 }} a tonne for the urban electric car in 2030 and gives no figure for rail, whose cost it calls very dependent on the context.[[fs_abat23]] The plan avoids some {{ d.intermodal.review.changes.avoided_t / 1e3 | 0 }} thousand tonnes a year: carbon is one of its benefits, not what pays for it.</p>
+</div>
+
+<div class="block" id="carbon.cars">
+  <h2>Car traffic between cities: what exists, and who holds it</h2>
+  <p>Toll motorways carried {{ d.intermodal.review.motorway | 1 }} billion vehicle-kilometres in 2024, of which {{ d.intermodal.review.motorway_light | 1 }} billion by light vehicles.[[asfa25]] The car-kilometres the plan replaces are {{ d.intermodal.review.motorway_share * 100 | 1 }}% of the latter. The published figures are totals and counts by section of road. The flows from one city to another are not published: the motorway companies hold them, since each toll transaction records an entry and an exit, and the State holds matrices in its national model. These are the figures to ask for, from the companies and their association, from the transport regulator which oversees the concessions, and from the ministry.</p>
+</div>
