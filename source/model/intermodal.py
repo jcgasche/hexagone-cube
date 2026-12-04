@@ -127,6 +127,44 @@ def run(car='central', reprice=False, how='recalibrated', freq=True):
     return dict(pairs=rows, total=t)
 
 
+# ------------------------------------------------------------------ the review of the benefits (annex, work in progress)
+ENERGY_BILL, OIL_SHARE = 45.8, 0.75          # France's energy import bill in 2025, bn euros, and the share of oil and biofuels in it (SDES, key figures 2026)
+MOTORWAY_VKM, MOTORWAY_LIGHT = 101.0, 85.9   # traffic on toll motorways in 2024, bn vehicle-km, all vehicles and light vehicles (ASFA, key figures 2025)
+VAC = {2030: 250, 2050: 775}                 # value of climate action, euros of 2018 a tonne (France Strategie, abatement costs, 2023)
+EV_COST = (200, 270)                         # abatement cost of the urban electric car in 2030, euros a tonne (same report)
+FORECAST_NEW = (0.02, 0.30)                  # Elizabeth line: share of journeys new or from outside public transport, forecast and measured (TfL)
+READING = 0.80                               # Elizabeth line: growth between Reading and Hayes & Harlington since through running (TfL 2024)
+NS_OVER = (0.30, 1.00)                       # direct links to Schiphol: growth above the forecast (de Keizer et al. 2014)
+NS_PENALTY = (10, 24)                        # minutes a change is worth: the rule used before, and the measured average (same paper)
+STATION_MIN = (9, 27)                        # minutes: a change of platform against a change of station (MVA 1985, in Wardman and Hine 2000)
+SHORT_RUN = 0.13                             # an added change loses 13% in the first year (Wheat and Wardman 2017)
+SECOND = 0.62                                # two changes are valued 62% more than one (same paper)
+
+
+def review():
+    """The plan under four rules for the new journeys across Paris, and the carbon and road items (outputs/benefits_review.json,
+    written by benefits_review.py)."""
+    R = json.load(open(os.path.join(HERE, 'outputs', 'benefits_review.json')))
+    short = {F.CARBON_CAR: 'car_new', F.ROADS: 'roads', F.AIR_CO2: 'air', F.CAR_FRANCE: 'car_france', F.BUILD_CO2: 'works'}
+    out = dict(par=R['par'])
+    for k in ('changes', 'second', 'bypass', 'time'):
+        v = R[k]; e = {short[x]: y for x, y in v['env'].items()}; a = {short[x]: y for x, y in v['env_ame'].items()}
+        e['works_cost'] = -e['works']; a['works_cost'] = -a['works']
+        out[k] = dict(avoided_t=v['car_t'] + v['air_t'], growth=v['growth'], new=v['new'], after=v['after'], base=v['base'], yearly=v['yearly'], pvb=v['central']['pv_benefits'], pvb_low=v['low']['pv_benefits'],
+                      pvb_high=v['high']['pv_benefits'], env=e, env_total=sum(y for x, y in e.items() if x != 'works_cost'), env_gain=sum(y for x, y in e.items() if y > 0 and x != 'works_cost'), ame=a, ame_total=sum(y for x, y in a.items() if x != 'works_cost'),
+                      pvb_ame=v['pv_benefits_ame'], car_km=v['car_km'], car_t=v['car_t'], air_t=v['air_t'], litres=v['litres'])
+    c = out['changes']; keep = 1 - R['par']['lost']; pw = R['par']['power']
+    works = F.P['build_co2'][1] * 1e6
+    out.update(mult={n: 1 / keep ** n for n in (1, 2, 3)}, mult_second={n: 1 / keep ** (n ** pw) for n in (1, 2, 3)},
+               fixed=out['time']['pvb'] / c['pvb'], env_share=c['env_gain'] / c['pvb'], ame_extra=c['pvb_ame'] - c['pvb'], works_t=works,
+               payback=works / (c['car_t'] + c['air_t']), payback_second=works / (out['second']['car_t'] + out['second']['air_t']),
+               car_factor=(F.CAR_SHARE and (0.35 / F.CAR_SHARE, 0.56 / F.CAR_SHARE)), bill=ENERGY_BILL, oil_share=OIL_SHARE, motorway=MOTORWAY_VKM, motorway_light=MOTORWAY_LIGHT,
+               motorway_share=c['car_km'] / (MOTORWAY_LIGHT * 1e9), vac=VAC, ev=EV_COST, forecast_new=FORECAST_NEW, reading=READING, ns_over=NS_OVER, ns_penalty=NS_PENALTY,
+               station_min=STATION_MIN, short_run=SHORT_RUN, second_weight=SECOND, car_share=F.CAR_SHARE, trip_km=F.TRIP_KM, occ=F.OCC, kg_pkm=F.KG_PKM)
+    return out
+
+
+
 def page(out):
     """What the annex of the site shows (src/sections/intermodal/data.json): the parameters, the totals of each run and one row per pair,
     with the plane door to door (french.AIR_DOOR) and rail's share of rail plus air on the published curve (french.SHARE_CURVE)."""
@@ -170,7 +208,7 @@ def page(out):
         ex=dict(key=EXAMPLE, **{g: (lei(EXAMPLE)['before'][g] - lei(EXAMPLE)['after'][g]) / (lei(EXAMPLE)['after']['rail'] - lei(EXAMPLE)['before']['rail']) for g in ('air', 'car')},
                 out=(lei(EXAMPLE)['out_before'] - lei(EXAMPLE)['out_after']) / (lei(EXAMPLE)['after']['rail'] - lei(EXAMPLE)['before']['rail']),
                 rule={g: lei(EXAMPLE)['before'][g] / (1 - lei(EXAMPLE)['before']['rail']) for g in ('air', 'car')}, rule_out=lei(EXAMPLE)['out_before'] / (1 - lei(EXAMPLE)['before']['rail'])),
-        order=order, pairs=rows)
+        review=review(), order=order, pairs=rows)
     os.makedirs(os.path.join(HERE, '..', 'src', 'sections', 'intermodal'), exist_ok=True)
     json.dump(d, open(os.path.join(HERE, '..', 'src', 'sections', 'intermodal', 'data.json'), 'w'), indent=1, ensure_ascii=False)
     return d

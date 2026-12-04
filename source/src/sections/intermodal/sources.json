@@ -23,5 +23,50 @@
   "publisher": "Eurostat, railway passengers by region of boarding and alighting (table tran_r_rapa)",
   "about": "Rail passengers between regions, every five years, supplied for France by the ministry's statistics office",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_r_rapa/default/table?lang=en&category=rail.rail_pa"
+ },
+ "loti_nord": {
+  "publisher": "Réseau ferré de France, ex-post review of the northern high-speed line, May 2005",
+  "about": "Traffic gained by the line: about 11.6 million passengers against 24.5 million forecast",
+  "url": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/LGV_Nord_cle58b46b.pdf"
+ },
+ "loti_atl": {
+  "publisher": "Conseil général des ponts et chaussées, opinion on the ex-post review of the Atlantic high-speed line, July 2001",
+  "about": "Traffic about 30% below forecast",
+  "url": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/TGV_Atl_cle2668c5.pdf"
+ },
+ "wh00": {
+  "publisher": "M. Wardman and J. Hine, Costs of Interchange: A Review of the Literature, Institute for Transport Studies, University of Leeds, working paper 546, 2000",
+  "about": "A change of station valued at 27 minutes against 9 for a change of platform in a 1985 study; the penalty depends on whether the change is across a platform, between platforms or between stations",
+  "url": "https://eprints.whiterose.ac.uk/2075/1/ITS208_WP546_uploadable.pdf"
+ },
+ "ns_keizer14": {
+  "publisher": "B. de Keizer, M. Kouwenhoven and F. Hofker, New Insights in Resistance to Interchange, European Transport Conference, 2014 (abstract)",
+  "about": "Dutch railways: a change is worth 24 minutes on average where 10 were used; direct links to Schiphol grew 30 to 100% more than forecast",
+  "url": "https://trid.trb.org/View/1340392"
+ },
+ "tfl_til23": {
+  "publisher": "Transport for London, Travel in London 2023: Elizabeth line travel trends in the first year of operation; figures of September 2022 to January 2023 as reported by TransportXtra, 2 August 2023",
+  "about": "30% of journeys new or from outside public transport, against 2% forecast; a step of almost 100,000 journeys a day when through running began in November 2022",
+  "url": "https://content.tfl.gov.uk/travel-in-london-2023-elizabeth-line-travel-trends-in-the-first-year-of-operation-acc.pdf"
+ },
+ "tfl_eliz24": {
+  "publisher": "Transport for London, Evidencing the value of the Elizabeth line, December 2024",
+  "about": "80% more demand between Reading and Hayes & Harlington since through running; 38% of demand did not exist before or cannot be traced to another mode",
+  "url": "https://content.tfl.gov.uk/evidencing-the-value-of-the-elizabeth-line.pdf"
+ },
+ "asfa25": {
+  "publisher": "Association des sociétés françaises d’autoroutes, key figures 2025",
+  "about": "Traffic on toll motorways in 2024: 101.0 billion vehicle-km, of which 85.9 billion by light vehicles",
+  "url": "https://asecap.com/images/News/PDF/ASFA_CHIFFRES_CLES_autoroutes_ouvrages_concedes_2025.pdf"
+ },
+ "sdes_energy26": {
+  "publisher": "Ministry for the ecological transition, statistics office, key figures on energy, 2026 edition",
+  "about": "France’s energy bill in 2025: €45.8bn, three quarters of it oil and biofuels",
+  "url": "https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-energie/4-depenses-en-energie"
+ },
+ "fs_abat23": {
+  "publisher": "France Stratégie, Les coûts d’abattement en France, summary note of the commission chaired by Patrick Criqui, May 2023",
+  "about": "Value of climate action €250 a tonne in 2030 and €775 in 2050; urban electric car €200 to €270 a tonne in 2030; no figure for rail, whose infrastructure costs depend on the context",
+  "url": "https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2023-note_de_synthese-les_couts_abattement_en_france-mai_2023.pdf"
  }
 }

@@ -451,5 +451,14 @@
  "iv07": "Le même modèle utilisé pour évaluer une ligne nouvelle : un train express à 220 km/h entre Cologne et Berlin réduit les non-voyageurs de 29 % (affaires) et de 54 % (loisirs)",
  "emp19": "Voyages de plus de 80 km : 72 % en voiture, 14 % en train, 9 % en avion",
  "art_od26": "Chaque opérateur déclare ses voyageurs et ses recettes par origine et destination, chaque semestre à partir de 2026",
- "eurostat_rapa": "Voyageurs ferroviaires entre régions, tous les cinq ans, fournis pour la France par le service statistique du ministère"
+ "eurostat_rapa": "Voyageurs ferroviaires entre régions, tous les cinq ans, fournis pour la France par le service statistique du ministère",
+ "loti_nord": "Trafic gagné par la ligne : environ 11,6 millions de voyageurs contre 24,5 millions prévus",
+ "loti_atl": "Trafic inférieur d’environ 30 % aux prévisions",
+ "wh00": "Un changement de gare estimé à 27 minutes contre 9 pour un changement de quai dans une étude de 1985 ; la pénalité dépend de la nature de la correspondance : même quai, autre quai ou autre gare",
+ "ns_keizer14": "Chemins de fer néerlandais : une correspondance vaut 24 minutes en moyenne là où 10 étaient comptées ; les liaisons directes vers Schiphol ont crû de 30 à 100 % de plus que prévu",
+ "tfl_til23": "30 % de voyages nouveaux ou venus d’ailleurs que des transports en commun, contre 2 % prévus ; près de 100 000 voyages de plus par jour au début des trains traversants en novembre 2022",
+ "tfl_eliz24": "80 % de demande en plus entre Reading et Hayes & Harlington depuis les trains traversants ; 38 % de la demande n’existait pas ou ne peut être rattachée à un autre mode",
+ "asfa25": "Trafic des autoroutes à péage en 2024 : 101,0 milliards de véhicules-kilomètres, dont 85,9 milliards pour les véhicules légers",
+ "sdes_energy26": "Facture énergétique de la France en 2025 : 45,8 Md€, dont les trois quarts pour le pétrole et les biocarburants",
+ "fs_abat23": "Valeur de l’action pour le climat de 250 € la tonne en 2030 et de 775 € en 2050 ; voiture électrique urbaine 200 à 270 € la tonne en 2030 ; pas de chiffre pour le rail, dont les coûts d’infrastructure dépendent du contexte"
 }
