@@ -170,6 +170,7 @@ def page(out):
         ex=dict(key=EXAMPLE, **{g: (lei(EXAMPLE)['before'][g] - lei(EXAMPLE)['after'][g]) / (lei(EXAMPLE)['after']['rail'] - lei(EXAMPLE)['before']['rail']) for g in ('air', 'car')},
                 out=(lei(EXAMPLE)['out_before'] - lei(EXAMPLE)['out_after']) / (lei(EXAMPLE)['after']['rail'] - lei(EXAMPLE)['before']['rail']),
                 rule={g: lei(EXAMPLE)['before'][g] / (1 - lei(EXAMPLE)['before']['rail']) for g in ('air', 'car')}, rule_out=lei(EXAMPLE)['out_before'] / (1 - lei(EXAMPLE)['before']['rail'])),
+        range=json.load(open(os.path.join(HERE, 'outputs', 'crossing_range.json'))),   # model/crossing_range.py: new journeys across Paris under three rules, and the return of each
         order=order, pairs=rows)
     os.makedirs(os.path.join(HERE, '..', 'src', 'sections', 'intermodal'), exist_ok=True)
     json.dump(d, open(os.path.join(HERE, '..', 'src', 'sections', 'intermodal', 'data.json'), 'w'), indent=1, ensure_ascii=False)

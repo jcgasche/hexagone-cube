@@ -23,5 +23,25 @@
   "publisher": "Eurostat, railway passengers by region of boarding and alighting (table tran_r_rapa)",
   "about": "Rail passengers between regions, every five years, supplied for France by the ministry's statistics office",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_r_rapa/default/table?lang=en&category=rail.rail_pa"
+ },
+ "loti_nord": {
+  "publisher": "Réseau ferré de France, ex-post review of the northern high-speed line, May 2005",
+  "about": "Traffic gained by the line: about 11.6 million passengers against 24.5 million forecast",
+  "url": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/LGV_Nord_cle58b46b.pdf"
+ },
+ "loti_atl": {
+  "publisher": "Conseil général des ponts et chaussées, opinion on the ex-post review of the Atlantic high-speed line, July 2001",
+  "about": "Traffic about 30% below forecast",
+  "url": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/TGV_Atl_cle2668c5.pdf"
+ },
+ "sea_igedd": {
+  "publisher": "IGEDD, opinion 014932-01 on the ex-post review of the Tours to Bordeaux high-speed line, September 2025",
+  "about": "More than four times fewer passengers taken from the plane than forecast; 18.6 million passengers in 2019 against 19.4 to 20.6 million forecast",
+  "url": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/014932-01_rapport_publie_cle5d1f6c.pdf"
+ },
+ "lyon_bdx": {
+  "publisher": "Localtis with AFP, 27 November 2025",
+  "about": "SNCF plans a daily direct train from Lyon to Bordeaux by mid-2027, about five hours by Massy, and aims at one million passengers a year (press, unverified)",
+  "url": "https://www.banquedesterritoires.fr/la-sncf-va-ouvrir-une-liaison-tgv-lyon-bordeaux-en-2027"
  }
 }

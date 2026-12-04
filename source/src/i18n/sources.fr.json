@@ -451,5 +451,9 @@
  "iv07": "Le même modèle utilisé pour évaluer une ligne nouvelle : un train express à 220 km/h entre Cologne et Berlin réduit les non-voyageurs de 29 % (affaires) et de 54 % (loisirs)",
  "emp19": "Voyages de plus de 80 km : 72 % en voiture, 14 % en train, 9 % en avion",
  "art_od26": "Chaque opérateur déclare ses voyageurs et ses recettes par origine et destination, chaque semestre à partir de 2026",
- "eurostat_rapa": "Voyageurs ferroviaires entre régions, tous les cinq ans, fournis pour la France par le service statistique du ministère"
+ "eurostat_rapa": "Voyageurs ferroviaires entre régions, tous les cinq ans, fournis pour la France par le service statistique du ministère",
+ "loti_nord": "Trafic gagné par la ligne : environ 11,6 millions de voyageurs contre 24,5 millions prévus",
+ "loti_atl": "Trafic inférieur d’environ 30 % aux prévisions",
+ "sea_igedd": "Plus de quatre fois moins de voyageurs pris à l’avion que prévu ; 18,6 millions de voyageurs en 2019 contre 19,4 à 20,6 millions prévus",
+ "lyon_bdx": "La SNCF prévoit un train direct quotidien Lyon-Bordeaux d’ici mi-2027, environ cinq heures par Massy, et vise un million de voyageurs par an (presse, non vérifié)"
 }

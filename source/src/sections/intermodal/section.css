@@ -3,3 +3,7 @@
 #intermodal .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
 #intermodal .im-how td, #intermodal .im-how th { vertical-align: top; }
 @media (max-width: 560px) { #intermodal .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#intermodal .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#intermodal .im-range td:nth-child(2) { min-width: 20rem; }
+#intermodal .im-range td, #intermodal .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #intermodal .im-range td:nth-child(2) { min-width: 0; } }
