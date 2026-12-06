@@ -138,7 +138,9 @@ NS_OVER = (0.30, 1.00)                       # direct links to Schiphol: growth 
 NS_PENALTY = (10, 24)                        # minutes a change is worth: the rule used before, and the measured average (same paper)
 STATION_MIN = (9, 27)                        # minutes: a change of platform against a change of station (MVA 1985, in Wardman and Hine 2000)
 SHORT_RUN = 0.13                             # an added change loses 13% in the first year (Wheat and Wardman 2017)
-SECOND = 0.62                                # two changes are valued 62% more than one (same paper)
+SECOND = 0.62                                # test only: two changes valued 62% more than one, the valuation of Wardman and Shires (2001) that the paper
+                                             # tries in its Model VII, the one that fits the data worst (Wheat and Wardman 2017, pp. 15-17, read in full 6 Dec 2026)
+PREFERRED_PENALTY = 0.75                     # the model the paper prefers (Model IX) raises the British handbook's penalty for a change by 75% (p. 20)
 
 
 def review():
@@ -160,7 +162,7 @@ def review():
                payback=works / (c['car_t'] + c['air_t']), payback_second=works / (out['second']['car_t'] + out['second']['air_t']),
                car_factor=(F.CAR_SHARE and (0.35 / F.CAR_SHARE, 0.56 / F.CAR_SHARE)), bill=ENERGY_BILL, oil_share=OIL_SHARE, motorway=MOTORWAY_VKM, motorway_light=MOTORWAY_LIGHT,
                motorway_share=c['car_km'] / (MOTORWAY_LIGHT * 1e9), vac=VAC, ev=EV_COST, forecast_new=FORECAST_NEW, reading=READING, ns_over=NS_OVER, ns_penalty=NS_PENALTY,
-               station_min=STATION_MIN, short_run=SHORT_RUN, second_weight=SECOND, car_share=F.CAR_SHARE, trip_km=F.TRIP_KM, occ=F.OCC, kg_pkm=F.KG_PKM)
+               station_min=STATION_MIN, short_run=SHORT_RUN, second_weight=SECOND, preferred_penalty=PREFERRED_PENALTY, car_share=F.CAR_SHARE, trip_km=F.TRIP_KM, occ=F.OCC, kg_pkm=F.KG_PKM)
     return out
 
 

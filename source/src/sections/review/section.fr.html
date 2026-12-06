@@ -1,4 +1,4 @@
-<!-- en: e9ac898104 -->
+<!-- en: 638ecdeb2f -->
 <p class="lede">Cette annexe réexamine les bénéfices du projet, un sujet à la fois, pour que chacun puisse être vérifié par un spécialiste de ce sujet. C’est un travail en cours : les chiffres ci-dessous sont des résultats préliminaires et ne remplacent pas ceux du rapport. Le premier sujet, le trafic, part d’un modèle publié de concurrence entre le train, l’avion et la voiture, celui de Marc Ivaldi et Catherine Vibes.</p>
 
 <div class="block" id="review.summary">
@@ -6,14 +6,14 @@
   <div class="callout warn"><p><strong>Travail en cours.</strong> Chaque partie donne le chiffre du rapport, la raison pour laquelle il pourrait être différent, le sens de l’écart et la façon de le vérifier. Un chiffre révisé n’est donné que là où une source publiée l’appuie. Ailleurs, la partie dit ce qu’il faut calculer et avec quelles données.</p></div>
   <div class="tiles">
     <div class="tile"><div class="n">{{ d.intermodal.review.changes.pvb | 1 }} Md€</div><div class="k">de bénéfices dans le rapport</div><div class="d">tous les bénéfices sur la période, en euros d’aujourd’hui, avant tout coût de construction ; {{ d.intermodal.review.changes.yearly | 2 }} Md€ par an</div></div>
-    <div class="tile"><div class="n">{{ d.intermodal.review.second.pvb | 1 }} Md€</div><div class="k">avec la lecture basse de l’article britannique</div><div class="d">la deuxième et la troisième correspondance d’un trajet pèsent moins que la première ; {{ d.intermodal.review.second.yearly | 2 }} Md€ par an</div></div>
+    <div class="tile"><div class="n">×{{ d.intermodal.review.mult['3'] | 1 }}</div><div class="k">de trafic sur un trajet qui perd trois correspondances, comme le rapport le compte</div><div class="d">l’article britannique, lu en entier, justifie de multiplier les pertes : dans son modèle, chaque correspondance compte autant</div></div>
     <div class="tile"><div class="n">{{ d.intermodal.review.fixed | pct }}</div><div class="k">des bénéfices ne dépendent pas du trafic nouveau à travers Paris</div><div class="d">il reste {{ d.intermodal.review.time.pvb | 1 }} Md€ avec la règle la plus basse</div></div>
     <div class="tile"><div class="n">{{ d.intermodal.review.env_share | pct }}</div><div class="k">des bénéfices viennent du carbone et des routes</div><div class="d">{{ d.intermodal.review.changes.env_gain | 1 }} Md€, parce que les règles officielles supposent des voitures sans carbone en 2050</div></div>
   </div>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Partie</th><th>Question</th><th>État</th><th>Qui peut la vérifier</th></tr></thead>
     <tbody>
-      <tr><th><a class="xref" href="#revisions">Trafic</a>, avec <a class="xref" href="#intermodal">le modèle d’Ivaldi et Vibes</a></th><td>Combien de voyages nouveaux apparaissent entre les régions quand le changement de gare à Paris disparaît</td><td>Modèle d’Ivaldi et Vibes appliqué ; projet compté selon quatre règles ; une lecture basse calculée, les autres révisions listées avec les données qu’elles demandent</td><td>Un économiste de la demande à longue distance</td></tr>
+      <tr><th><a class="xref" href="#revisions">Trafic</a>, avec <a class="xref" href="#intermodal">le modèle d’Ivaldi et Vibes</a></th><td>Combien de voyages nouveaux apparaissent entre les régions quand le changement de gare à Paris disparaît</td><td>Modèle d’Ivaldi et Vibes appliqué ; projet compté selon quatre règles ; la règle des correspondances multiples vérifiée dans l’article et conservée ; les autres révisions listées avec les données qu’elles demandent</td><td>Un économiste de la demande à longue distance</td></tr>
       <tr><th><a class="xref" href="#carbon">Carbone, pétrole et voiture</a></th><td>Ce que valent les trajets en voiture et les vols remplacés, et ce que changerait un pétrole plus cher</td><td>Compté avec les règles officielles ; ce qu’elles laissent de côté est indiqué ; les flux de voitures entre villes manquent</td><td>Un économiste de l’énergie et du climat ; les sociétés d’autoroutes pour les flux</td></tr>
       <tr><th><a class="xref" href="#otherben">Autres bénéfices</a></th><td>Ce que le rapport ne compte pas, ou compte à part</td><td>Une liste seulement, rien n’est calculé</td><td>Un spécialiste par ligne</td></tr>
     </tbody>

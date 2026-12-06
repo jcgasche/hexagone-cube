@@ -353,6 +353,7 @@
   ],
   "short_run": 0.13,
   "second_weight": 0.62,
+  "preferred_penalty": 0.75,
   "car_share": 0.25,
   "trip_km": 450,
   "occ": 2.2,
