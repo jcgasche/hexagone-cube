@@ -3,5 +3,15 @@
   "publisher": "Réseau ferré de France (now SNCF Réseau), Paris-Orléans-Clermont-Ferrand-Lyon high-speed line, traffic studies: methodology and assumptions of the national passenger model, April 2010",
   "about": "Route search: 30 minutes for each change on top of the wait, the wait at a change counted 2.5 times (p. 12, table 1); demand coefficients by purpose for the number of changes and for time, time through a Box-Cox transform (pp. 23-24, table 7)",
   "url": "https://cpdp.debatpublic.fr/cpdp-lgv-pocl/DOCS/DOCUMENTS_DEBAT/ETUDES_MO/ETUDES_DE_TRAFIC/METHODOLOGIE_ET_HYPOTHESES_ETUD.PDF"
+ },
+ "rff_isud10": {
+  "publisher": "Réseau ferré de France, southern bypass of Paris (Interconnexion Sud), preliminary studies: traffic and socio-economic study, March 2010",
+  "about": "\"1 rupture de charge vaut entre 30 et 45 minutes de temps de parcours ferroviaire selon le motif\", for a three-hour journey, valued at the official value of time as a gain for travellers (p. 55); a change of station in Paris felt as badly as two to three hours of extra travel, in an example (p. 14)",
+  "url": "https://cpdp.debatpublic.fr/cpdp-interconnexionsudlgv/docs/etudes-complementaires/Etudes_de_trafic_et_socio_economie.pdf"
+ },
+ "cgpc06": {
+  "publisher": "Conseil général des ponts et chaussées, the ex-post reviews of the northern high-speed line and the Île-de-France bypass line, opinion and report no. 004624-01, July 2006",
+  "about": "Annex 4 (p. 23): \"2 h en considérant deux ruptures de charge évitées (deux correspondances soit 2h estimées en équivalent temps)\", on top of 24 minutes of time saved for journeys between regions; socio-economic return of the bypass line about 15%",
+  "url": "https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/Aviscgpc004624-01_cle27de41.pdf"
  }
 }

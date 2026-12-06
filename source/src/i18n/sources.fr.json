@@ -470,5 +470,7 @@
  "paris_massena24": "Charges foncières par mètre carré de surface de plancher : 1 750 euros pour les logements, 1 444 euros pour les bureaux ; 2 586 euros avec les travaux de la ZAC",
  "paris_python25": "Bureaux à 1 675 euros le mètre carré de surface de plancher jugés inatteignables, ramenés à 900 et 400 euros",
  "plu_heights": "Plafonds des hauteurs de la Ville de Paris : 37 mètres dans la plus grande partie de la ville",
- "mnv_pocl10": "Recherche d’itinéraire : 30 minutes par correspondance en plus de l’attente, l’attente en correspondance comptée 2,5 fois (p. 12, tableau 1) ; coefficients de la demande par motif pour le nombre de correspondances et pour le temps, le temps transformé par Box-Cox (p. 23-24, tableau 7)"
+ "mnv_pocl10": "Recherche d’itinéraire : 30 minutes par correspondance en plus de l’attente, l’attente en correspondance comptée 2,5 fois (p. 12, tableau 1) ; coefficients de la demande par motif pour le nombre de correspondances et pour le temps, le temps transformé par Box-Cox (p. 23-24, tableau 7)",
+ "rff_isud10": "« 1 rupture de charge vaut entre 30 et 45 minutes de temps de parcours ferroviaire selon le motif », pour un trajet de trois heures, valorisée à la valeur du temps tutélaire comme un gain des voyageurs (p. 55) ; un changement de gare à Paris ressenti aussi mal que deux à trois heures de trajet en plus, dans un exemple (p. 14)",
+ "cgpc06": "Annexe 4 (p. 23) : « 2 h en considérant deux ruptures de charge évitées (deux correspondances soit 2h estimées en équivalent temps) », en plus de 24 minutes de temps gagné pour les voyages entre régions ; rentabilité socio-économique de l’interconnexion d’environ 15 %"
 }

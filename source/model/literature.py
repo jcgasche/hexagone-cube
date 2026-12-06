@@ -4,16 +4,21 @@ effects beside the total). The same amounts move the other two columns of annex 
 
   The value of a change of train (the minutes a traveller would give to avoid it); traffic unchanged:
     report      the ministry's sheet of 3 May 2019 (CGSP 2013 weights): the time spent changing counts twice, no penalty per change
-    mnv_route   SNCF Réseau's national model, as documented for the POCL line in 2010 (p. 12): 30 minutes per change and waiting x2.5,
+    rff30/45    RFF's study for the southern bypass of Paris, March 2010 (p. 55): a change of train is worth 30 to 45 minutes on the train
+                by purpose, for a 3-hour trip, valued at the official value of time
+    bypass      RFF's ex-post review of the Paris bypass line, 2005: two hours for the two changes of a crossing of Paris avoided, an hour
+                each (CGPC 2006, annex 4)
+    mnvroute    SNCF Réseau's national model, as documented for the POCL line in 2010 (p. 12): 30 minutes per change and waiting x2.5,
                 the rule by which it picks routes; time on the metro and on foot at face value
-    mnv_coef    the same model's demand coefficients (p. 24, table 7): a change is worth c_change / (c_time * T^(lambda - 1)) minutes of train
+    mnvcoef     the same model's demand coefficients (p. 24, table 7): a change is worth c_change / (c_time * T^(lambda - 1)) minutes of train
                 time at the trip's train time T (time enters by a Box-Cox transform), mean of the four purposes other than commuting (derived)
     ns          Dutch railways, measured: 24 minutes a change (de Keizer, Kouwenhoven and Hofker 2014)
     pdfh        British handbook: 65 minutes a change at 200 miles (as quoted by Wheat and Wardman 2017)
     ww          the British paper's preferred model: the handbook's value +75% (Wheat and Wardman 2017, Model IX)
   Each is applied to every change of vehicle today (train to metro, metro to train), as the report counts the passengers lost, and in
   full to the change inside one station that the plan keeps for half of the travellers on pairs with direct trains. Variants: the
-  crossing of Paris counted as a single change ('_one'), and the change inside one station scaled down as Swiss counts suggest ('_sbb').
+  crossing of Paris counted as a single change ('_one'), the change inside one station scaled down as Swiss counts suggest ('_sbb'),
+  or counted by the ministry's sheet as in the report ('_v3'). The clock minutes of today's change count once under every rule but the report's.
   Traffic lost per change: the national model's coefficients, 1 - exp(c_change), mean of the same four purposes (derived), against 37%.
   Response to journey time: Ivaldi and Vibes' model on the 19 pairs of annex G3 (median -1.5), against -1.1.
 
@@ -29,8 +34,11 @@ MNV = {'DT/DE': (-0.2553, -0.5023, 0.3), 'PRO': (-0.3693, -0.3662, 0.3), 'WE': (
        'PER': (-0.1530, -0.3083, 0.4)}
 MNV_USED = ('PRO', 'WE', 'VAC', 'PER')
 MNV_ROUTE = dict(penalty=30.0, wait=2.5)     # POCL file p. 12, table 1: penalty per change "en plus du temps d'attente", weight of the wait at a change
-BYPASS = 120.0                               # minutes added for each change of station in Paris avoided: "un équivalent temps gagné supplémentaire de deux
-                                             # heures en moyenne pour les correspondances évitées à Paris" (RFF, ex-post review of the bypass line, 2005, p. 9)
+BYPASS = 120.0                               # minutes for the two changes of a crossing of Paris avoided, an hour each: "un équivalent temps gagné supplémentaire de deux
+                                             # heures en moyenne pour les correspondances évitées à Paris" (RFF, ex-post review of the bypass line, 2005, p. 9); "2 h en
+                                             # considérant deux ruptures de charge évitées (deux correspondances soit 2h estimées en équivalent temps)" (CGPC 2006, annex 4, p. 23)
+RFF_2010 = (30.0, 45.0)                      # "1 rupture de charge vaut entre 30 et 45 minutes de temps de parcours ferroviaire selon le motif", for a 3-hour trip
+                                             # (RFF, southern bypass of Paris, traffic and socio-economic study, March 2010, p. 55), valued at the official value of time
 NS = 24.0                                    # minutes, measured (de Keizer et al. 2014)
 PDFH = 65.0                                  # minutes at 200 miles, British handbook (Wheat and Wardman 2017, pp. 3-4)
 WW_UP = 0.75                                 # Model IX raises the handbook's value by 75% (p. 20)
@@ -57,21 +65,18 @@ def pair_train_minutes(N):
 
 
 def values(N, rule, oc, n, T):
-    """(weighted minutes of today's change, weighted minutes of the plan's change inside one station) under a rule."""
-    base, _, one = rule.partition('_')
-    sbb = one == 'sbb'
-    if one == 'one': n = 1
-    r_station = math.log(N.STATION_KEEP) / math.log(N.CHANGE_KEEP) if sbb else 1.0
-    metro, walk, wait = (SPLIT if n > 1 or oc >= sum(SPLIT) else (0.0, oc - SPLIT[2], SPLIT[2]))
-    if oc < sum(SPLIT): metro, walk, wait = 0.0, oc - SPLIT[2], SPLIT[2]       # Nord to Est: on foot
+    """(weighted minutes of today's change, weighted minutes of the plan's change inside one station) under a rule. Suffixes: '_one' the
+    crossing of Paris as a single change; '_sbb' the change inside one station scaled down as Swiss counts suggest; '_v3' the change inside
+    one station by the ministry's sheet, as in the report."""
+    base, _, suf = rule.partition('_')
+    if suf == 'one': n = 1
+    r_station = math.log(N.STATION_KEEP) / math.log(N.CHANGE_KEEP) if suf == 'sbb' else 1.0
     if base == 'report': return 2 * oc, 2 * N.T_NEW
-    if base == 'bypass':       # one change of station a trip, its clock time at face value plus two hours; the plan's change in one station is a change too
-        if one == 'v3': return oc + BYPASS, 2 * N.T_NEW
-        return oc + BYPASS, N.T_NEW + BYPASS * r_station
     if base == 'mnvroute':
+        metro, walk, wait = SPLIT if oc >= sum(SPLIT) else (0.0, oc - SPLIT[2], SPLIT[2])        # Nord to Est: on foot
         return metro + walk + MNV_ROUTE['wait'] * wait + MNV_ROUTE['penalty'] * n, IN_STATION[0] + MNV_ROUTE['wait'] * IN_STATION[1] + MNV_ROUTE['penalty'] * r_station
-    pen = {'mnvcoef': mnv_minutes(T)[0], 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP)}[base]
-    return oc + pen * n, N.T_NEW + pen * r_station
+    pen = {'mnvcoef': mnv_minutes(T)[0], 'rff30': RFF_2010[0], 'rff45': RFF_2010[1], 'bypass': BYPASS / 2, 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP)}[base]
+    return oc + pen * n, (2 * N.T_NEW if suf == 'v3' else N.T_NEW + pen * r_station)
 
 
 def run(job):
@@ -116,7 +121,8 @@ def run(job):
             'saving': k['saving'], 'growth': k['uplift']}
 
 
-VALUE_RULES = ['report', 'bypass', 'bypass_sbb', 'bypass_v3', 'mnvroute', 'mnvroute_one', 'mnvcoef', 'mnvcoef_one', 'mnvcoef_sbb', 'ns', 'ns_sbb', 'pdfh', 'pdfh_sbb', 'ww', 'ww_sbb']
+VALUE_RULES = ['report', 'rff30', 'rff45', 'rff30_sbb', 'rff45_sbb', 'mnvcoef', 'mnvcoef_one', 'mnvcoef_sbb', 'bypass', 'bypass_sbb', 'bypass_v3', 'mnvroute', 'mnvroute_one',
+               'ns', 'ns_sbb', 'pdfh', 'pdfh_sbb', 'ww', 'ww_sbb']
 
 
 def main():
@@ -139,7 +145,7 @@ def main():
            'par': {'mnv_route': MNV_ROUTE, 'mnv_minutes': pen_mean, 'mnv_minutes_by': pen_by, 'mnv_minutes_range': [min(pens), max(pens)],
                    'mnv_minutes_purpose_range': [min(pen_by[p] for p in MNV_USED), max(pen_by[p] for p in MNV_USED)],
                    'train_minutes': t_mean, 'mnv_loss': loss, 'mnv_loss_by': loss_by, 'mnv_loss_range': [min(loss_by[p] for p in MNV_USED), max(loss_by[p] for p in MNV_USED)],
-                   'lost': N.UPLIFT_DIRECT, 'bypass': BYPASS, 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP), 'ww_up': WW_UP, 'ivaldi': IVALDI, 'elast': N.ELAST,
+                   'lost': N.UPLIFT_DIRECT, 'bypass': BYPASS, 'bypass_change': BYPASS / 2, 'rff_2010': list(RFF_2010), 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP), 'ww_up': WW_UP, 'ivaldi': IVALDI, 'elast': N.ELAST,
                    'change_clock': N.T_OLD, 'change_eq': 2 * N.T_OLD, 'station_clock': N.T_NEW, 'station_eq': 2 * N.T_NEW,
                    'station_keep': N.STATION_KEEP, 'change_keep': N.CHANGE_KEEP, 'vot': N.VOT_LD}}
     out['_note'] = 'What each study gives for the crossing of Paris, one figure at a time, report\'s rules. model/literature.py'
