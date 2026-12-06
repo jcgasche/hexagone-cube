@@ -1,0 +1,7 @@
+{
+ "mnv_pocl10": {
+  "publisher": "Réseau ferré de France (now SNCF Réseau), Paris-Orléans-Clermont-Ferrand-Lyon high-speed line, traffic studies: methodology and assumptions of the national passenger model, April 2010",
+  "about": "Route search: 30 minutes for each change on top of the wait, the wait at a change counted 2.5 times (p. 12, table 1); demand coefficients by purpose for the number of changes and for time, time through a Box-Cox transform (pp. 23-24, table 7)",
+  "url": "https://cpdp.debatpublic.fr/cpdp-lgv-pocl/DOCS/DOCUMENTS_DEBAT/ETUDES_MO/ETUDES_DE_TRAFIC/METHODOLOGIE_ET_HYPOTHESES_ETUD.PDF"
+ }
+}

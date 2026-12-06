@@ -469,5 +469,6 @@
  "rate_2021": "Applique le taux public révisé en 2021 : 1,2 % sans risque, plus 2 % fois l’exposition du projet à l’économie, soit 3,2 % pour un projet qui la suit",
  "paris_massena24": "Charges foncières par mètre carré de surface de plancher : 1 750 euros pour les logements, 1 444 euros pour les bureaux ; 2 586 euros avec les travaux de la ZAC",
  "paris_python25": "Bureaux à 1 675 euros le mètre carré de surface de plancher jugés inatteignables, ramenés à 900 et 400 euros",
- "plu_heights": "Plafonds des hauteurs de la Ville de Paris : 37 mètres dans la plus grande partie de la ville"
+ "plu_heights": "Plafonds des hauteurs de la Ville de Paris : 37 mètres dans la plus grande partie de la ville",
+ "mnv_pocl10": "Recherche d’itinéraire : 30 minutes par correspondance en plus de l’attente, l’attente en correspondance comptée 2,5 fois (p. 12, tableau 1) ; coefficients de la demande par motif pour le nombre de correspondances et pour le temps, le temps transformé par Box-Cox (p. 23-24, tableau 7)"
 }
