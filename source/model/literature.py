@@ -3,9 +3,12 @@ progress). One figure changes at a time; everything else is the plan as the econ
 effects beside the total). The same amounts move the other two columns of annex G, whose transport benefits are the report's.
 
   The value of a change of train (the minutes a traveller would give to avoid it); traffic unchanged:
-    report      the ministry's sheet of 3 May 2019 (CGSP 2013 weights): the time spent changing counts twice, no penalty per change
-    rff30/45    RFF's study for the southern bypass of Paris, March 2010 (p. 55): a change of train is worth 30 to 45 minutes on the train
-                by purpose, for a 3-hour trip, valued at the official value of time
+    count       the model as it stands: RFF's 2010 value below, 37.5 minutes a change (nordest.CHANGE_PEN), the count's floor since
+                6 December 2026 (figures that studies back are the floor)
+    report      the ministry's sheet of 3 May 2019 (CGSP 2013 weights): the time spent changing counts twice, no penalty per change;
+                the report's rule before 6 December 2026
+    rff/30/45   RFF's study for the southern bypass of Paris, March 2010 (p. 55): a change of train is worth 30 to 45 minutes on the train
+                by purpose, for a 3-hour trip, valued at the official value of time; 'rff' the middle, 37.5, must give the count
     bypass      RFF's ex-post review of the Paris bypass line, 2005: two hours for the two changes of a crossing of Paris avoided, an hour
                 each (CGPC 2006, annex 4)
     mnvroute    SNCF Réseau's national model, as documented for the POCL line in 2010 (p. 12): 30 minutes per change and waiting x2.5,
@@ -75,7 +78,7 @@ def values(N, rule, oc, n, T):
     if base == 'mnvroute':
         metro, walk, wait = SPLIT if oc >= sum(SPLIT) else (0.0, oc - SPLIT[2], SPLIT[2])        # Nord to Est: on foot
         return metro + walk + MNV_ROUTE['wait'] * wait + MNV_ROUTE['penalty'] * n, IN_STATION[0] + MNV_ROUTE['wait'] * IN_STATION[1] + MNV_ROUTE['penalty'] * r_station
-    pen = {'mnvcoef': mnv_minutes(T)[0], 'rff30': RFF_2010[0], 'rff45': RFF_2010[1], 'bypass': BYPASS / 2, 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP)}[base]
+    pen = {'mnvcoef': mnv_minutes(T)[0], 'rff': sum(RFF_2010) / 2, 'rff30': RFF_2010[0], 'rff45': RFF_2010[1], 'bypass': BYPASS / 2, 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP)}[base]
     return oc + pen * n, (2 * N.T_NEW if suf == 'v3' else N.T_NEW + pen * r_station)
 
 
@@ -83,11 +86,11 @@ def run(job):
     kind, arg = job
     with contextlib.redirect_stdout(io.StringIO()):
         import nordest as N, estimate as E, french as F, rules as RL
-        if kind == 'value' and arg != 'report':
+        if kind == 'value' and arg != 'count':
             _conn = N.connecting; T = pair_train_minutes(N)
 
-            def conn(c=None, evidence=N.UPLIFT_DIRECT, tag='eq', direct_share=N.DIRECT_SHARE, weights='official', method='changes', keep=N.STATION_KEEP):
-                if method != 'changes' or weights != 'official': return _conn(c, evidence, tag, direct_share, weights, method, keep)
+            def conn(c=None, evidence=N.UPLIFT_DIRECT, tag='eq', direct_share=N.DIRECT_SHARE, weights='official', method='changes', keep=N.STATION_KEEP, pen=None):
+                if method != 'changes' or weights != 'official' or pen is not None: return _conn(c, evidence, tag, direct_share, weights, method, keep, pen)
                 c = N.CONN if c is None else c
                 _, ae = N.trip_eq(tag); _, axis = N.destinations(keep)
                 out = {'new': 0.0, 'ben': 0.0, 'saving': 0.0, 'direct_share': 0.0, 'pairs': {}, 'parts': []}
@@ -121,7 +124,7 @@ def run(job):
             'saving': k['saving'], 'growth': k['uplift']}
 
 
-VALUE_RULES = ['report', 'rff30', 'rff45', 'rff30_sbb', 'rff45_sbb', 'mnvcoef', 'mnvcoef_one', 'mnvcoef_sbb', 'bypass', 'bypass_sbb', 'bypass_v3', 'mnvroute', 'mnvroute_one',
+VALUE_RULES = ['count', 'report', 'rff', 'rff30', 'rff45', 'rff30_sbb', 'rff45_sbb', 'mnvcoef', 'mnvcoef_one', 'mnvcoef_sbb', 'bypass', 'bypass_sbb', 'bypass_v3', 'mnvroute', 'mnvroute_one',
                'ns', 'ns_sbb', 'pdfh', 'pdfh_sbb', 'ww', 'ww_sbb']
 
 
@@ -131,7 +134,8 @@ def main():
     with mp.get_context('fork').Pool(min(4, os.cpu_count() or 1), maxtasksperchild=1) as pool:       # a fresh process for each rule: the patches must not leak
         res = pool.map(run, jobs, chunksize=1)
     v = {r: x for (kind, r), x in zip(jobs, res) if kind == 'value'}
-    rep = v['report']['benefits']
+    rep = v['count']['benefits']
+    assert abs(v['rff']['benefits'] - rep) < 1e-6, (v['rff']['benefits'], rep)       # the model's own count is RFF's middle value
     for x in v.values(): x['delta'] = x['benefits'] - rep
     keep, el = res[-2], res[-1]
     keep['delta'] = keep['benefits'] - rep; el['delta'] = el['benefits'] - rep
@@ -147,8 +151,11 @@ def main():
                    'train_minutes': t_mean, 'mnv_loss': loss, 'mnv_loss_by': loss_by, 'mnv_loss_range': [min(loss_by[p] for p in MNV_USED), max(loss_by[p] for p in MNV_USED)],
                    'lost': N.UPLIFT_DIRECT, 'bypass': BYPASS, 'bypass_change': BYPASS / 2, 'rff_2010': list(RFF_2010), 'ns': NS, 'pdfh': PDFH, 'ww': PDFH * (1 + WW_UP), 'ww_up': WW_UP, 'ivaldi': IVALDI, 'elast': N.ELAST,
                    'change_clock': N.T_OLD, 'change_eq': 2 * N.T_OLD, 'station_clock': N.T_NEW, 'station_eq': 2 * N.T_NEW,
+                   'pen': N.CHANGE_PEN, 'count_eq': N.change_minutes(('Lyon', 'Nord'))[0], 'count_station_eq': N.change_minutes(('Lyon', 'Nord'))[1],
+                   'transfers': N.TRANSFERS[frozenset(('Lyon', 'Nord'))],
+                   'sbb_lift': [f(v[r + '_sbb']['benefits'] - v[r]['benefits'] for r in ('rff30', 'rff45', 'mnvcoef', 'bypass', 'ns', 'pdfh', 'ww')) for f in (min, max)],
                    'station_keep': N.STATION_KEEP, 'change_keep': N.CHANGE_KEEP, 'vot': N.VOT_LD}}
-    out['_note'] = 'What each study gives for the crossing of Paris, one figure at a time, report\'s rules. model/literature.py'
+    out['_note'] = 'What each study gives for the crossing of Paris, one figure at a time, against the count (RFF 2010, 37.5 minutes a change). model/literature.py'
     json.dump(out, open(os.path.join(HERE, 'outputs', 'literature.json'), 'w'), indent=1)
     os.makedirs(os.path.join(HERE, '..', 'src', 'sections', 'revisions'), exist_ok=True)
     json.dump({'lit': out}, open(os.path.join(HERE, '..', 'src', 'sections', 'revisions', 'data.json'), 'w'), indent=1)

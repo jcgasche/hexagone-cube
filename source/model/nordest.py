@@ -179,6 +179,13 @@ CHANGE_KEEP = 1 - UPLIFT_DIRECT         # share of potential passengers a change
 STATION_KEEP = 1 / 1.12                 # a change between two TGVs inside one Paris station, mostly on the same platforms, in a timetable that repeats every hour:
                                         # what SBB finds for a change against a direct train, 12% fewer passengers (ch_sbbrules; Charles, 20 October 2026)
 HALF_KEEP = CHANGE_KEEP ** 0.5          # test: the same change counted as half a British change, the rule for suburban trips (EASY_CHANGE)
+CHANGE_PEN = 37.5                       # minutes on the train that a change of vehicle costs a TGV passenger crossing Paris, on top of the minutes it takes: "1 rupture
+                                        # de charge vaut entre 30 et 45 minutes de temps de parcours ferroviaire selon le motif" (RFF, southern bypass of Paris, traffic
+                                        # and socio-economic study, March 2010, p. 55; rff_isud10), the middle of that range, valued at the official value of time.
+                                        # Counted for each change of vehicle today (TRANSFERS) and for the change inside one station that the plan keeps. Figures
+                                        # that studies back are the floor (Charles, 6 December 2026). The ministry's sheet of May 2019 adds nothing per change and
+                                        # counts the minutes spent changing twice (weights='sheet'): 115 weighted minutes for today's change instead of 132.5
+CHANGE_PEN_RANGE = (30.0, 45.0)         # RFF's range by purpose of the trip
 # changes of vehicle today between two Paris stations, by the route with the fewest: TGV to metro or RER, metro to metro, metro or RER to TGV
 # (ASSUMPTION, read from the network map; Gare du Nord to Gare de l'Est is a walk, so one change). Each costs the share CHANGE_KEEP.
 TRANSFERS = {frozenset(('Lyon', 'Nord')): 2,           # RER D
@@ -226,20 +233,30 @@ def destinations(keep=STATION_KEEP):
     return rows, axis
 
 
-def connecting(c=None, evidence=UPLIFT_DIRECT, tag='eq', direct_share=DIRECT_SHARE, weights='official', method='changes', keep=STATION_KEEP):
+def change_minutes(p, weights='official', pen=None):
+    """Weighted minutes of today's change of station for a pair of lines, and of the plan's change inside one station.
+    'official': the clock minutes plus CHANGE_PEN for each change of vehicle (RFF 2010); 'sheet': the minutes counted twice, nothing
+    added per change (ministry's sheet of May 2019); 'metro': weighted like a metro trip (test)."""
+    fp = frozenset(p); pen = CHANGE_PEN if pen is None else pen
+    if weights == 'official': return OLD_CLOCK[fp] + pen * TRANSFERS[fp], T_NEW + pen
+    if weights == 'sheet': return 2 * OLD_CLOCK[fp], 2 * T_NEW
+    return CHANGE_METRO[0] * OLD_CLOCK[fp] / T_OLD, CHANGE_METRO[1]
+
+
+def connecting(c=None, evidence=UPLIFT_DIRECT, tag='eq', direct_share=DIRECT_SHARE, weights='official', method='changes', keep=STATION_KEEP, pen=None):
     """Pairs of directions in the triangle: every pair except north to east has direct trains, none of them reversing.
     The Atlantic to south-east pair runs by the direct link.
     method='changes' (central): traffic on each pair grows as the changes of vehicle are removed and the trip gets shorter, averaged
     over the main destinations of the two lines (see destinations()). method='single': the earlier estimate, `evidence` on direct
-    trains (0: time model alone) and the time model for the others. Time saved is valued the official way in both."""
+    trains (0: time model alone) and the time model for the others. Time saved is valued at the official value of time in both, each
+    change of vehicle costing CHANGE_PEN minutes on top of its own (change_minutes())."""
     c = CONN if c is None else c
     _, ae = trip_eq(tag)
-    chg = 2 * T_NEW if weights == 'official' else CHANGE_METRO[1]
     _, axis = destinations(keep)
     out = {'new': 0.0, 'ben': 0.0, 'saving': 0.0, 'direct_share': 0.0, 'pairs': {}, 'parts': []}
     for p, s in PSH.items():
         ps = set(p)
-        old_eq = 2 * OLD_CLOCK[frozenset(p)] if weights == 'official' else CHANGE_METRO[0] * OLD_CLOCK[frozenset(p)] / T_OLD
+        old_eq, chg = change_minutes(p, weights, pen)
         old = CONN_TRAIN + old_eq + ae
         ride = pair_ride(ps); served = ride is not None
         t_direct, t_change = (ride + STOP_MIN if served else None), (ride or 0.0) + chg     # a direct train stops at both Paris stations
@@ -662,9 +679,9 @@ def wider(reg_benefit):
 
 def yearly(R=RATE, deep=0.0, measure='station', evidence=UPLIFT_DIRECT, uplift=REG_UPLIFT, tag='eq', c=None, shares=SH, capacity=False,
            hall='both', weights='official', realise=1.0, years=BUILD_YEARS, scale_wider=False, om_tunnel=None, cross=CROSS_SHARE,
-           method='changes', direct_share=DIRECT_SHARE, keep=STATION_KEEP):
+           method='changes', direct_share=DIRECT_SHARE, keep=STATION_KEEP, pen=None):
     out = yearly_cost(R, years, om_tunnel)
-    a = access_effect(tag, deep, True, measure, c, shares, hall); k = connecting(c, evidence, tag, direct_share, weights, method, keep); g = regional(uplift, tag, deep, realise, hall, cross)
+    a = access_effect(tag, deep, True, measure, c, shares, hall); k = connecting(c, evidence, tag, direct_share, weights, method, keep, pen); g = regional(uplift, tag, deep, realise, hall, cross)
     aj, kj = a['journeys'] * (realise if a['journeys'] > 0 else 1.0), k['new'] * realise
     ab = a['benefit'] - (a['journeys'] - aj) * abs(a['minutes']) / 120 * VOT_LD / 1000
     kb = k['ben'] - (k['new'] - kj) * k['saving'] / 120 * VOT_LD / 1000
@@ -721,7 +738,11 @@ if __name__ == '__main__':
     out['access_effect']['comfort'] = access_effect('comfort')
     out['connecting'] = {'central': connecting(), 'high': connecting(direct_share=1.0), 'single': connecting(method='single'), 'single_high': connecting(method='single', evidence=UPLIFT_DIRECT_HIGH),
                          'model_only': connecting(method='single', evidence=0), 'all_direct': connecting(direct_share=1.0), 'none_direct': connecting(direct_share=0.0),
-                         'metro_weights': connecting(weights='metro'), 'british_change': connecting(keep=CHANGE_KEEP)}
+                         'metro_weights': connecting(weights='metro'), 'british_change': connecting(keep=CHANGE_KEEP),
+                         'sheet': connecting(weights='sheet'), 'pen_low': connecting(pen=CHANGE_PEN_RANGE[0]), 'pen_high': connecting(pen=CHANGE_PEN_RANGE[1])}
+    out['change_pen'] = {'central': CHANGE_PEN, 'low': CHANGE_PEN_RANGE[0], 'high': CHANGE_PEN_RANGE[1],
+                         'today': change_minutes(('Lyon', 'Nord'))[0], 'station': change_minutes(('Lyon', 'Nord'))[1],
+                         'today_sheet': change_minutes(('Lyon', 'Nord'), 'sheet')[0], 'station_sheet': change_minutes(('Lyon', 'Nord'), 'sheet')[1]}
     for v in out['connecting'].values(): v.pop('parts')
     out['destinations'], out['dest_axis'] = destinations()
     out['dest'] = DEST
@@ -754,6 +775,9 @@ if __name__ == '__main__':
              'Cross-Paris gain as first estimated: 37% on direct trains': dict(method='single'),
              'Cross-Paris gain from the time model only': dict(method='single', evidence=0),
              'Today’s change of station weighted like a metro trip': dict(weights='metro'),
+             'A change of train worth 30 minutes on the train, the low end of RFF’s range': dict(pen=CHANGE_PEN_RANGE[0]),
+             'A change of train worth 45 minutes on the train, the top of RFF’s range': dict(pen=CHANGE_PEN_RANGE[1]),
+             'Today’s change counted by the ministry’s sheet: its minutes twice, nothing per change': dict(weights='sheet'),
              'Suburban traffic grows 25%': dict(uplift=REG_UPLIFT_HIGH), 'Suburban traffic grows 5%': dict(uplift=REG_UPLIFT_LOW),
              'Tunnel upkeep as on the first RER E section': dict(om_tunnel=OM_TUNNEL_HIGH), 'Tunnel upkeep at the average of the RER network': dict(om_tunnel=OM_TUNNEL_LOW),
              'Passengers crossing Paris at the top of the survey range': dict(c=CONN_HIGH), 'Half as many passengers cross Paris': dict(c=CONN / 2),

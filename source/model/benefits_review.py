@@ -20,8 +20,8 @@ LITRES_100KM = 6.5              # ASSUMPTION: motorway consumption of an average
 
 
 def case(rule):
-    def conn(c=None, evidence=N.UPLIFT_DIRECT, tag='eq', direct_share=N.DIRECT_SHARE, weights='official', method='changes', keep=N.STATION_KEEP):
-        kw = dict(evidence=evidence, tag=tag, direct_share=direct_share, weights=weights, method=method, keep=keep); kw.update(RULES[rule])
+    def conn(c=None, evidence=N.UPLIFT_DIRECT, tag='eq', direct_share=N.DIRECT_SHARE, weights='official', method='changes', keep=N.STATION_KEEP, pen=None):
+        kw = dict(evidence=evidence, tag=tag, direct_share=direct_share, weights=weights, method=method, keep=keep, pen=pen); kw.update(RULES[rule])
         return _connecting(c, **kw)
     N.connecting = conn
     if rule == 'second': N.TRANSFERS.update({k: v ** POWER for k, v in _transfers.items()})

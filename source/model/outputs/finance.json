@@ -264,9 +264,9 @@
     "clock_access": 5.108201406079761,
     "clock_cross": 33.748650016874784,
     "eq_access": 5.857568263697755,
-    "eq_cross": 83.03948700641241,
+    "eq_cross": 99.72696591292608,
     "ben_access": 0.35381969598165924,
-    "ben_cross": 0.5314542648464651,
+    "ben_cross": 0.6639028674105683,
     "ben_regional": 0.14774703896178748,
     "ben_comfort": 0.040578412109223326,
     "wider_urban": 0.062139102578055994,
@@ -346,9 +346,9 @@
     "clock_access": 5.108201406079761,
     "clock_cross": 36.33901451231859,
     "eq_access": 5.857568263697755,
-    "eq_cross": 91.51704353695577,
+    "eq_cross": 119.97890651366856,
     "ben_access": 0.35381969598165924,
-    "ben_cross": 0.6123204595028666,
+    "ben_cross": 0.8274030745305828,
     "ben_regional": 0.15425527712525414,
     "ben_comfort": 0.042365885971020506,
     "wider_urban": 0.06487632209652412,
@@ -417,7 +417,7 @@
     "paris_base": 102.13291139240506,
     "paris_new": 2.833103919416612,
     "cross_base": 5.183544303797468,
-    "cross_new": 1.517997313024291,
+    "cross_new": 1.506957425239892,
     "direct_share": 0.4709753628079649,
     "new_transilien": 11.50405805631367,
     "new_ter": 1.1130771850365897,
@@ -428,9 +428,9 @@
     "clock_access": 5.108201406079761,
     "clock_cross": 33.748650016874784,
     "eq_access": 5.857568263697755,
-    "eq_cross": 83.03948700641241,
+    "eq_cross": 99.72696591292608,
     "ben_access": 0.35381969598165924,
-    "ben_cross": 0.28951163842696154,
+    "ben_cross": 0.3498670768356435,
     "ben_regional": 0.14123880079832082,
     "ben_comfort": 0.038790938247426146,
     "wider_urban": 0.0594018830595879,
@@ -445,7 +445,7 @@
      ],
      [
       0.8980378251600967,
-      1.2380284187620458,
+      1.3101143220719464,
       0
      ],
      [
@@ -455,7 +455,7 @@
      ],
      [
       0.5516518068840595,
-      1.2380284187620458,
+      1.2005742658254106,
       0
      ],
      [
@@ -465,7 +465,7 @@
      ],
      [
       0.30789868291203315,
-      1.2380284187620458,
+      1.2005742658254106,
       0
      ],
      [
@@ -475,7 +475,7 @@
      ],
      [
       0.4388139372941382,
-      1.2380284187620458,
+      1.2005742658254106,
       0
      ],
      [
@@ -485,12 +485,12 @@
      ],
      [
       0.24491940686184455,
-      1.2380284187620458,
+      1.2005742658254106,
       0
      ],
      [
       0.30090098557312334,
-      1.1116791454862691,
+      1.0519473142933224,
       0
      ]
     ]
@@ -510,9 +510,9 @@
     "clock_access": 4.576436749821334,
     "clock_cross": 33.748650016874784,
     "eq_access": 5.691869792538592,
-    "eq_cross": 83.03948700641241,
+    "eq_cross": 99.72696591292608,
     "ben_access": 0.34367440482769507,
-    "ben_cross": 0.5314542648464651,
+    "ben_cross": 0.6639028674105683,
     "ben_regional": 0.14774703896178748,
     "ben_comfort": 0.040578412109223326,
     "wider_urban": 0.062139102578055994,
@@ -6310,7 +6310,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -6346,21 +6346,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 1.011114003011198,
-   "econ_cover_transport_net": 0.7746543989945777,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.1073666589631046,
+   "econ_cover_transport_net": 0.8709070549464843,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6411,7 +6411,7 @@
     "charge_cross": 0.0,
     "gain_paris_euro": 6.366191248208305,
     "gain_paris_all_euro": 3.4169148204903568,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.0,
@@ -6446,21 +6446,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.35381969598165924,
-    "Time saved by TGV passengers crossing Paris": 0.531454264846465,
+    "Time saved by TGV passengers crossing Paris": 0.6639028674105681,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3920934236443379,
-   "benefit_time": 1.0330209997899116,
-   "benefit_transport": 1.073599411899135,
-   "econ_cover_capital": 0.8024704175181029,
-   "econ_cover_all": 0.6618576756899649,
-   "econ_cover_transport": 0.5104327046682582,
-   "econ_cover_net": 0.8927890976560247,
-   "econ_cover_transport_net": 0.6885298313415146,
+   "benefit_total": 1.524542026208441,
+   "benefit_time": 1.1654696023540148,
+   "benefit_transport": 1.2060480144632382,
+   "econ_cover_capital": 0.8788202397312275,
+   "econ_cover_all": 0.724829113348202,
+   "econ_cover_transport": 0.5734041423264953,
+   "econ_cover_net": 0.9777321527416855,
+   "econ_cover_transport_net": 0.7734728864271754,
    "tax": {
     "VAT inside the new ticket money": 0.11373957375551971,
     "Fuel duty lost on car trips moved to rail": -0.026194854015229953,
@@ -6511,7 +6511,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -6545,21 +6545,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 0.9461083793654229,
-   "econ_cover_transport_net": 0.7248510215647155,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.0361728469339404,
+   "econ_cover_transport_net": 0.814915489133233,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6610,7 +6610,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -6646,21 +6646,21 @@
    "yearly_cost": 1.9924453506396238,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6835306918584552,
-   "econ_cover_transport": 0.5236798775598555,
-   "econ_cover_net": 1.1018046689749523,
-   "econ_cover_transport_net": 0.8441361024695044,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7485991651661994,
+   "econ_cover_transport": 0.5887483508675998,
+   "econ_cover_net": 1.2066905922370357,
+   "econ_cover_transport_net": 0.9490220257315878,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6711,7 +6711,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -6747,21 +6747,21 @@
    "yearly_cost": 2.158937350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6308184665985689,
-   "econ_cover_transport": 0.4832949584936008,
-   "econ_cover_net": 0.971013397288279,
-   "econ_cover_transport_net": 0.7439317400925208,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.690869017429432,
+   "econ_cover_transport": 0.5433455093244639,
+   "econ_cover_net": 1.0634486896247908,
+   "econ_cover_transport_net": 0.8363670324290327,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6812,7 +6812,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -6848,21 +6848,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 1.0325447236897547,
-   "econ_cover_transport_net": 0.791073321092212,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.130837469857138,
+   "econ_cover_transport_net": 0.8893660672595952,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6913,7 +6913,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -6948,21 +6948,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 0.9917130819572287,
-   "econ_cover_transport_net": 0.7597905866111611,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.0861188737832341,
+   "econ_cover_transport_net": 0.8541963784371664,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7013,7 +7013,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -7049,21 +7049,21 @@
    "yearly_cost": 1.9924453506396238,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6835306918584552,
-   "econ_cover_transport": 0.5236798775598555,
-   "econ_cover_net": 1.1273006750849066,
-   "econ_cover_transport_net": 0.8636696004045042,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7485991651661994,
+   "econ_cover_transport": 0.5887483508675998,
+   "econ_cover_net": 1.2346136820358131,
+   "econ_cover_transport_net": 0.9709826073554108,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7114,7 +7114,7 @@
     "charge_cross": 0.09817844637721398,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.2219589874379663,
@@ -7150,21 +7150,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4759509093904922,
-    "Time saved by TGV passengers crossing Paris": 0.7296403678103573,
+    "Time saved by TGV passengers crossing Paris": 0.9124299145226965,
     "Time saved by regional passengers": 0.20831143293224388,
     "Comfort on relieved metro and RER lines": 0.05721229496026417,
     "Wider effects: urban form": 0.08761113312400376,
     "Wider effects: productivity of denser job markets": 0.1321770099200591,
     "Wider effects: employment": 0.22926277826842112
    },
-   "benefit_total": 1.9201659264058417,
-   "benefit_time": 1.4139027101330934,
-   "benefit_transport": 1.4711150050933577,
-   "econ_cover_capital": 1.1068771150668153,
-   "econ_cover_all": 0.9129247616607744,
-   "econ_cover_transport": 0.6994277405569301,
-   "econ_cover_net": 1.609794937420575,
-   "econ_cover_transport_net": 1.2333275239372177,
+   "benefit_total": 2.1029554731181808,
+   "benefit_time": 1.5966922568454327,
+   "benefit_transport": 1.653904551805697,
+   "econ_cover_capital": 1.212245908121089,
+   "econ_cover_all": 0.9998303259516664,
+   "econ_cover_transport": 0.7863333048478223,
+   "econ_cover_net": 1.7630388226829843,
+   "econ_cover_transport_net": 1.3865714091996273,
    "tax": {
     "VAT inside the new ticket money": 0.12756796082983488,
     "Fuel duty lost on car trips moved to rail": -0.0285068282570442,
@@ -7215,7 +7215,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -7251,21 +7251,21 @@
    "yearly_cost": 1.523114075741875,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 1.1689161242202795,
-   "econ_cover_all": 0.8941533472136776,
-   "econ_cover_transport": 0.6850462180644236,
-   "econ_cover_net": 1.7762424989097565,
-   "econ_cover_transport_net": 1.3608495791412016,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 1.2801906997934995,
+   "econ_cover_all": 0.9792719730474557,
+   "econ_cover_transport": 0.7701648438982017,
+   "econ_cover_net": 1.9453313035604247,
+   "econ_cover_transport_net": 1.5299383837918699,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7316,7 +7316,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -7352,21 +7352,21 @@
    "yearly_cost": 2.9817651195183923,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.5274560086955836,
-   "econ_cover_all": 0.45674206197463163,
-   "econ_cover_transport": 0.34992814505664005,
-   "econ_cover_net": 0.6119841138552552,
-   "econ_cover_transport_net": 0.46886521648491264,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.5776670052632769,
+   "econ_cover_all": 0.5002214682721248,
+   "econ_cover_transport": 0.3934075513541332,
+   "econ_cover_net": 0.6702417348391572,
+   "econ_cover_transport_net": 0.5271228374688146,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7417,7 +7417,7 @@
     "charge_cross": 0.08559898527717645,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 54.23415897951573
+    "gain_cross_euro": 73.28435492856768
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18700243907125122,
@@ -7453,21 +7453,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5959590253163566,
+    "Time saved by TGV passengers crossing Paris": 0.8059532231496198,
     "Time saved by regional passengers": 0.15425527712525414,
     "Comfort on relieved metro and RER lines": 0.042365885971020506,
     "Wider effects: urban form": 0.06487632209652412,
     "Wider effects: productivity of denser job markets": 0.09787749528581076,
     "Wider effects: employment": 0.16976981483202574
    },
-   "benefit_total": 1.4626769272192157,
-   "benefit_time": 1.0877874090338344,
-   "benefit_transport": 1.130153295004855,
-   "econ_cover_capital": 0.8431581850354171,
-   "econ_cover_all": 0.6954159360945183,
-   "econ_cover_transport": 0.537320714472661,
-   "econ_cover_net": 1.1318288635923897,
-   "econ_cover_transport_net": 0.8745199269686922,
+   "benefit_total": 1.6726711250524788,
+   "benefit_time": 1.2977816068670978,
+   "benefit_transport": 1.3401474928381183,
+   "econ_cover_capital": 0.9642090633381731,
+   "econ_cover_all": 0.7952556949251092,
+   "econ_cover_transport": 0.637160473303252,
+   "econ_cover_net": 1.2943237316467322,
+   "econ_cover_transport_net": 1.0370147950230348,
    "tax": {
     "VAT inside the new ticket money": 0.1146999017634104,
     "Fuel duty lost on car trips moved to rail": -0.02525036627378839,
@@ -7500,91 +7500,91 @@
    "ops_cost_total": 0.3685525473439045,
    "tgv": {
     "paris": 104.0237327519608,
-    "cross": 6.465422547471638,
+    "cross": 6.454771634072303,
     "through": 3.2267681817185214,
-    "change": 3.238654365753116,
+    "change": 3.2280034523537813,
     "paying_paris": 39.76606031140187,
     "pay_share": 0.3822787287034007,
-    "new_before_charge": 4.351101232440903,
-    "held": 1.1784016292109967,
+    "new_before_charge": 4.340061344656505,
+    "held": 1.1780126548259333,
     "held_paris": 0.9422825598608764,
-    "held_cross": 0.2361190693501205,
-    "net_new": 3.172699603229906,
+    "held_cross": 0.23573009496505648,
+    "net_new": 3.1620486898305713,
     "new_paris": 1.8908213595557357,
-    "new_cross": 1.2818782436741705,
-    "paying": 46.23148285887351,
-    "charge_gross": 0.13437710878618012,
+    "new_cross": 1.2712273302748356,
+    "paying": 46.220831945474174,
+    "charge_gross": 0.1343227891278435,
     "charge_paris": 0.10140345379407477,
-    "charge_cross": 0.03297365499210535,
+    "charge_cross": 0.03291933533376874,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 48.71847630898367
+    "gain_cross_euro": 58.92971542609318
    },
    "ops_rev": {
-    "Charge on high-speed passengers": 0.13437710878618012,
-    "Track charges on new TGV journeys": 0.07561645895119669,
+    "Charge on high-speed passengers": 0.1343227891278435,
+    "Track charges on new TGV journeys": 0.07525486044128926,
     "New Navigo pass holders": 0.00820732370474721,
     "Fares from new regional express passengers": 0.008904617480292717,
     "Fee paid by the regional transport authority": 0.0316,
-    "Shops in the new station halls": 0.02594693623883864,
+    "Shops in the new station halls": 0.025945924402065702,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.37719774216125534,
-   "ops_balance": 0.00864519481735082,
-   "ops_cover": 1.0234571565972215,
-   "ops_cover_before_renewal": 1.1520478358085466,
-   "charge_cover": 0.3646077330210117,
+   "ops_rev_total": 0.3767808121562384,
+   "ops_balance": 0.008228264812333852,
+   "ops_cover": 1.0223258932047372,
+   "ops_cover_before_renewal": 1.1507744365903771,
+   "charge_cover": 0.36446034655271003,
    "pass_holders": 8217.184325938337,
    "cap_sources": {
-    "Surplus of the operations account": 0.00864519481735082,
+    "Surplus of the operations account": 0.008228264812333852,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 0.9520147930082187,
+   "cap_sources_total": 0.9515978630032017,
    "cap_need": 1.7347598032957192,
-   "cap_gap": 0.7827450102875005,
-   "grant_bn": 18.048242154392852,
-   "grant_share": 0.451212328531265,
+   "cap_gap": 0.7831619402925175,
+   "grant_bn": 18.057855570758434,
+   "grant_share": 0.4514526672826153,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 39.8001060761921,
-   "public_share": 0.9950164888528507,
+   "public_bn": 39.80971949255768,
+   "public_share": 0.995256827604201,
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.28379286989617575,
+    "Time saved by TGV passengers crossing Paris": 0.3430103880849511,
     "Time saved by regional passengers": 0.14123880079832082,
     "Comfort on relieved metro and RER lines": 0.038790938247426146,
     "Wider effects: urban form": 0.0594018830595879,
     "Wider effects: productivity of denser job markets": 0.08961832824744236,
     "Wider effects: employment": 0.15544417996901508
    },
-   "benefit_total": 1.1058601068101919,
-   "benefit_time": 0.7626047772867204,
-   "benefit_transport": 0.8013957155341466,
-   "econ_cover_capital": 0.6374715996469739,
-   "econ_cover_all": 0.5257707474944919,
-   "econ_cover_transport": 0.3810160270729355,
-   "econ_cover_net": 0.6406643576147281,
-   "econ_cover_transport_net": 0.46427723373513735,
+   "benefit_total": 1.1650776249989672,
+   "benefit_time": 0.8218222954754958,
+   "benefit_transport": 0.860613233722922,
+   "econ_cover_capital": 0.6716074598832286,
+   "econ_cover_all": 0.5539251574520843,
+   "econ_cover_transport": 0.40917043703052797,
+   "econ_cover_net": 0.6748081914694655,
+   "econ_cover_transport_net": 0.49846366228496425,
    "tax": {
-    "VAT inside the new ticket money": 0.02119626970544433,
-    "Fuel duty lost on car trips moved to rail": -0.005937995734681426,
-    "Tax on output from working time saved": 0.09116488720194897,
+    "VAT inside the new ticket money": 0.021102348014559288,
+    "Fuel duty lost on car trips moved to rail": -0.005918061581989716,
+    "Tax on output from working time saved": 0.09114222852627363,
     "Tax on the productivity of denser job markets": 0.03907359111588487,
     "Public money saved or raised by extra employment": 0.15544417996901508
    },
-   "tax_total": 0.3009409322576118,
-   "tax_share_of_annuity": 0.17347700337872732,
-   "tax_pv": 6.938983638565964,
+   "tax_total": 0.30084428604374314,
+   "tax_share_of_annuity": 0.1734212917962448,
+   "tax_pv": 6.9367552062562305,
    "works_return": [
     15.9997775,
     23.999666249999997
    ],
    "jobs": 15544.417996901506,
-   "work_output": 0.2090937779861215
+   "work_output": 0.20904180854649915
   },
   "ride": {
    "capex": 39.99944375,
@@ -7619,7 +7619,7 @@
     "charge_cross": 0.08042971427875385,
     "gain_paris_euro": 7.554752962719181,
     "gain_paris_all_euro": 3.145204301230302,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18272192927561234,
@@ -7655,21 +7655,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.32401962611458285,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3483440685352235,
-   "benefit_time": 0.9892716446807972,
-   "benefit_transport": 1.0298500567900206,
-   "econ_cover_capital": 0.7772511594824955,
-   "econ_cover_all": 0.6410574578355839,
-   "econ_cover_transport": 0.48963248681387717,
-   "econ_cover_net": 1.0002374487966927,
-   "econ_cover_transport_net": 0.7639701300913682,
+   "benefit_total": 1.477989445650457,
+   "benefit_time": 1.1189170217960307,
+   "benefit_transport": 1.1594954339052541,
+   "econ_cover_capital": 0.8519850660838194,
+   "econ_cover_all": 0.7026961284190605,
+   "econ_cover_transport": 0.5512711573973538,
+   "econ_cover_net": 1.0964118335699355,
+   "econ_cover_transport_net": 0.860144514864611,
    "tax": {
     "VAT inside the new ticket money": 0.10399347953235609,
     "Fuel duty lost on car trips moved to rail": -0.0231357198826847,
@@ -7720,7 +7720,7 @@
     "charge_cross": 0.10448844014107325,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 54.23415897951573
+    "gain_cross_euro": 73.28435492856768
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.22826898120182557,
@@ -7756,21 +7756,21 @@
    "yearly_cost": 1.523114075741875,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4759509093904922,
-    "Time saved by TGV passengers crossing Paris": 0.840254257580498,
+    "Time saved by TGV passengers crossing Paris": 1.13632917431313,
     "Time saved by regional passengers": 0.21748752490148257,
     "Comfort on relieved metro and RER lines": 0.059732489233505784,
     "Wider effects: urban form": 0.09147039232912174,
     "Wider effects: productivity of denser job markets": 0.13799939029627178,
     "Wider effects: employment": 0.23936177431919708
    },
-   "benefit_total": 2.062256738050569,
-   "benefit_time": 1.5336926918724727,
-   "benefit_transport": 1.5934251811059785,
-   "econ_cover_capital": 1.7700341373963784,
-   "econ_cover_all": 1.353973921517395,
-   "econ_cover_transport": 1.0461627310021782,
-   "econ_cover_net": 3.777468352852669,
-   "econ_cover_transport_net": 2.9187021592453006,
+   "benefit_total": 2.358331654783201,
+   "benefit_time": 1.829767608605105,
+   "benefit_transport": 1.8895000978386107,
+   "econ_cover_capital": 2.024155120576649,
+   "econ_cover_all": 1.54836180187916,
+   "econ_cover_transport": 1.2405506113639435,
+   "econ_cover_net": 4.3197934704751395,
+   "econ_cover_transport_net": 3.461027276867771,
    "tax": {
     "VAT inside the new ticket money": 0.1400111669640159,
     "Fuel duty lost on car trips moved to rail": -0.030822460995251915,
@@ -7821,7 +7821,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -7857,21 +7857,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 1.051215049715423,
-   "econ_cover_transport_net": 0.8053773957498416,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.1512851112617908,
+   "econ_cover_transport_net": 0.9054474572962095,
    "tax": {
     "VAT inside the new ticket money": 0.10917724601366888,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7922,7 +7922,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -7958,21 +7958,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 0.9996735402803948,
-   "econ_cover_transport_net": 0.765889408346088,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.094837125247349,
+   "econ_cover_transport_net": 0.8610529933130421,
    "tax": {
     "VAT inside the new ticket money": 0.10310486352539008,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8023,7 +8023,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -8059,21 +8059,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 1.011114003011198,
-   "econ_cover_transport_net": 0.7746543989945777,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.1073666589631046,
+   "econ_cover_transport_net": 0.8709070549464843,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8124,7 +8124,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -8160,21 +8160,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.7850640454231841,
-   "econ_cover_all": 0.6475013321719464,
-   "econ_cover_transport": 0.4960763611502397,
-   "econ_cover_net": 1.011114003011198,
-   "econ_cover_transport_net": 0.7746543989945777,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.8597979520245081,
+   "econ_cover_all": 0.7091400027554229,
+   "econ_cover_transport": 0.5577150317337162,
+   "econ_cover_net": 1.1073666589631046,
+   "econ_cover_transport_net": 0.8709070549464843,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8225,7 +8225,7 @@
     "charge_cross": 0.09504341328213396,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.21487139543539027,
@@ -8261,21 +8261,21 @@
    "yearly_cost": 2.9163705355207235,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4502634449888451,
-    "Time saved by TGV passengers crossing Paris": 0.69026107342444,
+    "Time saved by TGV passengers crossing Paris": 0.8631853170529392,
     "Time saved by regional passengers": 0.19706869253123138,
     "Comfort on relieved metro and RER lines": 0.05412450006139454,
     "Wider effects: urban form": 0.0828826877761572,
     "Wider effects: productivity of denser job markets": 0.12504330732584465,
     "Wider effects: employment": 0.216889276423589
    },
-   "benefit_total": 1.8165329825315017,
-   "benefit_time": 1.3375932109445166,
-   "benefit_transport": 1.3917177110059111,
-   "econ_cover_capital": 0.7114719348470073,
-   "econ_cover_all": 0.6228745491721807,
-   "econ_cover_transport": 0.47720880939342547,
-   "econ_cover_net": 0.8934865637734367,
-   "econ_cover_transport_net": 0.6845353689182136,
+   "benefit_total": 1.989457226160001,
+   "benefit_time": 1.5105174545730158,
+   "benefit_transport": 1.5646419546344104,
+   "econ_cover_capital": 0.7792002653422067,
+   "econ_cover_all": 0.682168881467176,
+   "econ_cover_transport": 0.5365031416884208,
+   "econ_cover_net": 0.9785417153828676,
+   "econ_cover_transport_net": 0.7695905205276444,
    "tax": {
     "VAT inside the new ticket money": 0.12349446207495718,
     "Fuel duty lost on car trips moved to rail": -0.02759654852336185,
@@ -8326,7 +8326,7 @@
     "charge_cross": 0.08042971427875388,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18183316807282865,
@@ -8362,21 +8362,21 @@
    "yearly_cost": 2.9163705355207235,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5175049796044269,
+    "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3618975490128644,
-   "benefit_time": 1.0028251251584381,
-   "benefit_transport": 1.0434035372676616,
-   "econ_cover_capital": 0.5334072618429743,
-   "econ_cover_all": 0.46698371569225,
-   "econ_cover_transport": 0.3577746807407516,
-   "econ_cover_net": 0.6305122186732187,
-   "econ_cover_transport_net": 0.4830603298544474,
+   "benefit_total": 1.491542926128098,
+   "benefit_time": 1.1324705022736716,
+   "benefit_transport": 1.173048914382895,
+   "econ_cover_capital": 0.5841847859436387,
+   "econ_cover_all": 0.5114380727556556,
+   "econ_cover_transport": 0.40222903780415714,
+   "econ_cover_net": 0.6905336163362817,
+   "econ_cover_transport_net": 0.5430817275175104,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8427,7 +8427,7 @@
     "charge_cross": 0.08125822426593056,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.18266167806000533,
@@ -8463,21 +8463,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
-    "Time saved by TGV passengers crossing Paris": 0.5214395654721059,
+    "Time saved by TGV passengers crossing Paris": 0.6518756305002801,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.3658321348805433,
-   "benefit_time": 1.006759711026117,
-   "benefit_transport": 1.0473381231353405,
-   "econ_cover_capital": 0.7873321322558419,
-   "econ_cover_all": 0.649371993876796,
-   "econ_cover_transport": 0.49794702285508935,
-   "econ_cover_net": 1.0188454109995395,
-   "econ_cover_transport_net": 0.7812641197043145,
+   "benefit_total": 1.4962681999087175,
+   "benefit_time": 1.1371957760542912,
+   "benefit_transport": 1.1777741881635146,
+   "econ_cover_capital": 0.8625218298614528,
+   "econ_cover_all": 0.7113865895636935,
+   "econ_cover_transport": 0.5599616185419868,
+   "econ_cover_net": 1.1161444735189727,
+   "econ_cover_transport_net": 0.8785631822237476,
    "tax": {
     "VAT inside the new ticket money": 0.10593872211116709,
     "Fuel duty lost on car trips moved to rail": -0.02365739983316407,
@@ -8528,7 +8528,7 @@
     "charge_cross": 0.15546341064636518,
     "gain_paris_euro": 10.001435328515708,
     "gain_paris_all_euro": 2.7997676769723374,
-    "gain_cross_euro": 49.36867167250504
+    "gain_cross_euro": 61.672292145582524
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.2902139894624105,
@@ -8564,21 +8564,21 @@
    "yearly_cost": 2.103312350639624,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.28765938484235243,
-    "Time saved by TGV passengers crossing Paris": 0.5046921613261147,
+    "Time saved by TGV passengers crossing Paris": 0.631762695526726,
     "Time saved by regional passengers": 0.14774703896178748,
     "Comfort on relieved metro and RER lines": 0.040578412109223326,
     "Wider effects: urban form": 0.062139102578055994,
     "Wider effects: productivity of denser job markets": 0.09374791176662654,
     "Wider effects: employment": 0.1626069974005204
    },
-   "benefit_total": 1.2991710089846809,
-   "benefit_time": 0.9400985851302546,
-   "benefit_transport": 0.9806769972394779,
-   "econ_cover_capital": 0.7489054141769361,
-   "econ_cover_all": 0.6176785909090482,
-   "econ_cover_transport": 0.4662536198873415,
-   "econ_cover_net": 1.024606579611136,
-   "econ_cover_transport_net": 0.7734225108903343,
+   "benefit_total": 1.4262415431852922,
+   "benefit_time": 1.067169119330866,
+   "benefit_transport": 1.1077475314400893,
+   "econ_cover_capital": 0.8221550559770292,
+   "econ_cover_all": 0.6780930767375409,
+   "econ_cover_transport": 0.5266681057158342,
+   "econ_cover_net": 1.1248222590838477,
+   "econ_cover_transport_net": 0.8736381903630461,
    "tax": {
     "VAT inside the new ticket money": 0.09689323526402939,
     "Fuel duty lost on car trips moved to rail": -0.021111887563644946,
@@ -8629,7 +8629,7 @@
     "charge_cross": 0.10448844014107325,
     "gain_paris_euro": 8.022619949101642,
     "gain_paris_all_euro": 3.2749182532139147,
-    "gain_cross_euro": 54.23415897951573
+    "gain_cross_euro": 73.28435492856768
    },
    "ops_rev": {
     "Charge on high-speed passengers": 0.22826898120182557,
@@ -8665,21 +8665,21 @@
    "yearly_cost": 1.4122470757418752,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4759509093904922,
-    "Time saved by TGV passengers crossing Paris": 0.840254257580498,
+    "Time saved by TGV passengers crossing Paris": 1.13632917431313,
     "Time saved by regional passengers": 0.21748752490148257,
     "Comfort on relieved metro and RER lines": 0.059732489233505784,
     "Wider effects: urban form": 0.09147039232912174,
     "Wider effects: productivity of denser job markets": 0.13799939029627178,
     "Wider effects: employment": 0.23936177431919708
    },
-   "benefit_total": 2.062256738050569,
-   "benefit_time": 1.5336926918724727,
-   "benefit_transport": 1.5934251811059785,
-   "econ_cover_capital": 1.7700341373963784,
-   "econ_cover_all": 1.4602662476516255,
-   "econ_cover_transport": 1.128290657120977,
-   "econ_cover_net": 5.1626941170983285,
-   "econ_cover_transport_net": 3.98901196768957,
+   "benefit_total": 2.358331654783201,
+   "benefit_time": 1.829767608605105,
+   "benefit_transport": 1.8895000978386107,
+   "econ_cover_capital": 2.024155120576649,
+   "econ_cover_all": 1.6699143480572145,
+   "econ_cover_transport": 1.337938757526566,
+   "econ_cover_net": 5.903893892389573,
+   "econ_cover_transport_net": 4.730211742980814,
    "tax": {
     "VAT inside the new ticket money": 0.1400111669640159,
     "Fuel duty lost on car trips moved to rail": -0.030822460995251915,
@@ -8703,10 +8703,10 @@
   "breakeven_charge_tgv_only": 0.0
  },
  "irr": {
-  "central": 0.011373925529958862,
-  "growth": 0.02659995943532467,
-  "low_cost": 0.02469470810573171,
-  "best": 0.04249060652729664
+  "central": 0.015202210227955093,
+  "growth": 0.0299936149219856,
+  "low_cost": 0.029001596985377964,
+  "best": 0.0482839559823528
  },
  "charge_curve": [
   {

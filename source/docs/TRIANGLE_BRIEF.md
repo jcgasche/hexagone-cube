@@ -206,8 +206,10 @@ Old keys with A or B no longer exist. `{{ ... }}` expressions see `m` (src/data/
   `m.access_effect{central, pick, no_choice, deep2, nord_hall, comfort}`, `m.by_dir[dir]{today, nordest, pick, no_choice}`, `m.by_arr`,
   `m.far_stop_share`, `m.value_of_choice`, `m.share_quicker`, `m.max_gain`. `pts.avg{today, station, ride, pick}`, `pts.share_quicker{...}`,
   `pts.max_gain{...}`, rows have 20 columns: id, lat, lon, arr, today N E L M, station N E L M, ride N E L M, pick N E L M.
-- Crossing: `m.connecting{central, high, single, single_high, model_only, all_direct, none_direct, metro_weights, british_change}`
-  (central and high use the changes removed; single is the earlier estimate); pairs carry `transfers` and `growth`;
+- Crossing: `m.connecting{central, high, single, single_high, model_only, all_direct, none_direct, metro_weights, british_change, sheet, pen_low, pen_high}`
+  (central and high use the changes removed; single is the earlier estimate; each change of vehicle costs `m.change_pen.central` minutes on top of
+  its own, RFF 2010; `sheet` is the ministry's sheet, the minutes of the change twice; `pen_low`, `pen_high` RFF's 30 and 45);
+  `m.change_pen{central, low, high, today, station, today_sheet, station_sheet}`; pairs carry `transfers` and `growth`;
   `m.destinations` (54 city pairs: from, to, pair, today, direct, change, transfers, mult_direct, mult_change), `m.dest_axis` by pair of
   lines, `m.dest`; `m.params.change_keep`, `station_keep`, `acc_egr`, `elast`; pairs
   `Montparnasse-Lyon` is served, direct 6 minutes.
