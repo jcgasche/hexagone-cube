@@ -28,3 +28,5 @@
   #economy .eco-pie { grid-template-columns: minmax(0, 1fr) }
   #economy .eco-fams { grid-template-columns: minmax(0, 1fr) }
 }
+#economy .eco-glance .n.alt { font-size: clamp(20px, 2.6vw, 24px); margin-top: 4px }
+#economy .eco-glance .n.alt small { font-size: .62em }
