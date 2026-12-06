@@ -184,7 +184,7 @@ def main():
                    'risk_free': 0.025, 'risk': 0.02, 'risk_free_2021': 0.012, 'time_pref': 0.01}
     # ---- the Grand Paris Express, as its reviews give it
     g = GPE_PROGRAMME; no_w = g['benefits'] - g['agglomeration'] - g['jobs']
-    out['gpe_facts'] = {'benefits': GPE_BENEFITS, 'benefits_2015': GPE_BENEFITS_2015, 'wider_share': (GPE_BENEFITS['urban'] + GPE_BENEFITS['agglomeration'] + GPE_BENEFITS['jobs'] + GPE_BENEFITS['build_jobs']) / GPE_BENEFITS['total'],
+    out['gpe_facts'] = {'benefits': GPE_BENEFITS, 'benefits_2015': GPE_BENEFITS_2015, 'wider_share': (GPE_BENEFITS['agglomeration'] + GPE_BENEFITS['jobs'] + GPE_BENEFITS['build_jobs']) / GPE_BENEFITS['total'],      # jobs and productivity only; urban gains stay with the conventional benefits, as in the counter-expertise of line 18
                         'jobs_bn': GPE_JOBS_BN, 'jobs': GPE_JOBS, 'jobs_max': GPE_JOBS_MAX, 'job_value': JOB_VALUE, 'half_adds': GPE_HALF_ADDS, 'review_totals': GPE_REVIEW_TOTALS,
                         'review_jobs': (20.0, 38.0), 'programme': dict(g, ratio=g['benefits'] / g['costs'], no_wider=no_w, no_wider_npv=no_w - g['costs'], no_wider_ratio=no_w / g['costs']),
                         'l18': dict(GPE_L18, no_wider=GPE_L18['benefits'] - GPE_L18['agglomeration'] - GPE_L18['jobs']), 'l15e': GPE_L15E_2016, 'avis': GPE_AVIS, 'irr_2025': GPE_IRR_2025,
