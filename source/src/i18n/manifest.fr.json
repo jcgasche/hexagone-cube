@@ -117,12 +117,12 @@
   "heading_fr": "Train, avion et voiture entre les régions : le modèle d’Ivaldi et Vibes appliqué au projet"
  },
  "review": {
-  "nav_fr": "Bénéfices réexaminés",
-  "heading_fr": "Les bénéfices réexaminés, partie par partie (travail en cours)"
+  "nav_fr": "Bénéfices : le compte complet",
+  "heading_fr": "Tous les bénéfices en un seul compte, selon les règles du rapport et celles du Grand Paris Express (travail en cours)"
  },
  "revisions": {
-  "nav_fr": "Trafic : chiffres et règles",
-  "heading_fr": "Le trafic à travers Paris : les chiffres du rapport, et là où ils devraient être différents"
+  "nav_fr": "Trafic : l’article britannique",
+  "heading_fr": "Le trafic à travers Paris : l’article britannique sur les correspondances, et les autres chiffres du rapport"
  },
  "carbon": {
   "nav_fr": "Carbone, pétrole et voiture",
@@ -131,5 +131,17 @@
  "otherben": {
   "nav_fr": "Autres bénéfices",
   "heading_fr": "Autres bénéfices : ce qui reste à examiner"
+ },
+ "rules": {
+  "nav_fr": "Les règles : Grand Paris Express et rapport",
+  "heading_fr": "Les règles : ce que compte le Grand Paris Express, et ce que fait le taux de 4,5 %"
+ },
+ "jobs": {
+  "nav_fr": "Emplois et productivité",
+  "heading_fr": "Emplois et productivité : le projet mesuré à l’aune du Grand Paris Express"
+ },
+ "land": {
+  "nav_fr": "Terrains libérés et constructions",
+  "heading_fr": "Les terrains libérés : les lots aux prix qu’obtient Paris, et construire sur un tiers"
  }
 }

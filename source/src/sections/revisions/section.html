@@ -1,4 +1,11 @@
-<p class="lede">How many new journeys appear between the regions when the change of station in Paris disappears: the figures of the report, the reasons each could differ, and the plan counted under four rules. Work in progress: preliminary findings that do not replace the figures of the report.</p>
+<p class="lede">How many new journeys appear between the regions when the change of station in Paris disappears. The report's rule comes from a British paper on how changes of train lose passengers, read here in full; the other traffic figures follow, with the reasons each could differ, and the plan counted under four rules. Work in progress: preliminary findings that do not replace the figures of the report.</p>
+
+<div class="block" id="revisions.paper">
+  <h2>What the British paper says</h2>
+  <p>Wheat and Wardman estimate how the quality of the timetable changes rail demand in Britain: journey time, frequency and the number of changes of train.[[ww]] In the model whose figures the report uses, the number of changes enters as it is, so each change costs the same share of passengers: {{ d.intermodal.review.short_run | pct }} in the short run, {{ d.intermodal.review.par.lost | pct }} in the long run. Removing several changes therefore multiplies the gains: traffic ×{{ d.intermodal.review.mult['2'] | 1 }} where two changes disappear, ×{{ d.intermodal.review.mult['3'] | 1 }} where three do. This is what the report does.</p>
+  <p>Two other findings bear on the plan. The older British valuation by which two changes weigh only {{ d.intermodal.review.second_weight | pct }} more than one was tried in another of the paper's models, the one that fits the data worst: it appears below as a test, not as a lower figure. And the model the paper prefers makes a change weigh {{ d.intermodal.review.preferred_penalty | pct }} more than the British handbook does, which would raise the gains.</p>
+  <p>In <a class="xref" href="#review">the count of this annex</a>, traffic is the same in the three columns: the Grand Paris Express counted its own traffic with its own model, which cannot be carried over, and the rule the report takes from this paper stands.</p>
+</div>
 
 <div class="block" id="revisions.figures">
   <h2>Traffic: the figures of the report, and where they should differ</h2>

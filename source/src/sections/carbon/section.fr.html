@@ -1,4 +1,4 @@
-<!-- en: 0c0c145759 -->
+<!-- en: c134fcd54f -->
 <p class="lede">Ce que valent les trajets en voiture et les vols que le projet remplace, ce que les règles officielles laissent de côté, et ce que changerait un pétrole plus cher. Travail en cours : des résultats préliminaires, qui ne remplacent pas les chiffres du rapport.</p>
 
 <div class="block" id="carbon.counted">
@@ -17,6 +17,11 @@
   </table></div>
 </div>
 
+<div class="block" id="carbon.gpe">
+  <h2>La référence du Grand Paris Express : des voitures sans la stratégie bas-carbone</h2>
+  <p>Le Grand Paris Express compte ses gains pour l’environnement par rapport à une référence sans la stratégie nationale bas-carbone.[[gpe_ce15]] Le ministère donne cette référence comme son second scénario : une voiture moyenne émet {{ d.review.carbon.g['2015'] | 0 }} g de CO2 par kilomètre en 2015, {{ d.review.carbon.g['2030'] | 0 }} en 2030, {{ d.review.carbon.g['2050'] | 0 }} en 2050, et plus rien à partir de 2070, là où la référence actuelle suppose des voitures sans carbone dès 2050.[[fr_ref]] Avec cette référence, les gains du projet pour l’environnement sont de {{ d.review.carbon.ame | 2 }} Md€ au lieu de {{ d.review.carbon.report | 2 }} Md€ : +{{ d.review.carbon.extra | 2 }} Md€, comptés dans la troisième colonne du <a class="xref" href="#review">compte</a>.</p>
+</div>
+
 <div class="block" id="carbon.quantities">
   <h2>Les quantités derrière ces chiffres</h2>
   <p>Avec le trafic du rapport, le projet retire des routes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} millions de kilomètres en voiture par an, soit {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} milliers de tonnes de CO2 aux émissions d’aujourd’hui, et {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} milliers de tonnes de vols. Le chantier émet {{ d.intermodal.review.works_t / 1e6 | 1 }} million de tonnes, que le projet économise en {{ d.intermodal.review.payback | 0 }} ans environ aux émissions d’aujourd’hui. Le carburant économisé est d’environ {{ d.intermodal.review.changes.litres / 1e6 | 0 }} millions de litres par an, en comptant {{ d.intermodal.review.par.litres_100km | 1 }} litres aux 100 km (hypothèse).</p>
@@ -27,7 +32,7 @@
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
     <thead><tr><th>Chiffre</th><th>Dans le rapport</th><th>Pourquoi il pourrait être différent</th><th>Sens</th><th>Chiffre révisé, ou façon de vérifier</th></tr></thead>
     <tbody>
-      <tr><th>Émissions des voitures après 2050</th><td>Les voitures émettent moins chaque année et plus rien à partir de 2050, comme dans le scénario officiel de référence</td><td>Si le parc devient électrique plus lentement, chaque trajet en voiture remplacé garde plus longtemps une valeur carbone</td><td>À la hausse</td><td>Borne haute, voitures aux émissions d’aujourd’hui sur toute la période : +{{ d.intermodal.review.ame_extra | 1 }} Md€</td></tr>
+      <tr><th>Émissions des voitures après 2050</th><td>Les voitures émettent moins chaque année et plus rien à partir de 2050, comme dans le scénario officiel de référence</td><td>Si le parc devient électrique plus lentement, chaque trajet en voiture remplacé garde plus longtemps une valeur carbone</td><td>À la hausse</td><td>Avec la référence du Grand Paris Express, des voitures sans carbone seulement en 2070 : +{{ d.review.carbon.extra | 1 }} Md€. Borne haute, voitures aux émissions d’aujourd’hui sur toute la période : +{{ d.intermodal.review.ame_extra | 1 }} Md€</td></tr>
       <tr><th>Part des nouveaux voyages en train qui remplacent un trajet en voiture</th><td>{{ d.intermodal.review.car_share | pct }} (hypothèse)</td><td>Le modèle d’Ivaldi et Vibes donne {{ d.intermodal.main.cases.low.share_car | pct }} à {{ d.intermodal.main.cases.high.share_car | pct }}, à partir d’une part de la voiture elle-même supposée</td><td>À la hausse</td><td>Les postes liés à la voiture seraient multipliés par {{ d.intermodal.review.car_factor[0] | 1 }} à {{ d.intermodal.review.car_factor[1] | 1 }}. À trancher avec les flux de voitures entre villes, qui manquent</td></tr>
       <tr><th>Voyages nouveaux à travers Paris</th><td>+{{ d.intermodal.review.changes.growth | pct }}</td><td><a class="xref" href="#revisions">La révision du trafic</a></td><td>Conservé, ou à la baisse</td><td>La règle des correspondances multiples est confirmée par l’article. Avec la règle de la ligne d’interconnexion, la plus basse mesurée en France, le total est de {{ d.intermodal.review.bypass.env_total | 2 }} Md€ au lieu de {{ d.intermodal.review.changes.env_total | 2 }} Md€</td></tr>
       <tr><th>Un pétrole plus cher</th><td>Non compté : le prix des carburants reste celui d’aujourd’hui</td><td>Si rouler coûte plus cher, davantage de voyageurs quittent la voiture pour un train devenu direct</td><td>À la hausse</td><td>Non estimé. Il faut les flux de voitures entre villes et la réaction des conducteurs au prix du carburant sur les longs trajets ; un modèle à trois modes, comme celui d’Ivaldi et Vibes, peut alors le donner</td></tr>

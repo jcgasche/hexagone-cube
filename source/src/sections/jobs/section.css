@@ -1,0 +1,13 @@
+/* Annex G, review of the benefits. Tables only. */
+#jobs .im-wide thead th { white-space: normal; vertical-align: bottom; }
+#jobs .im-wide th:first-child { min-width: 10rem; white-space: nowrap; }
+#jobs .im-how td, #jobs .im-how th { vertical-align: top; }
+@media (max-width: 560px) { #jobs .im-wide th:first-child { min-width: 0; white-space: normal; } }
+#jobs .im-range th:first-child { white-space: normal; min-width: 9rem; }
+#jobs .im-range td:nth-child(2) { min-width: 20rem; }
+#jobs .im-range td, #jobs .im-range th { vertical-align: top; }
+@media (max-width: 560px) { #jobs .im-range td:nth-child(2) { min-width: 0; } }
+#jobs .tbl thead th { white-space: normal; vertical-align: bottom; }
+#jobs .im-count th:first-child { white-space: normal; min-width: 15rem; }
+#jobs .im-count td.num { white-space: nowrap; }
+@media (max-width: 560px) { #jobs .im-count th:first-child { min-width: 11rem; } }

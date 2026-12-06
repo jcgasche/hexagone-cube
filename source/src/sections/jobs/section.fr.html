@@ -1,0 +1,102 @@
+<!-- en: 7dfd80de06 -->
+<p class="lede">Le Grand Paris Express compte davantage pour les emplois qu’il apporte que pour le temps qu’il fait gagner. Cette page dit comment il les compte, comment le rapport les compte, et mesure le projet à l’aune du Grand Paris Express : de combien chacun change les emplois que les actifs de la région peuvent atteindre en transports en commun, avec un même outil et un même recensement pour les deux.</p>
+
+<div class="block" id="jobs.gpe">
+  <h2>Comment le Grand Paris Express compte les emplois et la productivité</h2>
+  <p><strong>Les emplois.</strong> Un modèle de localisation des ménages et des entreprises, utilisé par l’exploitant et non public, trouve {{ d.review.gpe_facts.jobs['2030'] | int }} emplois de plus dans la région en 2030 et {{ d.review.gpe_facts.jobs['2035'] | int }} à partir de 2035 avec le programme que sans lui. Chaque emploi est valorisé à {{ d.review.gpe_facts.job_value.gpe | int }} € par an, ce que l’État verse en allocations de chômage pour une personne sans emploi.[[gpe_ce15]] Les documents ne disent ni en quels euros, ni comment cette valeur évolue dans le temps. Prise en euros de 2010 comme le reste du tableau de l’exploitant, et augmentée avec les revenus de {{ d.review.jobs.value.growth | pct1 }} par an jusqu’en 2070 comme les autres valeurs de la méthode, elle redonne les totaux de l’exploitant : {{ d.review.jobs.value.check_half | 1 }} Md€ pour la moitié des emplois, comme en 2015 ({{ d.review.gpe_facts.jobs_bn['2015'] | 1 }}), et {{ d.review.jobs.value.check_all | 1 }} Md€ pour tous ({{ d.review.gpe_facts.jobs_bn['2019'] | 1 }} en 2019, {{ d.review.gpe_facts.jobs_bn['2020'] | 1 }} en 2020). Tenue constante, elle ne donnerait que {{ d.review.jobs.value.check_flat_all | 1 }} Md€. En euros d’aujourd’hui, un emploi vaut donc {{ round(d.review.jobs.value.today, -2) | int }} € par an maintenant et {{ round(d.review.jobs.value.full, -2) | int }} € en {{ d.review.rate.open + 5 | str }}.</p>
+  <p><strong>La productivité.</strong> Les entreprises sont plus productives là où plus d’emplois sont facilement accessibles les uns aux autres. Le programme compte {{ d.review.gpe_facts.benefits.agglomeration | 1 }} Md€ de 2010 pour cet effet.[[gpe_ce15]]</p>
+  <p><strong>Le partage entre les lignes.</strong> Les emplois sont répartis entre les lignes au prorata des emplois que chacune apporte : la ligne 18, avec {{ d.review.gpe_facts.l18.share_transport | pct1 }} du temps gagné par le programme, reçoit {{ d.review.gpe_facts.l18.share_jobs | pct1 }} de ses emplois.[[gpe_ce18]]</p>
+</div>
+
+<div class="block" id="jobs.report">
+  <h2>Comment le rapport les compte</h2>
+  <p>Le rapport mesure les effets sur l’emploi et la productivité avec son propre modèle d’accès à l’emploi, et les montre à côté de son total, comme le demande la fiche du ministère.[[fr_v1]] Ils font {{ d.review.jobs.wider_total | 2 }} Md€ :</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Effet</th><th class="num">Md€, sur la période</th></tr></thead>
+    <tbody>
+      <tr><th>Productivité de marchés de l’emploi plus denses</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.agglo] | 2 }}</td></tr>
+      <tr><th>Personnes amenées à l’emploi</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.labour] | 2 }}</td></tr>
+      <tr><th>Actifs passant à de meilleurs emplois</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.better] | 2 }}</td></tr>
+      <tr><th>Villes reliées par le TGV, marchés élargis</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.market] | 2 }}</td></tr>
+      <tr><th>Temps des voyages d’affaires, concurrence imparfaite</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.business] | 2 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>La ligne des emplois est petite parce qu’elle ne compte que les personnes que la recherche dit amenées à l’emploi par un meilleur accès : {{ d.review.jobs.report.jobs | int }}, avec une élasticité de {{ d.review.jobs.report.elasticity | 2 }}, la moitié comptée. Le Grand Paris Express compte chaque emploi que son modèle place dans la région.</p>
+</div>
+
+<div class="block" id="jobs.yardstick">
+  <h2>Le projet à l’aune du Grand Paris Express</h2>
+  <p><strong>L’outil.</strong> Pour chacune des {{ d.review.jobs.yardstick.towns | int }} communes et arrondissements de la région, les emplois accessibles en transports en commun, de porte à porte, sur les horaires réels. Un emploi compte moins à mesure que le trajet s’allonge, à un rythme calé pour que le choix du lieu de travail redonne le trajet moyen d’aujourd’hui, {{ d.review.jobs.yardstick.mean_trip_min | 0 }} minutes. Les emplois et les actifs viennent du recensement de 2022,[[mobpro]] les temps des horaires de la région et de la SNCF.[[idfm_gtfs]]</p>
+  <p><strong>La comparaison.</strong> Le programme est mesuré du réseau d’avant, avec la ligne 14 telle qu’elle circulait avant ses prolongements de 2024, au réseau avec les lignes 14 à 18. Le projet est mesuré du réseau avec les lignes 15 à 18 au même réseau avec le projet : par-dessus le Grand Paris Express, pas à sa place.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Mesure</th><th class="num">Programme, lignes 14 à 18</th><th class="num">Projet</th><th class="num">Projet rapporté au programme</th><th class="num">Emplois du projet, pour {{ d.review.gpe_facts.jobs['2035'] | int }} au programme</th></tr></thead>
+    <tbody>
+      <tr class="hl"><th>Emplois accessibles à ceux qui vont travailler en transports en commun</th><td class="num">+{{ d.review.jobs.yardstick.programme.access_rise | pct1 }}</td><td class="num">+{{ d.review.jobs.yardstick.plan.access_rise | pct1 }}</td><td class="num">{{ d.review.jobs.yardstick.plan.share.access | pct1 }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs.access, -2) | int }}</td></tr>
+      <tr><th>Heures gagnées chaque jour sur les trajets domicile-travail, aller et retour</th><td class="num">{{ round(d.review.jobs.yardstick.programme.hours, -2) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.hours, -2) | int }}</td><td class="num">{{ d.review.jobs.yardstick.plan.share.hours | pct1 }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs.hours, -2) | int }}</td></tr>
+      <tr><th>Densité des emplois accessibles, là où l’on travaille (programme = 100)</th><td class="num">100</td><td class="num">{{ d.review.jobs.yardstick.plan.share.density * 100 | 1 }}</td><td class="num">{{ d.review.jobs.yardstick.plan.share.density | pct1 }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs.density, -2) | int }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Le projet fait environ un septième de ce que fait le programme pour l’accès à l’emploi. À l’aune du Grand Paris Express, cela fait {{ round(d.review.jobs.low, -2) | int }} à {{ round(d.review.jobs.high, -2) | int }} emplois ; le compte retient le plus bas. Le RER F donne à lui seul {{ round(d.review.jobs.yardstick.rer_f.jobs.access, -2) | int }} emplois, le RER G {{ round(d.review.jobs.yardstick.rer_g.jobs.access, -2) | int }}, les TER traversant Paris {{ round(d.review.jobs.yardstick.ter.jobs.access, -2) | int }} ; les parties font plus que le tout parce qu’elles partagent certains trajets. La productivité de marchés de l’emploi plus denses se mesure de la même façon, sur la densité des emplois : le projet reçoit {{ d.review.jobs.agglo.share | pct1 }} des {{ d.review.jobs.agglo.gpe_bn | 1 }} Md€ du programme.</p>
+</div>
+
+<div class="block" id="jobs.where">
+  <h2>Où sont les emplois</h2>
+  <p>Les emplois suivent le gain d’accès de ceux qui habitent chaque lieu. Le projet aide surtout la grande couronne desservie par les lignes H, K, L, N et P et le nord de Paris, là où le Grand Paris Express fait le moins ; le Grand Paris Express aide surtout la petite couronne.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Département</th><th class="num">Emplois du projet</th></tr></thead>
+    <tbody>
+      <tr><th>Seine-et-Marne</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['77'], -1) | int }}</td></tr>
+      <tr><th>Yvelines</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['78'], -1) | int }}</td></tr>
+      <tr><th>Val-d’Oise</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['95'], -1) | int }}</td></tr>
+      <tr><th>Paris</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['75'], -1) | int }}</td></tr>
+      <tr><th>Hauts-de-Seine</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['92'], -1) | int }}</td></tr>
+      <tr><th>Seine-Saint-Denis</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['93'], -1) | int }}</td></tr>
+      <tr><th>Val-de-Marne</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['94'], -1) | int }}</td></tr>
+      <tr><th>Essonne</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['91'], -1) | int }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Emplois accessibles en transports en commun, de porte à porte, aujourd’hui, avec les lignes 15 à 18, et avec le projet :</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Commune</th><th class="num">En 45 minutes, aujourd’hui</th><th class="num">Avec les lignes 15 à 18</th><th class="num">Avec le projet</th><th class="num">En une heure, avec le projet</th></tr></thead>
+    <tbody>
+      <tr><th>Épinay-sur-Seine</th><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r60[2], -3) | int }}</td></tr>
+      <tr><th>Deuil-la-Barre</th><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r60[2], -3) | int }}</td></tr>
+      <tr><th>Sarcelles</th><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r60[2], -3) | int }}</td></tr>
+      <tr><th>Clamart</th><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r60[2], -3) | int }}</td></tr>
+      <tr><th>Argenteuil</th><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r60[2], -3) | int }}</td></tr>
+      <tr><th>Versailles</th><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r60[2], -3) | int }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Versailles gagne peu en 45 minutes et beaucoup en une heure : {{ round(d.review.jobs.yardstick.examples[0].r60[1], -3) | int }} emplois avec les lignes 15 à 18, {{ round(d.review.jobs.yardstick.examples[0].r60[2], -3) | int }} avec le projet. Plus loin, Meaux gagne {{ d.review.jobs.yardstick.plan.top[1].rise | pct }} d’accès à l’emploi, bien que rien ne change en une heure.</p>
+</div>
+
+<div class="block" id="jobs.value">
+  <h2>Ce que valent les emplois dans chaque colonne</h2>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th></th><th class="num">Règles du rapport</th><th class="num">Règles du Grand Paris Express, corrigées</th><th class="num">Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Emplois</th><td class="num">{{ d.review.jobs.report.jobs | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td></tr>
+      <tr><th>Part comptée</th><td class="num">la moitié</td><td class="num">la moitié</td><td class="num">tous</td></tr>
+      <tr><th>Valeur d’un emploi par an</th><td class="num">{{ d.review.jobs.report.value | int }} €</td><td class="num">{{ d.review.gpe_facts.job_value.review | int }} € de 2010</td><td class="num">{{ d.review.gpe_facts.job_value.gpe | int }} € de 2010</td></tr>
+      <tr><th>La même en {{ d.review.rate.open + 5 | str }}, en euros d’aujourd’hui</th><td class="num"></td><td class="num">{{ round(d.review.jobs.value.review_full, -2) | int }} €</td><td class="num">{{ round(d.review.jobs.value.full, -2) | int }} €</td></tr>
+      <tr><th>Par an, une fois tous arrivés ({{ d.review.rate.open + 5 | str }})</th><td class="num"></td><td class="num">{{ d.review.jobs.corrected.yearly_full | 2 }} Md€</td><td class="num">{{ d.review.jobs.gpe.yearly_full | 2 }} Md€</td></tr>
+      <tr class="hl"><th>Compté sur la période</th><td class="num">{{ d.review.jobs.report.pv | 2 }} Md€, à côté du total</td><td class="num">{{ d.review.jobs.corrected.pv | 2 }} Md€</td><td class="num">{{ d.review.jobs.gpe.pv | 2 }} Md€</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les deux colonnes du Grand Paris Express prennent son rythme : {{ d.review.jobs.gpe.start | pct }} des emplois à la mise en service, tous cinq ans plus tard. Avec la mesure la plus haute, {{ round(d.review.jobs.high, -2) | int }} emplois, les deux chiffres deviennent {{ d.review.jobs.corrected.pv_high | 2 }} Md€ et {{ d.review.jobs.gpe.pv_high | 2 }} Md€. Si les emplois arrivaient en vingt ans au lieu de cinq, le test que demandent les contre-experts, ils feraient {{ d.review.jobs.slow.corrected | 2 }} Md€ et {{ d.review.jobs.slow.gpe | 2 }} Md€. Tous les emplois comptés aux {{ d.review.gpe_facts.job_value.review | int }} € des contre-experts donneraient {{ d.review.jobs.all_review | 2 }} Md€.</p>
+  <p>La productivité de marchés de l’emploi plus denses est valorisée comme les emplois, dans les deux colonnes : les {{ d.review.jobs.agglo.gpe_bn | 1 }} Md€ du programme valent ce que valent {{ round(d.review.jobs.agglo.programme_equiv, -3) | int }} emplois, le projet en reçoit {{ d.review.jobs.agglo.share | pct1 }}, soit {{ round(d.review.jobs.agglo.job_equiv, -2) | int }}, et donc {{ d.review.jobs.agglo.pv | 2 }} Md€, contre {{ d.review.jobs.agglo.report | 2 }} Md€ avec la mesure propre du rapport.</p>
+</div>
+
+<div class="block" id="jobs.build">
+  <h2>Les emplois des chantiers</h2>
+  <p>Le Grand Paris Express compte {{ d.review.gpe_facts.programme.build_jobs | 2 }} Md€ pour les emplois de ses chantiers, pour {{ d.review.gpe_facts.programme.costs | 2 }} Md€ de coûts comptés de la même façon : {{ d.review.jobs.build.share | pct1 }} des coûts.[[gpe_ce18, gpe_ce15]] Appliquée aux seuls travaux du projet, la même part donne {{ d.review.jobs.build.pv | 2 }} Md€ ; ils sont dans le total dans la troisième colonne, et à côté dans la deuxième, comme le recommandent les contre-experts.[[gpe_ce15]] Le rapport ne les compte pas.</p>
+  <p>Les lignes 15 Est et Ouest comptent {{ d.review.gpe_facts.avis.build_jobs[0] | 1 }} Md€ chacune pour des travaux de {{ d.review.gpe_facts.avis.cost_lines[0] | 2 }} et {{ d.review.gpe_facts.avis.cost_lines[1] | 2 }} Md€ de 2012 :[[gpe_avis15, gpe_ce15]] {{ d.review.gpe_facts.build_share_l15 | pct1 }}, mais leurs travaux ne sont pas actualisés et leurs emplois le sont, si bien que cette part plus basse sous-estime la règle ; appliquée au projet, elle donnerait {{ d.review.jobs.build.pv_l15 | 2 }} Md€.</p>
+</div>
+
+<div class="block" id="jobs.limits">
+  <h2>Limites, et qui peut fixer le chiffre</h2>
+  <p><strong>Une proportion, pas un modèle.</strong> L’étalon donne au projet la part des emplois du programme que représente son changement d’accès. Il ne fait pas tourner le modèle de localisation de l’exploitant, et prend les {{ d.review.gpe_facts.jobs['2035'] | int }} emplois de ce modèle tels quels.</p>
+  <p><strong>Un modèle généreux.</strong> Les {{ d.review.gpe_facts.jobs['2035'] | int }} emplois du programme font {{ d.review.jobs.per_access_gpe | 2 }} emploi par unité de la mesure d’accès ; la recherche sur la façon dont l’accès amène à l’emploi trouve environ {{ d.review.jobs.per_access_research | 2 }}. Les chiffres des deux colonnes du Grand Paris Express reposent sur son modèle, que l’État a accepté.</p>
+  <p><strong>Les régions au-delà.</strong> Le recensement utilisé ne couvre que la région parisienne. Les villes au-delà, sur les lignes qui traversent Paris, de Chartres à Amiens, gagnent aussi en accès à l’emploi ; elles ne sont pas comptées.</p>
+  <p><strong>Qui peut le fixer.</strong> Un passage du modèle de l’exploitant avec le projet, par la Société des grands projets ou la direction régionale de l’État, et la relecture d’un économiste des marchés du travail urbains.</p>
+</div>

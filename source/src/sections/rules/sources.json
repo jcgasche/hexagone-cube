@@ -1,0 +1,32 @@
+{
+ "gpe_ce15": {
+  "publisher": "Secrétariat général pour l’investissement, counter-expertise of the appraisal of lines 15 East and 15 West of the Grand Paris Express (F. Bellier, J. Coulombel, J. Schubert), 25 January 2021",
+  "about": "Table 6, benefits of the whole programme by type in the dossiers of 2015, 2019 and 2020 (euros of 2010, discounted to 2010); 115,000 jobs in 2030 and 138,000 from 2035 at 10,000 euros a job a year; half the jobs counted in 2015, all since; the value of 19,000 euros proposed in 2019; recommendations on construction jobs and on the pace of jobs; environment against a reference without the low-carbon strategy; effects computed to 2140",
+  "url": "https://info.gouv.fr/upload/media/organization/0001/01/sites_default_files_contenu_piece-jointe_2022_09_rapport_ce_l15_eo_vf.pdf"
+ },
+ "gpe_avis15": {
+  "publisher": "Secrétariat général pour l’investissement, opinion 2021-n°94 on lines 15 East and 15 West of the Grand Paris Express, 27 January 2021",
+  "about": "Net present value computed at a rate of 4.5%; net present value of the whole programme 30.5bn for a total cost of 38.6bn; construction jobs 0.6bn for each line; risk reserves; the figure with half of the jobs to be shown as in 2015 and 2016",
+  "url": "https://info.gouv.fr/upload/media/organization/0001/01/sites_default_files_contenu_piece-jointe_2022_09_avis_ce_l15_gpe.pdf"
+ },
+ "gpe_ce18": {
+  "publisher": "Secrétariat général pour l’investissement, counter-expertise of the appraisal of line 18 of the Grand Paris Express, 2021",
+  "about": "Table 3, the programme in the dossier of December 2020 (euros of 2015 discounted to 2010): benefits 69.37bn, costs 34.37bn, return 9.2%; line 18: 9.5bn of benefits for 3.6bn of cost; jobs shared between lines in proportion to the jobs each brings",
+  "url": "https://info.gouv.fr/upload/media/organization/0001/01/sites_default_files_contenu_piece-jointe_2022_11_rapport_ce_l18_n2_gpe_2021_vf.pdf"
+ },
+ "gpe_ce15e16": {
+  "publisher": "Secrétariat général pour l’investissement, counter-expertise of line 15 East of the Grand Paris Express, February 2016",
+  "about": "Net present value of line 15 East: minus 1.9bn with the usual effects, plus 2.0bn with the effects on jobs and productivity (euros of 2010)",
+  "url": "https://www.info.gouv.fr/upload/media/organization/0001/01/sites_default_files_contenu_piece-jointe_2021_04_ce_gpe_l15_est_apres_graphiste.pdf"
+ },
+ "gpe_bureau25": {
+  "publisher": "D. Bureau, presentation, Haut-commissariat à la Stratégie et au Plan, December 2025",
+  "about": "The Grand Paris Express re-estimated: a return of 7.3% a year with the effects on jobs and productivity, 3.6% with the travellers' benefits alone",
+  "url": "https://www.strategie-plan.gouv.fr/files/2025-12/Intervention_D-Bureau_TR1.pdf"
+ },
+ "rate_2021": {
+  "publisher": "Ministry of Ecological Transition, note on the discount rate for flood-prevention projects, 17 September 2025",
+  "about": "Applies the public rate revised in 2021: 1.2% without risk, plus 2% times the project's exposure to the economy, 3.2% for a project that moves with it",
+  "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/Note_taux_actualisation_VF.pdf"
+ }
+}

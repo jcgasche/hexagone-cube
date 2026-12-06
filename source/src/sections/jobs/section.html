@@ -1,0 +1,101 @@
+<p class="lede">The Grand Paris Express counts more for the jobs it brings than for the time it saves. This page says how it counts them, how the report counts them, and measures the plan with the Grand Paris Express's own yardstick: how much each changes the jobs that the region's workers can reach by public transport, with one tool and one census for both.</p>
+
+<div class="block" id="jobs.gpe">
+  <h2>How the Grand Paris Express counts jobs and productivity</h2>
+  <p><strong>Jobs.</strong> A model of where homes and firms settle, run by the operator and not public, finds {{ d.review.gpe_facts.jobs['2030'] | int }} more jobs in the region in 2030 and {{ d.review.gpe_facts.jobs['2035'] | int }} from 2035 with the programme than without it. Each job is valued at €{{ d.review.gpe_facts.job_value.gpe | int }} a year, what the State pays in unemployment benefit for a person out of work.[[gpe_ce15]] The documents do not say in which euros, nor how this value moves over time. Taken in euros of 2010 like the rest of the operator's table, and grown with incomes at {{ d.review.jobs.value.growth | pct1 }} a year until 2070 like the other values of the method, it gives back the operator's own totals: €{{ d.review.jobs.value.check_half | 1 }}bn for half of the jobs, as in 2015 ({{ d.review.gpe_facts.jobs_bn['2015'] | 1 }}), and €{{ d.review.jobs.value.check_all | 1 }}bn for all of them ({{ d.review.gpe_facts.jobs_bn['2019'] | 1 }} in 2019, {{ d.review.gpe_facts.jobs_bn['2020'] | 1 }} in 2020). Held flat, it would give only €{{ d.review.jobs.value.check_flat_all | 1 }}bn. In euros of today, a job is thus worth €{{ round(d.review.jobs.value.today, -2) | int }} a year now and €{{ round(d.review.jobs.value.full, -2) | int }} in {{ d.review.rate.open + 5 | str }}.</p>
+  <p><strong>Productivity.</strong> Firms are more productive where more jobs are within easy reach of one another. The programme counts €{{ d.review.gpe_facts.benefits.agglomeration | 1 }}bn of 2010 for it.[[gpe_ce15]]</p>
+  <p><strong>Sharing between lines.</strong> The jobs are shared between the lines in proportion to the jobs each one brings: line 18, with {{ d.review.gpe_facts.l18.share_transport | pct1 }} of the time saved by the programme, gets {{ d.review.gpe_facts.l18.share_jobs | pct1 }} of its jobs.[[gpe_ce18]]</p>
+</div>
+
+<div class="block" id="jobs.report">
+  <h2>How the report counts them</h2>
+  <p>The report measures the effects on jobs and productivity with its own model of access to jobs, and shows them beside its total, as the ministry's sheet asks.[[fr_v1]] They come to €{{ d.review.jobs.wider_total | 2 }}bn:</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Effect</th><th class="num">€bn, over the period</th></tr></thead>
+    <tbody>
+      <tr><th>Productivity of denser job markets</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.agglo] | 2 }}</td></tr>
+      <tr><th>People brought into work</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.labour] | 2 }}</td></tr>
+      <tr><th>Workers moving to better jobs</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.better] | 2 }}</td></tr>
+      <tr><th>Cities joined by the TGV, wider markets</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.market] | 2 }}</td></tr>
+      <tr><th>Business time, imperfect competition</th><td class="num">{{ d.review.jobs.wider[d.review.jobs.names.business] | 2 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>The jobs line is small because it counts only the people that research says better access brings into work: {{ d.review.jobs.report.jobs | int }}, from an elasticity of {{ d.review.jobs.report.elasticity | 2 }}, half of them counted. The Grand Paris Express counts every job its model places in the region.</p>
+</div>
+
+<div class="block" id="jobs.yardstick">
+  <h2>The plan on the Grand Paris Express's yardstick</h2>
+  <p><strong>The tool.</strong> For each of the region's {{ d.review.jobs.yardstick.towns | int }} towns and Paris districts, the jobs within reach by public transport, door to door, on the real timetable. A job counts less the longer the journey to it, at a rate fitted so that the workers' choice of workplace gives today's average journey of {{ d.review.jobs.yardstick.mean_trip_min | 0 }} minutes. Jobs and workers come from the census of 2022,[[mobpro]] times from the timetables of the region and of SNCF.[[idfm_gtfs]]</p>
+  <p><strong>The comparison.</strong> The programme is measured from the network before it, with line 14 as it ran before its extensions of 2024, to the network with lines 14 to 18. The plan is measured from the network with lines 15 to 18 to the same network with the plan: on top of the Grand Paris Express, not instead of it.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Measure</th><th class="num">Programme, lines 14 to 18</th><th class="num">Plan</th><th class="num">Plan against programme</th><th class="num">Plan's jobs, at {{ d.review.gpe_facts.jobs['2035'] | int }} for the programme</th></tr></thead>
+    <tbody>
+      <tr class="hl"><th>Jobs within reach of those who go to work by public transport</th><td class="num">+{{ d.review.jobs.yardstick.programme.access_rise | pct1 }}</td><td class="num">+{{ d.review.jobs.yardstick.plan.access_rise | pct1 }}</td><td class="num">{{ d.review.jobs.yardstick.plan.share.access | pct1 }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs.access, -2) | int }}</td></tr>
+      <tr><th>Hours saved each day on the journeys to work, both ways</th><td class="num">{{ round(d.review.jobs.yardstick.programme.hours, -2) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.hours, -2) | int }}</td><td class="num">{{ d.review.jobs.yardstick.plan.share.hours | pct1 }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs.hours, -2) | int }}</td></tr>
+      <tr><th>Density of the jobs within reach, where people work (programme = 100)</th><td class="num">100</td><td class="num">{{ d.review.jobs.yardstick.plan.share.density * 100 | 1 }}</td><td class="num">{{ d.review.jobs.yardstick.plan.share.density | pct1 }}</td><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs.density, -2) | int }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>The plan does about a seventh of what the programme does for access to jobs. On the Grand Paris Express's yardstick that is {{ round(d.review.jobs.low, -2) | int }} to {{ round(d.review.jobs.high, -2) | int }} jobs; the count takes the lowest. RER F alone gives {{ round(d.review.jobs.yardstick.rer_f.jobs.access, -2) | int }}, RER G {{ round(d.review.jobs.yardstick.rer_g.jobs.access, -2) | int }}, the regional trains run through Paris {{ round(d.review.jobs.yardstick.ter.jobs.access, -2) | int }}; the parts add up to more than the whole because they share some journeys. The productivity of denser job markets is measured the same way, on the density of jobs: the plan gets {{ d.review.jobs.agglo.share | pct1 }} of the programme's €{{ d.review.jobs.agglo.gpe_bn | 1 }}bn.</p>
+</div>
+
+<div class="block" id="jobs.where">
+  <h2>Where the jobs are</h2>
+  <p>The jobs follow the gain in access of those who live in each place. The plan helps most the outer suburbs on lines H, K, L, N and P and the north of Paris, where the Grand Paris Express does least; the Grand Paris Express helps most the inner suburbs.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Département</th><th class="num">Plan's jobs</th></tr></thead>
+    <tbody>
+      <tr><th>Seine-et-Marne</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['77'], -1) | int }}</td></tr>
+      <tr><th>Yvelines</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['78'], -1) | int }}</td></tr>
+      <tr><th>Val-d'Oise</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['95'], -1) | int }}</td></tr>
+      <tr><th>Paris</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['75'], -1) | int }}</td></tr>
+      <tr><th>Hauts-de-Seine</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['92'], -1) | int }}</td></tr>
+      <tr><th>Seine-Saint-Denis</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['93'], -1) | int }}</td></tr>
+      <tr><th>Val-de-Marne</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['94'], -1) | int }}</td></tr>
+      <tr><th>Essonne</th><td class="num">{{ round(d.review.jobs.yardstick.plan.jobs_by_dep['91'], -1) | int }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Jobs within reach by public transport, door to door, today, with lines 15 to 18, and with the plan:</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Town</th><th class="num">Within 45 minutes, today</th><th class="num">With lines 15 to 18</th><th class="num">With the plan</th><th class="num">Within an hour, with the plan</th></tr></thead>
+    <tbody>
+      <tr><th>Épinay-sur-Seine</th><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[1].r60[2], -3) | int }}</td></tr>
+      <tr><th>Deuil-la-Barre</th><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[2].r60[2], -3) | int }}</td></tr>
+      <tr><th>Sarcelles</th><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[3].r60[2], -3) | int }}</td></tr>
+      <tr><th>Clamart</th><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[4].r60[2], -3) | int }}</td></tr>
+      <tr><th>Argenteuil</th><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[5].r60[2], -3) | int }}</td></tr>
+      <tr><th>Versailles</th><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r45[0], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r45[1], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r45[2], -3) | int }}</td><td class="num">{{ round(d.review.jobs.yardstick.examples[0].r60[2], -3) | int }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Versailles gains little within 45 minutes and much within an hour: {{ round(d.review.jobs.yardstick.examples[0].r60[1], -3) | int }} jobs with lines 15 to 18, {{ round(d.review.jobs.yardstick.examples[0].r60[2], -3) | int }} with the plan. Further out, Meaux gains {{ d.review.jobs.yardstick.plan.top[1].rise | pct }} in access to jobs, though nothing changes within an hour.</p>
+</div>
+
+<div class="block" id="jobs.value">
+  <h2>What the jobs are worth in each column</h2>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th></th><th class="num">Report's rules</th><th class="num">Grand Paris Express rules, corrected</th><th class="num">Grand Paris Express rules, as applied in 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Jobs</th><td class="num">{{ d.review.jobs.report.jobs | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td></tr>
+      <tr><th>Share counted</th><td class="num">half</td><td class="num">half</td><td class="num">all</td></tr>
+      <tr><th>Value of a job a year</th><td class="num">€{{ d.review.jobs.report.value | int }}</td><td class="num">€{{ d.review.gpe_facts.job_value.review | int }} of 2010</td><td class="num">€{{ d.review.gpe_facts.job_value.gpe | int }} of 2010</td></tr>
+      <tr><th>The same in {{ d.review.rate.open + 5 | str }}, in euros of today</th><td class="num"></td><td class="num">€{{ round(d.review.jobs.value.review_full, -2) | int }}</td><td class="num">€{{ round(d.review.jobs.value.full, -2) | int }}</td></tr>
+      <tr><th>A year, once all have come ({{ d.review.rate.open + 5 | str }})</th><td class="num"></td><td class="num">€{{ d.review.jobs.corrected.yearly_full | 2 }}bn</td><td class="num">€{{ d.review.jobs.gpe.yearly_full | 2 }}bn</td></tr>
+      <tr class="hl"><th>Counted over the period</th><td class="num">€{{ d.review.jobs.report.pv | 2 }}bn, beside the total</td><td class="num">€{{ d.review.jobs.corrected.pv | 2 }}bn</td><td class="num">€{{ d.review.jobs.gpe.pv | 2 }}bn</td></tr>
+    </tbody>
+  </table></div>
+  <p>Both columns of the Grand Paris Express take its pace: {{ d.review.jobs.gpe.start | pct }} of the jobs at the opening, all of them five years later. With the highest measure of the yardstick, {{ round(d.review.jobs.high, -2) | int }} jobs, the two figures become €{{ d.review.jobs.corrected.pv_high | 2 }}bn and €{{ d.review.jobs.gpe.pv_high | 2 }}bn. If the jobs came over twenty years instead of five, the test the reviewers ask for, they would be €{{ d.review.jobs.slow.corrected | 2 }}bn and €{{ d.review.jobs.slow.gpe | 2 }}bn. Every job counted at the reviewers' €{{ d.review.gpe_facts.job_value.review | int }} would give €{{ d.review.jobs.all_review | 2 }}bn.</p>
+  <p>The productivity of denser job markets is valued like the jobs, in both columns: the programme's €{{ d.review.jobs.agglo.gpe_bn | 1 }}bn are worth what {{ round(d.review.jobs.agglo.programme_equiv, -3) | int }} jobs are worth, the plan gets {{ d.review.jobs.agglo.share | pct1 }} of them, {{ round(d.review.jobs.agglo.job_equiv, -2) | int }}, and so €{{ d.review.jobs.agglo.pv | 2 }}bn, against €{{ d.review.jobs.agglo.report | 2 }}bn with the report's own measure.</p>
+</div>
+
+<div class="block" id="jobs.build">
+  <h2>Jobs on the building sites</h2>
+  <p>The Grand Paris Express counts €{{ d.review.gpe_facts.programme.build_jobs | 2 }}bn for the jobs of its building sites, against €{{ d.review.gpe_facts.programme.costs | 2 }}bn of costs counted the same way: {{ d.review.jobs.build.share | pct1 }} of the costs.[[gpe_ce18, gpe_ce15]] Applied to the plan's works alone, the same share gives €{{ d.review.jobs.build.pv | 2 }}bn; it is inside the total in the third column, and beside it in the second, as the reviewers recommend.[[gpe_ce15]] The report does not count them.</p>
+  <p>Lines 15 East and West count €{{ d.review.gpe_facts.avis.build_jobs[0] | 1 }}bn each for works of €{{ d.review.gpe_facts.avis.cost_lines[0] | 2 }}bn and €{{ d.review.gpe_facts.avis.cost_lines[1] | 2 }}bn of 2012:[[gpe_avis15, gpe_ce15]] {{ d.review.gpe_facts.build_share_l15 | pct1 }}, but their works are not discounted and their jobs are, so this lower share understates the rule; applied to the plan it would give €{{ d.review.jobs.build.pv_l15 | 2 }}bn.</p>
+</div>
+
+<div class="block" id="jobs.limits">
+  <h2>Limits, and who can settle the figure</h2>
+  <p><strong>A proportion, not a model.</strong> The yardstick gives the plan the share of the programme's jobs that its change of access represents. It does not run the operator's model of where homes and firms settle, and it takes that model's {{ d.review.gpe_facts.jobs['2035'] | int }} jobs as they are.</p>
+  <p><strong>A generous model.</strong> The programme's {{ d.review.gpe_facts.jobs['2035'] | int }} jobs amount to {{ d.review.jobs.per_access_gpe | 2 }} job for each unit of the access measure; research on how access brings people into work finds about {{ d.review.jobs.per_access_research | 2 }}. The figures of the two columns of the Grand Paris Express rest on its model, which the State accepted.</p>
+  <p><strong>The regions beyond.</strong> The census used covers only the Paris region. Towns beyond it on the lines run through Paris, from Chartres to Amiens, also gain access to jobs; they are not counted.</p>
+  <p><strong>Who can settle it.</strong> A run of the operator's model with the plan, by the Société des grands projets or the regional office of the State, and a review by an economist of urban labour markets.</p>
+</div>

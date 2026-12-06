@@ -1,0 +1,11 @@
+{
+ "name": "before_gpe",
+ "label": "Today, without the sections of line 14 built with the Grand Paris Express",
+ "about": "Today's timetable with line 14 cut back to Mairie de Saint-Ouen and Olympiades: the network before any line of the Grand Paris Express opened. Used to measure what the whole programme (lines 14, 15, 16, 17 and 18) changes, so that the jobs its appraisal counts can be set against the plan.",
+ "include": [
+  "cordons"
+ ],
+ "drop_stops": [
+  {"lines": ["14"], "stops": ["Saint-Denis - Pleyel", "Maison Blanche", "Hôpital Bicêtre", "Villejuif - Gustave Roussy", "L'Haÿ-les-Roses", "Chevilly-Larue (Marché International)", "Thiais - Orly (Pont de Rungis)", "Aéroport d'Orly"]}
+ ]
+}

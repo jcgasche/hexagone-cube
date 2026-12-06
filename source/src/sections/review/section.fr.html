@@ -1,21 +1,79 @@
-<!-- en: 638ecdeb2f -->
-<p class="lede">Cette annexe réexamine les bénéfices du projet, un sujet à la fois, pour que chacun puisse être vérifié par un spécialiste de ce sujet. C’est un travail en cours : les chiffres ci-dessous sont des résultats préliminaires et ne remplacent pas ceux du rapport. Le premier sujet, le trafic, part d’un modèle publié de concurrence entre le train, l’avion et la voiture, celui de Marc Ivaldi et Catherine Vibes.</p>
+<!-- en: 1191e1cc14 -->
+<p class="lede">Cette annexe compte chaque bénéfice du projet trois fois : avec les règles du rapport, avec celles que l’État a appliquées au Grand Paris Express telles que ses contre-experts les ont corrigées, et avec ces règles telles qu’elles ont été appliquées en 2020. Les trois utilisent le même taux de {{ d.review.rate.rate | pct1 }}, le même horizon, les mêmes euros et les mêmes coûts ; elles ne diffèrent que par ce qui entre dans le total. Chaque sujet a sa page, des <a class="xref" href="#rules">règles</a> aux <a class="xref" href="#otherben">bénéfices qu’aucune colonne ne compte encore</a>, et cette page en fait la somme.</p>
 
-<div class="block" id="review.summary">
-  <h2>En bref : ce que couvre le réexamen et ce qu’il trouve à ce stade</h2>
-  <div class="callout warn"><p><strong>Travail en cours.</strong> Chaque partie donne le chiffre du rapport, la raison pour laquelle il pourrait être différent, le sens de l’écart et la façon de le vérifier. Un chiffre révisé n’est donné que là où une source publiée l’appuie. Ailleurs, la partie dit ce qu’il faut calculer et avec quelles données.</p></div>
+<div class="block" id="review.count">
+  <h2>Tous les bénéfices en un seul compte, selon trois jeux de règles</h2>
+  <div class="callout warn"><p><strong>Travail en cours.</strong> Les chiffres du rapport restent valables jusqu’à la fin de ce réexamen. Les deux autres colonnes appliquent au projet les règles que l’État a appliquées au Grand Paris Express. Là où le Grand Paris Express a utilisé un modèle qui n’est pas public, pour l’emploi et la productivité, le projet reçoit la part de son résultat que représente le changement d’accès qu’apporte le projet, mesuré avec un même outil pour les deux. Les prix des terrains viennent des propres ventes de la Ville de Paris.</p></div>
   <div class="tiles">
-    <div class="tile"><div class="n">{{ d.intermodal.review.changes.pvb | 1 }} Md€</div><div class="k">de bénéfices dans le rapport</div><div class="d">tous les bénéfices sur la période, en euros d’aujourd’hui, avant tout coût de construction ; {{ d.intermodal.review.changes.yearly | 2 }} Md€ par an</div></div>
-    <div class="tile"><div class="n">×{{ d.intermodal.review.mult['3'] | 1 }}</div><div class="k">de trafic sur un trajet qui perd trois correspondances, comme le rapport le compte</div><div class="d">l’article britannique, lu en entier, justifie de multiplier les pertes : dans son modèle, chaque correspondance compte autant</div></div>
-    <div class="tile"><div class="n">{{ d.intermodal.review.fixed | pct }}</div><div class="k">des bénéfices ne dépendent pas du trafic nouveau à travers Paris</div><div class="d">il reste {{ d.intermodal.review.time.pvb | 1 }} Md€ avec la règle la plus basse</div></div>
-    <div class="tile"><div class="n">{{ d.intermodal.review.env_share | pct }}</div><div class="k">des bénéfices viennent du carbone et des routes</div><div class="d">{{ d.intermodal.review.changes.env_gain | 1 }} Md€, parce que les règles officielles supposent des voitures sans carbone en 2050</div></div>
+    <div class="tile"><div class="n">{{ d.review.report.benefits | 1 }} Md€</div><div class="k">de bénéfices avec les règles du rapport</div><div class="d">gain net +{{ d.review.report.npv | 1 }} Md€ ; le projet rapporte {{ d.review.report.irr | pct1 }} par an au-dessus de l’inflation</div></div>
+    <div class="tile"><div class="n">{{ d.review.corrected.benefits | 1 }} Md€</div><div class="k">avec les règles du Grand Paris Express, corrigées par ses contre-experts</div><div class="d">gain net +{{ d.review.corrected.npv | 1 }} Md€ ; {{ d.review.corrected.irr | pct1 }} par an</div></div>
+    <div class="tile"><div class="n">{{ d.review.gpe.benefits | 1 }} Md€</div><div class="k">avec les règles du Grand Paris Express, telles qu’appliquées en 2020</div><div class="d">gain net +{{ d.review.gpe.npv | 1 }} Md€ ; {{ d.review.gpe.irr | pct1 }} par an</div></div>
+    <div class="tile"><div class="n">{{ d.review.report.ratio | 2 }} contre {{ d.review.gpe_facts.programme.no_wider_ratio | 2 }}</div><div class="k">de bénéfices par euro de coût, avant tout effet sur l’emploi : le projet face au Grand Paris Express</div><div class="d">sans ses effets sur l’emploi et la productivité, le Grand Paris Express ne couvre pas ses coûts ; le projet, si</div></div>
   </div>
-  <div class="tbl-wrap"><table class="tbl no-stack im-how">
-    <thead><tr><th>Partie</th><th>Question</th><th>État</th><th>Qui peut la vérifier</th></tr></thead>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Bénéfice, en milliards d’euros d’aujourd’hui, sur la période</th><th class="num">Règles du rapport</th><th class="num">Règles du Grand Paris Express, corrigées</th><th class="num">Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
     <tbody>
-      <tr><th><a class="xref" href="#revisions">Trafic</a>, avec <a class="xref" href="#intermodal">le modèle d’Ivaldi et Vibes</a></th><td>Combien de voyages nouveaux apparaissent entre les régions quand le changement de gare à Paris disparaît</td><td>Modèle d’Ivaldi et Vibes appliqué ; projet compté selon quatre règles ; la règle des correspondances multiples vérifiée dans l’article et conservée ; les autres révisions listées avec les données qu’elles demandent</td><td>Un économiste de la demande à longue distance</td></tr>
-      <tr><th><a class="xref" href="#carbon">Carbone, pétrole et voiture</a></th><td>Ce que valent les trajets en voiture et les vols remplacés, et ce que changerait un pétrole plus cher</td><td>Compté avec les règles officielles ; ce qu’elles laissent de côté est indiqué ; les flux de voitures entre villes manquent</td><td>Un économiste de l’énergie et du climat ; les sociétés d’autoroutes pour les flux</td></tr>
-      <tr><th><a class="xref" href="#otherben">Autres bénéfices</a></th><td>Ce que le rapport ne compte pas, ou compte à part</td><td>Une liste seulement, rien n’est calculé</td><td>Un spécialiste par ligne</td></tr>
+      <tr><th>Voyageurs : temps, place pour plus de trains, confort, accès à l’emploi à travers Paris (<a class="xref" href="#revisions">article britannique</a>, <a class="xref" href="#intermodal">Ivaldi</a>)</th><td class="num">{{ d.review.rows.report.transport | 1 }}</td><td class="num">{{ d.review.rows.corrected.transport | 1 }}</td><td class="num">{{ d.review.rows.gpe.transport | 1 }}</td></tr>
+      <tr><th>Le rail : recettes des nouveaux voyages, rames et terminus économisés</th><td class="num">{{ d.review.rows.report.railway | 1 }}</td><td class="num">{{ d.review.rows.corrected.railway | 1 }}</td><td class="num">{{ d.review.rows.gpe.railway | 1 }}</td></tr>
+      <tr><th>Carbone, routes et bruit (<a class="xref" href="#carbon">carbone</a>)</th><td class="num">{{ d.review.rows.report.environment | 1 }}</td><td class="num">{{ d.review.rows.corrected.environment | 1 }}</td><td class="num">{{ d.review.rows.gpe.environment | 1 }}</td></tr>
+      <tr><th>Parcs, lots à bâtir, postes d’aiguillage (<a class="xref" href="#land">terrains libérés</a>)</th><td class="num">{{ d.review.rows.report.land | 1 }}</td><td class="num">{{ d.review.rows.corrected.land | 1 }}</td><td class="num">{{ d.review.rows.gpe.land | 1 }}</td></tr>
+      <tr><th>Productivité de marchés de l’emploi plus denses (<a class="xref" href="#jobs">emploi</a>)</th><td class="num">({{ d.review.rows.report.agglo | 1 }} à côté)</td><td class="num">{{ d.review.rows.corrected.agglo | 1 }}</td><td class="num">{{ d.review.rows.gpe.agglo | 1 }}</td></tr>
+      <tr><th>Villes reliées par le TGV, meilleurs emplois, temps des voyages d’affaires (<a class="xref" href="#jobs">emploi</a>)</th><td class="num">({{ d.review.rows.report.wider | 1 }} à côté)</td><td class="num">{{ d.review.rows.corrected.wider | 1 }}</td><td class="num">{{ d.review.rows.gpe.wider | 1 }}</td></tr>
+      <tr><th>Emplois créés (<a class="xref" href="#jobs">emploi</a>)</th><td class="num">({{ d.review.rows.report.jobs | 1 }} à côté)</td><td class="num">{{ d.review.rows.corrected.jobs | 1 }}</td><td class="num">{{ d.review.rows.gpe.jobs | 1 }}</td></tr>
+      <tr><th>Emplois des chantiers (<a class="xref" href="#jobs">emploi</a>)</th><td class="num">non comptés</td><td class="num">({{ d.review.rows.corrected.build_beside | 1 }} à côté)</td><td class="num">{{ d.review.rows.gpe.build_jobs | 1 }}</td></tr>
+      <tr class="hl"><th>Bénéfices</th><td class="num">{{ d.review.report.benefits | 1 }}</td><td class="num">{{ d.review.corrected.benefits | 1 }}</td><td class="num">{{ d.review.gpe.benefits | 1 }}</td></tr>
+      <tr><th>Coûts : travaux, renouvellements, exploitation, carbone des travaux, coût de l’argent public</th><td class="num">{{ d.review.report.costs | 1 }}</td><td class="num">{{ d.review.corrected.costs | 1 }}</td><td class="num">{{ d.review.gpe.costs | 1 }}</td></tr>
+      <tr class="hl"><th>Gain net</th><td class="num">+{{ d.review.report.npv | 1 }}</td><td class="num">+{{ d.review.corrected.npv | 1 }}</td><td class="num">+{{ d.review.gpe.npv | 1 }}</td></tr>
+      <tr><th>Bénéfices par euro de coût</th><td class="num">{{ d.review.report.ratio | 2 }}</td><td class="num">{{ d.review.corrected.ratio | 2 }}</td><td class="num">{{ d.review.gpe.ratio | 2 }}</td></tr>
+      <tr><th>Rendement par an, au-dessus de l’inflation</th><td class="num">{{ d.review.report.irr | pct1 }}</td><td class="num">{{ d.review.corrected.irr | pct1 }}</td><td class="num">{{ d.review.gpe.irr | pct1 }}</td></tr>
     </tbody>
   </table></div>
+  <p>Le rapport montre ses effets sur l’emploi et la productivité à côté de son total, comme le demande la méthode de l’État ; avec eux, ses bénéfices sont de {{ d.review.report.benefits_wider | 1 }} Md€ et son gain net de +{{ d.review.report.npv_wider | 1 }} Md€. Le Grand Paris Express les met dans son total, où ils font {{ d.review.gpe_facts.wider_share | pct }} de ses bénéfices.</p>
+</div>
+
+<div class="block" id="review.columns">
+  <h2>Ce qui change d’une colonne à l’autre</h2>
+  <p>Les voyageurs, les gains du rail et les coûts sont les mêmes dans les trois colonnes : le Grand Paris Express a compté son trafic avec son propre modèle, qu’on ne peut pas transposer, et la règle du rapport pour les voyageurs est celle que confirme l’article britannique. Le reste change ainsi.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-how">
+    <thead><tr><th>Sujet</th><th>Règles du rapport</th><th>Règles du Grand Paris Express, corrigées</th><th>Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Effets sur l’emploi et la productivité</th><td>À côté du total, comme le demande la fiche du ministère[[fr_v1]]</td><td colspan="2">Dans le total, comme le Grand Paris Express[[gpe_ce15]]</td></tr>
+      <tr><th>Productivité de marchés de l’emploi plus denses</th><td>La mesure propre du rapport, {{ d.review.jobs.agglo.report | 2 }} Md€</td><td colspan="2">La part du projet dans l’effet du Grand Paris Express : il change la densité des emplois accessibles de {{ d.review.jobs.agglo.share | pct }} de ce que change le programme</td></tr>
+      <tr><th>Emplois créés</th><td>{{ d.review.jobs.report.jobs | int }} personnes amenées à l’emploi, la moitié comptée</td><td>La part du projet dans les {{ d.review.gpe_facts.jobs['2035'] | int }} emplois du programme, {{ round(d.review.jobs.jobs, -2) | int }} ; la moitié comptée, aux {{ d.review.gpe_facts.job_value.review | int }} € par an proposés par les contre-experts</td><td>Les mêmes {{ round(d.review.jobs.jobs, -2) | int }} emplois, tous comptés, à {{ d.review.gpe_facts.job_value.gpe | int }} € par an</td></tr>
+      <tr><th>Emplois des chantiers</th><td>Non comptés</td><td>Montrés à côté du total, comme le recommandent les contre-experts</td><td>Dans le total, au taux du programme par euro dépensé</td></tr>
+      <tr><th>Carbone des voitures remplacées</th><td colspan="2">Des voitures sans carbone en 2050, la référence actuelle du ministère[[fr_ref]]</td><td>La référence du Grand Paris Express : des voitures sans la stratégie nationale bas-carbone, sans carbone seulement en 2070</td></tr>
+      <tr><th>Lots à bâtir</th><td>{{ d.review.land.price.report | int }} € le mètre carré de plancher</td><td colspan="2">{{ d.review.land.price.paris | int }} €, près des prix obtenus par la Ville de Paris en 2024 et 2025[[paris_massena24]]</td></tr>
+      <tr><th>Taux, horizon, euros, coûts</th><td colspan="3">Les mêmes dans les trois colonnes : {{ d.review.rate.rate | pct1 }} par an, chaque année jusqu’en {{ d.review.rate.last | str }} puis la dernière répétée jusqu’en {{ d.review.rate.end | str }}, euros de 2026, les mêmes coûts avec la même provision pour risques[[gpe_avis15]]</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="review.rates">
+  <h2>Les trois colonnes à d’autres taux</h2>
+  <p>Le taux de {{ d.review.rate.rate | pct1 }} est un seuil que le projet doit franchir, pas une mesure de ce qu’il rapporte : <a class="xref" href="#rules.rate">la page sur les règles</a> montre comment il agit, année par année. Au taux d’un projet qui passe le test de l’État d’une économie sans croissance, et au taux public révisé en 2021, le gain net devient :[[fr_v4, rate_2021]]</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Taux</th><th class="num">Règles du rapport</th><th class="num">Règles du Grand Paris Express, corrigées</th><th class="num">Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
+    <tbody>
+      <tr class="hl"><th>{{ d.review.rate.cases[0].rate | pct1 }}, celui du rapport et du Grand Paris Express</th><td class="num">+{{ d.review.rate.cases[0].npv | 1 }} Md€</td><td class="num">+{{ d.review.rate.cases[0].corrected | 1 }} Md€</td><td class="num">+{{ d.review.rate.cases[0].gpe | 1 }} Md€</td></tr>
+      <tr><th>{{ d.review.rate.cases[1].rate | pct1 }}, un projet qui passe le test</th><td class="num">+{{ d.review.rate.cases[1].npv | 1 }} Md€</td><td class="num">+{{ d.review.rate.cases[1].corrected | 1 }} Md€</td><td class="num">+{{ d.review.rate.cases[1].gpe | 1 }} Md€</td></tr>
+      <tr><th>{{ d.review.rate.cases[2].rate | pct1 }}, le taux public révisé en 2021</th><td class="num">+{{ d.review.rate.cases[2].npv | 1 }} Md€</td><td class="num">+{{ d.review.rate.cases[2].corrected | 1 }} Md€</td><td class="num">+{{ d.review.rate.cases[2].gpe | 1 }} Md€</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="review.pages">
+  <h2>Les pages de cette annexe, et ce que chacune trouve</h2>
+  <div class="tbl-wrap"><table class="tbl no-stack im-how">
+    <thead><tr><th>Page</th><th>Question</th><th>Ce qu’elle trouve</th><th>Qui peut la vérifier</th></tr></thead>
+    <tbody>
+      <tr><th><a class="xref" href="#rules">Les règles</a></th><td>Ce que le Grand Paris Express a compté, et ce que fait le taux de {{ d.review.rate.rate | pct1 }}</td><td>Le même corps de règles que le rapport ; le Grand Paris Express compte ses effets sur l’emploi dans son total, et en a besoin pour couvrir ses coûts</td><td>Un économiste de l’évaluation publique</td></tr>
+      <tr><th><a class="xref" href="#revisions">Trafic : l’article britannique</a></th><td>Combien de voyages apparaissent quand les correspondances à travers Paris disparaissent</td><td>L’article d’où vient la règle du rapport, lu en entier, confirme la façon dont le rapport l’applique ; le même trafic dans les trois colonnes</td><td>Un économiste de la demande à longue distance</td></tr>
+      <tr><th><a class="xref" href="#intermodal">Trafic : Ivaldi et Vibes</a></th><td>Ce que donne un modèle du train, de l’avion et de la voiture sur les mêmes paires de villes</td><td>Le seul temps gagné : un plancher, utilisé comme vérification et non dans le compte</td><td>Les auteurs</td></tr>
+      <tr><th><a class="xref" href="#jobs">Emplois et productivité</a></th><td>Ce que le projet fait pour l’emploi, à l’aune du Grand Paris Express</td><td>Le projet change l’accès à l’emploi de {{ d.review.jobs.share_low | pct }} à {{ d.review.jobs.share_high | pct }} de ce que change le programme : {{ round(d.review.jobs.low, -2) | int }} à {{ round(d.review.jobs.high, -2) | int }} emplois</td><td>Un économiste des marchés du travail urbains ; l’exploitant du modèle d’usage des sols</td></tr>
+      <tr><th><a class="xref" href="#land">Terrains libérés</a></th><td>Ce que valent les lots aux prix qu’obtient Paris, et ce que rapporterait de bâtir un tiers</td><td>Des lots à {{ d.review.land.price.paris | int }} € au lieu de {{ d.review.land.price.report | int }} € le mètre carré de plancher ; bâtir un tiers, une option hors du projet</td><td>La Ville de Paris ; la société foncière du rail</td></tr>
+      <tr><th><a class="xref" href="#carbon">Carbone, pétrole et voiture</a></th><td>Ce que valent les voitures et les vols remplacés</td><td>+{{ d.review.carbon.extra | 1 }} Md€ avec la référence du Grand Paris Express pour les voitures</td><td>Un économiste de l’énergie et du climat</td></tr>
+      <tr><th><a class="xref" href="#otherben">Autres bénéfices</a></th><td>Ce qu’aucune colonne ne compte encore</td><td>Une liste, avec ce qu’il faudrait pour les compter</td><td>Un spécialiste par ligne</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les bénéfices que compte le Grand Paris Express et qui ne sont pas transposés, faute de méthode pour l’instant, restent hors des trois colonnes : ses gains de régularité ({{ d.review.gpe_facts.benefits.regularity | 1 }} Md€ de 2010) et ses gains urbains ({{ d.review.gpe_facts.benefits.urban | 1 }} Md€). De même pour les effets du projet qu’aucune règle ne valorise encore ; <a class="xref" href="#otherben">la dernière page</a> les liste.</p>
 </div>

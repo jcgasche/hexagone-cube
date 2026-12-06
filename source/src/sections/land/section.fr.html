@@ -1,0 +1,55 @@
+<!-- en: 0bb06989e6 -->
+<p class="lede">Le projet libère {{ d.review.land.freed_ha | 0 }} hectares de voies dans les gares parisiennes. Le rapport en fait des parcs pour {{ d.review.land.park_share | pct }} et vend {{ d.review.land.plot_share | pct }} en lots à bâtir. Cette page compte les lots aux prix qu’obtient la Ville de Paris pour ses propres terrains, explique pourquoi une vente compte moins que son montant, et présente une option hors du projet : bâtir sur un tiers des terrains libérés.</p>
+
+<div class="block" id="land.report">
+  <h2>Ce que compte le rapport</h2>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Poste</th><th class="num">Taille</th><th class="num">Compté, Md€</th></tr></thead>
+    <tbody>
+      <tr><th>Quatre parcs</th><td class="num">{{ d.review.land.park_ha | 1 }} ha</td><td class="num">{{ d.review.land.parks_pv | 2 }}</td></tr>
+      <tr><th>Lots à bâtir en bordure des parcs, vendus de {{ d.review.land.years[0] | str }} à {{ d.review.land.years[1] | str }}</th><td class="num">{{ d.review.land.plots_ha | 1 }} ha, {{ round(d.review.land.floor_m2, -3) | int }} m² de plancher</td><td class="num">{{ d.review.land.pv.report | 2 }}</td></tr>
+      <tr><th>Postes d’aiguillage des voies d’approche en surface, non renouvelés</th><td class="num"></td><td class="num">{{ d.review.land.signal_pv | 2 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les lots sont bâtis à {{ d.review.land.density | int }} m² de plancher par hectare et vendus {{ d.review.land.price.report | int }} € le mètre carré de plancher : {{ d.review.land.sale.report | 2 }} Md€ à la vente. Les parcs sont comptés à ce qu’ils valent pour leurs visiteurs, moins le coût de leur aménagement et de leur entretien.</p>
+</div>
+
+<div class="block" id="land.prices">
+  <h2>Les prix qu’obtient Paris pour ses terrains</h2>
+  <p>Dans une zone d’aménagement, un terrain se vend au mètre carré de plancher qu’on peut y construire. Ce que la Ville de Paris a demandé récemment :</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-how">
+    <thead><tr><th>Opération</th><th>Prix du mètre carré de plancher</th></tr></thead>
+    <tbody>
+      <tr><th>Gare Masséna, Paris Rive Gauche, 2024</th><td>1 750 € pour les logements, 1 444 € pour les bureaux ; 2 586 € avec les travaux de la ZAC[[paris_massena24]]</td></tr>
+      <tr><th>Python-Duvernois, 20e arrondissement, 2025</th><td>1 675 € pour les bureaux, jugés inatteignables et ramenés à 900 € et 400 €[[paris_python25]]</td></tr>
+      <tr><th>Bercy-Charenton, terrains ferroviaires, 2018</th><td>314 M€ pour 580 000 m² de plancher, environ 540 €[[bercy18]]</td></tr>
+      <tr><th>Le rapport</th><td>{{ d.review.land.price.report | int }} €</td></tr>
+      <tr class="hl"><th>Les deux colonnes du Grand Paris Express dans cette annexe</th><td>{{ d.review.land.price.paris | int }} €, de {{ d.review.land.price.paris_low | int }} € à {{ d.review.land.price.paris_high | int }} €</td></tr>
+    </tbody>
+  </table></div>
+  <p>À côté des parcs des quatre gares, les lots sont plus proches de Masséna que de Python-Duvernois. À {{ d.review.land.price.paris | int }} €, ils se vendent {{ d.review.land.sale.paris | 2 }} Md€ au lieu de {{ d.review.land.sale.report | 2 }} Md€. Comptés, ils apportent {{ d.review.land.pv.paris | 2 }} Md€ au lieu de {{ d.review.land.pv.report | 2 }} Md€, avec un foncier qui monte de {{ d.review.land.growth | pct }} par an au-dessus de l’inflation jusqu’à la vente (hypothèse : le foncier suit les revenus, qui croissent de {{ d.review.jobs.value.growth | pct1 }} par an dans la référence de l’État) ; et la vente épargne {{ d.review.land.pv.cofp | 2 }} Md€ d’argent public. Les deux sont dans les deux colonnes du Grand Paris Express.</p>
+</div>
+
+<div class="block" id="land.discount">
+  <h2>Pourquoi une vente compte moins que son montant</h2>
+  <p>Un euro reçu à la vente compte ce qu’il pèse l’année où il arrive, comme tout bénéfice (<a class="xref" href="#rules.rate">le taux, étape par étape</a>). Les lots sont vendus de {{ d.review.land.years[0] | str }} à {{ d.review.land.years[1] | str }} : à {{ d.review.rate.rate | pct1 }} par an, un euro de ces années pèse en moyenne {{ d.review.land.factor_flat | 2 }} aujourd’hui. Si le foncier monte de {{ d.review.land.growth | pct }} par an au-dessus de l’inflation jusqu’à la vente, chaque euro du prix d’aujourd’hui compte {{ d.review.land.factor_grow | 2 }}. Le montant de la vente est le chiffre pour le budget de la Ville ; le chiffre compté est celui à mettre en face des coûts, qui sont comptés de la même façon.</p>
+</div>
+
+<div class="block" id="land.third">
+  <h2>Une option hors du projet : bâtir sur un tiers des terrains libérés</h2>
+  <p>Au lieu de {{ d.review.land.plot_share | pct }}, un tiers des terrains libérés pourrait être bâti, jusqu’au plafond des hauteurs de Paris, {{ d.review.land.third.height_m | 0 }} mètres.[[plu_heights]] Les chiffres ci-dessous sont approximatifs ; ils ne sont dans aucune colonne du compte.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th></th><th class="num">Le projet</th><th class="num">Un tiers bâti</th></tr></thead>
+    <tbody>
+      <tr><th>Parcs</th><td class="num">{{ d.review.land.park_ha | 1 }} ha</td><td class="num">{{ d.review.land.third.parks_ha | 1 }} ha</td></tr>
+      <tr><th>Terrain bâti</th><td class="num">{{ d.review.land.plots_ha | 1 }} ha</td><td class="num">{{ d.review.land.third.ha | 1 }} ha</td></tr>
+      <tr><th>Surface de plancher</th><td class="num">{{ round(d.review.land.floor_m2, -3) | int }} m²</td><td class="num">environ {{ round(d.review.land.third.floor_m2, -5) | int }} m², quelque {{ d.review.land.third.homes | int }} logements et de la place pour {{ d.review.land.third.jobs | int }} emplois</td></tr>
+      <tr><th>Foncier à la vente, à {{ d.review.land.price.paris | int }} € le m² de plancher</th><td class="num">{{ d.review.land.sale.paris | 2 }} Md€</td><td class="num">{{ d.review.land.third.sale.central | 1 }} Md€ ({{ d.review.land.third.sale.low | 1 }} à {{ d.review.land.third.sale.high | 1 }} Md€)</td></tr>
+      <tr><th>Compté : foncier</th><td class="num">{{ d.review.land.pv.paris | 2 }} Md€</td><td class="num">{{ d.review.land.third.pv.central | 2 }} Md€ ({{ d.review.land.third.pv.low | 2 }} à {{ d.review.land.third.pv.high | 2 }} Md€)</td></tr>
+      <tr><th>Compté : parcs</th><td class="num">{{ d.review.land.parks_pv | 2 }} Md€</td><td class="num">{{ d.review.land.third.parks_pv | 2 }} Md€</td></tr>
+    </tbody>
+  </table></div>
+  <p>Compté, un tiers bâti ajoute {{ d.review.land.third.net | 2 }} Md€ aux lots et aux parcs du projet. Les emplois qui s’y installeraient viennent surtout d’ailleurs dans la région ; ils ne sont pas ajoutés aux <a class="xref" href="#jobs">emplois</a>.</p>
+  <p><strong>L’argent public, à part du bilan socio-économique.</strong> Le terrain vendu nu rapporte {{ d.review.land.third.public.land | 1 }} Md€, et la TVA sur les logements vendus environ {{ d.review.land.third.public.vat_land | 1 }} Md€ de plus : {{ d.review.land.third.public.bare | 1 }} Md€. Si un aménageur public construit et vend lui-même les logements, à 11 000 à 12 500 € le mètre carré, le foncier et sa marge rapportent {{ d.review.land.third.public.developer_low[0] | 1 }} à {{ d.review.land.third.public.developer_high[0] | 1 }} Md€ et la TVA {{ d.review.land.third.public.developer_low[1] | 1 }} à {{ d.review.land.third.public.developer_high[1] | 1 }} Md€ : {{ d.review.land.third.public.developer_low[0] + d.review.land.third.public.developer_low[1] | 1 }} à {{ d.review.land.third.public.developer_high[0] + d.review.land.third.public.developer_high[1] | 1 }} Md€, face à la subvention de l’État de {{ d.review.land.third.public.grant | 1 }} Md€. La TVA et les ventes de terrains déplacent de l’argent entre le public et les acheteurs ; ce ne sont pas des bénéfices dans le bilan socio-économique, mais c’est de l’argent pour le budget.</p>
+  <p><strong>Qui peut vérifier.</strong> La direction de l’urbanisme de la Ville de Paris pour les prix et la hauteur ; la société foncière du rail pour ses propres ventes de terrains de gare ; un économiste du foncier pour la hausse de valeur autour des parcs, qui n’est pas comptée.</p>
+</div>

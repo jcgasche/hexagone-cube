@@ -1,0 +1,91 @@
+<p class="lede">The Grand Paris Express was appraised with the same ministry rules as this report: the same rate of {{ d.review.rate.rate | pct1 }}, the same horizon, the same treatment of public money. What differs is what each puts in its total. This page sets the two side by side, says what the State's reviewers made of the Grand Paris Express's choices, and shows, year by year, what the rate does to the figures.</p>
+
+<div class="block" id="rules.same">
+  <h2>One rule book, filled in two ways</h2>
+  <div class="tbl-wrap"><table class="tbl no-stack im-how">
+    <thead><tr><th>Rule</th><th>This report</th><th>Grand Paris Express, dossier of 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Money</th><td>Constant euros of 2026: inflation is taken out of every year</td><td>Constant euros of 2010, every year discounted to 2010[[gpe_ce15]]</td></tr>
+      <tr><th>Rate</th><td>{{ d.review.rate.rate | pct1 }} a year above inflation, for a project that fails the State's test of an economy without growth[[fr_v4]]</td><td>{{ d.review.gpe_facts.avis.rate | pct1 }}[[gpe_avis15]]</td></tr>
+      <tr><th>Horizon</th><td>Each year to {{ d.review.rate.last | str }}, then the gains of {{ d.review.rate.last | str }} repeated to {{ d.review.rate.end | str }}[[fr_v1]]</td><td>The same: computed to {{ d.review.rate.end | str }}, gains held from {{ d.review.rate.last | str }}[[gpe_ce15]]</td></tr>
+      <tr><th>Public money</th><td>Each euro of net public money counts 1.2[[fr_v5]]</td><td>Counted the same way[[gpe_avis15]]</td></tr>
+      <tr><th>Reserve for risks on the works</th><td>{{ d.review.gpe_facts.risk_plan | pct }} of the works</td><td>{{ d.review.gpe_facts.avis.risk[0] | pct }} on line 15 East, {{ d.review.gpe_facts.avis.risk[1] | pct }} on line 15 West; the reviewers ask for {{ d.review.gpe_facts.avis.risk_asked | pct }}[[sgpi]]</td></tr>
+      <tr class="hl"><th>Effects on jobs and productivity</th><td>Shown beside the total, as the ministry's sheet asks[[fr_v1]]</td><td>Inside the total, where they make {{ d.review.gpe_facts.wider_share | pct }} of the benefits[[gpe_ce15]]</td></tr>
+      <tr class="hl"><th>Jobs created</th><td>{{ d.review.jobs.report.jobs | int }} people brought into work, half of them counted</td><td>{{ d.review.gpe_facts.jobs['2030'] | int }} jobs in 2030 and {{ d.review.gpe_facts.jobs['2035'] | int }} from 2035, all counted, at €{{ d.review.gpe_facts.job_value.gpe | int }} a job a year[[gpe_ce15]]</td></tr>
+      <tr class="hl"><th>Jobs on the building sites</th><td>Not counted</td><td>€{{ d.review.gpe_facts.benefits.build_jobs | 1 }}bn[[gpe_ce15]]</td></tr>
+      <tr class="hl"><th>Carbon of the cars replaced</th><td>Cars carbon-free by 2050, the ministry's current reference[[fr_ref]]</td><td>A reference without the national low-carbon strategy, in which cars are carbon-free only in 2070[[gpe_ce15, fr_ref]]</td></tr>
+      <tr><th>Regularity</th><td>Counted as the ease of a regular timetable after an incident; punctuality is not counted, since joined lines share their delays</td><td>€{{ d.review.gpe_facts.benefits.regularity | 1 }}bn of trains on time</td></tr>
+      <tr><th>The city</th><td>Parks and building plots on the freed land</td><td>€{{ d.review.gpe_facts.benefits.urban | 1 }}bn of urban gains</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="rules.gpe">
+  <h2>What the Grand Paris Express counts, and what the State's reviewers said</h2>
+  <p>The table below is the one the State's reviewers drew up in January 2021 from the appraisals of the whole programme, lines 14 to 18.[[gpe_ce15]] Between 2015 and 2020 the time saved went down and the jobs doubled: they are now the largest item, larger than the time saved.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Benefit, billions of euros of 2010</th><th class="num">Dossier of 2015</th><th class="num">Dossier of 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Time saved by travellers</th><td class="num">{{ d.review.gpe_facts.benefits_2015.time | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.time | 1 }}</td></tr>
+      <tr><th>Regularity</th><td class="num">{{ d.review.gpe_facts.benefits_2015.regularity | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.regularity | 1 }}</td></tr>
+      <tr><th>Comfort</th><td class="num">{{ d.review.gpe_facts.benefits_2015.comfort | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.comfort | 1 }}</td></tr>
+      <tr><th>Environment, against a reference without the low-carbon strategy</th><td class="num">{{ d.review.gpe_facts.benefits_2015.environment | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.environment | 1 }}</td></tr>
+      <tr><th>Urban gains</th><td class="num">{{ d.review.gpe_facts.benefits_2015.urban | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.urban | 1 }}</td></tr>
+      <tr><th>Workers moving to more productive jobs</th><td class="num">{{ d.review.gpe_facts.benefits_2015.reallocation | 1 }}</td><td class="num">0</td></tr>
+      <tr><th>Productivity of denser job markets</th><td class="num">{{ d.review.gpe_facts.benefits_2015.agglomeration | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.agglomeration | 1 }}</td></tr>
+      <tr class="hl"><th>Jobs created</th><td class="num">{{ d.review.gpe_facts.benefits_2015.jobs | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.jobs | 1 }}</td></tr>
+      <tr><th>Jobs on the building sites</th><td class="num">not counted</td><td class="num">{{ d.review.gpe_facts.benefits.build_jobs | 1 }}</td></tr>
+      <tr class="hl"><th>All benefits</th><td class="num">{{ d.review.gpe_facts.benefits_2015.total | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.total | 1 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>The value of a job.</strong> The operator values each job created at €{{ d.review.gpe_facts.job_value.gpe | int }} a year, what the State pays in unemployment benefit for a person out of work; the reviewers note that the taxes and contributions a new job brings would give a much higher figure. A counter-expertise of 2019 proposed €{{ d.review.gpe_facts.job_value.review | int }}, which alone would take the jobs from €20bn to €38bn; the operator kept €{{ d.review.gpe_facts.job_value.gpe | int }}.[[gpe_ce15]]</p>
+  <p><strong>Half or all.</strong> In 2015 the operator counted, out of prudence, half of the jobs; it has counted all of them since 2019, which alone adds €{{ d.review.gpe_facts.half_adds | 1 }}bn. The reviewers and the State's opinion ask that the figure with half be shown beside, as in 2015 and 2016.[[gpe_ce15, gpe_avis15]]</p>
+  <p><strong>How many.</strong> {{ d.review.gpe_facts.jobs['2030'] | int }} jobs in 2030 and {{ d.review.gpe_facts.jobs['2035'] | int }} from 2035 is what the operator calls a prudent assumption: its own work could reach {{ d.review.gpe_facts.jobs_max[1] | int }} before deductions, and {{ d.review.gpe_facts.jobs_max[0] | int }} would in its view be justified. The reviewers ask for a test of the pace at which the jobs come.[[gpe_ce15]]</p>
+  <p><strong>Building sites.</strong> The reviewers recommend that the jobs of the building sites be shown beside the net present value, not inside it.[[gpe_ce15]]</p>
+  <p><strong>The verdict.</strong> The State's opinion is favourable: a net present value of €{{ d.review.gpe_facts.avis.npv | 1 }}bn for a total cost of €{{ d.review.gpe_facts.avis.cost | 1 }}bn, and no major reason to question the direction of the results.[[gpe_avis15]]</p>
+</div>
+
+<div class="block" id="rules.side">
+  <h2>The two projects side by side</h2>
+  <p>The euros are not the same (2010 and 2015 for the Grand Paris Express, 2026 for the plan), so the table compares what does not depend on them: the benefits for each euro of cost, and the return a year above inflation.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Project</th><th class="num">Benefits for each euro of cost, all effects</th><th class="num">The same, without the effects on jobs and productivity</th><th class="num">Return a year, all effects</th><th class="num">Return a year, without them</th></tr></thead>
+    <tbody>
+      <tr><th>Grand Paris Express, whole programme, dossier of December 2020[[gpe_ce18]]</th><td class="num">{{ d.review.gpe_facts.programme.ratio | 2 }}</td><td class="num">{{ d.review.gpe_facts.programme.no_wider_ratio | 2 }}</td><td class="num">{{ d.review.gpe_facts.programme.irr | pct1 }}</td><td class="num">not given</td></tr>
+      <tr><th>Grand Paris Express, estimate presented in December 2025[[gpe_bureau25]]</th><td class="num">not given</td><td class="num">not given</td><td class="num">{{ d.review.gpe_facts.irr_2025.wider | pct1 }}</td><td class="num">{{ d.review.gpe_facts.irr_2025.direct | pct1 }}</td></tr>
+      <tr><th>Line 18, 2021[[gpe_ce18]]</th><td class="num">{{ d.review.gpe_facts.l18.benefits / d.review.gpe_facts.l18.cost | 2 }}</td><td class="num">{{ d.review.gpe_facts.l18.no_wider / d.review.gpe_facts.l18.cost | 2 }}</td><td class="num">{{ d.review.gpe_facts.l18.irr | pct1 }}</td><td class="num">not given</td></tr>
+      <tr><th>Line 15 East, 2016[[gpe_ce15e16]]</th><td class="num">{{ (d.review.gpe_facts.l15e.conventional + d.review.gpe_facts.l15e.wider) / d.review.gpe_facts.l15e.cost | 2 }}</td><td class="num">{{ d.review.gpe_facts.l15e.conventional / d.review.gpe_facts.l15e.cost | 2 }}</td><td class="num">not given</td><td class="num">not given</td></tr>
+      <tr class="hl"><th>The plan, report's rules</th><td class="num">{{ d.review.report.ratio_wider | 2 }}</td><td class="num">{{ d.review.report.ratio | 2 }}</td><td class="num">{{ d.review.report.irr_wider | pct1 }}</td><td class="num">{{ d.review.report.irr | pct1 }}</td></tr>
+      <tr class="hl"><th>The plan, Grand Paris Express rules as applied in 2020</th><td class="num">{{ d.review.gpe.ratio | 2 }}</td><td class="num">{{ d.review.gpe.ratio_direct | 2 }}</td><td class="num">{{ d.review.gpe.irr | pct1 }}</td><td class="num">{{ d.review.gpe.irr_direct | pct1 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Without its effects on jobs and productivity, the Grand Paris Express brings back {{ d.review.gpe_facts.programme.no_wider_ratio | 2 }} for each euro it costs, and {{ d.review.gpe_facts.irr_2025.direct | pct1 }} a year in the estimate of 2025: less than the {{ d.review.rate.rate | pct1 }} the State requires. In 2016, line 15 East brought back about half of its cost without them. These effects are what makes the Grand Paris Express pay, and the State accepted them. The plan pays without them: {{ d.review.report.ratio | 2 }} for each euro and {{ d.review.report.irr | pct1 }} a year. With them, counted as the Grand Paris Express counts its own, it brings back {{ d.review.gpe.ratio | 2 }} and {{ d.review.gpe.irr | pct1 }} a year.</p>
+</div>
+
+<div class="block" id="rules.rate">
+  <h2>What the rate of {{ d.review.rate.rate | pct1 }} does, step by step</h2>
+  <p><strong>Step 1: every year in today's euros.</strong> The model writes down what the plan costs and what it brings each year from {{ d.review.rate.build_start | str }} to {{ d.review.rate.end | str }}, in euros of 2026. Inflation is already out: a euro of 2050 in the table buys what a euro buys today. The growth of traffic and of incomes is already in: the benefits rise from €{{ d.review.rate.first | 2 }}bn in {{ d.review.rate.open | str }} to €{{ d.review.rate.at_last | 2 }}bn in {{ d.review.rate.last | str }}, {{ d.review.rate.growth | pct1 }} a year, and stay at that level after {{ d.review.rate.last | str }}, as the rules ask.</p>
+  <p><strong>Step 2: a weight for each year.</strong> Each year's figure is divided by 1.045 once for every year after 2026. The weight of {{ d.review.rate.open | str }} is {{ d.review.rate.weight_open | 2 }}: €{{ d.review.rate.weight_open | 2 }} placed today at {{ d.review.rate.rate | pct1 }} a year above inflation becomes €1 in {{ d.review.rate.open | str }}.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Year</th><th class="num">Weight</th><th class="num">Benefits that year, €bn</th><th class="num">Counted, €bn</th></tr></thead>
+    <tbody>
+      <tr><th>{{ d.review.rate.years[1].year | str }}, first year of service</th><td class="num">{{ d.review.rate.years[1].weight | 2 }}</td><td class="num">{{ d.review.rate.years[1].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[1].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[2].year | str }}</th><td class="num">{{ d.review.rate.years[2].weight | 2 }}</td><td class="num">{{ d.review.rate.years[2].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[2].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[3].year | str }}</th><td class="num">{{ d.review.rate.years[3].weight | 2 }}</td><td class="num">{{ d.review.rate.years[3].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[3].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[4].year | str }}</th><td class="num">{{ d.review.rate.years[4].weight | 2 }}</td><td class="num">{{ d.review.rate.years[4].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[4].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[5].year | str }}</th><td class="num">{{ d.review.rate.years[5].weight | 2 }}</td><td class="num">{{ d.review.rate.years[5].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[5].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[6].year | str }}, last year counted</th><td class="num">{{ d.review.rate.years[6].weight | 3 }}</td><td class="num">{{ d.review.rate.years[6].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[6].benefit_counted | 2 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Step 3: the sums.</strong> Added up without weights, the benefits from {{ d.review.rate.open | str }} to {{ d.review.rate.end | str }} come to €{{ d.review.rate.plain.benefits | 0 }}bn and the costs to €{{ d.review.rate.plain.costs | 0 }}bn. With the weights, €{{ d.review.rate.counted.benefits | 1 }}bn and €{{ d.review.rate.counted.costs | 1 }}bn: a net gain of +€{{ d.review.rate.counted.net | 1 }}bn. The costs lose less to the weights because most of them come first, during the works: in {{ d.review.rate.years[0].year | str }} the works cost €{{ d.review.rate.years[0].cost | 1 }}bn, with a weight of {{ d.review.rate.years[0].weight | 2 }}.</p>
+  <p><strong>What the rate is.</strong> It is a hurdle, not a measure of what the plan brings: {{ d.review.rate.risk_free | pct1 }} for waiting and {{ d.review.rate.risk | pct1 }} for risk, above inflation. A positive net gain says that the plan returns more than that hurdle; the plan returns {{ d.review.rate.irr | pct1 }} a year above inflation on what it costs. The State asks {{ d.review.rate.rate | pct1 }} rather than 4% of a project that turns negative in an economy without growth; the plan does (−€{{ -d.review.rate.stress | 1 }}bn at 4% with no growth), and the Grand Paris Express was held to the same {{ d.review.rate.rate | pct1 }}.[[fr_v4, gpe_avis15]]</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Rate</th><th class="num">Benefits, report's rules</th><th class="num">Costs</th><th class="num">Net gain, report's rules</th><th class="num">Net gain, Grand Paris Express rules, corrected</th><th class="num">Net gain, Grand Paris Express rules, as applied</th></tr></thead>
+    <tbody>
+      <tr class="hl"><th>{{ d.review.rate.cases[0].rate | pct1 }}</th><td class="num">{{ d.review.rate.cases[0].benefits | 1 }}</td><td class="num">{{ d.review.rate.cases[0].costs | 1 }}</td><td class="num">+{{ d.review.rate.cases[0].npv | 1 }}</td><td class="num">+{{ d.review.rate.cases[0].corrected | 1 }}</td><td class="num">+{{ d.review.rate.cases[0].gpe | 1 }}</td></tr>
+      <tr><th>{{ d.review.rate.cases[1].rate | pct1 }}</th><td class="num">{{ d.review.rate.cases[1].benefits | 1 }}</td><td class="num">{{ d.review.rate.cases[1].costs | 1 }}</td><td class="num">+{{ d.review.rate.cases[1].npv | 1 }}</td><td class="num">+{{ d.review.rate.cases[1].corrected | 1 }}</td><td class="num">+{{ d.review.rate.cases[1].gpe | 1 }}</td></tr>
+      <tr><th>{{ d.review.rate.cases[2].rate | pct1 }}, revised in 2021[[rate_2021]]</th><td class="num">{{ d.review.rate.cases[2].benefits | 1 }}</td><td class="num">{{ d.review.rate.cases[2].costs | 1 }}</td><td class="num">+{{ d.review.rate.cases[2].npv | 1 }}</td><td class="num">+{{ d.review.rate.cases[2].corrected | 1 }}</td><td class="num">+{{ d.review.rate.cases[2].gpe | 1 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>At a lower rate the costs grow too, because the running costs and the renewals far in the future weigh more. The revised public rate of 2021 has not yet been carried into the ministry's transport sheets; the counter-expertises of 2021 still use {{ d.review.rate.rate | pct1 }}.</p>
+</div>

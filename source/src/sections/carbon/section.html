@@ -16,6 +16,11 @@
   </table></div>
 </div>
 
+<div class="block" id="carbon.gpe">
+  <h2>The reference of the Grand Paris Express: cars without the low-carbon strategy</h2>
+  <p>The Grand Paris Express counts its gains for the environment against a reference without the national low-carbon strategy.[[gpe_ce15]] The ministry gives that reference as its second scenario: an average car emits {{ d.review.carbon.g['2015'] | 0 }} g of CO2 a kilometre in 2015, {{ d.review.carbon.g['2030'] | 0 }} in 2030, {{ d.review.carbon.g['2050'] | 0 }} in 2050, and nothing from 2070, where the current reference takes cars to be carbon-free from 2050.[[fr_ref]] Against that reference, the plan's gains for the environment come to €{{ d.review.carbon.ame | 2 }}bn instead of €{{ d.review.carbon.report | 2 }}bn: +€{{ d.review.carbon.extra | 2 }}bn, counted in the third column of <a class="xref" href="#review">the count</a>.</p>
+</div>
+
 <div class="block" id="carbon.quantities">
   <h2>The quantities behind</h2>
   <p>With the report's traffic, the plan takes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} million car-kilometres a year off the roads, that is {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} thousand tonnes of CO2 at today's emissions, and {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} thousand tonnes of flights. The works emit {{ d.intermodal.review.works_t / 1e6 | 1 }} million tonnes, which the plan saves back in about {{ d.intermodal.review.payback | 0 }} years at today's emissions. The fuel saved is about {{ d.intermodal.review.changes.litres / 1e6 | 0 }} million litres a year, taking {{ d.intermodal.review.par.litres_100km | 1 }} litres per 100 km (assumption).</p>
@@ -26,7 +31,7 @@
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
     <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
     <tbody>
-      <tr><th>Emissions of cars after 2050</th><td>Cars emit less each year and nothing from 2050, as the official reference has it</td><td>If the fleet turns electric more slowly, each car trip replaced keeps a carbon value for longer</td><td>Up</td><td>Upper bound, cars at today's emissions for the whole period: +€{{ d.intermodal.review.ame_extra | 1 }}bn</td></tr>
+      <tr><th>Emissions of cars after 2050</th><td>Cars emit less each year and nothing from 2050, as the official reference has it</td><td>If the fleet turns electric more slowly, each car trip replaced keeps a carbon value for longer</td><td>Up</td><td>With the reference of the Grand Paris Express, cars carbon-free only in 2070: +€{{ d.review.carbon.extra | 1 }}bn. Upper bound, cars at today's emissions for the whole period: +€{{ d.intermodal.review.ame_extra | 1 }}bn</td></tr>
       <tr><th>Share of new rail journeys that replace a car trip</th><td>{{ d.intermodal.review.car_share | pct }} (assumption)</td><td>The model of Ivaldi and Vibes gives {{ d.intermodal.main.cases.low.share_car | pct }} to {{ d.intermodal.main.cases.high.share_car | pct }}, itself from an assumed share of the car</td><td>Up</td><td>The car items would be ×{{ d.intermodal.review.car_factor[0] | 1 }} to ×{{ d.intermodal.review.car_factor[1] | 1 }}. To settle with the car flows between cities, which are missing</td></tr>
       <tr><th>New journeys across Paris</th><td>+{{ d.intermodal.review.changes.growth | pct }}</td><td><a class="xref" href="#revisions">The revision of traffic</a></td><td>Kept, or down</td><td>The rule for several changes is confirmed by the paper. With the rule of the Paris bypass line, the lowest measured in France, the total is €{{ d.intermodal.review.bypass.env_total | 2 }}bn instead of €{{ d.intermodal.review.changes.env_total | 2 }}bn</td></tr>
       <tr><th>A dearer oil</th><td>Not counted: fuel prices stay as today</td><td>If driving costs more, more travellers leave the car for a train that has become direct</td><td>Up</td><td>Not estimated. It needs the car flows between cities and the response of drivers to the price of fuel on long trips; a model with the three modes, as that of Ivaldi and Vibes, can then give it</td></tr>

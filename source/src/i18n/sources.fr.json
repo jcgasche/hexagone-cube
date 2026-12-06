@@ -460,5 +460,14 @@
  "tfl_eliz24": "80 % de demande en plus entre Reading et Hayes & Harlington depuis les trains traversants ; 38 % de la demande n’existait pas ou ne peut être rattachée à un autre mode",
  "asfa25": "Trafic des autoroutes à péage en 2024 : 101,0 milliards de véhicules-kilomètres, dont 85,9 milliards pour les véhicules légers",
  "sdes_energy26": "Facture énergétique de la France en 2025 : 45,8 Md€, dont les trois quarts pour le pétrole et les biocarburants",
- "fs_abat23": "Valeur de l’action pour le climat de 250 € la tonne en 2030 et de 775 € en 2050 ; voiture électrique urbaine 200 à 270 € la tonne en 2030 ; pas de chiffre pour le rail, dont les coûts d’infrastructure dépendent du contexte"
+ "fs_abat23": "Valeur de l’action pour le climat de 250 € la tonne en 2030 et de 775 € en 2050 ; voiture électrique urbaine 200 à 270 € la tonne en 2030 ; pas de chiffre pour le rail, dont les coûts d’infrastructure dépendent du contexte",
+ "gpe_ce15": "Tableau 6 : avantages de tout le programme par type dans les dossiers de 2015, 2019 et 2020 (euros 2010, actualisés en 2010) ; 115 000 emplois en 2030 et 138 000 à partir de 2035 à 10 000 euros par emploi et par an ; la moitié des emplois comptée en 2015, tous depuis ; la valeur de 19 000 euros proposée en 2019 ; recommandations sur les emplois de chantier et le rythme des emplois ; environnement contre une référence sans SNBC ; effets calculés jusqu’en 2140",
+ "gpe_avis15": "VAN calculée avec un taux d’actualisation de 4,5 % ; VAN de tout le programme 30,5 Md€ pour un coût total de 38,6 Md€ ; emplois de chantier 0,6 Md€ par ligne ; provisions pour risques ; le chiffre avec la moitié des emplois à montrer, comme en 2015 et 2016",
+ "gpe_ce18": "Tableau 3 : le programme dans le dossier de décembre 2020 (euros 2015 actualisés en 2010) : avantages 69,37 Md€, coûts 34,37 Md€, TRI 9,2 % ; ligne 18 : 9,5 Md€ d’avantages pour 3,6 Md€ de coût ; emplois répartis entre les lignes au prorata des emplois induits",
+ "gpe_ce15e16": "VAN de la ligne 15 Est : moins 1,9 Md€ avec les effets habituels, plus 2,0 Md€ avec les effets sur l’emploi et la productivité (euros 2010)",
+ "gpe_bureau25": "Le Grand Paris Express réévalué : un rendement de 7,3 % par an avec les effets sur l’emploi et la productivité, 3,6 % avec les seuls avantages des voyageurs",
+ "rate_2021": "Applique le taux public révisé en 2021 : 1,2 % sans risque, plus 2 % fois l’exposition du projet à l’économie, soit 3,2 % pour un projet qui la suit",
+ "paris_massena24": "Charges foncières par mètre carré de surface de plancher : 1 750 euros pour les logements, 1 444 euros pour les bureaux ; 2 586 euros avec les travaux de la ZAC",
+ "paris_python25": "Bureaux à 1 675 euros le mètre carré de surface de plancher jugés inatteignables, ramenés à 900 et 400 euros",
+ "plu_heights": "Plafonds des hauteurs de la Ville de Paris : 37 mètres dans la plus grande partie de la ville"
 }

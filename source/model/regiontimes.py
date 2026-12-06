@@ -99,7 +99,7 @@ def load_timetable(gtfs):
 
 
 # ====================================================================== a version of the network
-OPS = ('new_stops', 'walks', 'new_lines', 'split', 'extend', 'through', 'watch')
+OPS = ('new_stops', 'walks', 'drop_stops', 'new_lines', 'split', 'extend', 'through', 'watch')
 
 
 def read_network(path):
@@ -130,6 +130,14 @@ def apply_network(trips, S, walks, net):
     for a, b, m in net.get('walks', []):
         walks += [(a, b, int(m * 60)), (b, a, int(m * 60))]
     par = lambda s: S[s][3]
+    # ---- stops taken off a line, to read the network as it was before an extension opened: {'lines': [...], 'stops': [names]}
+    for ds in net.get('drop_stops', []):
+        names = set(ds['stops']); n = 0
+        for t in trips:
+            if t['line'] in ds['lines']:
+                k = len(t['stops']); t['stops'] = [q for q in t['stops'] if S[q[0]][0] not in names]; n += k - len(t['stops'])
+        trips = [t for t in trips if len(t['stops']) > 1]
+        log.append({'name': 'stops taken off ' + '+'.join(ds['lines']), 'calls': n})
     # ---- new lines: a train every 'headway_min' each way, stops = [[stop, minutes from the first stop, arrival], ...]
     for nl in net.get('new_lines', []):
         hw = nl['headway_min'] * 60.0; dw = int(nl.get('dwell_s', 30)); st = nl['stops']; total = st[-1][1]

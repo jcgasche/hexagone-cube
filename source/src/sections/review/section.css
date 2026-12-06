@@ -7,3 +7,7 @@
 #review .im-range td:nth-child(2) { min-width: 20rem; }
 #review .im-range td, #review .im-range th { vertical-align: top; }
 @media (max-width: 560px) { #review .im-range td:nth-child(2) { min-width: 0; } }
+#review .tbl thead th { white-space: normal; vertical-align: bottom; }
+#review .im-count th:first-child { white-space: normal; min-width: 15rem; }
+#review .im-count td.num { white-space: nowrap; }
+@media (max-width: 560px) { #review .im-count th:first-child { min-width: 11rem; } }

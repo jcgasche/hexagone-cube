@@ -1,0 +1,17 @@
+{
+ "paris_massena24": {
+  "publisher": "Conseil de Paris, deliberation 2024 DU 3, Gare Masséna, Paris Rive Gauche",
+  "about": "Land charges by square metre of floor: 1,750 euros for homes, 1,444 euros for offices; 2,586 euros with the works of the development area",
+  "url": "https://a06-v7.apps.paris.fr/a06/jsp/site/plugins/odjcp/DoDownload.jsp?id_entite=61645&id_type_entite=6"
+ },
+ "paris_python25": {
+  "publisher": "Conseil de Paris, deliberation 2025 DU 241, development area Python-Duvernois",
+  "about": "Offices at 1,675 euros a square metre of floor judged out of reach, cut to 900 and 400 euros",
+  "url": "https://a06-v7.apps.paris.fr/a06/jsp/site/plugins/odjcp/DoDownload.jsp?id_entite=65744&id_type_entite=6"
+ },
+ "plu_heights": {
+  "publisher": "Ville de Paris, bioclimatic local plan, height limits, data.gouv.fr",
+  "about": "Height limits of the City of Paris: 37 metres in most of the city",
+  "url": "https://www.data.gouv.fr/datasets/plu-bioclimatique-plafonds-des-hauteurs"
+ }
+}

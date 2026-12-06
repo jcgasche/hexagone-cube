@@ -1,0 +1,92 @@
+<!-- en: e22143add2 -->
+<p class="lede">Le Grand Paris Express a été évalué avec les mêmes règles du ministère que ce rapport : le même taux de {{ d.review.rate.rate | pct1 }}, le même horizon, le même traitement de l’argent public. Ce qui diffère, c’est ce que chacun met dans son total. Cette page met les deux côte à côte, dit ce que les contre-experts de l’État ont pensé des choix du Grand Paris Express, et montre, année par année, ce que le taux fait aux chiffres.</p>
+
+<div class="block" id="rules.same">
+  <h2>Un même corps de règles, rempli de deux façons</h2>
+  <div class="tbl-wrap"><table class="tbl no-stack im-how">
+    <thead><tr><th>Règle</th><th>Ce rapport</th><th>Grand Paris Express, dossier de 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Monnaie</th><td>Euros constants de 2026 : l’inflation est retirée de chaque année</td><td>Euros constants de 2010, chaque année actualisée en 2010[[gpe_ce15]]</td></tr>
+      <tr><th>Taux</th><td>{{ d.review.rate.rate | pct1 }} par an au-dessus de l’inflation, pour un projet qui échoue au test de l’État d’une économie sans croissance[[fr_v4]]</td><td>{{ d.review.gpe_facts.avis.rate | pct1 }}[[gpe_avis15]]</td></tr>
+      <tr><th>Horizon</th><td>Chaque année jusqu’en {{ d.review.rate.last | str }}, puis les gains de {{ d.review.rate.last | str }} répétés jusqu’en {{ d.review.rate.end | str }}[[fr_v1]]</td><td>Le même : calcul jusqu’en {{ d.review.rate.end | str }}, gains stables à partir de {{ d.review.rate.last | str }}[[gpe_ce15]]</td></tr>
+      <tr><th>Argent public</th><td>Chaque euro d’argent public net compte 1,2[[fr_v5]]</td><td>Compté de la même façon[[gpe_avis15]]</td></tr>
+      <tr><th>Provision pour risques sur les travaux</th><td>{{ d.review.gpe_facts.risk_plan | pct }} des travaux</td><td>{{ d.review.gpe_facts.avis.risk[0] | pct }} sur la ligne 15 Est, {{ d.review.gpe_facts.avis.risk[1] | pct }} sur la ligne 15 Ouest ; les contre-experts demandent {{ d.review.gpe_facts.avis.risk_asked | pct }}[[sgpi]]</td></tr>
+      <tr class="hl"><th>Effets sur l’emploi et la productivité</th><td>Montrés à côté du total, comme le demande la fiche du ministère[[fr_v1]]</td><td>Dans le total, où ils font {{ d.review.gpe_facts.wider_share | pct }} des bénéfices[[gpe_ce15]]</td></tr>
+      <tr class="hl"><th>Emplois créés</th><td>{{ d.review.jobs.report.jobs | int }} personnes amenées à l’emploi, la moitié comptée</td><td>{{ d.review.gpe_facts.jobs['2030'] | int }} emplois en 2030 et {{ d.review.gpe_facts.jobs['2035'] | int }} à partir de 2035, tous comptés, à {{ d.review.gpe_facts.job_value.gpe | int }} € par emploi et par an[[gpe_ce15]]</td></tr>
+      <tr class="hl"><th>Emplois des chantiers</th><td>Non comptés</td><td>{{ d.review.gpe_facts.benefits.build_jobs | 1 }} Md€[[gpe_ce15]]</td></tr>
+      <tr class="hl"><th>Carbone des voitures remplacées</th><td>Des voitures sans carbone en 2050, la référence actuelle du ministère[[fr_ref]]</td><td>Une référence sans la stratégie nationale bas-carbone, où les voitures ne sont sans carbone qu’en 2070[[gpe_ce15, fr_ref]]</td></tr>
+      <tr><th>Régularité</th><td>Comptée comme la facilité d’un horaire régulier après un incident ; la ponctualité n’est pas comptée, car des lignes reliées partagent leurs retards</td><td>{{ d.review.gpe_facts.benefits.regularity | 1 }} Md€ de trains à l’heure</td></tr>
+      <tr><th>La ville</th><td>Les parcs et les lots à bâtir des terrains libérés</td><td>{{ d.review.gpe_facts.benefits.urban | 1 }} Md€ de gains urbains</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="block" id="rules.gpe">
+  <h2>Ce que compte le Grand Paris Express, et ce qu’en ont dit les contre-experts de l’État</h2>
+  <p>Le tableau ci-dessous est celui que les contre-experts de l’État ont dressé en janvier 2021 à partir des évaluations de tout le programme, lignes 14 à 18.[[gpe_ce15]] Entre 2015 et 2020, le temps gagné a baissé et les emplois ont doublé : ils sont désormais le premier poste, devant le temps gagné.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Bénéfice, milliards d’euros de 2010</th><th class="num">Dossier de 2015</th><th class="num">Dossier de 2020</th></tr></thead>
+    <tbody>
+      <tr><th>Temps gagné par les voyageurs</th><td class="num">{{ d.review.gpe_facts.benefits_2015.time | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.time | 1 }}</td></tr>
+      <tr><th>Régularité</th><td class="num">{{ d.review.gpe_facts.benefits_2015.regularity | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.regularity | 1 }}</td></tr>
+      <tr><th>Confort</th><td class="num">{{ d.review.gpe_facts.benefits_2015.comfort | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.comfort | 1 }}</td></tr>
+      <tr><th>Environnement, par rapport à une référence sans la stratégie bas-carbone</th><td class="num">{{ d.review.gpe_facts.benefits_2015.environment | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.environment | 1 }}</td></tr>
+      <tr><th>Gains urbains</th><td class="num">{{ d.review.gpe_facts.benefits_2015.urban | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.urban | 1 }}</td></tr>
+      <tr><th>Actifs passant à des emplois plus productifs</th><td class="num">{{ d.review.gpe_facts.benefits_2015.reallocation | 1 }}</td><td class="num">0</td></tr>
+      <tr><th>Productivité de marchés de l’emploi plus denses</th><td class="num">{{ d.review.gpe_facts.benefits_2015.agglomeration | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.agglomeration | 1 }}</td></tr>
+      <tr class="hl"><th>Emplois créés</th><td class="num">{{ d.review.gpe_facts.benefits_2015.jobs | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.jobs | 1 }}</td></tr>
+      <tr><th>Emplois des chantiers</th><td class="num">non comptés</td><td class="num">{{ d.review.gpe_facts.benefits.build_jobs | 1 }}</td></tr>
+      <tr class="hl"><th>Tous les bénéfices</th><td class="num">{{ d.review.gpe_facts.benefits_2015.total | 1 }}</td><td class="num">{{ d.review.gpe_facts.benefits.total | 1 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>La valeur d’un emploi.</strong> L’exploitant valorise chaque emploi créé à {{ d.review.gpe_facts.job_value.gpe | int }} € par an, ce que l’État verse en allocations de chômage pour une personne sans emploi ; les contre-experts notent que les impôts et cotisations qu’apporte un nouvel emploi donneraient un montant nettement supérieur. Une contre-expertise de 2019 a proposé {{ d.review.gpe_facts.job_value.review | int }} €, ce qui à lui seul porterait les emplois de 20 à 38 Md€ ; l’exploitant a gardé {{ d.review.gpe_facts.job_value.gpe | int }} €.[[gpe_ce15]]</p>
+  <p><strong>La moitié ou tous.</strong> En 2015, l’exploitant ne comptait par prudence que la moitié des emplois ; il les compte tous depuis 2019, ce qui ajoute à lui seul {{ d.review.gpe_facts.half_adds | 1 }} Md€. Les contre-experts et l’avis de l’État demandent que le chiffre avec la moitié soit montré à côté, comme en 2015 et 2016.[[gpe_ce15, gpe_avis15]]</p>
+  <p><strong>Combien.</strong> {{ d.review.gpe_facts.jobs['2030'] | int }} emplois en 2030 et {{ d.review.gpe_facts.jobs['2035'] | int }} à partir de 2035, c’est ce que l’exploitant appelle une hypothèse prudente : ses propres travaux pourraient atteindre {{ d.review.gpe_facts.jobs_max[1] | int }} emplois hors abattements, et {{ d.review.gpe_facts.jobs_max[0] | int }} seraient selon lui justifiés. Les contre-experts demandent un test sur le rythme d’arrivée des emplois.[[gpe_ce15]]</p>
+  <p><strong>Les chantiers.</strong> Les contre-experts recommandent de compter les emplois des chantiers en marge de la valeur actualisée nette, pas dedans.[[gpe_ce15]]</p>
+  <p><strong>Le verdict.</strong> L’avis de l’État est favorable : une valeur actualisée nette de {{ d.review.gpe_facts.avis.npv | 1 }} Md€ pour un coût total de {{ d.review.gpe_facts.avis.cost | 1 }} Md€, et aucune raison majeure de remettre en cause le sens des résultats.[[gpe_avis15]]</p>
+</div>
+
+<div class="block" id="rules.side">
+  <h2>Les deux projets côte à côte</h2>
+  <p>Les euros ne sont pas les mêmes (2010 et 2015 pour le Grand Paris Express, 2026 pour le projet) ; le tableau compare donc ce qui n’en dépend pas : les bénéfices par euro de coût, et le rendement par an au-dessus de l’inflation.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Projet</th><th class="num">Bénéfices par euro de coût, tous effets</th><th class="num">Les mêmes, sans les effets sur l’emploi et la productivité</th><th class="num">Rendement par an, tous effets</th><th class="num">Rendement par an, sans eux</th></tr></thead>
+    <tbody>
+      <tr><th>Grand Paris Express, tout le programme, dossier de décembre 2020[[gpe_ce18]]</th><td class="num">{{ d.review.gpe_facts.programme.ratio | 2 }}</td><td class="num">{{ d.review.gpe_facts.programme.no_wider_ratio | 2 }}</td><td class="num">{{ d.review.gpe_facts.programme.irr | pct1 }}</td><td class="num">non donné</td></tr>
+      <tr><th>Grand Paris Express, estimation présentée en décembre 2025[[gpe_bureau25]]</th><td class="num">non donné</td><td class="num">non donné</td><td class="num">{{ d.review.gpe_facts.irr_2025.wider | pct1 }}</td><td class="num">{{ d.review.gpe_facts.irr_2025.direct | pct1 }}</td></tr>
+      <tr><th>Ligne 18, 2021[[gpe_ce18]]</th><td class="num">{{ d.review.gpe_facts.l18.benefits / d.review.gpe_facts.l18.cost | 2 }}</td><td class="num">{{ d.review.gpe_facts.l18.no_wider / d.review.gpe_facts.l18.cost | 2 }}</td><td class="num">{{ d.review.gpe_facts.l18.irr | pct1 }}</td><td class="num">non donné</td></tr>
+      <tr><th>Ligne 15 Est, 2016[[gpe_ce15e16]]</th><td class="num">{{ (d.review.gpe_facts.l15e.conventional + d.review.gpe_facts.l15e.wider) / d.review.gpe_facts.l15e.cost | 2 }}</td><td class="num">{{ d.review.gpe_facts.l15e.conventional / d.review.gpe_facts.l15e.cost | 2 }}</td><td class="num">non donné</td><td class="num">non donné</td></tr>
+      <tr class="hl"><th>Le projet, règles du rapport</th><td class="num">{{ d.review.report.ratio_wider | 2 }}</td><td class="num">{{ d.review.report.ratio | 2 }}</td><td class="num">{{ d.review.report.irr_wider | pct1 }}</td><td class="num">{{ d.review.report.irr | pct1 }}</td></tr>
+      <tr class="hl"><th>Le projet, règles du Grand Paris Express appliquées en 2020</th><td class="num">{{ d.review.gpe.ratio | 2 }}</td><td class="num">{{ d.review.gpe.ratio_direct | 2 }}</td><td class="num">{{ d.review.gpe.irr | pct1 }}</td><td class="num">{{ d.review.gpe.irr_direct | pct1 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sans ses effets sur l’emploi et la productivité, le Grand Paris Express rapporte {{ d.review.gpe_facts.programme.no_wider_ratio | 2 }} par euro qu’il coûte, et {{ d.review.gpe_facts.irr_2025.direct | pct1 }} par an dans l’estimation de 2025 : moins que les {{ d.review.rate.rate | pct1 }} que demande l’État. En 2016, la ligne 15 Est rapportait sans eux environ la moitié de son coût. Ce sont ces effets qui rendent le Grand Paris Express rentable, et l’État les a acceptés. Le projet est rentable sans eux : {{ d.review.report.ratio | 2 }} par euro et {{ d.review.report.irr | pct1 }} par an. Avec eux, comptés comme le Grand Paris Express compte les siens, il rapporte {{ d.review.gpe.ratio | 2 }} et {{ d.review.gpe.irr | pct1 }} par an.</p>
+</div>
+
+<div class="block" id="rules.rate">
+  <h2>Ce que fait le taux de {{ d.review.rate.rate | pct1 }}, étape par étape</h2>
+  <p><strong>Étape 1 : chaque année en euros d’aujourd’hui.</strong> Le modèle écrit ce que le projet coûte et ce qu’il rapporte chaque année de {{ d.review.rate.build_start | str }} à {{ d.review.rate.end | str }}, en euros de 2026. L’inflation est déjà retirée : un euro de 2050 dans le tableau achète ce qu’un euro achète aujourd’hui. La croissance du trafic et des revenus est déjà dedans : les bénéfices passent de {{ d.review.rate.first | 2 }} Md€ en {{ d.review.rate.open | str }} à {{ d.review.rate.at_last | 2 }} Md€ en {{ d.review.rate.last | str }}, {{ d.review.rate.growth | pct1 }} par an, et restent à ce niveau après {{ d.review.rate.last | str }}, comme le demandent les règles.</p>
+  <p><strong>Étape 2 : un poids pour chaque année.</strong> Le chiffre de chaque année est divisé par 1,045 autant de fois qu’il y a d’années depuis 2026. Le poids de {{ d.review.rate.open | str }} est de {{ d.review.rate.weight_open | 2 }} : {{ d.review.rate.weight_open | 2 }} € placés aujourd’hui à {{ d.review.rate.rate | pct1 }} par an au-dessus de l’inflation deviennent 1 € en {{ d.review.rate.open | str }}.</p>
+  <div class="tbl-wrap"><table class="tbl no-stack">
+    <thead><tr><th>Année</th><th class="num">Poids</th><th class="num">Bénéfices de l’année, Md€</th><th class="num">Comptés, Md€</th></tr></thead>
+    <tbody>
+      <tr><th>{{ d.review.rate.years[1].year | str }}, première année de service</th><td class="num">{{ d.review.rate.years[1].weight | 2 }}</td><td class="num">{{ d.review.rate.years[1].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[1].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[2].year | str }}</th><td class="num">{{ d.review.rate.years[2].weight | 2 }}</td><td class="num">{{ d.review.rate.years[2].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[2].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[3].year | str }}</th><td class="num">{{ d.review.rate.years[3].weight | 2 }}</td><td class="num">{{ d.review.rate.years[3].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[3].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[4].year | str }}</th><td class="num">{{ d.review.rate.years[4].weight | 2 }}</td><td class="num">{{ d.review.rate.years[4].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[4].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[5].year | str }}</th><td class="num">{{ d.review.rate.years[5].weight | 2 }}</td><td class="num">{{ d.review.rate.years[5].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[5].benefit_counted | 2 }}</td></tr>
+      <tr><th>{{ d.review.rate.years[6].year | str }}, dernière année comptée</th><td class="num">{{ d.review.rate.years[6].weight | 3 }}</td><td class="num">{{ d.review.rate.years[6].benefit | 2 }}</td><td class="num">{{ d.review.rate.years[6].benefit_counted | 2 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Étape 3 : les sommes.</strong> Additionnés sans poids, les bénéfices de {{ d.review.rate.open | str }} à {{ d.review.rate.end | str }} font {{ d.review.rate.plain.benefits | 0 }} Md€ et les coûts {{ d.review.rate.plain.costs | 0 }} Md€. Avec les poids, {{ d.review.rate.counted.benefits | 1 }} Md€ et {{ d.review.rate.counted.costs | 1 }} Md€ : un gain net de +{{ d.review.rate.counted.net | 1 }} Md€. Les coûts perdent moins aux poids parce que la plupart viennent d’abord, pendant les travaux : en {{ d.review.rate.years[0].year | str }}, les travaux coûtent {{ d.review.rate.years[0].cost | 1 }} Md€, avec un poids de {{ d.review.rate.years[0].weight | 2 }}.</p>
+  <p><strong>Ce qu’est le taux.</strong> C’est un seuil, pas une mesure de ce que rapporte le projet : {{ d.review.rate.risk_free | pct1 }} pour l’attente et {{ d.review.rate.risk | pct1 }} pour le risque, au-dessus de l’inflation. Un gain net positif dit que le projet rapporte plus que ce seuil ; le projet rapporte {{ d.review.rate.irr | pct1 }} par an au-dessus de l’inflation sur ce qu’il coûte. L’État demande {{ d.review.rate.rate | pct1 }} plutôt que 4 % à un projet qui devient négatif dans une économie sans croissance ; c’est le cas du projet (−{{ -d.review.rate.stress | 1 }} Md€ à 4 % sans croissance), et le Grand Paris Express a été tenu aux mêmes {{ d.review.rate.rate | pct1 }}.[[fr_v4, gpe_avis15]]</p>
+  <div class="tbl-wrap"><table class="tbl no-stack im-count">
+    <thead><tr><th>Taux</th><th class="num">Bénéfices, règles du rapport</th><th class="num">Coûts</th><th class="num">Gain net, règles du rapport</th><th class="num">Gain net, règles du Grand Paris Express, corrigées</th><th class="num">Gain net, règles du Grand Paris Express, appliquées</th></tr></thead>
+    <tbody>
+      <tr class="hl"><th>{{ d.review.rate.cases[0].rate | pct1 }}</th><td class="num">{{ d.review.rate.cases[0].benefits | 1 }}</td><td class="num">{{ d.review.rate.cases[0].costs | 1 }}</td><td class="num">+{{ d.review.rate.cases[0].npv | 1 }}</td><td class="num">+{{ d.review.rate.cases[0].corrected | 1 }}</td><td class="num">+{{ d.review.rate.cases[0].gpe | 1 }}</td></tr>
+      <tr><th>{{ d.review.rate.cases[1].rate | pct1 }}</th><td class="num">{{ d.review.rate.cases[1].benefits | 1 }}</td><td class="num">{{ d.review.rate.cases[1].costs | 1 }}</td><td class="num">+{{ d.review.rate.cases[1].npv | 1 }}</td><td class="num">+{{ d.review.rate.cases[1].corrected | 1 }}</td><td class="num">+{{ d.review.rate.cases[1].gpe | 1 }}</td></tr>
+      <tr><th>{{ d.review.rate.cases[2].rate | pct1 }}, révisé en 2021[[rate_2021]]</th><td class="num">{{ d.review.rate.cases[2].benefits | 1 }}</td><td class="num">{{ d.review.rate.cases[2].costs | 1 }}</td><td class="num">+{{ d.review.rate.cases[2].npv | 1 }}</td><td class="num">+{{ d.review.rate.cases[2].corrected | 1 }}</td><td class="num">+{{ d.review.rate.cases[2].gpe | 1 }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>À un taux plus bas, les coûts augmentent aussi, parce que l’exploitation et les renouvellements lointains pèsent davantage. Le taux public révisé en 2021 n’a pas encore été repris dans les fiches transport du ministère ; les contre-expertises de 2021 utilisent toujours {{ d.review.rate.rate | pct1 }}.</p>
+</div>
