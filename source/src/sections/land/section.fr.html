@@ -1,8 +1,8 @@
-<!-- en: 0bb06989e6 -->
-<p class="lede">Le projet libère {{ d.review.land.freed_ha | 0 }} hectares de voies dans les gares parisiennes. Le rapport en fait des parcs pour {{ d.review.land.park_share | pct }} et vend {{ d.review.land.plot_share | pct }} en lots à bâtir. Cette page compte les lots aux prix qu’obtient la Ville de Paris pour ses propres terrains, explique pourquoi une vente compte moins que son montant, et présente une option hors du projet : bâtir sur un tiers des terrains libérés.</p>
+<!-- en: 70d750ad86 -->
+<p class="lede">Le projet libère {{ d.review.land.freed_ha | 0 }} hectares de voies dans les gares parisiennes. Cette étude en fait des parcs pour {{ d.review.land.park_share | pct }} et vend {{ d.review.land.plot_share | pct }} en lots à bâtir. Cette page compte les lots aux prix qu’obtient la Ville de Paris pour ses propres terrains, explique pourquoi une vente compte moins que son montant, et présente une option hors du projet : bâtir sur un tiers des terrains libérés.</p>
 
 <div class="block" id="land.report">
-  <h2>Ce que compte le rapport</h2>
+  <h2>Ce que compte cette étude</h2>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Poste</th><th class="num">Taille</th><th class="num">Compté, Md€</th></tr></thead>
     <tbody>
@@ -23,7 +23,7 @@
       <tr><th>Gare Masséna, Paris Rive Gauche, 2024</th><td>1 750 € pour les logements, 1 444 € pour les bureaux ; 2 586 € avec les travaux de la ZAC[[paris_massena24]]</td></tr>
       <tr><th>Python-Duvernois, 20e arrondissement, 2025</th><td>1 675 € pour les bureaux, jugés inatteignables et ramenés à 900 € et 400 €[[paris_python25]]</td></tr>
       <tr><th>Bercy-Charenton, terrains ferroviaires, 2018</th><td>314 M€ pour 580 000 m² de plancher, environ 540 €[[bercy18]]</td></tr>
-      <tr><th>Le rapport</th><td>{{ d.review.land.price.report | int }} €</td></tr>
+      <tr><th>Cette étude</th><td>{{ d.review.land.price.report | int }} €</td></tr>
       <tr class="hl"><th>Les deux colonnes du Grand Paris Express dans cette annexe</th><td>{{ d.review.land.price.paris | int }} €, de {{ d.review.land.price.paris_low | int }} € à {{ d.review.land.price.paris_high | int }} €</td></tr>
     </tbody>
   </table></div>

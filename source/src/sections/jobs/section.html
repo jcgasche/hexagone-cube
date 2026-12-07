@@ -1,4 +1,4 @@
-<p class="lede">The Grand Paris Express counts more for the jobs it brings than for the time it saves. This page says how it counts them, how the report counts them, and measures the plan with the Grand Paris Express's own yardstick: how much each changes the jobs that the region's workers can reach by public transport, with one tool and one census for both.</p>
+<p class="lede">The Grand Paris Express counts more for the jobs it brings than for the time it saves. This page says how it counts them, how this study counts them, and measures the plan with the Grand Paris Express's own yardstick: how much each changes the jobs that the region's workers can reach by public transport, with one tool and one census for both.</p>
 
 <div class="block" id="jobs.gpe">
   <h2>How the Grand Paris Express counts jobs and productivity</h2>
@@ -8,8 +8,8 @@
 </div>
 
 <div class="block" id="jobs.report">
-  <h2>How the report counts them</h2>
-  <p>The report measures the effects on jobs and productivity with its own model of access to jobs, and shows them beside its total, as the ministry's sheet asks.[[fr_v1]] They come to €{{ d.review.jobs.wider_total | 2 }}bn:</p>
+  <h2>How this study counts them</h2>
+  <p>This study measures the effects on jobs and productivity with its own model of access to jobs, and shows them outside its total, as the ministry's sheet asks.[[fr_v1]] They come to €{{ d.review.jobs.wider_total | 2 }}bn:</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Effect</th><th class="num">€bn, over the period</th></tr></thead>
     <tbody>
@@ -72,23 +72,23 @@
 <div class="block" id="jobs.value">
   <h2>What the jobs are worth in each column</h2>
   <div class="tbl-wrap"><table class="tbl no-stack im-count">
-    <thead><tr><th></th><th class="num">Report's rules</th><th class="num">Grand Paris Express rules, corrected</th><th class="num">Grand Paris Express rules, as applied in 2020</th></tr></thead>
+    <thead><tr><th></th><th class="num">This study's conservative rules (baseline)</th><th class="num">Grand Paris Express rules, corrected</th><th class="num">Grand Paris Express rules, as applied in 2020</th></tr></thead>
     <tbody>
       <tr><th>Jobs</th><td class="num">{{ d.review.jobs.report.jobs | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td></tr>
       <tr><th>Share counted</th><td class="num">half</td><td class="num">half</td><td class="num">all</td></tr>
       <tr><th>Value of a job a year</th><td class="num">€{{ d.review.jobs.report.value | int }}</td><td class="num">€{{ d.review.gpe_facts.job_value.review | int }} of 2010</td><td class="num">€{{ d.review.gpe_facts.job_value.gpe | int }} of 2010</td></tr>
       <tr><th>The same in {{ d.review.rate.open + 5 | str }}, in euros of today</th><td class="num"></td><td class="num">€{{ round(d.review.jobs.value.review_full, -2) | int }}</td><td class="num">€{{ round(d.review.jobs.value.full, -2) | int }}</td></tr>
       <tr><th>A year, once all have come ({{ d.review.rate.open + 5 | str }})</th><td class="num"></td><td class="num">€{{ d.review.jobs.corrected.yearly_full | 2 }}bn</td><td class="num">€{{ d.review.jobs.gpe.yearly_full | 2 }}bn</td></tr>
-      <tr class="hl"><th>Counted over the period</th><td class="num">€{{ d.review.jobs.report.pv | 2 }}bn, beside the total</td><td class="num">€{{ d.review.jobs.corrected.pv | 2 }}bn</td><td class="num">€{{ d.review.jobs.gpe.pv | 2 }}bn</td></tr>
+      <tr class="hl"><th>Counted over the period</th><td class="num">€{{ d.review.jobs.report.pv | 2 }}bn, outside the total</td><td class="num">€{{ d.review.jobs.corrected.pv | 2 }}bn</td><td class="num">€{{ d.review.jobs.gpe.pv | 2 }}bn</td></tr>
     </tbody>
   </table></div>
   <p>Both columns of the Grand Paris Express take its pace: {{ d.review.jobs.gpe.start | pct }} of the jobs at the opening, all of them five years later. With the highest measure of the yardstick, {{ round(d.review.jobs.high, -2) | int }} jobs, the two figures become €{{ d.review.jobs.corrected.pv_high | 2 }}bn and €{{ d.review.jobs.gpe.pv_high | 2 }}bn. If the jobs came over twenty years instead of five, the test the reviewers ask for, they would be €{{ d.review.jobs.slow.corrected | 2 }}bn and €{{ d.review.jobs.slow.gpe | 2 }}bn. Every job counted at the reviewers' €{{ d.review.gpe_facts.job_value.review | int }} would give €{{ d.review.jobs.all_review | 2 }}bn.</p>
-  <p>The productivity of denser job markets is valued like the jobs, in both columns: the programme's €{{ d.review.jobs.agglo.gpe_bn | 1 }}bn are worth what {{ round(d.review.jobs.agglo.programme_equiv, -3) | int }} jobs are worth, the plan gets {{ d.review.jobs.agglo.share | pct1 }} of them, {{ round(d.review.jobs.agglo.job_equiv, -2) | int }}, and so €{{ d.review.jobs.agglo.pv | 2 }}bn, against €{{ d.review.jobs.agglo.report | 2 }}bn with the report's own measure.</p>
+  <p>The productivity of denser job markets is valued like the jobs, in both columns: the programme's €{{ d.review.jobs.agglo.gpe_bn | 1 }}bn are worth what {{ round(d.review.jobs.agglo.programme_equiv, -3) | int }} jobs are worth, the plan gets {{ d.review.jobs.agglo.share | pct1 }} of them, {{ round(d.review.jobs.agglo.job_equiv, -2) | int }}, and so €{{ d.review.jobs.agglo.pv | 2 }}bn, against €{{ d.review.jobs.agglo.report | 2 }}bn with this study's own measure.</p>
 </div>
 
 <div class="block" id="jobs.build">
   <h2>Jobs on the building sites</h2>
-  <p>The Grand Paris Express counts €{{ d.review.gpe_facts.programme.build_jobs | 2 }}bn for the jobs of its building sites, against €{{ d.review.gpe_facts.programme.costs | 2 }}bn of costs counted the same way: {{ d.review.jobs.build.share | pct1 }} of the costs.[[gpe_ce18, gpe_ce15]] Applied to the plan's works alone, the same share gives €{{ d.review.jobs.build.pv | 2 }}bn; it is inside the total in the third column, and beside it in the second, as the reviewers recommend.[[gpe_ce15]] The report does not count them.</p>
+  <p>The Grand Paris Express counts €{{ d.review.gpe_facts.programme.build_jobs | 2 }}bn for the jobs of its building sites, against €{{ d.review.gpe_facts.programme.costs | 2 }}bn of costs counted the same way: {{ d.review.jobs.build.share | pct1 }} of the costs.[[gpe_ce18, gpe_ce15]] Applied to the plan's works alone, the same share gives €{{ d.review.jobs.build.pv | 2 }}bn; it is inside the total in the third column, and outside it in the second, as the reviewers recommend.[[gpe_ce15]] This study does not count them.</p>
   <p>Lines 15 East and West count €{{ d.review.gpe_facts.avis.build_jobs[0] | 1 }}bn each for works of €{{ d.review.gpe_facts.avis.cost_lines[0] | 2 }}bn and €{{ d.review.gpe_facts.avis.cost_lines[1] | 2 }}bn of 2012:[[gpe_avis15, gpe_ce15]] {{ d.review.gpe_facts.build_share_l15 | pct1 }}, but their works are not discounted and their jobs are, so this lower share understates the rule; applied to the plan it would give €{{ d.review.jobs.build.pv_l15 | 2 }}bn.</p>
 </div>
 

@@ -1,5 +1,5 @@
-<!-- en: 7dfd80de06 -->
-<p class="lede">Le Grand Paris Express compte davantage pour les emplois qu’il apporte que pour le temps qu’il fait gagner. Cette page dit comment il les compte, comment le rapport les compte, et mesure le projet à l’aune du Grand Paris Express : de combien chacun change les emplois que les actifs de la région peuvent atteindre en transports en commun, avec un même outil et un même recensement pour les deux.</p>
+<!-- en: d70c718d53 -->
+<p class="lede">Le Grand Paris Express compte davantage pour les emplois qu’il apporte que pour le temps qu’il fait gagner. Cette page dit comment il les compte, comment cette étude les compte, et mesure le projet à l’aune du Grand Paris Express : de combien chacun change les emplois que les actifs de la région peuvent atteindre en transports en commun, avec un même outil et un même recensement pour les deux.</p>
 
 <div class="block" id="jobs.gpe">
   <h2>Comment le Grand Paris Express compte les emplois et la productivité</h2>
@@ -9,8 +9,8 @@
 </div>
 
 <div class="block" id="jobs.report">
-  <h2>Comment le rapport les compte</h2>
-  <p>Le rapport mesure les effets sur l’emploi et la productivité avec son propre modèle d’accès à l’emploi, et les montre à côté de son total, comme le demande la fiche du ministère.[[fr_v1]] Ils font {{ d.review.jobs.wider_total | 2 }} Md€ :</p>
+  <h2>Comment cette étude les compte</h2>
+  <p>Cette étude mesure les effets sur l’emploi et la productivité avec son propre modèle d’accès à l’emploi, et les montre hors de son total, comme le demande la fiche du ministère.[[fr_v1]] Ils font {{ d.review.jobs.wider_total | 2 }} Md€ :</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Effet</th><th class="num">Md€, sur la période</th></tr></thead>
     <tbody>
@@ -73,23 +73,23 @@
 <div class="block" id="jobs.value">
   <h2>Ce que valent les emplois dans chaque colonne</h2>
   <div class="tbl-wrap"><table class="tbl no-stack im-count">
-    <thead><tr><th></th><th class="num">Règles du rapport</th><th class="num">Règles du Grand Paris Express, corrigées</th><th class="num">Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
+    <thead><tr><th></th><th class="num">Règles prudentes de cette étude (base)</th><th class="num">Règles du Grand Paris Express, corrigées</th><th class="num">Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
     <tbody>
       <tr><th>Emplois</th><td class="num">{{ d.review.jobs.report.jobs | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td><td class="num">{{ round(d.review.jobs.jobs, -2) | int }}</td></tr>
       <tr><th>Part comptée</th><td class="num">la moitié</td><td class="num">la moitié</td><td class="num">tous</td></tr>
       <tr><th>Valeur d’un emploi par an</th><td class="num">{{ d.review.jobs.report.value | int }} €</td><td class="num">{{ d.review.gpe_facts.job_value.review | int }} € de 2010</td><td class="num">{{ d.review.gpe_facts.job_value.gpe | int }} € de 2010</td></tr>
       <tr><th>La même en {{ d.review.rate.open + 5 | str }}, en euros d’aujourd’hui</th><td class="num"></td><td class="num">{{ round(d.review.jobs.value.review_full, -2) | int }} €</td><td class="num">{{ round(d.review.jobs.value.full, -2) | int }} €</td></tr>
       <tr><th>Par an, une fois tous arrivés ({{ d.review.rate.open + 5 | str }})</th><td class="num"></td><td class="num">{{ d.review.jobs.corrected.yearly_full | 2 }} Md€</td><td class="num">{{ d.review.jobs.gpe.yearly_full | 2 }} Md€</td></tr>
-      <tr class="hl"><th>Compté sur la période</th><td class="num">{{ d.review.jobs.report.pv | 2 }} Md€, à côté du total</td><td class="num">{{ d.review.jobs.corrected.pv | 2 }} Md€</td><td class="num">{{ d.review.jobs.gpe.pv | 2 }} Md€</td></tr>
+      <tr class="hl"><th>Compté sur la période</th><td class="num">{{ d.review.jobs.report.pv | 2 }} Md€, hors du total</td><td class="num">{{ d.review.jobs.corrected.pv | 2 }} Md€</td><td class="num">{{ d.review.jobs.gpe.pv | 2 }} Md€</td></tr>
     </tbody>
   </table></div>
   <p>Les deux colonnes du Grand Paris Express prennent son rythme : {{ d.review.jobs.gpe.start | pct }} des emplois à la mise en service, tous cinq ans plus tard. Avec la mesure la plus haute, {{ round(d.review.jobs.high, -2) | int }} emplois, les deux chiffres deviennent {{ d.review.jobs.corrected.pv_high | 2 }} Md€ et {{ d.review.jobs.gpe.pv_high | 2 }} Md€. Si les emplois arrivaient en vingt ans au lieu de cinq, le test que demandent les contre-experts, ils feraient {{ d.review.jobs.slow.corrected | 2 }} Md€ et {{ d.review.jobs.slow.gpe | 2 }} Md€. Tous les emplois comptés aux {{ d.review.gpe_facts.job_value.review | int }} € des contre-experts donneraient {{ d.review.jobs.all_review | 2 }} Md€.</p>
-  <p>La productivité de marchés de l’emploi plus denses est valorisée comme les emplois, dans les deux colonnes : les {{ d.review.jobs.agglo.gpe_bn | 1 }} Md€ du programme valent ce que valent {{ round(d.review.jobs.agglo.programme_equiv, -3) | int }} emplois, le projet en reçoit {{ d.review.jobs.agglo.share | pct1 }}, soit {{ round(d.review.jobs.agglo.job_equiv, -2) | int }}, et donc {{ d.review.jobs.agglo.pv | 2 }} Md€, contre {{ d.review.jobs.agglo.report | 2 }} Md€ avec la mesure propre du rapport.</p>
+  <p>La productivité de marchés de l’emploi plus denses est valorisée comme les emplois, dans les deux colonnes : les {{ d.review.jobs.agglo.gpe_bn | 1 }} Md€ du programme valent ce que valent {{ round(d.review.jobs.agglo.programme_equiv, -3) | int }} emplois, le projet en reçoit {{ d.review.jobs.agglo.share | pct1 }}, soit {{ round(d.review.jobs.agglo.job_equiv, -2) | int }}, et donc {{ d.review.jobs.agglo.pv | 2 }} Md€, contre {{ d.review.jobs.agglo.report | 2 }} Md€ avec la mesure propre à cette étude.</p>
 </div>
 
 <div class="block" id="jobs.build">
   <h2>Les emplois des chantiers</h2>
-  <p>Le Grand Paris Express compte {{ d.review.gpe_facts.programme.build_jobs | 2 }} Md€ pour les emplois de ses chantiers, pour {{ d.review.gpe_facts.programme.costs | 2 }} Md€ de coûts comptés de la même façon : {{ d.review.jobs.build.share | pct1 }} des coûts.[[gpe_ce18, gpe_ce15]] Appliquée aux seuls travaux du projet, la même part donne {{ d.review.jobs.build.pv | 2 }} Md€ ; ils sont dans le total dans la troisième colonne, et à côté dans la deuxième, comme le recommandent les contre-experts.[[gpe_ce15]] Le rapport ne les compte pas.</p>
+  <p>Le Grand Paris Express compte {{ d.review.gpe_facts.programme.build_jobs | 2 }} Md€ pour les emplois de ses chantiers, pour {{ d.review.gpe_facts.programme.costs | 2 }} Md€ de coûts comptés de la même façon : {{ d.review.jobs.build.share | pct1 }} des coûts.[[gpe_ce18, gpe_ce15]] Appliquée aux seuls travaux du projet, la même part donne {{ d.review.jobs.build.pv | 2 }} Md€ ; ils sont dans le total dans la troisième colonne, et hors du total dans la deuxième, comme le recommandent les contre-experts.[[gpe_ce15]] Cette étude ne les compte pas.</p>
   <p>Les lignes 15 Est et Ouest comptent {{ d.review.gpe_facts.avis.build_jobs[0] | 1 }} Md€ chacune pour des travaux de {{ d.review.gpe_facts.avis.cost_lines[0] | 2 }} et {{ d.review.gpe_facts.avis.cost_lines[1] | 2 }} Md€ de 2012 :[[gpe_avis15, gpe_ce15]] {{ d.review.gpe_facts.build_share_l15 | pct1 }}, mais leurs travaux ne sont pas actualisés et leurs emplois le sont, si bien que cette part plus basse sous-estime la règle ; appliquée au projet, elle donnerait {{ d.review.jobs.build.pv_l15 | 2 }} Md€.</p>
 </div>
 

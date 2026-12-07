@@ -27,7 +27,7 @@
     {"id": "rerd",      "group": "Annexes", "nav": "RER D beside RER G",     "heading": "An option: a pair of tracks for RER D in the works of RER G"},
     {"id": "lc",        "group": "Annexes", "nav": "Line L with RER C",      "heading": "A variant: line L joined to RER C south, RER C west joined to line H"},
     {"id": "parts",     "group": "Annexes", "nav": "Return of each part",    "heading": "The return of each part of the plan, and the order of the openings"},
-    {"id": "review",    "group": "Annexes", "nav": "Benefits: the full count",  "heading": "All the benefits in one count, under the report’s rules and those of the Grand Paris Express (work in progress)"},
+    {"id": "review",    "group": "Annexes", "nav": "Benefits: the full count",  "heading": "All the benefits in one count: the count retained, this study’s conservative baseline and the rules of the Grand Paris Express"},
     {"id": "rules",     "group": "Annexes", "sub": true, "nav": "The rules: Grand Paris Express and ours", "heading": "The rules: what the Grand Paris Express counted, and what the rate of 4.5% does"},
     {"id": "revisions", "group": "Annexes", "sub": true, "nav": "Traffic: Wheat and Wardman (2017)", "heading": "Traffic across Paris: the paper of Wheat and Wardman (2017) on changes of train, and the other figures of the report"},
     {"id": "intermodal","group": "Annexes", "sub": true, "nav": "Traffic: Ivaldi and Vibes (2005, 2007)", "heading": "Train, plane and car between the regions: the model of Ivaldi and Vibes (2005, 2007) applied to the plan"},

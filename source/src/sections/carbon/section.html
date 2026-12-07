@@ -1,10 +1,10 @@
-<p class="lede">What the car trips and the flights replaced by the plan are worth, what the official rules leave out, and what a dearer oil would change. Work in progress: preliminary findings that do not replace the figures of the report.</p>
+<p class="lede">What the car trips and the flights replaced by the plan are worth, what the official rules leave out, and what a dearer oil would change. Work in progress: preliminary findings that do not replace the figures of this study.</p>
 
 <div class="block" id="carbon.counted">
-  <h2>What the report counts</h2>
-  <p>The report values the car trips and the flights that the new train journeys replace, with the State's rules. Together they come to €{{ d.intermodal.review.changes.env_gain | 1 }}bn over the period, {{ d.intermodal.review.env_share | pct }} of the benefits, and the carbon of the works takes €{{ d.intermodal.review.changes.env.works_cost | 1 }}bn back.</p>
+  <h2>What this study counts</h2>
+  <p>This study values the car trips and the flights that the new train journeys replace, with the State's rules. Together they come to €{{ d.intermodal.review.changes.env_gain | 1 }}bn over the period, {{ d.intermodal.review.env_share | pct }} of the benefits, and the carbon of the works takes €{{ d.intermodal.review.changes.env.works_cost | 1 }}bn back.</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
-    <thead><tr><th>Item</th><th class="num">In the report</th><th class="num">If cars keep today's emissions</th></tr></thead>
+    <thead><tr><th>Item</th><th class="num">In this study</th><th class="num">If cars keep today's emissions</th></tr></thead>
     <tbody>
       <tr><th>Carbon of the car trips replaced by new TGV journeys</th><td class="num">€{{ d.intermodal.review.changes.env.car_new | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.car_new | 2 }}bn</td></tr>
       <tr><th>Roads: accidents, noise, pollution, congestion</th><td class="num">€{{ d.intermodal.review.changes.env.roads | 2 }}bn</td><td class="num">€{{ d.intermodal.review.changes.ame.roads | 2 }}bn</td></tr>
@@ -23,13 +23,13 @@
 
 <div class="block" id="carbon.quantities">
   <h2>The quantities behind</h2>
-  <p>With the report's traffic, the plan takes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} million car-kilometres a year off the roads, that is {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} thousand tonnes of CO2 at today's emissions, and {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} thousand tonnes of flights. The works emit {{ d.intermodal.review.works_t / 1e6 | 1 }} million tonnes, which the plan saves back in about {{ d.intermodal.review.payback | 0 }} years at today's emissions. The fuel saved is about {{ d.intermodal.review.changes.litres / 1e6 | 0 }} million litres a year, taking {{ d.intermodal.review.par.litres_100km | 1 }} litres per 100 km (assumption).</p>
+  <p>With this study's traffic, the plan takes {{ d.intermodal.review.changes.car_km / 1e6 | 0 }} million car-kilometres a year off the roads, that is {{ d.intermodal.review.changes.car_t / 1e3 | 0 }} thousand tonnes of CO2 at today's emissions, and {{ d.intermodal.review.changes.air_t / 1e3 | 0 }} thousand tonnes of flights. The works emit {{ d.intermodal.review.works_t / 1e6 | 1 }} million tonnes, which the plan saves back in about {{ d.intermodal.review.payback | 0 }} years at today's emissions. The fuel saved is about {{ d.intermodal.review.changes.litres / 1e6 | 0 }} million litres a year, taking {{ d.intermodal.review.par.litres_100km | 1 }} litres per 100 km (assumption).</p>
 </div>
 
 <div class="block" id="carbon.differ">
   <h2>Where these figures could differ</h2>
   <div class="tbl-wrap"><table class="tbl im-wide im-range">
-    <thead><tr><th>Figure</th><th>In the report</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
+    <thead><tr><th>Figure</th><th>In this study</th><th>Why it could differ</th><th>Direction</th><th>Revised figure, or how to check</th></tr></thead>
     <tbody>
       <tr><th>Emissions of cars after 2050</th><td>Cars emit less each year and nothing from 2050, as the official reference has it</td><td>If the fleet turns electric more slowly, each car trip replaced keeps a carbon value for longer</td><td>Up</td><td>With the reference of the Grand Paris Express, cars carbon-free only in 2070: +€{{ d.review.carbon.extra | 1 }}bn. Upper bound, cars at today's emissions for the whole period: +€{{ d.intermodal.review.ame_extra | 1 }}bn</td></tr>
       <tr><th>Share of new rail journeys that replace a car trip</th><td>{{ d.intermodal.review.car_share | pct }} (assumption)</td><td>The model of Ivaldi and Vibes gives {{ d.intermodal.main.cases.low.share_car | pct }} to {{ d.intermodal.main.cases.high.share_car | pct }}, itself from an assumed share of the car</td><td>Up</td><td>The car items would be ×{{ d.intermodal.review.car_factor[0] | 1 }} to ×{{ d.intermodal.review.car_factor[1] | 1 }}. To settle with the car flows between cities, which are missing</td></tr>

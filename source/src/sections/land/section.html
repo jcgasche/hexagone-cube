@@ -1,7 +1,7 @@
-<p class="lede">The plan frees {{ d.review.land.freed_ha | 0 }} hectares of tracks at the Paris stations. The report makes {{ d.review.land.park_share | pct }} of them parks and sells {{ d.review.land.plot_share | pct }} as building plots. This page counts the plots at the prices the City of Paris obtains for its own land, explains why a sale counts for less than its cash, and sets out an option outside the plan: building on a third of the freed land.</p>
+<p class="lede">The plan frees {{ d.review.land.freed_ha | 0 }} hectares of tracks at the Paris stations. This study makes {{ d.review.land.park_share | pct }} of them parks and sells {{ d.review.land.plot_share | pct }} as building plots. This page counts the plots at the prices the City of Paris obtains for its own land, explains why a sale counts for less than its cash, and sets out an option outside the plan: building on a third of the freed land.</p>
 
 <div class="block" id="land.report">
-  <h2>What the report counts</h2>
+  <h2>What this study counts</h2>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Item</th><th class="num">Size</th><th class="num">Counted, €bn</th></tr></thead>
     <tbody>
@@ -22,7 +22,7 @@
       <tr><th>Gare Masséna, Paris Rive Gauche, 2024</th><td>€1,750 for homes, €1,444 for offices; €2,586 with the works of the development area[[paris_massena24]]</td></tr>
       <tr><th>Python-Duvernois, 20th district, 2025</th><td>€1,675 for offices, judged out of reach and cut to €900 and €400[[paris_python25]]</td></tr>
       <tr><th>Bercy-Charenton, railway land, 2018</th><td>€314m for 580,000 m² of floor, about €540[[bercy18]]</td></tr>
-      <tr><th>The report</th><td>€{{ d.review.land.price.report | int }}</td></tr>
+      <tr><th>This study</th><td>€{{ d.review.land.price.report | int }}</td></tr>
       <tr class="hl"><th>The two columns of the Grand Paris Express in this annex</th><td>€{{ d.review.land.price.paris | int }}, from €{{ d.review.land.price.paris_low | int }} to €{{ d.review.land.price.paris_high | int }}</td></tr>
     </tbody>
   </table></div>
