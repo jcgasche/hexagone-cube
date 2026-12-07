@@ -49,3 +49,20 @@
 #stations .stations-depth-slider { flex: 1 1 220px; max-width: 320px }
 #stations .draw g.hot:focus-visible .st-pass, #stations .draw g.hot:hover .st-pass { stroke: var(--accent); stroke-opacity: .45 }
 #stations .fig-head #stations-walk-title { font-size: inherit; color: inherit }
+/* The stations in three dimensions */
+#stations .st3 { display: flex; flex-direction: column; gap: 10px }
+#stations .st3-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end }
+#stations .st3-wrap { position: relative; border-radius: 10px; overflow: hidden; background: #0b1424 }
+#stations .st3-canvas { display: block; touch-action: none; cursor: grab; outline: none }
+#stations .st3-canvas:active { cursor: grabbing }
+#stations .st3-canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent) }
+#stations .st3-ui { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px }
+#stations .st3-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(11,20,36,.8); color: #fff; font-size: 18px; line-height: 1; cursor: pointer }
+#stations .st3-btn:hover, #stations .st3-btn:focus-visible { border-color: #9fd2ff }
+#stations .st3-layers { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+#stations .st3-chip { border: 1px solid var(--rule); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer }
+#stations .st3-chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); border-color: var(--accent) }
+#stations .st3-layers .slider { flex: 1 1 220px; max-width: 320px }
+#stations .st3-foot { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted) }
+#stations .st3-dl { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); border-radius: 8px; padding: 5px 12px; font-size: 13px; cursor: pointer }
+#stations .st3-facts { margin: 8px 0 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px }

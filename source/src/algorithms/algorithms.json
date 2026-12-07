@@ -878,6 +878,51 @@
     "model/outputs/nordest.json"
    ],
    "run": "import contextlib, io\nwith contextlib.redirect_stdout(io.StringIO()):\n    import headway as H\nimport throat as TH\nres = TH.study(H.hours(), 'central', 'auto', H.V_THROAT)\nfor sc, r in res.items():\n    print('--- hour', repr(sc))\n    for e in r['ends']:\n        if len(e['tunnels']) < 2: continue\n        print(f\"   {e['station']} {e['end']}: arrival against departure {e['across']['conflicts']} of {e['across']['pairs']} pairs in conflict, crossing held {round(100 * e['across']['load'])}% of the hour; inside a half {e['arrivals']['conflicts'] + e['departures']['conflicts']} of {e['arrivals']['pairs'] + e['departures']['pairs']}\")"
+  },
+  {
+   "id": "stations3d",
+   "title_en": "The underground stations in three dimensions: levels, platforms, points and volumes",
+   "title_fr": "Les gares souterraines en trois dimensions : niveaux, quais, aiguillages et volumes",
+   "keys": [
+    "d.stations3d"
+   ],
+   "goal_en": "Here, we draw each underground station of the plan from the street to its tunnels, from its platform tracks and their lengths, the length of the fans of points, and stated design choices, and we give its dimensions and the volume to dig.",
+   "goal_fr": "Ici, on dessine chaque gare souterraine du plan de la rue à ses tunnels, à partir de ses voies à quai et de leurs longueurs, de la longueur des gorges d’aiguillages et de choix de conception indiqués, et on en donne les dimensions et le volume à creuser.",
+   "explain_en": [
+    "<code>lay()</code> places the tracks and platforms of one level across the box, from a sequence such as TGV, island platform, TGV, with the widths of the design choices at the top of the file.",
+    "<code>fan_len()</code> takes the length of the points at each end from <code>model/throat.py</code>: one tunnel track spread over the platform tracks of one level, with the link between two tunnels where there are two.",
+    "<code>tgv_station()</code> builds a TGV station on two levels, one for each direction, so that no arriving track crosses a departing one; <code>approach()</code> lets the two tracks of each tunnel part in height at a stated gradient; <code>cores()</code> places the escalators and lifts; the volumes are those of the outside of the boxes and of the caverns of the points.",
+    "<code>sub_station()</code> does the same on one level for Saint-Lazare and Châtelet-Les Halles, where each end has one tunnel."
+   ],
+   "explain_fr": [
+    "<code>lay()</code> place les voies et les quais d’un niveau en travers de la boîte, à partir d’une suite comme TGV, quai central, TGV, avec les largeurs des choix de conception en tête du fichier.",
+    "<code>fan_len()</code> prend la longueur des aiguillages à chaque bout dans <code>model/throat.py</code> : une voie de tunnel répartie sur les voies à quai d’un niveau, avec la liaison entre deux tunnels quand il y en a deux.",
+    "<code>tgv_station()</code> construit une gare TGV sur deux niveaux, un par sens, pour qu’aucune voie d’arrivée ne croise une voie de départ ; <code>approach()</code> sépare en hauteur les deux voies de chaque tunnel à une pente donnée ; <code>cores()</code> place escaliers mécaniques et ascenseurs ; les volumes sont ceux de l’extérieur des boîtes et des cavernes d’aiguillages.",
+    "<code>sub_station()</code> fait de même sur un niveau pour Saint-Lazare et Châtelet-Les Halles, où chaque bout n’a qu’un tunnel."
+   ],
+   "code": [
+    [
+     "model/stations3d.py",
+     [
+      "EDGE",
+      "ISLAND",
+      "CLEAR",
+      "RAIL_UP",
+      "GRADE",
+      "lay",
+      "fan_len",
+      "approach",
+      "cores",
+      "tgv_station",
+      "sub_station"
+     ]
+    ]
+   ],
+   "data": [
+    "model/outputs/nordest.json",
+    "src/data/throat.json"
+   ],
+   "run": "import stations3d as S3\nS3.OUT = 'stations3d.json'\nS3.main()"
   }
  ]
 }

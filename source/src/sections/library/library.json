@@ -10,6 +10,8 @@
   "eur_h":   {"en": "€ per hour", "fr": "€ par heure"},
   "eur_t":   {"en": "€ (2015) per tonne", "fr": "€ (2015) par tonne"},
   "eur_visit": {"en": "€ per visit", "fr": "€ par visite"},
+  "m":       {"en": "m", "fr": "m"},
+  "mm_m":    {"en": "mm per metre", "fr": "mm par mètre"},
   "share":   {"en": "", "fr": ""},
   "per_yr":  {"en": "a year", "fr": "par an"},
   "min":     {"en": "min", "fr": "min"},
@@ -77,6 +79,22 @@
   {"id": "build_years", "group": "cost", "kind": "choice", "expr": "m.params.build_years", "fmt": "0", "unit": "years", "def": "model/nordest.py:BUILD_YEARS",
    "en": {"name": "Years of works", "what": "Spending is spread evenly over this many years before opening.", "how": "In line with the twelve to fifteen years of comparable deep stations (Elizabeth line, Stuttgart, Zürich); it sets the interest during construction."},
    "fr": {"name": "Années de travaux", "what": "Les dépenses sont étalées également sur ces années avant la mise en service.", "how": "Comparable aux douze à quinze ans des gares souterraines semblables (ligne Elizabeth, Stuttgart, Zurich) ; fixe les intérêts intercalaires."}},
+
+  {"id": "st3_rail_up", "group": "cost", "kind": "choice", "expr": "d.stations3d.params.rail_up", "fmt": "0", "unit": "m", "def": "model/stations3d.py:RAIL_UP",
+   "en": {"name": "Rails of the upper platform level", "what": "Depth below the street of the rails of the upper level of each TGV station, where the trains of one direction stop.", "how": "Two levels, one for each direction, so that no arriving track crosses a departing track where two tunnels meet; 30 and 40 m keep the mean at the 35 m of the model's walk to the platforms."},
+   "fr": {"name": "Rails du niveau haut des quais", "what": "Profondeur sous la rue des rails du niveau haut de chaque gare TGV, où s’arrêtent les trains d’un sens.", "how": "Deux niveaux, un par sens, pour qu’aucune voie d’arrivée ne croise une voie de départ là où deux tunnels se rejoignent ; 30 et 40 m gardent la moyenne aux 35 m du trajet à pied du modèle."}},
+
+  {"id": "st3_rail_low", "group": "cost", "kind": "choice", "expr": "d.stations3d.params.rail_low", "fmt": "0", "unit": "m", "def": "model/stations3d.py:RAIL_LOW",
+   "en": {"name": "Rails of the lower platform level", "what": "Depth below the street of the rails of the lower level, where the trains of the other direction stop.", "how": "10 m below the upper level: 7.5 m from rail to slab for the 25 kV overhead line and smoke extraction, 1.5 m of slab, 1.0 m of track bed."},
+   "fr": {"name": "Rails du niveau bas des quais", "what": "Profondeur sous la rue des rails du niveau bas, où s’arrêtent les trains de l’autre sens.", "how": "10 m sous le niveau haut : 7,5 m du rail à la dalle pour la caténaire 25 kV et le désenfumage, 1,5 m de dalle, 1,0 m de voie."}},
+
+  {"id": "st3_island", "group": "cost", "kind": "choice", "expr": "d.stations3d.params.island", "fmt": "0", "unit": "m", "def": "model/stations3d.py:ISLAND",
+   "en": {"name": "Width of an island platform", "what": "Width of a platform between two tracks in the underground stations.", "how": "Two escalators and a stair side by side take about 4 m; 3 m stay free on each side for passengers along the train."},
+   "fr": {"name": "Largeur d’un quai central", "what": "Largeur d’un quai entre deux voies dans les gares souterraines.", "how": "Deux escaliers mécaniques et un escalier côte à côte prennent environ 4 m ; 3 m restent libres de chaque côté pour les voyageurs le long du train."}},
+
+  {"id": "st3_grade", "group": "cost", "kind": "choice", "expr": "d.stations3d.params.grade * 1000", "fmt": "0", "unit": "mm_m", "def": "model/stations3d.py:GRADE", "src": ["tsi"],
+   "en": {"name": "Gradient where the two tracks of a tunnel part in height", "what": "Slope of the stretch, before each TGV station, where the two tracks of a tunnel move apart to reach the two platform levels.", "how": "Below the 35 mm per metre the European rules allow, so that a train starting from the lower level climbs easily; it sets the 200 m of that stretch."},
+   "fr": {"name": "Pente de séparation en hauteur des deux voies d’un tunnel", "what": "Pente du tronçon, avant chaque gare TGV, où les deux voies d’un tunnel s’écartent pour rejoindre les deux niveaux de quais.", "how": "Sous les 35 mm par mètre des règles européennes, pour qu’un train qui part du niveau bas monte sans peine ; elle fixe les 200 m de ce tronçon."}},
 
   {"id": "stop_min", "group": "time", "kind": "choice", "expr": "m.stop_min", "fmt": "g", "unit": "min", "def": "model/nordest.py:STOP_MIN", "src": ["fnaut", "bt19"],
    "en": {"name": "TGV stop at a through platform", "what": "Minutes a TGV stands at the platform in a Paris through station.", "how": "A TGV stops 3 minutes, 4 to 5 at the largest hubs; Stuttgart plans 3 to 5. Seven are kept because most passengers get off or on in Paris, with luggage."},
