@@ -1,4 +1,4 @@
-<!-- en: 5f1d04dfdf -->
+<!-- en: 72df5d03f3 -->
 <div class="pz">
 <nav class="pz-dots" id="pz-dots" aria-label="Parties de la présentation"></nav>
 
@@ -9,9 +9,9 @@
     <h1 class="pz-title" aria-label="Hexagone cube">Hexagone<sup>3</sup><span class="say">[<i>cube</i>]</span></h1>
     <p class="pz-sub">Un connecteur pour toutes les régions de France. Trois gares traversantes sous Paris, jointes par trois tunnels, relient chaque ligne à toutes les autres, avec l’horaire cadencé et fiable qui a fait le succès du rail suisse. Et la capitale y gagne une occasion rare&nbsp;: quatre grands parcs, des terrains libérés et des trajets plus rapides.</p>
     <div class="pz-money">
-      <div class="pz-big"><b data-count="{{ m.cost.total | 1 }}" data-post="&nbsp;Md€" data-d="1">{{ m.cost.total | 1 }}&nbsp;Md€</b><span>pour le construire, dont {{ m.rates.risk | pct }} pour les risques</span></div>
-      <div class="pz-big good"><b data-count="{{ v.benefits_retained | 1 }}" data-post="&nbsp;Md€" data-d="1">{{ v.benefits_retained | 1 }}&nbsp;Md€</b><span>de bénéfices pour le pays en euros d’aujourd’hui, emploi et productivité compris, face à {{ v.costs_retained | 1 }}&nbsp;Md€ de coûts comptés de la même façon (construction, exploitation et renouvellements)&nbsp;: {{ v.ratio_retained | 2 }}&nbsp;euros pour chaque euro de coût</span></div>
-      <div class="pz-big good"><b data-count="{{ v.npv_retained | 1 }}" data-pre="+" data-post="&nbsp;Md€" data-d="1">+{{ v.npv_retained | 1 }}&nbsp;Md€</b><span>de gain net&nbsp;: les {{ v.benefits_retained | 1 }}&nbsp;Md€ de bénéfices moins les {{ v.costs_retained | 1 }}&nbsp;Md€ de coûts, en euros d’aujourd’hui&nbsp;; {{ v.irr_retained | pct1 }} par an au-dessus de l’inflation&nbsp;; remboursé en {{ v.paid_retained | str }}</span></div>
+      <div class="pz-big"><b data-count="{{ v.costs_retained | 1 }}" data-post="&nbsp;Md€" data-d="1">{{ v.costs_retained | 1 }}&nbsp;Md€</b><span>de coûts en euros d’aujourd’hui&nbsp;: la construction ({{ m.cost.total | 1 }}&nbsp;Md€ payés de {{ d.review.rate.build_start | str }} à {{ d.review.rate.open - 1 | str }}, dont {{ m.rates.risk | pct }} pour les risques), l’exploitation et les renouvellements</span></div>
+      <div class="pz-big good"><b data-count="{{ v.benefits_retained | 1 }}" data-post="&nbsp;Md€" data-d="1">{{ v.benefits_retained | 1 }}&nbsp;Md€</b><span>de bénéfices pour le pays en euros d’aujourd’hui, emploi et productivité compris&nbsp;: {{ v.ratio_retained | 2 }}&nbsp;euros pour chaque euro de coût</span></div>
+      <div class="pz-big good"><b data-count="{{ v.npv_retained | 1 }}" data-pre="+" data-post="&nbsp;Md€" data-d="1">+{{ v.npv_retained | 1 }}&nbsp;Md€</b><span>de gain net en euros d’aujourd’hui, bénéfices moins coûts&nbsp;; {{ v.irr_retained | pct1 }} par an au-dessus de l’inflation&nbsp;; remboursé en {{ v.paid_retained | str }}</span></div>
       <div class="pz-big"><b data-count="{{ f.central.ops_cover * 100 | 0 }}" data-post="&nbsp;%" data-d="0">{{ f.central.ops_cover | pct }}</b><span>de ses coûts d’exploitation payés par ses propres recettes&nbsp;; le plan de construction est bouclé avec une subvention de {{ f.central.grant_bn | 1 }}&nbsp;Md€</span></div>
     </div>
     <div class="pz-flash">
