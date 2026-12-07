@@ -86,7 +86,8 @@ def run(job):
     kind, arg = job
     with contextlib.redirect_stdout(io.StringIO()):
         import nordest as N, estimate as E, french as F, rules as RL
-        if kind == 'value' and arg != 'count':
+        if kind == 'mnvset': N.UPLIFT_DIRECT = arg; N.CHANGE_KEEP = 1 - arg; arg = 'mnvcoef'      # the national model throughout: its value of a change and its loss per change
+        if kind in ('value', 'mnvset') and arg != 'count':
             _conn = N.connecting; T = pair_train_minutes(N)
 
             def conn(c=None, evidence=N.UPLIFT_DIRECT, tag='eq', direct_share=N.DIRECT_SHARE, weights='official', method='changes', keep=N.STATION_KEEP, pen=None):
@@ -121,7 +122,7 @@ def run(job):
         base = {**head, **{k: add[k] for k in add if k not in F.WIDER_ADDED}}
         c = RL.count(base); k = N.connecting()
     return {'benefits': c['benefits'], 'costs': c['costs'], 'npv': c['npv'], 'ratio': c['ratio'], 'irr': c['irr'], 'crossing_yearly': k['ben'],
-            'saving': k['saving'], 'growth': k['uplift']}
+            'saving': k['saving'], 'growth': k['uplift'], 'paid': RL.paid_year(base)}
 
 
 VALUE_RULES = ['count', 'report', 'rff', 'rff30', 'rff45', 'rff30_sbb', 'rff45_sbb', 'mnvcoef', 'mnvcoef_one', 'mnvcoef_sbb', 'bypass', 'bypass_sbb', 'bypass_v3', 'mnvroute', 'mnvroute_one',
@@ -130,22 +131,22 @@ VALUE_RULES = ['count', 'report', 'rff', 'rff30', 'rff45', 'rff30_sbb', 'rff45_s
 
 def main():
     loss, loss_by = mnv_loss()
-    jobs = [('value', r) for r in VALUE_RULES] + [('keep', round(loss, 4)), ('elast', IVALDI)]
+    jobs = [('value', r) for r in VALUE_RULES] + [('keep', round(loss, 4)), ('elast', IVALDI), ('mnvset', round(loss, 4))]
     with mp.get_context('fork').Pool(min(4, os.cpu_count() or 1), maxtasksperchild=1) as pool:       # a fresh process for each rule: the patches must not leak
         res = pool.map(run, jobs, chunksize=1)
     v = {r: x for (kind, r), x in zip(jobs, res) if kind == 'value'}
     rep = v['count']['benefits']
     assert abs(v['rff']['benefits'] - rep) < 1e-6, (v['rff']['benefits'], rep)       # the model's own count is RFF's middle value
     for x in v.values(): x['delta'] = x['benefits'] - rep
-    keep, el = res[-2], res[-1]
-    keep['delta'] = keep['benefits'] - rep; el['delta'] = el['benefits'] - rep
+    keep, el, ms = res[-3], res[-2], res[-1]
+    for x in (keep, el, ms): x['delta'] = x['benefits'] - rep
     with contextlib.redirect_stdout(io.StringIO()):
         import nordest as N
     T = pair_train_minutes(N); w = sum(N.PSH.values())
     t_mean = sum(N.PSH[p] * T[frozenset(p)] for p in N.PSH) / w
     pen_mean, pen_by = mnv_minutes(t_mean)
     pens = [mnv_minutes(T[frozenset(p)])[0] for p in N.PSH]
-    out = {'value': v, 'keep': keep, 'elast': el,
+    out = {'value': v, 'keep': keep, 'elast': el, 'mnvset': ms,
            'par': {'mnv_route': MNV_ROUTE, 'mnv_minutes': pen_mean, 'mnv_minutes_by': pen_by, 'mnv_minutes_range': [min(pens), max(pens)],
                    'mnv_minutes_purpose_range': [min(pen_by[p] for p in MNV_USED), max(pen_by[p] for p in MNV_USED)],
                    'train_minutes': t_mean, 'mnv_loss': loss, 'mnv_loss_by': loss_by, 'mnv_loss_range': [min(loss_by[p] for p in MNV_USED), max(loss_by[p] for p in MNV_USED)],

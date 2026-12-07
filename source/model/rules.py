@@ -114,6 +114,15 @@ W_OTHER = [F.W_BETTER, F.W_MARKET, F.W_BUSINESS]      # the report's measured wi
 AGGLO_MEASURE = 'density'            # productivity follows the effective density of jobs: the plan's share of the programme's change of density
 
 
+def paid_year(flows, r=F.R_FR):
+    """First year in which the sum of everything counted so far, each year weighted at the rate, turns positive."""
+    run = 0.0
+    for i, t in enumerate(F.YEARS):
+        run += sum(v[i] for v in flows.values()) * (1 + r) ** -(t - F.BASE_YEAR)
+        if run >= 0 and t >= F.OPEN: return t
+    return None
+
+
 def count(flows, r=F.R_FR):
     pv = {k: F.npv(flows, r, [k]) for k in flows}
     ben = sum(v for v in pv.values() if v > 0); cost = -sum(v for v in pv.values() if v < 0)
@@ -167,6 +176,14 @@ def main():
     direct = count({k: v for k, v in F_gpe.items() if k not in (AGGLO_ITEM, JOBS_ITEM, BUILD_ITEM, *W_OTHER)})      # the third column without effects on jobs and productivity
     out['gpe'].update(ratio_direct=direct['ratio'], irr_direct=direct['irr'], benefits_direct=direct['benefits'])
     out['gain'] = {k: out[k]['benefits'] - rep['benefits'] for k in ('corrected', 'gpe')}
+    # ---- the ladder of the summary: the same plan from the most favourable rules to the most cautious, and the figure retained
+    paid = paid_year
+    plain = lambda flows: (sum(sum(x for x in v if x > 0) for v in flows.values()), -sum(sum(x for x in v if x < 0) for v in flows.values()))
+    def step(c, flows): return dict({k: c[k] for k in ('benefits', 'costs', 'npv', 'ratio', 'irr')}, paid=paid(flows), plain_benefits=plain(flows)[0], plain_costs=plain(flows)[1])
+    low = F.evaluate(m, 0, timeline=True)
+    out['ladder'] = {'gpe': step(gpe, F_gpe), 'corrected': step(cor, F_cor), 'own': step(rep_w, {**base, **wider}), 'strict': step(rep, F_rep),
+                     'low': {'benefits': low['pv_benefits'], 'costs': low['pv_costs'], 'npv': low['npv'], 'ratio': low['ratio'], 'irr': low['irr'], 'paid': low['timeline']['break_even']},
+                     'retained': 'corrected', 'capex': m['cost'], 'works_pv': -rep['pv'][F.CONSTRUCTION], 'hurdle': F.R_FR}
     out['gain_share'] = {k: out[k]['benefits'] / rep_w['benefits'] - 1 for k in ('corrected', 'gpe')}
     # ---- the rate: what the plan brings year by year in today's euros, and how the 4.5% turns it into one number
     ben_keys = [k for k, v in rep['pv'].items() if v > 0]; cost_keys = [k for k, v in rep['pv'].items() if v < 0]

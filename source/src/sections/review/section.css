@@ -11,3 +11,5 @@
 #review .im-count th:first-child { white-space: normal; min-width: 15rem; }
 #review .im-count td.num { white-space: nowrap; }
 @media (max-width: 560px) { #review .im-count th:first-child { min-width: 11rem; } }
+#review .rv-tip { border-bottom: 1px dotted currentColor; cursor: help; }
+#review .rv-ladder th:first-child { white-space: normal; min-width: 15rem; }
