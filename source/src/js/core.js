@@ -76,6 +76,13 @@
     }
   };
 
+  // glossary terms (build.py turns ((key: words)) into span.gl): the definition on hover, focus or tap, anywhere in the page
+  const glOf = function (e) { return e.target && e.target.closest ? e.target.closest('.gl') : null; };
+  const glShow = function (e) { const el = glOf(e); if (!el) return; const r = el.getBoundingClientRect(); PTS.tip.show(el.getAttribute('data-gl'), e.type === 'focusin' ? { clientX: r.left, clientY: r.bottom } : e); };
+  document.addEventListener('pointerover', glShow); document.addEventListener('focusin', glShow);
+  document.addEventListener('pointerout', function (e) { if (glOf(e)) PTS.tip.hide(); });
+  document.addEventListener('focusout', function (e) { if (glOf(e)) PTS.tip.hide(); });
+
   // ---------------------------------------------------------------- controls
   /* Segmented switch. options: [[value, label], ...]. Returns {get, set}. */
   PTS.seg = function (host, options, value, onChange, label) {

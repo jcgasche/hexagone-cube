@@ -75,3 +75,9 @@ Everything the reader sees must exist in both languages.
 | €41.7bn; €300m | 41,7 Md€ ; 300 M€ |
 
 Write natural, plain French for a general reader, in the same tone as the English: short sentences, no jargon left unexplained.
+
+## Concepts and popovers
+
+Concepts are named in full in French too: "le taux d’actualisation de 4,5 % par an", never "le taux" alone. The popover
+definitions are in src/data/glossary.json under `fr`; write `((clé: mots visibles))` with the same keys as the English page.
+

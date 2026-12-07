@@ -1,0 +1,54 @@
+{
+ "discount_rate": {
+  "en": "The discount rate: the State's rule for comparing money across years. A euro gained or spent one year later counts {{ d.review.rate.rate | pct1 }} less, inflation already removed, so a euro of {{ d.review.rate.open | str }} counts €{{ d.review.rate.weight_open | 2 }} today. It is a hurdle the project must clear, not the cost of borrowing nor inflation.",
+  "fr": "Le taux d’actualisation : la règle de l’État pour comparer des sommes d’années différentes. Un euro gagné ou dépensé un an plus tard compte {{ d.review.rate.rate | pct1 }} de moins, inflation déjà retirée ; un euro de {{ d.review.rate.open | str }} compte donc {{ d.review.rate.weight_open | 2 }} € aujourd’hui. C’est un seuil que le projet doit franchir, ni le coût de l’emprunt ni l’inflation."
+ },
+ "irr": {
+  "en": "Return a year: the yearly interest, above inflation, at which the benefits of all the years exactly pay back all the costs (the internal rate of return). The project is worth doing by the State's rule when it is above the discount rate of {{ d.review.rate.rate | pct1 }}.",
+  "fr": "Rendement par an : l’intérêt annuel, au-dessus de l’inflation, pour lequel les bénéfices de toutes les années remboursent exactement tous les coûts (le taux de rentabilité interne). Selon la règle de l’État, le projet vaut la peine quand il dépasse le taux d’actualisation de {{ d.review.rate.rate | pct1 }}."
+ },
+ "npv": {
+  "en": "Net gain: all the benefits minus all the costs over the period, each year weighted by the discount rate (the net present value). Positive means the project gives back more than it costs, after the {{ d.review.rate.rate | pct1 }} a year the State asks.",
+  "fr": "Gain net : tous les bénéfices moins tous les coûts sur la période, chaque année pondérée par le taux d’actualisation (la valeur actualisée nette). Positif, il signifie que le projet rend plus qu’il ne coûte, une fois servis les {{ d.review.rate.rate | pct1 }} par an que demande l’État."
+ },
+ "ratio": {
+  "en": "Benefits divided by costs, both weighted by the discount rate: what comes back for each euro spent. Above 1, the benefits cover the costs.",
+  "fr": "Les bénéfices divisés par les coûts, tous deux pondérés par le taux d’actualisation : ce qui revient pour chaque euro dépensé. Au-dessus de 1, les bénéfices couvrent les coûts."
+ },
+ "horizon": {
+  "en": "The period counted: each year from the works to {{ d.review.rate.last | str }}, then the gains and costs of {{ d.review.rate.last | str }} repeated every year to {{ d.review.rate.end | str }}, as the State's method asks for long-lived works.",
+  "fr": "La période comptée : chaque année des travaux jusqu’à {{ d.review.rate.last | str }}, puis les gains et les coûts de {{ d.review.rate.last | str }} répétés chaque année jusqu’à {{ d.review.rate.end | str }}, comme le demande la méthode de l’État pour les ouvrages de longue durée."
+ },
+ "constant_euros": {
+  "en": "Euros of today: every future amount is expressed in prices of {{ d.review.rate.base_year | str }}, so inflation is removed from every year.",
+  "fr": "Euros d’aujourd’hui : chaque somme future est exprimée aux prix de {{ d.review.rate.base_year | str }} ; l’inflation est donc retirée de toutes les années."
+ },
+ "wider": {
+  "en": "Effects on jobs and productivity: what the project does beyond travellers' own gains, as people reach more jobs and firms more workers (more people in work, better matched, more productive). The State's method shows them beside the total; the Grand Paris Express counted them inside.",
+  "fr": "Effets sur l’emploi et la productivité : ce que le projet apporte au-delà des gains des voyageurs eux-mêmes, quand les habitants atteignent plus d’emplois et les entreprises plus de salariés (plus de personnes en emploi, mieux appariées, plus productives). La méthode de l’État les présente à côté du total ; le Grand Paris Express les a comptés dedans."
+ },
+ "cofp": {
+  "en": "Cost of raising public money: each euro of net public spending counts €{{ d.french.params.cofp | 2 }}, because the taxes that pay for it weigh on the economy. A rule of the State's method.",
+  "fr": "Coût de la levée des fonds publics : chaque euro de dépense publique nette compte {{ d.french.params.cofp | 2 }} €, parce que les impôts qui le financent pèsent sur l’économie. Une règle de la méthode de l’État."
+ },
+ "counter_experts": {
+  "en": "The State's reviewers: independent experts appointed by the State (through the Secrétariat général pour l'investissement) to check the appraisal of every large public investment. Their reports on the Grand Paris Express are public.",
+  "fr": "Les contre-experts de l’État : des experts indépendants nommés par l’État (par le Secrétariat général pour l’investissement) pour vérifier l’évaluation de chaque grand investissement public. Leurs rapports sur le Grand Paris Express sont publics."
+ },
+ "gpe": {
+  "en": "The Grand Paris Express: the 200 km of new automatic metro lines 15 to 18 around Paris, with the extensions of line 14, under construction. The largest recent public transport appraisal in France, taken here as the reference.",
+  "fr": "Le Grand Paris Express : les 200 km de nouvelles lignes de métro automatique 15 à 18 autour de Paris, avec les prolongements de la ligne 14, en construction. La plus grande évaluation récente de transport public en France, prise ici comme référence."
+ },
+ "value_of_time": {
+  "en": "The official value of time: the euros the State's method counts for each hour a traveller saves, which differs by kind of trip.",
+  "fr": "La valeur officielle du temps : les euros que la méthode de l’État compte pour chaque heure gagnée par un voyageur, qui diffère selon le type de trajet."
+ },
+ "change_value": {
+  "en": "What a change of train costs a traveller beyond the minutes it takes: the bother of getting off, finding the way and risking the next train, expressed as the extra minutes on a train a traveller would accept to avoid it.",
+  "fr": "Ce que coûte une correspondance au voyageur au-delà des minutes qu’elle prend : la gêne de descendre, de trouver son chemin et de risquer de manquer le train suivant, exprimée en minutes de train supplémentaires qu’un voyageur accepterait pour l’éviter."
+ },
+ "share_curve": {
+  "en": "The rule the study's total uses for the plane: on each pair of cities, the train's share of train plus plane travellers depends on the train's journey time, as observed on existing lines (review by Hotrails, 2024, after Steer). When the through train shortens the journey, the share rises along that curve.",
+  "fr": "La règle que le total de l’étude applique à l’avion : sur chaque paire de villes, la part du train parmi les voyageurs du train et de l’avion dépend du temps de trajet en train, telle qu’on l’observe sur les lignes existantes (revue de Hotrails, 2024, d’après Steer). Quand le train direct raccourcit le trajet, la part monte le long de cette courbe."
+ }
+}

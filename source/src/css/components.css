@@ -169,3 +169,5 @@ dl.read .sum { border-top: 1px solid var(--rule); padding-top: 4px }
 details { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 16px 20px; min-width: 0 }
 details > summary { cursor: pointer; color: var(--ink) }
 details[open] > summary { margin-bottom: 4px }
+.gl { border-bottom: 1px dotted currentColor; cursor: help }
+.tip { max-width: min(340px, calc(100vw - 16px)) }

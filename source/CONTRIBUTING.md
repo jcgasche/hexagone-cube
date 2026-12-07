@@ -147,6 +147,13 @@ it. When a function is renamed or an algorithm changes, update `algorithms.json`
 
 1. **Plain words.** The reader is not a rail engineer. Short sentences. Explain a term the first time it appears.
    British spelling. No long dashes anywhere (the build warns): use a comma, a semicolon, "to", or a new sentence.
+   **Name every concept in full, and explain it where it appears.** Never write "the rate", "the rule", "the horizon" or
+   "the reviewers" alone: write "the discount rate of 4.5% a year", "the rule used in the study's total, the train's share
+   by journey time", "the State's reviewers". A reader who lands on any sentence must know what the figure is a figure of.
+   Each concept of method (discount rate, net gain, return a year, period counted, effects on jobs and productivity...) has
+   one definition in src/data/glossary.json, in English and French, shown as a popover: write `((key: visible words))` in
+   the text, at least at the first mention on each page, in tiles and in table headings (not inside an attribute or an h2).
+   Definitions take `{{ }}` figures like any text. A new concept gets a new glossary entry before it is used.
 2. **Honest numbers.** State what the numbers show, including when they are unfavourable. Give ranges where the model has them.
    Say what is measured, what is derived and what is assumed. Do not round a result in a way that changes its meaning.
 3. **The triangle only.** The project is three deep through stations (Paris Nord-Est under Gare du Nord and Gare de l'Est,

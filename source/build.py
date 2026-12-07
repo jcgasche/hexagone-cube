@@ -109,6 +109,17 @@ def substitute(text, ctx, where, problems, record=None, mark=False):
     return re.sub(r'\{\{(.+?)\}\}', rep, text)
 
 
+GLOSS = re.compile(r'\(\(([a-z0-9_]+):\s*(.+?)\)\)')
+def render_gloss(text, gloss, where, problems):
+    """((key: words)) -> the words, underlined, with the glossary's definition of the concept on hover, focus or tap (src/data/glossary.json)."""
+    def rep(mo):
+        k = mo.group(1)
+        if k not in gloss: problems.append(f'{where}: unknown glossary key (({k}: ...))'); return mo.group(2)
+        tip = html.escape(gloss[k][LANG['v']], quote=True)
+        return f'<span class="gl" tabindex="0" data-gl="{tip}">{mo.group(2)}</span>'
+    return GLOSS.sub(rep, text)
+
+
 CITE = re.compile(r'\[\[([a-z0-9_]+(?:\s*,\s*[a-z0-9_]+)*)\]\]')
 def find_cites(text): return [k.strip() for mo in CITE.finditer(text) for k in mo.group(1).split(',')]
 def render_cites(text, numbers, sources, where, problems):
@@ -324,7 +335,7 @@ def algo_blocks(cat, sec, raw, ctx):
     res = []
     for i, (a, z, bid) in enumerate(top_blocks(raw)):
         rec, count, figs = [], {}, []
-        words = figure_context(substitute(raw[a:z], ctx, sec, [], rec, mark=True))
+        words = figure_context(substitute(GLOSS.sub(r'\2', raw[a:z]), ctx, sec, [], rec, mark=True))
         for n, (body, shown) in enumerate(rec):
             expr = body.rpartition('|')[0].strip() if '|' in body else body.strip()
             ids = [x for x in (algo_of(cat, mo.group(1) + mo.group(2)) for mo in KEY.finditer(expr)) if x]
@@ -471,6 +482,8 @@ def build(a, lang, out):
 
     # pass 1: read sections, substitute numbers, number the sources in order of first citation
     by_url = {}
+    gloss = jload(SRC, 'data', 'glossary.json')
+    gloss = {k: {lang: substitute(g.get(lang, g['en']), ctx, 'glossary/' + k, problems)} for k, g in gloss.items()}   # definitions carry {{ }} figures too
     numbers, parts, css, js = {}, [], [read(SRC, 'css', 'base.css'), read(SRC, 'css', 'components.css'), read(SRC, 'algorithms', 'algo.css')], [read(SRC, 'js', f) for f in ('core.js', 'charts.js', 'model.js')] + [read(SRC, 'algorithms', 'algo.js')]
     cat = algo_catalogue(); algo_figs = {}
     chapter = 0; annex = 0; sub = 0
@@ -526,6 +539,7 @@ def build(a, lang, out):
         nav.append(f'    <a href="#{s["id"]}"{subcls}><i>{s["label"]}</i><span>{html.escape(s["nav"])}</span></a>')
         body = s['body'].replace('<!--SOURCES-->', sources_table(numbers, sources, lang))
         body = render_cites(body, numbers, sources, s['id'], problems)
+        body = render_gloss(body, gloss, s['id'], problems)
         body = promote_points(mark_points(body))
         if s.get('algo'):                              # a link under every block whose figures come from the model
             blocks = top_blocks(body)
