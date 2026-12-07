@@ -154,6 +154,9 @@ it. When a function is renamed or an algorithm changes, update `algorithms.json`
    one definition in src/data/glossary.json, in English and French, shown as a popover: write `((key: visible words))` in
    the text, at least at the first mention on each page, in tiles and in table headings (not inside an attribute or an h2).
    Definitions take `{{ }}` figures like any text. A new concept gets a new glossary entry before it is used.
+   **Every equation says what it means in plain words.** Under the list of its terms, a `.formula` carries a
+   `<p class="f-plain">` of one or two sentences, in both languages, that a reader with no mathematics can follow: what
+   the equation measures and which way it moves ("the better and cheaper a service, the more people choose it").
 2. **Honest numbers.** State what the numbers show, including when they are unfavourable. Give ranges where the model has them.
    Say what is measured, what is derived and what is assumed. Do not round a result in a way that changes its meaning.
 3. **The triangle only.** The project is three deep through stations (Paris Nord-Est under Gare du Nord and Gare de l'Est,
