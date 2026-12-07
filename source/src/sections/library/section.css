@@ -1,0 +1,41 @@
+/* the library of numbers: a reference annex that stands apart from the lettered ones */
+#library > header { border-top: 4px solid var(--s4); padding-top: 18px }
+#library > header .eyebrow { color: var(--s4) }
+.contents a[href="#library"] { border-left: 3px solid var(--s4) }
+.contents a[href="#library"] i { color: var(--s4); font-weight: 700 }
+.lib-find { margin: 8px 0 14px }
+.lib-find label { display: inline-flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted) }
+.lib-find input { font: inherit; font-size: 14px; padding: 6px 10px; min-width: 260px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink) }
+.lib-tbl { font-size: 13.5px }
+.lib-tbl .lib-name { display: block; font-weight: 600; color: var(--ink) }
+.lib-tbl .lib-id { display: block; margin: 3px 0 5px; font-size: 12px; color: var(--accent) }
+.lib-tbl .lib-val { font-weight: 600; color: var(--ink); white-space: nowrap; font-size: 15px }
+.lib-tbl .lib-unit { color: var(--muted) }
+.lib-tbl .lib-what { display: block; color: var(--ink) }
+.lib-tbl .lib-how { display: block; margin-top: 6px }
+.lib-tbl .lib-how b { font-weight: 600 }
+.lib-tbl .lib-expr, .lib-tbl .lib-used { display: block; margin-top: 6px; font-size: 12px; color: var(--muted) }
+.lib-tbl .lib-expr code { font-size: 11.5px; word-break: break-all }
+.lib-tbl { table-layout: fixed }
+.lib-tbl col.c-name { width: 19% } .lib-tbl col.c-val { width: 9% } .lib-tbl col.c-unit { width: 11% } .lib-tbl col.c-links { width: 19% }
+.lib-tbl .lib-links .lib-btn, .lib-tbl .lib-links .lib-ref { max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: top }
+#library .tbl-wrap { max-width: none }
+.lib-tbl tr.lib-row:target { background: var(--accent-soft) }
+.tag.lib-kind.source { color: var(--good); border-color: currentColor }
+.tag.lib-kind.rule { color: var(--s7); border-color: currentColor }
+.tag.lib-kind.choice { color: var(--warn); border-color: currentColor }
+.tag.lib-kind.calc { color: var(--accent); border-color: currentColor }
+.lib-ref { display: inline-flex; align-items: baseline; gap: 1px; margin: 0 6px 6px 0 }
+.lib-btn { display: inline-block; font: inherit; font-size: 12px; line-height: 1.4; padding: 2px 8px; margin: 0 6px 6px 0; border: 1px solid var(--rule); border-radius: 12px;
+  background: var(--surface-2); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap }
+.lib-ref .lib-btn { margin: 0 }
+.lib-btn:hover { border-color: var(--accent); color: var(--accent) }
+.lib-btn.calc { background: var(--accent-soft); border-color: var(--accent); color: var(--accent) }
+.lib-btn.code code { font-size: 11.5px }
+#library .formula { max-width: none }
+#library .formula .f-note .lib-btn { margin-left: 6px }
+#library .formula:target .f-math { background: var(--accent-soft) }
+.lib-consts { margin: 6px 0 }
+.lib-consts summary { cursor: pointer; padding: 6px 0; font-size: 14px }
+.lib-consts table { font-size: 12.5px }
+.lib-consts td code { font-size: 11.5px; word-break: break-word }

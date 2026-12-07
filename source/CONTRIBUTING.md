@@ -78,6 +78,14 @@ the heading, which comes from the manifest. Then a series of blocks:
   `fp` (finance parameters), `pts` (points.json), `d` (all data, `d.<section id>` for a section's own data.json).
   Formats: `0 1 2 3` decimals, `pct`, `pct1`, `m` (billions shown as millions), `int`, `money`, `str`. Arithmetic is allowed:
   `{{ m.cost.A.total - m.cost.B.total | 1 }}`. Never type a model number by hand.
+- **The library of numbers** (annex ∑, `src/sections/library/library.json`) is the rule of the project: every number the study rests
+  on is a declared variable, with its name, the model expression that gives its value, its unit, what it is, how it is obtained and
+  why this figure rather than another, its sources (`[[keys]]`) and the model constant that holds it (`model/file.py:NAME`, linked to
+  the line of code). Text uses a variable by its name, `{{ v.cost_total | 1 }}`; a new assumption or figure gets its entry there
+  first, in both languages. The formulas of the library carry a `check` that the build evaluates, so a formula that no longer
+  matches the model stops the build. `python3 tools/check_typed_numbers.py` lists the numbers still typed by hand in each section
+  (`--show <section>` for the words around each): a figure of the plan or of its results among them should become a variable.
+  In French, a figure of the study is a "chiffre", never a "nombre" ("nombre" only for a count: le nombre de trains).
 - **Sources** are cited `[[key]]` or `[[key1, key2]]`, keys from src/data/sources.json or the section's sources.json. The build
   turns them into numbered links to the Sources annex. A fact that is not from the model needs a source, or the tag
   `<span class="tag assume">assumption</span>`, or the word "unverified" if it comes from Wikipedia or the press.

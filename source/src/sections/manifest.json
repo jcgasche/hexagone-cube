@@ -36,6 +36,7 @@
     {"id": "otherben",  "group": "Annexes", "sub": true, "nav": "Other benefits",         "heading": "Other benefits: what remains to examine"},
     {"id": "method",    "group": "Annexes", "nav": "Method and assumptions", "heading": "How the numbers are made"},
     {"id": "about",     "group": "Annexes", "nav": "About this study",       "heading": "Who wrote it, and how to reuse it"},
-    {"id": "sources",   "group": "Annexes", "nav": "Sources",                "heading": "Sources"}
+    {"id": "sources",   "group": "Annexes", "nav": "Sources",                "heading": "Sources"},
+    {"id": "library",   "group": "Library", "nav": "Library of numbers",     "heading": "Library of numbers and formulas"}
   ]
 }

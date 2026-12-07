@@ -2,7 +2,7 @@
 
 <div class="block" id="financing.accounts">
   <h2>Two accounts</h2>
-  <p>Two words first: TGV is the French high-speed train, and RER the express suburban lines that cross Paris underground. An <strong>operations account</strong> holds what it costs each year to keep the tunnels and stations open, and what the project earns each year. A <strong>capital account</strong> holds the repayment of construction, spread over 60 years like a loan, and the taxes and grants assigned to it. Keeping them apart answers two different questions: can the project pay its own way once built, and who pays to build it.</p>
+  <p>Two words first: TGV is the French high-speed train, and RER the express suburban lines that cross Paris underground. An <strong>operations account</strong> holds what it costs each year to keep the tunnels and stations open, and what the project earns each year. A <strong>capital account</strong> holds the repayment of construction, spread over {{ v.fin_years | 0 }} years like a loan, and the taxes and grants assigned to it. Keeping them apart answers two different questions: can the project pay its own way once built, and who pays to build it.</p>
   <div class="tiles">
     <div class="tile"><span class="n">{{ f.central.ops_cover | pct }}</span><span class="k">of running costs covered</span><span class="d">With the charges on new uses and the income package. From {{ f.high_running.ops_cover | pct }} to {{ f.low_running.ops_cover | pct }} across the range of running costs</span></div>
     <div class="tile" style="--tc: var(--s3)"><span class="n">€{{ f.central.tgv.charge_gross * 1000 | 0 }}<small>m</small></span><span class="k">a year from the TGV charge</span><span class="d">€{{ f.central.tgv.charge_paris * 1000 | 0 }} million from Paris-region passengers who choose another station, €{{ f.central.tgv.charge_cross * 1000 | 0 }} million from those who cross Paris; €{{ f.central.ops_rev['Charge on regional express passengers'] | m }} million more from regional express passengers</span></div>
@@ -16,7 +16,7 @@
       <figcaption>Hover a segment for its value. The lines are explained under <a class="xref" href="#financing.operations">the operations account</a>.</figcaption>
     </figure>
     <figure class="fig">
-      <div class="fig-head"><strong id="fin-cap-title">Capital: taxes and grants repay construction</strong><span>€ billion a year over 60 years, central case</span></div>
+      <div class="fig-head"><strong id="fin-cap-title">Capital: taxes and grants repay construction</strong><span>€ billion a year over {{ v.fin_years | 0 }} years, central case</span></div>
       <div id="fin-cap-chart"></div>
       <figcaption>The grant is what remains to be found once the other sources are counted. See <a class="xref" href="#financing.capital">the capital account</a>.</figcaption>
     </figure>
@@ -34,7 +34,7 @@
     <thead><tr><th>€ million a year, central case</th><th class="num">The triangle</th><th>How it is worked out</th></tr></thead>
     <tbody>
       <tr><th>Running and maintaining tunnels and stations</th><td class="num">{{ f.central.ops_cost['Running and maintaining tunnels and stations'] | m }}</td><td>Stations at the rate recorded on the first RER E section; tunnels midway between that record and the average of the RER network. Range €{{ f.low_running.ops_cost['Running and maintaining tunnels and stations'] | m }} million to €{{ f.high_running.ops_cost['Running and maintaining tunnels and stations'] | m }} million; see below</td></tr>
-      <tr><th>Renewal of track, power and signalling</th><td class="num">{{ f.central.ops_cost['Renewal of rail systems, set aside each year'] | m }}</td><td>One renewal of the tunnels' rail systems after 30 years, set aside evenly <span class="tag assume">assumption</span>. Station equipment is not included</td></tr>
+      <tr><th>Renewal of track, power and signalling</th><td class="num">{{ f.central.ops_cost['Renewal of rail systems, set aside each year'] | m }}</td><td>One renewal of the tunnels' rail systems after {{ v.renew_year | 0 }} years, set aside evenly <span class="tag assume">assumption</span>. Station equipment is not included</td></tr>
       <tr><th>Extra running of regional trains</th><td class="num">{{ f.central.ops_cost['Extra running of regional trains'] | m }}</td><td>Regional express trains and the two new suburban lines, RER F (today's lines H, K and L) and RER G (today's lines P and N), run on through Paris instead of turning back: {{ m.params.reg_trainkm | 2 }} million more train-km a year <span class="tag assume">assumption</span>, at half the region's average cost <span class="tag assume">assumption</span>; and RER G trains run {{ m.G_STOP | 0 }} minutes longer for the Châtelet stop, €{{ m.params.g_stop_run | m }} million a year in crew and power <span class="tag assume">assumption</span></td></tr>
       <tr class="total"><th>Running costs</th><td class="num">{{ f.central.ops_cost_total | m }}</td><td>€{{ f.low_running.ops_cost_total | m }} million to €{{ f.high_running.ops_cost_total | m }} million across the two French records</td></tr>
       <tr><th>Charge on high-speed passengers</th><td class="num">{{ f.central.ops_rev['Charge on high-speed passengers'] | m }}</td><td>€{{ fp.charge_end | 2 }} for boarding or leaving at a station the line did not serve before, €{{ fp.charge_through | 2 }} for crossing Paris; nothing at the line's own station; see <a class="xref" href="#financing.charge">the charge</a></td></tr>
@@ -169,7 +169,7 @@
 
 <div class="block" id="financing.capital">
   <h2>The capital account</h2>
-  <p>Construction is paid once and repaid over 60 years. At 3% above inflation, with interest during {{ m.params.build_years | 0 }} years of works, the €{{ f.central.capex | 1 }} billion of construction costs €{{ f.central.annuity | 3 }} billion a year. Any shortfall of operations is added to it; a surplus goes to repay it. In the central case operations {{ 'leave a surplus' if f.central.ops_balance >= 0 else 'fall short' | str }} of €{{ abs(f.central.ops_balance) | m }} million a year.</p>
+  <p>Construction is paid once and repaid over {{ v.fin_years | 0 }} years. At {{ v.fin_rate | pct }} above inflation, with interest during {{ m.params.build_years | 0 }} years of works, the €{{ f.central.capex | 1 }} billion of construction costs €{{ f.central.annuity | 3 }} billion a year. Any shortfall of operations is added to it; a surplus goes to repay it. In the central case operations {{ 'leave a surplus' if f.central.ops_balance >= 0 else 'fall short' | str }} of €{{ abs(f.central.ops_balance) | m }} million a year.</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>€ billion a year, central case</th><th class="num">The triangle</th></tr></thead>
     <tbody>
@@ -181,7 +181,7 @@
       <tr><th>European grant of €{{ b.eu_grant | 0 }} billion</th><td class="num">{{ f.central.cap_sources['European grant'] | 2 }}</td></tr>
       <tr class="total"><th>Left to find</th><td class="num">{{ f.central.cap_gap | 2 }}</td></tr>
       <tr class="hl"><th>The same as a grant paid during the works, € billion</th><td class="num">{{ f.central.grant_bn | 1 }}</td></tr>
-      <tr><th>of which, to cover the shortfall of operations for 60 years</th><td class="num">{{ f.central.shortfall_bn | 1 }}</td></tr>
+      <tr><th>of which, to cover the shortfall of operations for {{ v.fin_years | 0 }} years</th><td class="num">{{ f.central.shortfall_bn | 1 }}</td></tr>
       <tr><th>Grant as a share of the construction cost</th><td class="num">{{ f.central.grant_share | pct }}</td></tr>
       <tr><th>The business tax, as money during the works, € billion</th><td class="num">{{ f.central.levy_bn | 1 }}</td></tr>
       <tr class="hl"><th>Public money in all: grants, the business tax, Europe, € billion</th><td class="num">{{ f.central.public_bn | 1 }}</td></tr>
@@ -222,7 +222,7 @@
       <div class="card"><h4>High-speed traffic</h4><dl class="read" id="fin-o-tgv"></dl></div>
     </div>
   </div>
-  <p class="note">The cost cases are those of <a class="xref" href="#cost.total">the cost chapter</a> (low prices with {{ m.rates_low.risk | pct }} risk, high prices with {{ m.rates_high.risk | pct }}), the traffic cases those of <a class="xref" href="#traffic.tgv">the traffic chapter</a>. Growth is shown as the level yearly amount with the same value over 60 years: benefits grow at the rate chosen, passenger numbers at {{ b.traffic_growth_share | pct }} of it (the rest is the value of time rising with incomes), and running costs stay flat <span class="tag assume">assumption</span>. "Share of benefits" compares the yearly benefits of <a class="xref" href="#economy.benefits">the economic return</a> with the yearly cost of both accounts.</p>
+  <p class="note">The cost cases are those of <a class="xref" href="#cost.total">the cost chapter</a> (low prices with {{ m.rates_low.risk | pct }} risk, high prices with {{ m.rates_high.risk | pct }}), the traffic cases those of <a class="xref" href="#traffic.tgv">the traffic chapter</a>. Growth is shown as the level yearly amount with the same value over {{ v.fin_years | 0 }} years: benefits grow at the rate chosen, passenger numbers at {{ b.traffic_growth_share | pct }} of it (the rest is the value of time rising with incomes), and running costs stay flat <span class="tag assume">assumption</span>. "Share of benefits" compares the yearly benefits of <a class="xref" href="#economy.benefits">the economic return</a> with the yearly cost of both accounts.</p>
 </div>
 
 <div class="block" id="financing.precedents">

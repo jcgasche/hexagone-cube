@@ -15,6 +15,7 @@ What it does, in order:
 """
 from html.parser import HTMLParser
 import argparse, ast, base64, gzip, hashlib, html, json, os, re, sys
+import library as LIB                  # the library of numbers: every variable, its value, unit, meaning and source (library.py)
 from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -25,9 +26,9 @@ SRC = os.path.join(ROOT, 'src')
 FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap'
 
 
-GROUP_TITLES = {'en': {'Report': 'Full report'}, 'fr': {'Report': 'Rapport complet', 'Annexes': 'Annexes'}}   # how a group of the manifest is headed in the contents
-WORDS = {'en': {'summary': 'Summary', 'chapter': 'Chapter', 'annex': 'Annex', 'later': 'This section is not written yet.'},
-         'fr': {'summary': 'Résumé', 'chapter': 'Chapitre', 'annex': 'Annexe', 'later': 'Cette section n’est pas encore écrite.'}}
+GROUP_TITLES = {'en': {'Report': 'Full report', 'Library': 'Library of numbers'}, 'fr': {'Report': 'Rapport complet', 'Annexes': 'Annexes', 'Library': 'Bibliothèque des chiffres'}}   # how a group of the manifest is headed in the contents
+WORDS = {'en': {'summary': 'Summary', 'chapter': 'Chapter', 'annex': 'Annex', 'library': 'Library of numbers', 'later': 'This section is not written yet.'},
+         'fr': {'summary': 'Résumé', 'chapter': 'Chapitre', 'annex': 'Annexe', 'library': 'Bibliothèque des chiffres', 'later': 'Cette section n’est pas encore écrite.'}}
 # the French top bar: the shell is written once, in English, and these few words are swapped
 SHELL_FR = [('>Presentation<', '>Présentation<'), ('>Full report<', '>Rapport complet<'), ('Pre-feasibility case, October 2026', 'Étude de préfaisabilité, octobre 2026'),
             ('>Contents<', '>Sommaire<'), ('aria-label="Views"', 'aria-label="Vues"'), ('aria-label="Contents"', 'aria-label="Sommaire"')]
@@ -463,6 +464,10 @@ def build(a, lang, out):
             if k in sources: sources[k] = dict(sources[k], **{'about_' + lang: v})
     fin = data['finance']
     ctx = {'m': wrap(data['model']), 'f': wrap(fin['cases']), 'b': wrap(fin['base']), 'fp': wrap(fin['params']), 'pts': wrap(data['points']), 'd': wrap(data)}
+    lib = LIB.load(SRC)                                # the library of numbers: text may write {{ v.<name> | format }}
+    lib_vals = LIB.evaluate(lib, ctx, problems); ctx['v'] = wrap(lib_vals)
+    lib_used = LIB.usage(lib, [(x['id'], LIB.section_exprs(os.path.join(SRC, 'sections', x['id'], 'section.html')))
+                               for x in man['sections'] if exists(SRC, 'sections', x['id'], 'section.html')])
 
     # pass 1: read sections, substitute numbers, number the sources in order of first citation
     by_url = {}
@@ -475,6 +480,7 @@ def build(a, lang, out):
         d = os.path.join(SRC, 'sections', s['id'])
         if s['group'] == 'Presentation': s['label'], s['eyebrow'] = '', ''
         elif s['id'] == 'summary': s['label'], s['eyebrow'] = '', W['summary']
+        elif s['group'] == 'Library': s['label'], s['eyebrow'] = '∑', W['library']      # the library of numbers stands apart from the lettered annexes
         elif s['group'] == 'Report': chapter += 1; s['label'], s['eyebrow'] = str(chapter), f"{W['chapter']} {chapter}"
         elif s.get('sub'): sub += 1; s['label'] = 'ABCDEFGHIJKL'[annex - 1] + str(sub); s['eyebrow'] = f"{W['annex']} {s['label']}"      # a page under the annex before it: G1, G2...
         else: annex += 1; sub = 0; s['label'] = 'ABCDEFGHIJKL'[annex - 1]; s['eyebrow'] = f"{W['annex']} {s['label']}"
@@ -491,7 +497,10 @@ def build(a, lang, out):
         else:
             raw = TR_MARK.sub('', read(d, src_name), count=1)
             body = substitute(raw, ctx, s['id'] + '/' + src_name, problems)
-            if s['group'] != 'Presentation' and s['id'] not in cat['skip']:        # the full report: which algorithm each block's figures come from
+            if s['group'] == 'Library':
+                parts_lib = LIB.render(lib, lang, ctx, lib_vals, lib_used, secs, sources, cat, algo_of, substitute, FORMATS, ROOT, problems)
+                for k, v in parts_lib.items(): body = body.replace(f'<!--LIBRARY-{k.upper()}-->', v)
+            if s['group'] not in ('Presentation', 'Library') and s['id'] not in cat['skip']:        # the full report: which algorithm each block's figures come from
                 s['algo'] = algo_blocks(cat, s['id'], raw, ctx)
                 for key, algos, figs in s['algo']:
                     if algos: algo_figs[key] = figs

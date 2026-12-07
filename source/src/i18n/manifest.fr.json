@@ -87,6 +87,10 @@
   "nav_fr": "Sources",
   "heading_fr": "Sources"
  },
+ "library": {
+  "nav_fr": "Bibliothèque des chiffres",
+  "heading_fr": "Bibliothèque des chiffres et des formules"
+ },
  "title_fr": "Les gares traversantes de Paris",
  "next": {
   "nav_fr": "La suite",

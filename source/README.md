@@ -88,6 +88,7 @@ commands in that order, and every chapter follows. `docs/TRIANGLE_BRIEF.md` list
 | `risks` | Risks and next steps | One assumption at a time; study points with filters |
 | `zurich`, `elizabeth`, `pulse` | Annexes A to C | Zürich main station, the Elizabeth line, the Swiss timetable |
 | `method`, `sources` | Annexes D and E | Method and assumptions; numbered sources |
+| `library` | Library of numbers (∑), at the very end | Every variable with its value, unit, meaning, source or calculation, and where the text uses it; the formulas with live results; every constant of the model |
 
 ### The model
 

@@ -1,10 +1,10 @@
-<!-- en: cfa6ba87d5 -->
+<!-- en: 2db3e3ce48 -->
 <p class="lede">L’argent est réparti entre deux comptes. Faire fonctionner les tunnels et les gares coûterait environ {{ f.central.ops_cost_total | m }}&nbsp;M€ par an. Une redevance de {{ fp.charge_end | 2 }}&nbsp;€ sur les voyageurs TGV qui utilisent une gare que leur ligne ne desservait pas jusque-là, de {{ fp.charge_through | 2 }}&nbsp;€ sur ceux qui traversent Paris, une redevance semblable sur les voyageurs des TER, les péages ferroviaires sur les nouveaux voyages et les autres recettes trouvées ici en couvrent {{ f.central.ops_cover | pct }}, et entre {{ f.high_running.ops_cover | pct }} et {{ f.low_running.ops_cover | pct }} selon ce que seront réellement les coûts d’exploitation. Rembourser la construction coûte {{ f.central.annuity | 2 }}&nbsp;Md€ par an ; l’excédent d’exploitation en paie {{ f.central.cap_sources['Surplus of the operations account'] | 2 }}&nbsp;Md€, et le reste doit venir d’impôts et de subventions, comme pour la plupart des tunnels comparables.</p>
 
 <div class="block" id="financing.accounts">
   <h2>Deux comptes</h2>
   <p>Deux mots d’abord : le TGV est le train à grande vitesse français, et le RER le réseau express dont les lignes de banlieue traversent Paris en souterrain. Un <strong>compte d’exploitation</strong> réunit ce que coûte chaque année le fonctionnement des tunnels et des gares, et ce que le projet rapporte chaque année.</p>
-  <p>Un <strong>compte d’investissement</strong> réunit le remboursement de la construction, étalé sur 60 ans comme un emprunt, et les impôts et subventions qui lui sont affectés. Les séparer répond à deux questions différentes : le projet peut-il couvrir ses propres frais une fois construit, et qui paie pour le construire ?</p>
+  <p>Un <strong>compte d’investissement</strong> réunit le remboursement de la construction, étalé sur {{ v.fin_years | 0 }} ans comme un emprunt, et les impôts et subventions qui lui sont affectés. Les séparer répond à deux questions différentes : le projet peut-il couvrir ses propres frais une fois construit, et qui paie pour le construire ?</p>
   <div class="tiles">
     <div class="tile"><span class="n">{{ f.central.ops_cover | pct }}</span><span class="k">des coûts d’exploitation couverts</span><span class="d">Avec les redevances sur les nouveaux usages et le bouquet de recettes. De {{ f.high_running.ops_cover | pct }} à {{ f.low_running.ops_cover | pct }} selon la fourchette des coûts d’exploitation</span></div>
     <div class="tile" style="--tc: var(--s3)"><span class="n">{{ f.central.tgv.charge_gross * 1000 | 0 }}<small>M€</small></span><span class="k">par an grâce à la redevance TGV</span><span class="d">{{ f.central.tgv.charge_paris * 1000 | 0 }}&nbsp;M€ venant des voyageurs franciliens qui choisissent une autre gare, {{ f.central.tgv.charge_cross * 1000 | 0 }}&nbsp;M€ de ceux qui traversent Paris ; {{ f.central.ops_rev['Charge on regional express passengers'] | m }}&nbsp;M€ de plus venant des voyageurs des TER</span></div>
@@ -18,7 +18,7 @@
       <figcaption>Survolez un segment pour lire sa valeur. Les lignes sont expliquées dans <a class="xref" href="#financing.operations">le compte d’exploitation</a>.</figcaption>
     </figure>
     <figure class="fig">
-      <div class="fig-head"><strong id="fin-cap-title">Investissement : les impôts et les subventions remboursent la construction</strong><span>Md€ par an sur 60 ans, cas central</span></div>
+      <div class="fig-head"><strong id="fin-cap-title">Investissement : les impôts et les subventions remboursent la construction</strong><span>Md€ par an sur {{ v.fin_years | 0 }} ans, cas central</span></div>
       <div id="fin-cap-chart"></div>
       <figcaption>La subvention est ce qui reste à trouver une fois les autres sources comptées. Voir <a class="xref" href="#financing.capital">le compte d’investissement</a>.</figcaption>
     </figure>
@@ -36,7 +36,7 @@
     <thead><tr><th>M€ par an, cas central</th><th class="num">Le triangle</th><th>Mode de calcul</th></tr></thead>
     <tbody>
       <tr><th>Exploitation et entretien des tunnels et des gares</th><td class="num">{{ f.central.ops_cost['Running and maintaining tunnels and stations'] | m }}</td><td>Les gares au coût relevé sur le premier tronçon du RER E ; les tunnels à mi-chemin entre ce relevé et la moyenne du réseau RER. Fourchette de {{ f.low_running.ops_cost['Running and maintaining tunnels and stations'] | m }}&nbsp;M€ à {{ f.high_running.ops_cost['Running and maintaining tunnels and stations'] | m }}&nbsp;M€ ; voir plus bas</td></tr>
-      <tr><th>Renouvellement de la voie, de l’alimentation électrique et de la signalisation</th><td class="num">{{ f.central.ops_cost['Renewal of rail systems, set aside each year'] | m }}</td><td>Un renouvellement des systèmes ferroviaires des tunnels au bout de 30 ans, provisionné par parts égales <span class="tag assume">hypothèse</span>. Les équipements des gares ne sont pas inclus</td></tr>
+      <tr><th>Renouvellement de la voie, de l’alimentation électrique et de la signalisation</th><td class="num">{{ f.central.ops_cost['Renewal of rail systems, set aside each year'] | m }}</td><td>Un renouvellement des systèmes ferroviaires des tunnels au bout de {{ v.renew_year | 0 }} ans, provisionné par parts égales <span class="tag assume">hypothèse</span>. Les équipements des gares ne sont pas inclus</td></tr>
       <tr><th>Circulation supplémentaire des trains régionaux</th><td class="num">{{ f.central.ops_cost['Extra running of regional trains'] | m }}</td><td>Les TER et les deux nouvelles lignes de banlieue, le RER F (les lignes H, K et L d’aujourd’hui) et le RER G (les lignes P et N d’aujourd’hui), continuent à travers Paris au lieu de faire demi-tour : {{ m.params.reg_trainkm | 2 }} million de trains-km de plus par an <span class="tag assume">hypothèse</span>, à la moitié du coût moyen de la région <span class="tag assume">hypothèse</span>&nbsp;; et les trains du RER G roulent {{ m.G_STOP | 0 }} minutes de plus pour l’arrêt à Châtelet, {{ m.params.g_stop_run | m }}&nbsp;M€ par an de conducteurs et d’énergie <span class="tag assume">hypothèse</span></td></tr>
       <tr class="total"><th>Coûts d’exploitation</th><td class="num">{{ f.central.ops_cost_total | m }}</td><td>De {{ f.low_running.ops_cost_total | m }}&nbsp;M€ à {{ f.high_running.ops_cost_total | m }}&nbsp;M€ selon les deux relevés français</td></tr>
       <tr><th>Redevance sur les voyageurs TGV</th><td class="num">{{ f.central.ops_rev['Charge on high-speed passengers'] | m }}</td><td>{{ fp.charge_end | 2 }}&nbsp;€ pour monter ou descendre dans une gare que la ligne ne desservait pas jusque-là, {{ fp.charge_through | 2 }}&nbsp;€ pour traverser Paris ; rien à la gare propre de la ligne ; voir <a class="xref" href="#financing.charge">la redevance</a></td></tr>
@@ -174,7 +174,7 @@
 
 <div class="block" id="financing.capital">
   <h2>Le compte d’investissement</h2>
-  <p>La construction est payée une fois et remboursée sur 60 ans. À 3 % au-dessus de l’inflation, avec les intérêts pendant {{ m.params.build_years | 0 }} ans de travaux, les {{ f.central.capex | 1 }}&nbsp;Md€ de la construction coûtent {{ f.central.annuity | 3 }}&nbsp;Md€ par an. Un éventuel déficit d’exploitation s’y ajoute ; un excédent sert à le rembourser. Dans le cas central, l’exploitation {{ 'dégage un excédent' if f.central.ops_balance >= 0 else 'accuse un déficit' | str }} de {{ abs(f.central.ops_balance) | m }}&nbsp;M€ par an.</p>
+  <p>La construction est payée une fois et remboursée sur {{ v.fin_years | 0 }} ans. À {{ v.fin_rate | pct }} au-dessus de l’inflation, avec les intérêts pendant {{ m.params.build_years | 0 }} ans de travaux, les {{ f.central.capex | 1 }}&nbsp;Md€ de la construction coûtent {{ f.central.annuity | 3 }}&nbsp;Md€ par an. Un éventuel déficit d’exploitation s’y ajoute ; un excédent sert à le rembourser. Dans le cas central, l’exploitation {{ 'dégage un excédent' if f.central.ops_balance >= 0 else 'accuse un déficit' | str }} de {{ abs(f.central.ops_balance) | m }}&nbsp;M€ par an.</p>
   <div class="tbl-wrap"><table class="tbl no-stack">
     <thead><tr><th>Md€ par an, cas central</th><th class="num">Le triangle</th></tr></thead>
     <tbody>
@@ -186,7 +186,7 @@
       <tr><th>Subvention européenne de {{ b.eu_grant | 0 }}&nbsp;Md€</th><td class="num">{{ f.central.cap_sources['European grant'] | 2 }}</td></tr>
       <tr class="total"><th>Reste à trouver</th><td class="num">{{ f.central.cap_gap | 2 }}</td></tr>
       <tr class="hl"><th>L’équivalent en subvention versée pendant les travaux, Md€</th><td class="num">{{ f.central.grant_bn | 1 }}</td></tr>
-      <tr><th>dont, pour couvrir le déficit d’exploitation sur 60 ans</th><td class="num">{{ f.central.shortfall_bn | 1 }}</td></tr>
+      <tr><th>dont, pour couvrir le déficit d’exploitation sur {{ v.fin_years | 0 }} ans</th><td class="num">{{ f.central.shortfall_bn | 1 }}</td></tr>
       <tr><th>Subvention en part du coût de construction</th><td class="num">{{ f.central.grant_share | pct }}</td></tr>
       <tr><th>La taxe sur les entreprises, en argent pendant les travaux, Md€</th><td class="num">{{ f.central.levy_bn | 1 }}</td></tr>
       <tr class="hl"><th>Argent public au total : subventions, taxe sur les entreprises, Europe, Md€</th><td class="num">{{ f.central.public_bn | 1 }}</td></tr>
@@ -227,7 +227,7 @@
       <div class="card"><h4>Trafic TGV</h4><dl class="read" id="fin-o-tgv"></dl></div>
     </div>
   </div>
-  <p class="note">Les cas de coût sont ceux du <a class="xref" href="#cost.total">chapitre sur le coût</a> (prix bas avec {{ m.rates_low.risk | pct }} de risque, prix hauts avec {{ m.rates_high.risk | pct }}), les cas de trafic ceux du <a class="xref" href="#traffic.tgv">chapitre sur le trafic</a>. La croissance est présentée comme le montant annuel constant de même valeur sur 60 ans : les avantages croissent au taux choisi, le nombre de voyageurs à {{ b.traffic_growth_share | pct }} de ce taux (le reste vient de la valeur du temps, qui augmente avec les revenus), et les coûts d’exploitation restent stables <span class="tag assume">hypothèse</span>. La part « rendue en avantages » compare les avantages annuels du <a class="xref" href="#economy.benefits">bilan socio-économique</a> au coût annuel des deux comptes.</p>
+  <p class="note">Les cas de coût sont ceux du <a class="xref" href="#cost.total">chapitre sur le coût</a> (prix bas avec {{ m.rates_low.risk | pct }} de risque, prix hauts avec {{ m.rates_high.risk | pct }}), les cas de trafic ceux du <a class="xref" href="#traffic.tgv">chapitre sur le trafic</a>. La croissance est présentée comme le montant annuel constant de même valeur sur {{ v.fin_years | 0 }} ans : les avantages croissent au taux choisi, le nombre de voyageurs à {{ b.traffic_growth_share | pct }} de ce taux (le reste vient de la valeur du temps, qui augmente avec les revenus), et les coûts d’exploitation restent stables <span class="tag assume">hypothèse</span>. La part « rendue en avantages » compare les avantages annuels du <a class="xref" href="#economy.benefits">bilan socio-économique</a> au coût annuel des deux comptes.</p>
 </div>
 
 <div class="block" id="financing.precedents">
