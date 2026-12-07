@@ -139,7 +139,7 @@ NS_PENALTY = (10, 24)                        # minutes a change is worth: the ru
 STATION_MIN = (9, 27)                        # minutes: a change of platform against a change of station (MVA 1985, in Wardman and Hine 2000)
 SHORT_RUN = 0.13                             # an added change loses 13% in the first year (Wheat and Wardman 2017)
 SECOND = 0.62                                # test only: two changes valued 62% more than one, the valuation of Wardman and Shires (2001) that the paper
-                                             # tries in its Model VII, the one that fits the data worst (Wheat and Wardman 2017, pp. 15-17, read in full 6 Dec 2026)
+                                             # tries in its Model VII, the one that fits the data worst (Wheat and Wardman 2017, pp. 15-17)
 PREFERRED_PENALTY = 0.75                     # the model the paper prefers (Model IX) raises the British handbook's penalty for a change by 75% (p. 20)
 
 
