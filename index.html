@@ -337,6 +337,10 @@ details[open] > summary { margin-bottom: 4px }
 
 .formula .f-plain { font-size: 15px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule) }
 
+a.dl { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; font-weight: 600; text-decoration: none; color: var(--accent); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; vertical-align: baseline }
+a.dl:hover { background: var(--surface-2) }
+sup.cite a.dl { border: 0; padding: 0 0 0 2px }
+
 /* "See the algorithm used": the link under a block and the dialog (src/algorithms/algo.js) */
 .algo-link { margin: 0; display: flex; justify-content: flex-end }
 .algo-btn { appearance: none; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px }
