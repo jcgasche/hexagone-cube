@@ -345,16 +345,21 @@ PTS.section('stations', function (root) {
       tube_tgv: ['rgba(78,163,255,.07)', 'rgba(78,163,255,.22)'], bore_tgv: ['rgba(78,163,255,.08)', 'rgba(78,163,255,.25)'],
       bore_rerg: ['rgba(63,224,165,.08)', 'rgba(63,224,165,.25)'], bore_rerf: ['rgba(255,194,75,.08)', 'rgba(255,194,75,.25)'],
       esc: ['rgba(68,215,255,.85)', 'rgba(170,240,255,.9)'], lift: ['rgba(68,215,255,.40)', 'rgba(170,240,255,.7)'],
-      train_tgv: ['#e9f6ff', '#7cc8f0'], train_ter: ['#ffe1cf', '#e8946a'], train_rer: ['#d4f7e6', '#4cc794']
+      train_tgv: ['#e9f6ff', '#7cc8f0'], train_ter: ['#ffe1cf', '#e8946a'], train_rer: ['#d4f7e6', '#4cc794'],
+      old_platform: ['rgba(120,200,140,.35)', 'rgba(150,230,170,.6)'], opening: ['rgba(10,18,34,.9)', '#44d7ff'], link: ['rgba(255,214,140,.08)', 'rgba(255,214,140,.45)']
     };
-    const LINE = { track_tgv: '#4ea3ff', track_ter: '#ff8a4c', track_rerg: '#3fe0a5', track_rerf: '#ffc24b' };
+    const LINE = { track_tgv: '#4ea3ff', track_ter: '#ff8a4c', track_rerg: '#3fe0a5', track_rerf: '#ffc24b', surface: 'rgba(210,210,220,.28)',
+      old_rail: 'rgba(150,185,230,.85)', old_metro: 'rgba(240,110,110,.85)', north: '#ffe9a0' };
+    const LW = { surface: 0.7, old_rail: 2.2, old_metro: 2.2, north: 2 };
     const OPAQUE = { platform: 1, esc: 1, train_tgv: 1, train_ter: 1, train_rer: 1 };
     const LAYERS = [['street', 'Street and halls'], ['concourse', 'Concourse'], ['access', 'Ways down'], ['upper', 'Upper level'], ['lower', 'Lower level'],
       ['suburban', 'Suburban platforms'], ['tunnels', 'Tunnels'], ['trains', 'Trains'], ['existing', 'What is there today'], ['dims', 'Dimensions'], ['labels', 'Names']];
-    const STATIONS = [['nordest', 'Paris Nord-Est'], ['montparnasse', 'Montparnasse'], ['lyon', 'Gare de Lyon'], ['stlazare', 'Saint-Lazare'], ['chatelet', 'Châtelet-Les Halles']];
+    const STATIONS = [['nordest', 'Paris Nord-Est'], ['montparnasse', 'Montparnasse'], ['lyon', 'Gare de Lyon'], ['stlazare', 'Saint-Lazare'], ['chatelet', 'Châtelet-Les Halles']].filter(function (s) { return G.stations[s[0]]; });
     const VIEWS = { iso: [-38, 32], above: [0, 90], side: [0, 0], across: [-90, 0], section: [-62, 22] };
-    const st = { key: 'nordest', yaw: -38, pitch: 32, zoom: 1, panx: 0, pany: 0, ez: 1, on: {}, cut: 1, slice: 0 };
+    const view = function (v) { const ny = G.stations[st.key].fig.north_yaw || 0; return v === 'above' ? [ny, 90] : v === 'iso' ? [ny - 35, 34] : VIEWS[v]; };
+    const st = { key: 'nordest', yaw: -38, pitch: 32, zoom: 1, panx: 0, pany: 0, ez: 1, on: {}, cut: 1, slice: 0, view: 'iso' };
     LAYERS.forEach(function (l) { st.on[l[0]] = true; });
+    (function () { const vv = view('iso'); st.yaw = vv[0]; st.pitch = vv[1]; })();
 
     // ---- meshes
     const V = function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
@@ -390,7 +395,7 @@ PTS.section('stations', function (root) {
           }
           for (let i = 0; i + 1 < rings.length; i++) for (let m = 0; m < M; m++) { const o = (m + 1) % M; faces.push({ p: [rings[i][m], rings[i][o], rings[i + 1][o], rings[i + 1][m]], k: q.k, l: q.l, n: n, tube: 1 }); }
           lines.push({ c: q.c, k: q.k, l: q.l, axis: 1 });
-        } else if (q.t === 'line') lines.push({ c: q.c, k: q.k, l: q.l });
+        } else if (q.t === 'line') lines.push({ c: q.c, k: q.k, l: q.l, n: n });
         else marks.push(q);
       });
       return { faces: faces, lines: lines, marks: marks };
@@ -401,14 +406,15 @@ PTS.section('stations', function (root) {
     const wrap = h('div', { class: 'st3-wrap' }), cv = h('canvas', { class: 'st3-canvas', tabindex: '0', role: 'img' }), ui = h('div', { class: 'st3-ui' });
     const bar = h('div', { class: 'st3-bar' }), keys = h('div', { class: 'st3-layers' }), foot = h('div', { class: 'st3-foot' });
     host.appendChild(bar); wrap.appendChild(cv); wrap.appendChild(ui); host.appendChild(wrap); host.appendChild(keys); host.appendChild(foot);
-    PTS.seg(bar, STATIONS.map(function (s) { return [s[0], s[1]]; }), st.key, function (v) { st.key = v; mesh = build(v); fit(); draw(); table(); }, tr('Station'));
-    const viewSeg = PTS.seg(bar, [['iso', tr('3D')], ['section', tr('Cut open')], ['above', tr('From above')], ['side', tr('Along')], ['across', tr('Across')]], 'iso', function (v) {
-      st.yaw = VIEWS[v][0]; st.pitch = VIEWS[v][1];
+    PTS.seg(bar, STATIONS.map(function (s) { return [s[0], s[1]]; }), st.key, function (v) { st.key = v; mesh = build(v); setView(st.view); table(); }, tr('Station'));
+    function setView(v) {
+      st.view = v; const vv = view(v); st.yaw = vv[0]; st.pitch = vv[1];
       st.slice = v === 'across' ? 30 : 0;
-      if (v === 'section' || v === 'across') { const b = bounds(), xs = v === 'across' ? (G.stations[st.key].prims.some(function (q) { return q.l === 'lower'; }) ? G.params.xs : G.params.xs_sub) + 5 : 0; cutSl.set(Math.max(0.05, Math.min(1, (xs - b.x0) / (b.x1 - b.x0))), true); st.cut = cutSl.get(); }
+      if (v === 'section' || v === 'across') { const b = bounds(), xs = v === 'across' ? G.stations[st.key].fig.xs + 5 : 0; cutSl.set(Math.max(0.05, Math.min(1, (xs - b.x0) / (b.x1 - b.x0))), true); st.cut = cutSl.get(); }
       else { cutSl.set(1, true); st.cut = 1; }
       fit(); draw();
-    }, tr('View'));
+    }
+    const viewSeg = PTS.seg(bar, [['iso', tr('3D')], ['section', tr('Cut open')], ['above', tr('From above, north up')], ['side', tr('Along')], ['across', tr('Across')]], 'iso', setView, tr('View'));
     PTS.seg(bar, [[1, tr('True scale')], [3, tr('Depth × 3')]], 1, function (v) { st.ez = +v; fit(); draw(); }, tr('Heights'));
     const zb = function (t, f, lab) { return h('button', { type: 'button', class: 'st3-btn', text: t, 'aria-label': tr(lab), title: tr(lab), onclick: f }); };
     ui.appendChild(zb('+', function () { st.zoom *= 1.4; draw(); }, 'Zoom in'));
@@ -485,7 +491,8 @@ PTS.section('stations', function (root) {
         ctx.beginPath(); it.pp.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
         if (it.ln) {
           ctx.setLineDash(it.ln.axis ? [6, 5] : []);
-          ctx.strokeStyle = it.ln.axis ? 'rgba(160,200,255,.25)' : (LINE[it.ln.k] || '#fff'); ctx.lineWidth = it.ln.axis ? 1 : 1.6; ctx.stroke(); ctx.setLineDash([]); return;
+          if (it.ln.k === 'old_rail') ctx.setLineDash([7, 4]);
+          ctx.strokeStyle = it.ln.axis ? 'rgba(160,200,255,.25)' : (LINE[it.ln.k] || '#fff'); ctx.lineWidth = it.ln.axis ? 1 : (LW[it.ln.k] || 1.6); ctx.stroke(); ctx.setLineDash([]); return;
         }
         ctx.closePath();
         const c = COL[it.f.k] || ['rgba(255,255,255,.1)', 'rgba(255,255,255,.3)'];
@@ -512,7 +519,7 @@ PTS.section('stations', function (root) {
           if (Math.hypot(b2[0] - a2[0], b2[1] - a2[1]) < 18) return;
           text(ctx, say(q.txt), (a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2 - 5, '#ffe9a0', 'center');
         } else {
-          const p = P(q.at), col = { tun: '#9fd2ff', old: '#d0d4dc', hall: '#f3e9d6', conc: '#ffd68c', lvl: '#ffe9a0', lvlname: '#ffffff', lvlL: '#ffffff', trk: '#9fd2ff' }[q.c] || '#fff';
+          const p = P(q.at), col = { tun: '#9fd2ff', old: '#d0d4dc', hall: '#f3e9d6', conc: '#ffd68c', lvl: '#ffe9a0', lvlname: '#ffffff', lvlL: '#ffffff', trk: '#9fd2ff', north: '#ffe9a0' }[q.c] || '#fff';
           text(ctx, say(q.txt), p[0] + (q.dx || 0), p[1] + (q.dy || 0) - 6, col, q.c === 'lvl' || q.c === 'lvlL' ? 'left' : 'center', q.c === 'lvlname' || q.c === 'lvlL');
         }
       });
@@ -581,7 +588,14 @@ PTS.section('stations', function (root) {
       const r = cv.getBoundingClientRect(), pt = [e.clientX - r.left, e.clientY - r.top];
       for (let i = drawn.length - 1; i >= 0; i--) {
         const it = drawn[i];
-        if (it.ln || !it.f.n) continue;
+        if (it.ln) {
+          if (!it.ln.n) continue;
+          const a = it.pp[0], b = it.pp[1], dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1;
+          const t = Math.max(0, Math.min(1, ((pt[0] - a[0]) * dx + (pt[1] - a[1]) * dy) / L2));
+          if (Math.hypot(a[0] + t * dx - pt[0], a[1] + t * dy - pt[1]) < 4) { PTS.tip.show('<b>' + PTS.esc(it.ln.n) + '</b>', e); return; }
+          continue;
+        }
+        if (!it.f.n) continue;
         if (inside(pt, it.pp)) { PTS.tip.show('<b>' + PTS.esc(it.f.n) + '</b>', e); return; }
       }
       if (PTS.tip.hide) PTS.tip.hide();
@@ -599,12 +613,27 @@ PTS.section('stations', function (root) {
       });
       PTS.clear(tbl);
       PTS.table(tbl, [{ key: 'a', label: tr('Level') }, { key: 'g', label: tr('Trains') }, { key: 'b', label: tr('Rails'), num: 1 }, { key: 'c', label: tr('Platform tracks') }, { key: 'd', label: tr('Length of the box'), num: 1 }, { key: 'e', label: tr('Width of the box'), num: 1 }, { key: 'f', label: tr('Widths of the platforms'), num: 1 }], rows);
-      const ends = Object.keys(f.fan).map(function (s) { return f.tunnels_at[s] + ' ' + tr(f.tunnels_at[s] > 1 ? 'tunnels' : 'tunnel') + (FR ? '\u00a0: ' : ': ') + m(f.fan[s]) + tr(' of points') + (f.sep[s] ? ', ' + m(f.sep[s]) + tr(' where the two tracks of each tunnel part in height') : ''); });
       tbl.appendChild(h('ul', { class: 'st3-facts' },
-        h('li', { text: tr('Length from the first to the last point of the station:') + ' ' + m(f.length) + (FR ? ' ; ' : '; ') + tr('height of the box:') + ' ' + m(f.height, 1) + ' (' + m(f.bottom, 1).replace('-', '−') + tr(' to ') + m(f.top, 1).replace('-', '−') + ')' }),
-        h('li', { text: tr('Each end:') + ' ' + ends.join(FR ? ' ; ' : '; ') }),
-        h('li', { text: tr('Excavated volume of the boxes:') + ' ' + F.n(f.vol.total / 1e3, 0) + (FR ? ' 000 m³' : ',000 m³') + ', ' + F.n(f.vol_vs_magenta, 1) + tr(' times the cavern of Magenta') }),
-        h('li', { text: tr('Ways down:') + ' ' + f.cores + ' ' + tr('groups of escalators and lifts') + (FR ? ' ; ' : '; ') + tr('from the street to the concourse') + ' ' + m(f.rise_hall, 1) + tr(' of height, ') + m(f.run_hall, 0) + tr(' of escalator') })));
+        h('li', { text: tr('Length from the first to the last point of the station:') + ' ' + m(f.length) + (FR ? ' ; ' : '; ') + tr('width of all the boxes side by side:') + ' ' + m(f.width) }),
+        h('li', { text: tr('Exchange hall:') + ' ' + m(-f.hall_floor, 1) + ' ' + tr('below the street,') + ' ' + f.esc_street + ' ' + tr('escalators from the hall at the street') + (FR ? ' ; ' : '; ') + f.esc_plat + ' ' + tr('escalators between the exchange hall and the platforms') }),
+        h('li', { text: tr('Excavated volume of the boxes, fans and halls:') + ' ' + F.n(f.vol / 1e3, 0) + (FR ? ' 000 m³' : ',000 m³') + ', ' + F.n(f.vol_vs_magenta, 1) + tr(' times the cavern of Magenta') })));
+      const tn = f.tunnels, ids = Object.keys(tn);
+      tbl.appendChild(h('h4', { class: 'st3-h', text: tr('The tunnels leaving the station, as drawn') }));
+      const t1 = h('div'); tbl.appendChild(t1);
+      PTS.table(t1, [{ key: 'a', label: tr('Tunnel') }, { key: 'b', label: tr('Drawn length'), num: 1 }, { key: 'c', label: tr('Least radius'), num: 1 }, { key: 'd', label: tr('Steepest gradient'), num: 1 }, { key: 'e', label: tr('Rails, from the station to the end drawn'), num: 1 }],
+        ids.map(function (k) { const t = tn[k]; return { a: say(t.name) + (t.joins ? ' → ' + say(tn[t.joins].name) : ''), b: m(t.len), c: m(t.rmin), d: F.n(t.gmax, 1) + ' ‰', e: [t.z0, t.zmin, t.z1].map(function (z) { return F.n(z, 0).replace('-', '−'); }).filter(function (z, i, a) { return i === 0 || z !== a[i - 1]; }).join(' → ') + ' m' }; }));
+      const xs = []; f.own.forEach(function (c) { c.cross.forEach(function (x) { xs.push({ c: c, x: x }); }); });
+      tbl.appendChild(h('h4', { class: 'st3-h', text: tr('Where one tunnel passes over another') }));
+      const t2 = h('div'); tbl.appendChild(t2);
+      PTS.table(t2, [{ key: 'a', label: tr('Above') }, { key: 'b', label: tr('Below') }, { key: 'c', label: tr('Rails, above / below'), num: 1 }, { key: 'd', label: tr('Ground between the two tubes'), num: 1 }],
+        xs.map(function (q) { const up = q.x.over, dn = up === q.c.a ? q.c.b : q.c.a, za = up === q.c.a ? q.x.za : q.x.zb, zb = up === q.c.a ? q.x.zb : q.x.za;
+          return { a: say(tn[up].name), b: say(tn[dn].name), c: F.n(za, 1).replace('-', '−') + ' / ' + F.n(zb, 1).replace('-', '−') + ' m', d: m(q.c.gap, 1) + (q.c.ok ? '' : ' ⚠') }; }));
+      tbl.appendChild(h('h4', { class: 'st3-h', text: tr('Closest existing tunnels and stations') }));
+      const t3 = h('div'); tbl.appendChild(t3);
+      const old = f.old.slice().sort(function (a, b) { return a.gap - b.gap; }).slice(0, 10);
+      PTS.table(t3, [{ key: 'a', label: tr('Existing') }, { key: 'b', label: tr('New tunnel') }, { key: 'c', label: tr('Rails, existing / new'), num: 1 }, { key: 'd', label: tr('Ground between'), num: 1 }],
+        old.map(function (o) { return { a: o.old + (o.note === 'layer' ? ' *' : ''), b: tn[o.t] ? say(tn[o.t].name) : o.t, c: F.n(o.z_old, 0).replace('-', '−') + ' / ' + F.n(o.z_new, 0).replace('-', '−') + ' m', d: m(o.gap, 1) + (o.ok ? '' : ' ⚠') }; }));
+      tbl.appendChild(h('p', { class: 'st3-note', text: tr('* depth estimated from the order of the layers in OpenStreetMap, to be checked against the survey of the owner.') }));
     }
 
     // ---- export as a Wavefront .obj file, in metres, z up

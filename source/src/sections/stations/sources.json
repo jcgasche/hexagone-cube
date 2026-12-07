@@ -123,5 +123,30 @@
   "publisher": "Wikipedia (English), Saint-Lazare station (Paris Métro)",
   "about": "Metro lines 3, 12, 13 and 14 at Saint-Lazare, linked to Haussmann-Saint-Lazare on RER line E (unverified)",
   "url": "https://en.wikipedia.org/wiki/Saint-Lazare_station_(Paris_M%C3%A9tro)"
+ },
+ "st3_osm": {
+  "publisher": "OpenStreetMap contributors (extract of 7 December 2026, ODbL licence)",
+  "about": "Position of the stations, halls, tracks, platforms and of the RER and metro tunnels around each station; underground depth only as a layer number",
+  "url": "https://www.openstreetmap.org/copyright"
+ },
+ "st3_lnpca": {
+  "publisher": "Briand, Outin, Alves, Atramont, Courbon, Debacque, Lanquette, Majid, Hocdé and Ferret, Taylor & Francis (open access chapter)",
+  "about": "Underground station of the new Marseille line (LNPCA): 406 m long and 46 m wide, four platform tracks on two island platforms, linked to the two tunnel tracks by junction tunnels",
+  "url": "https://www.taylorfrancis.com/chapters/oa-edit/10.1201/9781042001064-23/engineering-new-underground-infrastructure-marseille-design-new-tunnel-station-future-c%C3%B4te-azur-line-briand-outin-alves-atramont-courbon-debacque-lanquette-majid-hocd%C3%A9-ferret"
+ },
+ "st3_stmaur": {
+  "publisher": "Le Bonbon (Paris), on the Grand Paris Express",
+  "about": "Saint-Maur - Créteil, line 15 South: platforms up to 52 m deep, the deepest station of the Grand Paris Express",
+  "url": "https://www.lebonbon.fr/paris/news/grand-paris-express-cette-station-se-situe-50-metres-niveau-mer/"
+ },
+ "st3_hampstead": {
+  "publisher": "How It Works magazine",
+  "about": "Hampstead: the deepest platforms of the London Underground, 58.5 m below the street",
+  "url": "https://www.howitworksdaily.com/?p=7043"
+ },
+ "st3_pobedy": {
+  "publisher": "Wikipedia (English), Park Pobedy (Moscow Metro)",
+  "about": "84 m deep; escalators 126 m long, about three minutes to the surface (unverified)",
+  "url": "https://en.wikipedia.org/wiki/Park_Pobedy_(Moscow_Metro)"
  }
 }

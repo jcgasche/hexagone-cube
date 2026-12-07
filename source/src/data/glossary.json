@@ -50,5 +50,17 @@
  "share_curve": {
   "en": "The train's share by journey time: on each pair of cities, the train's part of the travellers of train and plane together depends on how long the train takes, as observed on existing lines (review by Hotrails, 2024, after Steer). The study's total uses it for the flights from London only; between French cities it takes the figure of Ivaldi and Vibes' model.",
   "fr": "La part du train selon le temps de trajet : sur chaque paire de villes, la part du train parmi les voyageurs du train et de l’avion réunis dépend de la durée du trajet en train, telle qu’on l’observe sur les lignes existantes (revue de Hotrails, 2024, d’après Steer). Le total de l’étude ne l’utilise que pour les vols depuis Londres ; entre villes françaises, il prend le chiffre du modèle d’Ivaldi et Vibes."
+ },
+ "exchange_hall": {
+  "en": "The exchange hall: a large underground hall between the street and the platforms, above the platform levels, where passengers arrive from the street, the metro and the RER, find their train and go down to its platform. Every escalator to the platforms starts there, so a change between two trains never goes back up to the street.",
+  "fr": "La salle d’échanges : une grande salle souterraine entre la rue et les quais, au-dessus des niveaux de quais, où les voyageurs arrivent de la rue, du métro et du RER, trouvent leur train et descendent à son quai. Tous les escaliers mécaniques vers les quais en partent : une correspondance entre deux trains ne remonte jamais à la rue."
+ },
+ "station_half": {
+  "en": "A half of the station: the platform tracks of one direction. The timetable already splits each TGV station in two halves; the three-dimensional model puts each half on its own level, one above the other, so that the tunnels into and out of the station never cross on the same level.",
+  "fr": "Une moitié de la gare : les voies à quai d’un sens. L’horaire partage déjà chaque gare TGV en deux moitiés ; le modèle en trois dimensions met chaque moitié sur son propre niveau, l’un au-dessus de l’autre, pour que les tunnels d’entrée et de sortie ne se croisent jamais au même niveau."
+ },
+ "merge_chamber": {
+  "en": "The junction chamber: an underground chamber, about {{ d.stations3d.params.merge | 0 }} m long, where two single-track tubes, one from each platform level, join into one tunnel with two tracks.",
+  "fr": "La chambre de jonction : une chambre souterraine d’environ {{ d.stations3d.params.merge | 0 }} m de long, où deux tubes à une voie, un par niveau de quais, se rejoignent en un tunnel à deux voies."
  }
 }

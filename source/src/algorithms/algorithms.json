@@ -881,46 +881,58 @@
   },
   {
    "id": "stations3d",
-   "title_en": "The underground stations in three dimensions: levels, platforms, points and volumes",
-   "title_fr": "Les gares souterraines en trois dimensions : niveaux, quais, aiguillages et volumes",
+   "title_en": "The underground stations in three dimensions, on the real map: levels, platforms, tunnels and clearances",
+   "title_fr": "Les gares souterraines en trois dimensions, sur la vraie carte : niveaux, quais, tunnels et distances",
    "keys": [
     "d.stations3d"
    ],
-   "goal_en": "Here, we draw each underground station of the plan from the street to its tunnels, from its platform tracks and their lengths, the length of the fans of points, and stated design choices, and we give its dimensions and the volume to dig.",
-   "goal_fr": "Ici, on dessine chaque gare souterraine du plan de la rue à ses tunnels, à partir de ses voies à quai et de leurs longueurs, de la longueur des gorges d’aiguillages et de choix de conception indiqués, et on en donne les dimensions et le volume à creuser.",
+   "goal_en": "Here, we place each underground station of the plan on the map of what is there today (tracks, halls, RER and metro tunnels from OpenStreetMap), draw its levels, platforms and the tunnels that leave it with smooth curves and gradients, and check that every new tunnel passes over or under every other tunnel, new or existing, with ground between them.",
+   "goal_fr": "Ici, on place chaque gare souterraine du plan sur la carte de ce qui existe (voies, halles, tunnels du RER et du métro, d’OpenStreetMap), on dessine ses niveaux, ses quais et les tunnels qui en partent avec des courbes et des pentes douces, et on vérifie que chaque nouveau tunnel passe au-dessus ou au-dessous de chaque autre tunnel, nouveau ou existant, avec du terrain entre les deux.",
    "explain_en": [
-    "<code>lay()</code> places the tracks and platforms of one level across the box, from a sequence such as TGV, island platform, TGV, with the widths of the design choices at the top of the file.",
-    "<code>fan_len()</code> takes the length of the points at each end from <code>model/throat.py</code>: one tunnel track spread over the platform tracks of one level, with the link between two tunnels where there are two.",
-    "<code>tgv_station()</code> builds a TGV station on two levels, one for each direction, so that no arriving track crosses a departing one; <code>approach()</code> lets the two tracks of each tunnel part in height at a stated gradient; <code>cores()</code> places the escalators and lifts; the volumes are those of the outside of the boxes and of the caverns of the points.",
-    "<code>sub_station()</code> does the same on one level for Saint-Lazare and Châtelet-Les Halles, where each end has one tunnel."
+    "<code>Frame</code> (model/geo3d.py) turns latitude and longitude into metres along and across the platforms of the station; <code>existing()</code> reads the tracks, platforms and tunnels of OpenStreetMap and gives each tunnel a depth estimated from its layer, or the published depth where there is one.",
+    "<code>lay()</code> places the tracks and platforms of one level across its box, with island platforms 14 m wide as at the new underground station of Marseille; <code>level()</code> draws the box and the fans of points, whose length comes from <code>model/throat.py</code>.",
+    "<code>tunnels()</code> draws every tunnel from the end of its fan: <code>fillet()</code> joins the straight lines of the alignment with circular arcs of at least 300 m radius (250 m for the RER), <code>profile()</code> joins the depths with straight gradients rounded by vertical curves; the two single-track tubes of one tunnel join in a chamber into a two-track tunnel.",
+    "<code>checks()</code> measures the least distance between every pair of tunnels and between every tunnel and every existing tunnel or station, and lists where one tunnel crosses another in plan and which one is above."
    ],
    "explain_fr": [
-    "<code>lay()</code> place les voies et les quais d’un niveau en travers de la boîte, à partir d’une suite comme TGV, quai central, TGV, avec les largeurs des choix de conception en tête du fichier.",
-    "<code>fan_len()</code> prend la longueur des aiguillages à chaque bout dans <code>model/throat.py</code> : une voie de tunnel répartie sur les voies à quai d’un niveau, avec la liaison entre deux tunnels quand il y en a deux.",
-    "<code>tgv_station()</code> construit une gare TGV sur deux niveaux, un par sens, pour qu’aucune voie d’arrivée ne croise une voie de départ ; <code>approach()</code> sépare en hauteur les deux voies de chaque tunnel à une pente donnée ; <code>cores()</code> place escaliers mécaniques et ascenseurs ; les volumes sont ceux de l’extérieur des boîtes et des cavernes d’aiguillages.",
-    "<code>sub_station()</code> fait de même sur un niveau pour Saint-Lazare et Châtelet-Les Halles, où chaque bout n’a qu’un tunnel."
+    "<code>Frame</code> (model/geo3d.py) transforme latitude et longitude en mètres le long et en travers des quais de la gare ; <code>existing()</code> lit les voies, quais et tunnels d’OpenStreetMap et donne à chaque tunnel une profondeur estimée d’après sa couche, ou la profondeur publiée quand il y en a une.",
+    "<code>lay()</code> place les voies et les quais d’un niveau en travers de sa boîte, avec des quais centraux de 14 m comme à la nouvelle gare souterraine de Marseille ; <code>level()</code> dessine la boîte et les gorges d’aiguillages, dont la longueur vient de <code>model/throat.py</code>.",
+    "<code>tunnels()</code> dessine chaque tunnel depuis le bout de sa gorge : <code>fillet()</code> relie les droites du tracé par des arcs de cercle d’au moins 300 m de rayon (250 m pour le RER), <code>profile()</code> relie les profondeurs par des pentes droites arrondies par des courbes verticales ; les deux tubes à une voie d’un tunnel se rejoignent dans une chambre en un tunnel à deux voies.",
+    "<code>checks()</code> mesure la plus petite distance entre chaque paire de tunnels, et entre chaque tunnel et chaque tunnel ou gare existants, et relève où un tunnel en croise un autre en plan et lequel passe au-dessus."
    ],
    "code": [
     [
      "model/stations3d.py",
      [
-      "EDGE",
       "ISLAND",
-      "CLEAR",
-      "RAIL_UP",
-      "GRADE",
+      "R_TGV",
+      "GAP_OLD",
       "lay",
-      "fan_len",
-      "approach",
-      "cores",
-      "tgv_station",
-      "sub_station"
+      "level",
+      "tunnels",
+      "checks",
+      "station"
+     ]
+    ],
+    [
+     "model/geo3d.py",
+     [
+      "LAYER_Z",
+      "Frame",
+      "existing",
+      "fillet",
+      "profile"
      ]
     ]
    ],
    "data": [
     "model/outputs/nordest.json",
-    "src/data/throat.json"
+    "src/data/throat.json",
+    "model/inputs/osm/nordest.json",
+    "model/inputs/osm/montparnasse.json",
+    "model/inputs/osm/lyon.json",
+    "model/inputs/osm/stlazare.json",
+    "model/inputs/osm/chatelet.json"
    ],
    "run": "import stations3d as S3\nS3.OUT = 'stations3d.json'\nS3.main()"
   }
