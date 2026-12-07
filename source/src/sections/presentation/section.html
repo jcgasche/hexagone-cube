@@ -9,8 +9,8 @@
     <p class="pz-sub">A connector for every region of France. Three through stations under Paris, joined by three tunnels, link every line to every other, with the regular, reliable timetable that made the Swiss railways a model. And the capital gets a rare chance: four great parks, freed land and quicker journeys.</p>
     <div class="pz-money">
       <div class="pz-big"><b data-count="{{ m.cost.total | 1 }}" data-pre="€" data-post="bn" data-d="1">€{{ m.cost.total | 1 }}bn</b><span>to build, {{ m.rates.risk | pct }} for risk included</span></div>
-      <div class="pz-big good"><b data-count="{{ d.french.study.central.benefit_total | 2 }}" data-pre="€" data-post="bn" data-d="2">€{{ d.french.study.central.benefit_total | 2 }}bn</b><span>back every year in benefits, {{ d.french.study.central.cover | pct }} of its yearly bill of €{{ d.french.study.central.yearly_cost | 2 }}bn</span></div>
-      <div class="pz-big good"><b data-count="{{ d.french.cases.central.npv | 1 }}" data-pre="+€" data-post="bn" data-d="1">+€{{ d.french.cases.central.npv | 1 }}bn</b><span>net for the country in today's money; paid back by {{ d.french.timeline.break_even | str }}</span></div>
+      <div class="pz-big good"><b data-count="{{ v.benefits_retained | 1 }}" data-pre="€" data-post="bn" data-d="1">€{{ v.benefits_retained | 1 }}bn</b><span>of benefits for the country in today's money, jobs and productivity included: {{ v.ratio_retained | 2 }} euros for each euro of cost</span></div>
+      <div class="pz-big good"><b data-count="{{ v.npv_retained | 1 }}" data-pre="+€" data-post="bn" data-d="1">+€{{ v.npv_retained | 1 }}bn</b><span>net in today's money, {{ v.irr_retained | pct1 }} a year above inflation; paid back by {{ v.paid_retained | str }}</span></div>
       <div class="pz-big"><b data-count="{{ f.central.ops_cover * 100 | 0 }}" data-post="%" data-d="0">{{ f.central.ops_cover | pct }}</b><span>of its running costs paid by its own income; the building plan closes with a €{{ f.central.grant_bn | 1 }}bn grant</span></div>
     </div>
     <div class="pz-flash">
@@ -254,13 +254,13 @@
     <div class="pz-split">
       <div class="pz-story">
         <div class="pz-vs">
-          <div><span>Each year it costs</span><b>€{{ d.french.study.central.yearly_cost | 2 }}bn</b><i style="--w: {{ d.french.study.central.yearly_cost / d.french.study.central.benefit_total * 100 | 0 }}%"></i><small>repaying the €{{ m.cost.total | 1 }}bn of building, and running it</small></div>
-          <div class="good"><span>Each year it gives back</span><b>€{{ d.french.study.central.benefit_total | 2 }}bn</b><i style="--w: 100%"></i><small>time saved, comfort, jobs, parks, cleaner air: {{ d.french.study.central.cover | pct }} of the cost</small></div>
+          <div><span>It costs, in today's money</span><b>€{{ v.costs_retained | 1 }}bn</b><i style="--w: {{ v.costs_retained / v.benefits_retained * 100 | 0 }}%"></i><small>the €{{ m.cost.total | 1 }}bn of building, renewing and running it, counted as the French rules count them</small></div>
+          <div class="good"><span>It gives back, in today's money</span><b>€{{ v.benefits_retained | 1 }}bn</b><i style="--w: 100%"></i><small>time saved, comfort, jobs and productivity, parks, cleaner air: {{ v.ratio_retained | 2 }} times the cost</small></div>
         </div>
         <ul class="pz-ticks">
-          <li><b>Running fully financed.</b> Its own income covers {{ f.central.ops_cover | pct }} of the running costs. Building is paid by a regional business tax package and a grant of €{{ f.central.grant_bn | 1 }}bn from the State, the Region and the City, {{ f.central.grant_share | pct }} of the cost, and the benefits give the country back the yearly cost and {{ d.french.study.central.cover - 1 | pct }} more.</li>
-          <li><b>A return for the country.</b> +€{{ d.french.cases.central.npv | 1 }}bn net in today's money under the French rules, at the State's {{ d.french.params.rate | pct1 }} rate: {{ d.french.cases.central.ratio | 2 }} euros of benefits for each euro of cost, running included.</li>
-          <li><b>Paid back by {{ d.french.timeline.break_even | str }}.</b> Public budgets also get about €{{ f.central.tax_total | m }} million a year back in taxes.</li>
+          <li><b>Running fully financed.</b> Its own income covers {{ f.central.ops_cover | pct }} of the running costs. Building is paid by a regional business tax package and a grant of €{{ f.central.grant_bn | 1 }}bn from the State, the Region and the City, {{ f.central.grant_share | pct }} of the cost, and each year the benefits give the country back the yearly cost and {{ d.french.study.central.cover - 1 | pct }} more.</li>
+          <li><b>A return for the country.</b> +€{{ v.npv_retained | 1 }}bn net in today's money at the State's {{ v.rate_fr | pct1 }} rate, counted as the Grand Paris Express was, with the corrections of the State's reviewers: {{ v.ratio_retained | 2 }} euros of benefits for each euro of cost. Without jobs and productivity, under the strictest French rules: +€{{ v.npv | 1 }}bn.</li>
+          <li><b>Paid back by {{ v.paid_retained | str }}.</b> Public budgets also get about €{{ f.central.tax_total | m }} million a year back in taxes.</li>
         </ul>
       </div>
       <figure class="pz-stage pz-curve"><figcaption>Running total in today's money, € billion</figcaption><svg id="pz-curve-svg" role="img" aria-label="The running total of benefits minus costs, in today's money, falls during the works and climbs back above zero"></svg></figure>

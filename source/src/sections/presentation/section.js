@@ -617,7 +617,8 @@ PTS.section('presentation', function (root) {
 
   // ---------------------------------------------------------------- the running total, in today's money
   (function () {
-    const svg = $('#pz-curve-svg'), T = D.french.timeline, W = 520, H = 300, m = { l: 44, r: 14, t: 40, b: 28 };
+    const svg = $('#pz-curve-svg'), LD = D.review.ladder, RT = LD[LD.retained], T = { years: LD.years, cum_npv: RT.cum, break_even: RT.paid },      // the figure retained (annex G)
+         W = 520, H = 300, m = { l: 44, r: 14, t: 40, b: 28 };
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     const yrs = T.years, v = T.cum_npv, last = yrs.length - 1;
     const lo = Math.min.apply(0, v), hi = Math.max.apply(0, v);
@@ -634,7 +635,7 @@ PTS.section('presentation', function (root) {
     const be = add(svg, 'g', { opacity: calm ? 1 : 0, style: 'transition: opacity .6s ease 1.6s' });
     add(be, 'circle', { cx: X(T.break_even), cy: Y(0), r: 6, fill: '#ffc24b', filter: glow });
     add(be, 'text', { x: X(T.break_even), y: Y(0) - 14, 'text-anchor': 'middle', class: 'big', text: 'Paid back, ' + T.break_even });
-    add(be, 'text', { x: X(yrs[last]) - 4, y: Y(v[last]) - 12, 'text-anchor': 'end', class: 'big', text: '+' + F.bn(D.french.cases.central.npv, 1), style: 'fill: #3fe0a5' });
+    add(be, 'text', { x: X(yrs[last]) - 4, y: Y(v[last]) - 12, 'text-anchor': 'end', class: 'big', text: '+' + F.bn(RT.npv, 1), style: 'fill: #3fe0a5' });
     if (!calm) { const L = line.getTotalLength(); line.style.strokeDasharray = L + ' ' + L; line.style.strokeDashoffset = L; line.style.transition = 'stroke-dashoffset 2s cubic-bezier(.3,.6,.2,1)'; }
     whenShown(svg, function () { line.style.strokeDashoffset = 0; be.setAttribute('opacity', 1); });
   })();

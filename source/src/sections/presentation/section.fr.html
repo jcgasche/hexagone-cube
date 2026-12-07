@@ -1,4 +1,4 @@
-<!-- en: edcdd4c948 -->
+<!-- en: 1e378d41a2 -->
 <div class="pz">
 <nav class="pz-dots" id="pz-dots" aria-label="Parties de la présentation"></nav>
 
@@ -10,8 +10,8 @@
     <p class="pz-sub">Un connecteur pour toutes les régions de France. Trois gares traversantes sous Paris, jointes par trois tunnels, relient chaque ligne à toutes les autres, avec l’horaire cadencé et fiable qui a fait le succès du rail suisse. Et la capitale y gagne une occasion rare&nbsp;: quatre grands parcs, des terrains libérés et des trajets plus rapides.</p>
     <div class="pz-money">
       <div class="pz-big"><b data-count="{{ m.cost.total | 1 }}" data-post="&nbsp;Md€" data-d="1">{{ m.cost.total | 1 }}&nbsp;Md€</b><span>pour le construire, dont {{ m.rates.risk | pct }} pour les risques</span></div>
-      <div class="pz-big good"><b data-count="{{ d.french.study.central.benefit_total | 2 }}" data-post="&nbsp;Md€" data-d="2">{{ d.french.study.central.benefit_total | 2 }}&nbsp;Md€</b><span>d’avantages chaque année, {{ d.french.study.central.cover | pct }} de sa facture annuelle de {{ d.french.study.central.yearly_cost | 2 }}&nbsp;Md€</span></div>
-      <div class="pz-big good"><b data-count="{{ d.french.cases.central.npv | 1 }}" data-pre="+" data-post="&nbsp;Md€" data-d="1">+{{ d.french.cases.central.npv | 1 }}&nbsp;Md€</b><span>de gain net pour le pays en euros d’aujourd’hui&nbsp;; remboursé en {{ d.french.timeline.break_even | str }}</span></div>
+      <div class="pz-big good"><b data-count="{{ v.benefits_retained | 1 }}" data-post="&nbsp;Md€" data-d="1">{{ v.benefits_retained | 1 }}&nbsp;Md€</b><span>de bénéfices pour le pays en euros d’aujourd’hui, emploi et productivité compris&nbsp;: {{ v.ratio_retained | 2 }}&nbsp;euros pour chaque euro de coût</span></div>
+      <div class="pz-big good"><b data-count="{{ v.npv_retained | 1 }}" data-pre="+" data-post="&nbsp;Md€" data-d="1">+{{ v.npv_retained | 1 }}&nbsp;Md€</b><span>de gain net en euros d’aujourd’hui, {{ v.irr_retained | pct1 }} par an au-dessus de l’inflation&nbsp;; remboursé en {{ v.paid_retained | str }}</span></div>
       <div class="pz-big"><b data-count="{{ f.central.ops_cover * 100 | 0 }}" data-post="&nbsp;%" data-d="0">{{ f.central.ops_cover | pct }}</b><span>de ses coûts d’exploitation payés par ses propres recettes&nbsp;; le plan de construction est bouclé avec une subvention de {{ f.central.grant_bn | 1 }}&nbsp;Md€</span></div>
     </div>
     <div class="pz-flash">
@@ -255,13 +255,13 @@
     <div class="pz-split">
       <div class="pz-story">
         <div class="pz-vs">
-          <div><span>Chaque année, il coûte</span><b>{{ d.french.study.central.yearly_cost | 2 }}&nbsp;Md€</b><i style="--w: {{ d.french.study.central.yearly_cost / d.french.study.central.benefit_total * 100 | 0 }}%"></i><small>le remboursement des {{ m.cost.total | 1 }}&nbsp;Md€ de construction, et l’exploitation</small></div>
-          <div class="good"><span>Chaque année, il rapporte</span><b>{{ d.french.study.central.benefit_total | 2 }}&nbsp;Md€</b><i style="--w: 100%"></i><small>temps gagné, confort, emploi, parcs, air plus pur&nbsp;: {{ d.french.study.central.cover | pct }} du coût</small></div>
+          <div><span>Il coûte, en euros d’aujourd’hui</span><b>{{ v.costs_retained | 1 }}&nbsp;Md€</b><i style="--w: {{ v.costs_retained / v.benefits_retained * 100 | 0 }}%"></i><small>les {{ m.cost.total | 1 }}&nbsp;Md€ de construction, le renouvellement et l’exploitation, comptés comme les comptent les règles françaises</small></div>
+          <div class="good"><span>Il rapporte, en euros d’aujourd’hui</span><b>{{ v.benefits_retained | 1 }}&nbsp;Md€</b><i style="--w: 100%"></i><small>temps gagné, confort, emploi et productivité, parcs, air plus pur&nbsp;: {{ v.ratio_retained | 2 }} fois le coût</small></div>
         </div>
         <ul class="pz-ticks">
-          <li><b>Exploitation entièrement financée.</b> Ses propres recettes couvrent {{ f.central.ops_cover | pct }} des coûts d’exploitation. La construction est payée par un bouquet de taxes régionales sur les entreprises et une subvention de {{ f.central.grant_bn | 1 }}&nbsp;Md€ de l’État, de la Région et de la Ville, soit {{ f.central.grant_share | pct }} du coût, et les avantages rendent au pays le coût annuel et {{ d.french.study.central.cover - 1 | pct }} de plus.</li>
-          <li><b>Un rendement pour le pays.</b> +{{ d.french.cases.central.npv | 1 }}&nbsp;Md€ nets en euros d’aujourd’hui selon les règles françaises d’évaluation, au taux de l’État de {{ d.french.params.rate | pct1 }}&nbsp;: {{ d.french.cases.central.ratio | 2 }}&nbsp;euros d’avantages pour chaque euro de coût, exploitation comprise.</li>
-          <li><b>Remboursé en {{ d.french.timeline.break_even | str }}.</b> Les budgets publics récupèrent aussi environ {{ f.central.tax_total | m }}&nbsp;M€ par an en impôts.</li>
+          <li><b>Exploitation entièrement financée.</b> Ses propres recettes couvrent {{ f.central.ops_cover | pct }} des coûts d’exploitation. La construction est payée par un bouquet de taxes régionales sur les entreprises et une subvention de {{ f.central.grant_bn | 1 }}&nbsp;Md€ de l’État, de la Région et de la Ville, soit {{ f.central.grant_share | pct }} du coût, et chaque année les avantages rendent au pays le coût annuel et {{ d.french.study.central.cover - 1 | pct }} de plus.</li>
+          <li><b>Un rendement pour le pays.</b> +{{ v.npv_retained | 1 }}&nbsp;Md€ nets en euros d’aujourd’hui au taux de l’État de {{ v.rate_fr | pct1 }}, comptés comme l’a été le Grand Paris Express, avec les corrections des contre-experts de l’État&nbsp;: {{ v.ratio_retained | 2 }}&nbsp;euros de bénéfices pour chaque euro de coût. Sans l’emploi ni la productivité, selon les règles françaises les plus strictes&nbsp;: +{{ v.npv | 1 }}&nbsp;Md€.</li>
+          <li><b>Remboursé en {{ v.paid_retained | str }}.</b> Les budgets publics récupèrent aussi environ {{ f.central.tax_total | m }}&nbsp;M€ par an en impôts.</li>
         </ul>
       </div>
       <figure class="pz-stage pz-curve"><figcaption>Cumul en euros d’aujourd’hui, en milliards d’euros</figcaption><svg id="pz-curve-svg" role="img" aria-label="Le cumul des avantages moins les coûts, en euros d’aujourd’hui, baisse pendant les travaux puis repasse au-dessus de zéro"></svg></figure>

@@ -179,11 +179,15 @@ def main():
     # ---- the ladder of the summary: the same plan from the most favourable rules to the most cautious, and the figure retained
     paid = paid_year
     plain = lambda flows: (sum(sum(x for x in v if x > 0) for v in flows.values()), -sum(sum(x for x in v if x < 0) for v in flows.values()))
-    def step(c, flows): return dict({k: c[k] for k in ('benefits', 'costs', 'npv', 'ratio', 'irr')}, paid=paid(flows), plain_benefits=plain(flows)[0], plain_costs=plain(flows)[1])
+    def cum(flows, r=F.R_FR):                  # running total in today's money, year by year (F.YEARS): the curve of the presentation
+        run, out = 0.0, []
+        for i, t in enumerate(F.YEARS): run += sum(v[i] for v in flows.values()) * (1 + r) ** -(t - F.BASE_YEAR); out.append(round(run, 4))
+        return out
+    def step(c, flows): return dict({k: c[k] for k in ('benefits', 'costs', 'npv', 'ratio', 'irr')}, paid=paid(flows), plain_benefits=plain(flows)[0], plain_costs=plain(flows)[1], cum=cum(flows))
     low = F.evaluate(m, 0, timeline=True)
     out['ladder'] = {'gpe': step(gpe, F_gpe), 'corrected': step(cor, F_cor), 'own': step(rep_w, {**base, **wider}), 'strict': step(rep, F_rep),
                      'low': {'benefits': low['pv_benefits'], 'costs': low['pv_costs'], 'npv': low['npv'], 'ratio': low['ratio'], 'irr': low['irr'], 'paid': low['timeline']['break_even']},
-                     'retained': 'corrected', 'capex': m['cost'], 'works_pv': -rep['pv'][F.CONSTRUCTION], 'hurdle': F.R_FR}
+                     'retained': 'corrected', 'years': list(F.YEARS), 'capex': m['cost'], 'works_pv': -rep['pv'][F.CONSTRUCTION], 'hurdle': F.R_FR}
     out['gain_share'] = {k: out[k]['benefits'] / rep_w['benefits'] - 1 for k in ('corrected', 'gpe')}
     # ---- the rate: what the plan brings year by year in today's euros, and how the 4.5% turns it into one number
     ben_keys = [k for k, v in rep['pv'].items() if v > 0]; cost_keys = [k for k, v in rep['pv'].items() if v < 0]

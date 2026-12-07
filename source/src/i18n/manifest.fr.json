@@ -96,6 +96,10 @@
   "nav_fr": "La suite",
   "heading_fr": "Ce qui reste à faire, et les données qu’il faut"
  },
+ "progress": {
+  "nav_fr": "Avancement du projet",
+  "heading_fr": "Ce que les remarques reçues ont changé dans l’étude"
+ },
  "flows": {
   "nav_fr": "Voyageurs par ligne",
   "heading_fr": "Qui voyage où : les voyageurs de chaque ligne, tronçon par tronçon"
@@ -147,5 +151,9 @@
  "land": {
   "nav_fr": "Terrains libérés et constructions",
   "heading_fr": "Les terrains libérés : les lots aux prix qu’obtient Paris, et construire sur un tiers"
+ },
+ "headway": {
+  "nav_fr": "L’espacement des trains dans les tunnels",
+  "heading_fr": "Les trains peuvent-ils se suivre d’aussi près que l’horaire le demande ?"
  }
 }
