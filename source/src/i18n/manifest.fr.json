@@ -121,16 +121,16 @@
   "heading_fr": "Ce que rapporte chaque partie du projet, et l’ordre des mises en service"
  },
  "intermodal": {
-  "nav_fr": "Trafic : Ivaldi et Vibes",
-  "heading_fr": "Train, avion et voiture entre les régions : le modèle d’Ivaldi et Vibes appliqué au projet"
+  "nav_fr": "Trafic : Ivaldi et Vibes (2005, 2007)",
+  "heading_fr": "Train, avion et voiture entre les régions : le modèle d’Ivaldi et Vibes (2005, 2007) appliqué au projet"
  },
  "review": {
   "nav_fr": "Bénéfices : le compte complet",
   "heading_fr": "Tous les bénéfices en un seul compte, selon les règles du rapport et celles du Grand Paris Express (travail en cours)"
  },
  "revisions": {
-  "nav_fr": "Trafic : l’article britannique",
-  "heading_fr": "Le trafic à travers Paris : l’article britannique sur les correspondances, et les autres chiffres du rapport"
+  "nav_fr": "Trafic : Wheat et Wardman (2017)",
+  "heading_fr": "Le trafic à travers Paris : l’article de Wheat et Wardman (2017) sur les correspondances, et les autres chiffres du rapport"
  },
  "carbon": {
   "nav_fr": "Carbone, pétrole et voiture",

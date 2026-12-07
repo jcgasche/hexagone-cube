@@ -1,4 +1,4 @@
-<!-- en: afefdd6e88 -->
+<!-- en: f80411288d -->
 <p class="lede">Cette annexe compte chaque bénéfice du projet trois fois : avec les règles du rapport, avec celles que l’État a appliquées au ((gpe: Grand Paris Express)) telles que ((counter_experts: ses contre-experts)) les ont corrigées, et avec ces règles telles qu’elles ont été appliquées en 2020. Les trois utilisent le même ((discount_rate: taux d’actualisation)) de {{ d.review.rate.rate | pct1 }} par an, la règle de l’État pour peser les années futures face à aujourd’hui, la même ((horizon: période comptée)), jusqu’en {{ d.review.rate.end | str }}, les mêmes ((constant_euros: euros d’aujourd’hui)) et les mêmes coûts ; elles ne diffèrent que par ce qui entre dans le total. Chaque sujet a sa page, des <a class="xref" href="#rules">règles</a> aux <a class="xref" href="#otherben">bénéfices qu’aucune colonne ne compte encore</a>, et cette page en fait la somme.</p>
 
 <div class="block" id="review.summary">
@@ -39,7 +39,7 @@
   <div class="tbl-wrap"><table class="tbl no-stack im-count">
     <thead><tr><th>Bénéfice, en milliards d’euros d’aujourd’hui, sur la période</th><th class="num">Règles du rapport</th><th class="num">Règles du Grand Paris Express, corrigées</th><th class="num">Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
     <tbody>
-      <tr><th>Voyageurs : temps, place pour plus de trains, confort, accès à l’emploi à travers Paris (<a class="xref" href="#revisions">article britannique</a>, <a class="xref" href="#intermodal">Ivaldi</a>)</th><td class="num">{{ d.review.rows.report.transport | 1 }}</td><td class="num">{{ d.review.rows.corrected.transport | 1 }}</td><td class="num">{{ d.review.rows.gpe.transport | 1 }}</td></tr>
+      <tr><th>Voyageurs : temps, place pour plus de trains, confort, accès à l’emploi à travers Paris (<a class="xref" href="#revisions">Wheat et Wardman, 2017</a>, <a class="xref" href="#intermodal">Ivaldi</a>)</th><td class="num">{{ d.review.rows.report.transport | 1 }}</td><td class="num">{{ d.review.rows.corrected.transport | 1 }}</td><td class="num">{{ d.review.rows.gpe.transport | 1 }}</td></tr>
       <tr><th>Le rail : recettes des nouveaux voyages, rames et terminus économisés</th><td class="num">{{ d.review.rows.report.railway | 1 }}</td><td class="num">{{ d.review.rows.corrected.railway | 1 }}</td><td class="num">{{ d.review.rows.gpe.railway | 1 }}</td></tr>
       <tr><th>Carbone, routes et bruit (<a class="xref" href="#carbon">carbone</a>)</th><td class="num">{{ d.review.rows.report.environment | 1 }}</td><td class="num">{{ d.review.rows.corrected.environment | 1 }}</td><td class="num">{{ d.review.rows.gpe.environment | 1 }}</td></tr>
       <tr><th>Parcs, lots à bâtir, postes d’aiguillage (<a class="xref" href="#land">terrains libérés</a>)</th><td class="num">{{ d.review.rows.report.land | 1 }}</td><td class="num">{{ d.review.rows.corrected.land | 1 }}</td><td class="num">{{ d.review.rows.gpe.land | 1 }}</td></tr>
@@ -59,7 +59,7 @@
 
 <div class="block" id="review.columns">
   <h2>Ce qui change d’une colonne à l’autre</h2>
-  <p>Les voyageurs, les gains du rail et les coûts sont les mêmes dans les trois colonnes : le Grand Paris Express a compté son trafic avec son propre modèle, qu’on ne peut pas transposer, et la règle du rapport pour les voyageurs est celle que confirme l’article britannique. Le reste change ainsi.</p>
+  <p>Les voyageurs, les gains du rail et les coûts sont les mêmes dans les trois colonnes : le Grand Paris Express a compté son trafic avec son propre modèle, qu’on ne peut pas transposer, et la règle du rapport pour les voyageurs est celle que confirment Wheat et Wardman (2017). Le reste change ainsi.</p>
   <div class="tbl-wrap"><table class="tbl no-stack im-how">
     <thead><tr><th>Sujet</th><th>Règles du rapport</th><th>Règles du Grand Paris Express, corrigées</th><th>Règles du Grand Paris Express, appliquées en 2020</th></tr></thead>
     <tbody>

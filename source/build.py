@@ -132,6 +132,18 @@ def report_link(k, short=False):
     return f'<a class="dl" href="reports/{html.escape(f, quote=True)}" download title="{tip}" aria-label="{tip}">{DL_ICON}{"" if short else " PDF"}</a>'
 
 
+REPORT = re.compile(r'\[\[report:\s*([a-z0-9_]+)\]\]')
+def render_reports(text, sources, where, problems):
+    """[[report: key]] -> a visible download button for the copy of that source kept in reports/, labelled with the document's full reference."""
+    def rep(mo):
+        k = mo.group(1)
+        if k not in sources or k not in REPORTS: problems.append(f'{where}: [[report: {k}]] has no file in reports/'); return ''
+        fr = LANG['v'] == 'fr'; word = 'Télécharger' if fr else 'Download'
+        return (f'<a class="dl dl-card" href="reports/{html.escape(REPORTS[k], quote=True)}" download>{DL_ICON}<span><strong>{word} (PDF)</strong> '
+                f'{html.escape(sources[k]["publisher"])}</span></a>')
+    return REPORT.sub(rep, text)
+
+
 def render_cites(text, numbers, sources, where, problems):
     def rep(mo):
         out = []
@@ -549,6 +561,7 @@ def build(a, lang, out):
         subcls = ' class="sub"' if s.get('sub') else ''
         nav.append(f'    <a href="#{s["id"]}"{subcls}><i>{s["label"]}</i><span>{html.escape(s["nav"])}</span></a>')
         body = s['body'].replace('<!--SOURCES-->', sources_table(numbers, sources, lang))
+        body = render_reports(body, sources, s['id'], problems)
         body = render_cites(body, numbers, sources, s['id'], problems)
         body = render_gloss(body, gloss, s['id'], problems)
         body = promote_points(mark_points(body))

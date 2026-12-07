@@ -177,3 +177,7 @@ details[open] > summary { margin-bottom: 4px }
 a.dl { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; font-weight: 600; text-decoration: none; color: var(--accent); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; vertical-align: baseline }
 a.dl:hover { background: var(--surface-2) }
 sup.cite a.dl { border: 0; padding: 0 0 0 2px }
+
+a.dl.dl-card { display: flex; align-items: flex-start; gap: 10px; white-space: normal; font-size: 14px; font-weight: 400; color: var(--text); background: var(--surface); padding: 10px 14px; border-radius: 8px; margin: 8px 0; max-width: 760px }
+a.dl.dl-card strong { color: var(--accent); margin-right: 6px }
+a.dl.dl-card .dl-i { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--accent) }
