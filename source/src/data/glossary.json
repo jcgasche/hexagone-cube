@@ -48,7 +48,7 @@
   "fr": "Ce que coûte une correspondance au voyageur au-delà des minutes qu’elle prend : la gêne de descendre, de trouver son chemin et de risquer de manquer le train suivant, exprimée en minutes de train supplémentaires qu’un voyageur accepterait pour l’éviter."
  },
  "share_curve": {
-  "en": "The rule the study's total uses for the plane: on each pair of cities, the train's share of train plus plane travellers depends on the train's journey time, as observed on existing lines (review by Hotrails, 2024, after Steer). When the through train shortens the journey, the share rises along that curve.",
-  "fr": "La règle que le total de l’étude applique à l’avion : sur chaque paire de villes, la part du train parmi les voyageurs du train et de l’avion dépend du temps de trajet en train, telle qu’on l’observe sur les lignes existantes (revue de Hotrails, 2024, d’après Steer). Quand le train direct raccourcit le trajet, la part monte le long de cette courbe."
+  "en": "The train's share by journey time: on each pair of cities, the train's part of the travellers of train and plane together depends on how long the train takes, as observed on existing lines (review by Hotrails, 2024, after Steer). The study's total uses it for the flights from London only; between French cities it takes the figure of Ivaldi and Vibes' model.",
+  "fr": "La part du train selon le temps de trajet : sur chaque paire de villes, la part du train parmi les voyageurs du train et de l’avion réunis dépend de la durée du trajet en train, telle qu’on l’observe sur les lignes existantes (revue de Hotrails, 2024, d’après Steer). Le total de l’étude ne l’utilise que pour les vols depuis Londres ; entre villes françaises, il prend le chiffre du modèle d’Ivaldi et Vibes."
  }
 }

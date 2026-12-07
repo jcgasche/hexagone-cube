@@ -114,6 +114,11 @@ PARIS_GDP = 800.0            # Ile-de-France output, bn (ASSUMPTION, rounded)
 # model (estimate.T_OLD), which SNCF's timetable confirms (model/paris_crossing.py: in_paris_median_min, the median of the city pairs); on a through
 # train, its two stops and the run between them, as in the timetable
 CROSSING = json.load(open(os.path.join(HERE, 'inputs', 'paris_crossing.json')))
+# Air passengers who move to the through train, pair by pair: the result of Ivaldi and Vibes' model of competition between train, plane and
+# car (model/intermodal.py writes inputs/air_switch.json: low, central and high for a car share of 70, 55 and 40 % of travellers). Without the
+# file, rail's share by rail time (SHARE_CURVE) is used; it stays as the comparison (switch_curve) and for London, which the model does not cover.
+_AIR_MODEL = os.path.join(HERE, 'inputs', 'air_switch.json')
+AIR_MODEL = json.load(open(_AIR_MODEL)) if os.path.exists(_AIR_MODEL) else None
 X_TODAY, X_PROJ = N.T_OLD, N.TH['L'] + N.STOP_MIN
 # the cities: side of Paris, output (bn), minutes to Paris by the fastest trains of 2026, road km from Paris (rounded; ASSUMPTION)
 CITIES = {'Lille': ('N', 60, 62, 225), 'Strasbourg': ('E', 32, 106, 490), 'Reims': ('E', 12, 46, 145), 'Metz': ('E', 13, 84, 330), 'Nancy': ('E', 13, 90, 350),
@@ -467,19 +472,20 @@ def france(L=1):
         by[''.join(sorted(sp))] = {'pax': pax, 'extra': c['extra'], 'per_day': c['per_day'], 'wait_today': disp0, 'wait_project': disp1, 'gain_min': gain, 'new': new,
                                    'legs_min': legs[sp][0], 'road_km': legs[sp][1],
                                    'users': (pax * gain + new * gain / 2) / 60 * N.VOT_LD / 1000, 'car_km': new * 1e6 * CAR_SHARE * legs[sp][1] / OCC}
-    air = []; air_pax = 0.0; air_pkm = 0.0; pen = 30.0 if L == 2 else 0.0
+    air = []; air_pax = 0.0; air_pkm = 0.0; air_curve = 0.0; pen = 30.0 if L == 2 else 0.0
     for p in AIR_PAIRS:
         a, b, pax, t0 = p[:4]; share = p[4] if len(p) > 4 else 1.0
         t1 = CITIES[a][2] + CITIES[b][2] + N.DIRECT_SHARE * X_PROJ + (1 - N.DIRECT_SHARE) * X_CHANGE_CLOCK
         s0, s1 = rail_share(t0 + pen), rail_share(t1)
         f = max(0.0, (s1 - s0) / (1 - s0)) * (0.5 if L == 0 else 1.0)
         km = (CITIES[a][3] + CITIES[b][3]) * AIR_KM_RATIO
-        sw = pax * share * f
-        air.append({'pair': [a, b], 'air_pax': pax, 'today_min': t0, 'project_min': t1, 'share_today': s0, 'share_project': s1, 'switch': sw, 'air_km': km})
-        air_pax += sw; air_pkm += sw * km
+        sw_curve = pax * share * f
+        sw = AIR_MODEL['pairs'][f'{a}-{b}'][('low', 'central', 'high')[L]] if AIR_MODEL else sw_curve
+        air.append({'pair': [a, b], 'air_pax': pax, 'today_min': t0, 'project_min': t1, 'share_today': s0, 'share_project': s1, 'switch': sw, 'switch_curve': sw_curve, 'air_km': km})
+        air_pax += sw; air_pkm += sw * km; air_curve += sw_curve
     lon = P['air_lon'][L]
     new_bypass = sum(v['new'] for v in by.values())
-    out = {'by_side': by, 'air': air, 'air_pax': air_pax, 'air_pkm': air_pkm, 'air_lon': lon, 'bypass_pax': sum(v['pax'] for v in by.values()), 'new_bypass': new_bypass,
+    out = {'by_side': by, 'air': air, 'air_pax': air_pax, 'air_pax_curve': air_curve, 'air_rule': 'model' if AIR_MODEL else 'curve', 'air_pkm': air_pkm, 'air_lon': lon, 'bypass_pax': sum(v['pax'] for v in by.values()), 'new_bypass': new_bypass,
            'users_bypass': sum(v['users'] for v in by.values()),
            'users_air': (air_pax + lon) * USER_GAIN_AIR / 1e9,
            'fares': (new_bypass * 1e6 * FARE_DOM + air_pax * FARE_DOM + lon * FARE_LON) * PRODUCER / 1e9,

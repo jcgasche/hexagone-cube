@@ -5,41 +5,41 @@
   "new": 11.162932227154348,
   "after": 16.346476530951815,
   "tgv_new": 12.477809267278632,
-  "yearly": 2.6825390168877727,
-  "cover": 1.275387850060408,
+  "yearly": 2.6625634773167484,
+  "cover": 1.2658906683579614,
   "low": {
-   "npv": 8.041929081239914,
-   "ratio": 1.2101029029272028,
-   "pv_benefits": 46.3180736237373
+   "npv": 7.844163699120447,
+   "ratio": 1.204936097741276,
+   "pv_benefits": 46.120308241617835
   },
   "central": {
-   "npv": 17.927298565045717,
-   "ratio": 1.4682956260876512,
-   "pv_benefits": 56.209310111509
+   "npv": 17.476649796365884,
+   "ratio": 1.456523810802217,
+   "pv_benefits": 55.758661342829164
   },
   "env": {
    "Carbon: car trips replaced by the new TGV journeys": 0.1294698189841454,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.5021406157835201,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.03857725957025763,
    "Carbon emitted by the works": -0.39938683265097474
   },
   "env_ame": {
    "Carbon: car trips replaced by the new TGV journeys": 2.749291808331378,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.5021406157835201,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.28234551271525127,
    "Carbon emitted by the works": -0.39938683265097474
   },
-  "pv_benefits_ame": 59.07290035400123,
+  "pv_benefits_ame": 58.62225158532139,
   "high": {
-   "npv": 29.91732990232326,
-   "ratio": 1.7762919649716582,
-   "pv_benefits": 68.4560901269193
+   "npv": 28.926938651286562,
+   "ratio": 1.750593389167328,
+   "pv_benefits": 67.46569887588262
   },
   "car_km": 697170940.3933029,
   "car_t": 153377.6068865267,
-  "air_t": 89307.70651690765,
+  "air_t": 57181.12444467868,
   "litres": 45316111.12556469
  },
  "second": {
@@ -48,41 +48,41 @@
   "new": 7.401325128346776,
   "after": 12.584869432144243,
   "tgv_new": 8.848736922146514,
-  "yearly": 2.2864901043237147,
-  "cover": 1.0870901336305974,
+  "yearly": 2.2665145647526903,
+  "cover": 1.0775929519281509,
   "low": {
-   "npv": 0.004198163087454354,
-   "ratio": 1.000108314145582,
-   "pv_benefits": 38.76333774629451
+   "npv": -0.19356721903201368,
+   "ratio": 0.995005894838907,
+   "pv_benefits": 38.56557236417504
   },
   "central": {
-   "npv": 9.889567646893255,
-   "ratio": 1.2551158510615508,
-   "pv_benefits": 48.6545742340662
+   "npv": 9.438918878213421,
+   "ratio": 1.2434907074499681,
+   "pv_benefits": 48.20392546538638
   },
   "env": {
    "Carbon: car trips replaced by the new TGV journeys": 0.09181454396429431,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.4189923657924023,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.03857725957025763,
    "Carbon emitted by the works": -0.39938683265097474
   },
   "env_ame": {
    "Carbon: car trips replaced by the new TGV journeys": 1.949681984475679,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.4189923657924023,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.28234551271525127,
    "Carbon emitted by the works": -0.39938683265097474
   },
-  "pv_benefits_ame": 50.75620992772259,
+  "pv_benefits_ame": 50.30556115904275,
   "high": {
-   "npv": 21.8795989841708,
-   "ratio": 1.5607025833515997,
-   "pv_benefits": 60.901354249476526
+   "npv": 20.889207733134104,
+   "ratio": 1.535322093819463,
+   "pv_benefits": 59.91096299843983
   },
   "car_km": 511593377.289956,
   "car_t": 112550.54300379033,
-  "air_t": 89307.70651690765,
+  "air_t": 57181.12444467868,
   "litres": 33253569.523847137
  },
  "bypass": {
@@ -91,41 +91,41 @@
   "new": 1.9952217570623263,
   "after": 7.178766060859794,
   "tgv_new": 3.6331097382566315,
-  "yearly": 1.9833871200517037,
-  "cover": 0.9429826813162341,
+  "yearly": 1.9634115804806793,
+  "cover": 0.9334854996137876,
   "low": {
-   "npv": -5.629885311757962,
-   "ratio": 0.8573025136199315,
-   "pv_benefits": 33.82340468357532
+   "npv": -5.82765069387743,
+   "ratio": 0.8522898674719712,
+   "pv_benefits": 33.625639301455855
   },
   "central": {
-   "npv": 4.255484172047838,
-   "ratio": 1.1078452885378016,
-   "pv_benefits": 43.71464117134702
+   "npv": 3.8048354033680045,
+   "ratio": 1.0964246500105306,
+   "pv_benefits": 43.263992402667185
   },
   "env": {
    "Carbon: car trips replaced by the new TGV journeys": 0.03769716703356933,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.2994934328134959,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.03857725957025763,
    "Carbon emitted by the works": -0.39938683265097474
   },
   "env_ame": {
    "Carbon: car trips replaced by the new TGV journeys": 0.8004994008324322,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.2994934328134959,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.28234551271525127,
    "Carbon emitted by the works": -0.39938683265097474
   },
-  "pv_benefits_ame": 44.721211658290876,
+  "pv_benefits_ame": 44.27056288961104,
   "high": {
-   "npv": 16.245515509325386,
-   "ratio": 1.4090430579946889,
-   "pv_benefits": 55.961421186757335
+   "npv": 15.255124258288687,
+   "ratio": 1.3841061659826939,
+   "pv_benefits": 54.97102993572064
   },
   "car_km": 244885169.02285972,
   "car_t": 53874.737185029146,
-  "air_t": 89307.70651690765,
+  "air_t": 57181.12444467868,
   "litres": 15917535.986485882
  },
  "time": {
@@ -134,41 +134,41 @@
   "new": 1.613928118475008,
   "after": 6.797472422272476,
   "tgv_new": 3.265250426312361,
-  "yearly": 1.9533514178096825,
-  "cover": 0.928702490248613,
+  "yearly": 1.933375878238658,
+  "cover": 0.9192053085461664,
   "low": {
-   "npv": -6.219798703469288,
-   "ratio": 0.842545704914963,
-   "pv_benefits": 33.2824498703796
+   "npv": -6.417564085588756,
+   "ratio": 0.837539271376129,
+   "pv_benefits": 33.08468448826013
   },
   "central": {
-   "npv": 3.6655707803365125,
-   "ratio": 1.0927801978587623,
-   "pv_benefits": 43.17368635815129
+   "npv": 3.214922011656679,
+   "ratio": 1.0813737118219318,
+   "pv_benefits": 42.72303758947146
   },
   "env": {
    "Carbon: car trips replaced by the new TGV journeys": 0.03388025674836794,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.2910651472566839,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.03857725957025763,
    "Carbon emitted by the works": -0.39938683265097474
   },
   "env_ame": {
    "Carbon: car trips replaced by the new TGV journeys": 0.7194473049650162,
    "Roads: fewer accidents, less noise, pollution and congestion": 0.2910651472566839,
-   "Carbon: flights replaced by through trains": 0.919546915689308,
+   "Carbon: flights replaced by through trains": 0.5887591191113641,
    "Carbon and roads: car trips replaced on cross-France journeys": 0.28234551271525127,
    "Carbon emitted by the works": -0.39938683265097474
   },
-  "pv_benefits_ame": 44.10302165951293,
+  "pv_benefits_ame": 43.65237289083311,
   "high": {
-   "npv": 15.655602117614059,
-   "ratio": 1.3937044023801108,
-   "pv_benefits": 55.42046637356161
+   "npv": 14.665210866577361,
+   "ratio": 1.368798212718252,
+   "pv_benefits": 54.43007512252491
   },
   "car_km": 226074181.48025498,
   "car_t": 49736.319925656106,
-  "air_t": 89307.70651690765,
+  "air_t": 57181.12444467868,
   "litres": 14694821.796216574
  },
  "_note": "The plan under four rules for new TGV journeys across Paris; carbon and road items. model/benefits_review.py",

@@ -1,0 +1,100 @@
+{
+ "_about": "Air passengers a year who move to the through train, by city pair: Ivaldi and Vibes' model, model/intermodal.py. Read by model/french.py.",
+ "pairs": {
+  "Marseille-Nantes": {
+   "low": 3621.23281815014,
+   "central": 5520.058868564409,
+   "high": 7481.5722823871965
+  },
+  "Bordeaux-Lyon": {
+   "low": 9198.667393540527,
+   "central": 14221.978035555334,
+   "high": 19563.320209728707
+  },
+  "Lyon-Nantes": {
+   "low": 4704.141305851727,
+   "central": 7446.13985195065,
+   "high": 10506.366951037402
+  },
+  "Lille-Nice": {
+   "low": 1014.9335068919637,
+   "central": 1540.2268323909143,
+   "high": 2077.9719860252153
+  },
+  "Nantes-Nice": {
+   "low": 754.6937594173271,
+   "central": 1141.5167148608907,
+   "high": 1534.871792641399
+  },
+  "Nice-Strasbourg": {
+   "low": 260.85166705438724,
+   "central": 394.5701767197835,
+   "high": 530.5588493837383
+  },
+  "Bordeaux-Lille": {
+   "low": 4913.723288470032,
+   "central": 7860.50559265836,
+   "high": 11207.363230788145
+  },
+  "Strasbourg-Toulouse": {
+   "low": 482.41742713841404,
+   "central": 735.1977477770981,
+   "high": 996.1982373635958
+  },
+  "Brest-Marseille": {
+   "low": 359.8553902755025,
+   "central": 545.5227772687285,
+   "high": 735.1823703672087
+  },
+  "Lille-Toulouse": {
+   "low": 1041.1080668254617,
+   "central": 1586.9511452638724,
+   "high": 2150.764479268514
+  },
+  "Bordeaux-Strasbourg": {
+   "low": 3169.687713786284,
+   "central": 4962.376242021117,
+   "high": 6911.901627243138
+  },
+  "Lille-Marseille": {
+   "low": 1031.1306804396636,
+   "central": 1617.6350397259114,
+   "high": 2260.5099397959602
+  },
+  "Marseille-Strasbourg": {
+   "low": 958.7007248542152,
+   "central": 1476.5761595382512,
+   "high": 2022.9802417027363
+  },
+  "Nice-Rennes": {
+   "low": 339.7911523057413,
+   "central": 513.7986148085766,
+   "high": 690.6367971267498
+  },
+  "Brest-Lyon": {
+   "low": 559.214030956565,
+   "central": 854.2367100374653,
+   "high": 1160.3105148998845
+  },
+  "Nantes-Strasbourg": {
+   "low": 1326.5363012650137,
+   "central": 2086.503598787921,
+   "high": 2922.1478237792962
+  },
+  "Marseille-Rennes": {
+   "low": 1089.1906659977367,
+   "central": 1679.6529685426935,
+   "high": 2304.225100790757
+  },
+  "Lyon-Rennes": {
+   "low": 1714.0872312137813,
+   "central": 2776.7881282980425,
+   "high": 4021.4581128073883
+  },
+  "Brest-Strasbourg": {
+   "low": 217.42333110124005,
+   "central": 331.8813254441655,
+   "high": 450.44526106943886
+  }
+ }
+}

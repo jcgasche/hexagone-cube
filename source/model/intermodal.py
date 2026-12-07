@@ -222,8 +222,13 @@ def main():
            'recalibrated': {k: run(k) for k in CAR}, 'recalibrated_price_reaction': {k: run(k, True) for k in CAR},
            'recalibrated_time_only': {k: run(k, freq=False) for k in CAR},
            'transplanted': {k: run(k, how='transplanted') for k in CAR}, 'transplanted_time_only': {k: run(k, how='transplanted', freq=False) for k in CAR}}
-    study = F.france(1)
-    out['study'] = dict(air_switch=study['air_pax'], pairs={'-'.join(a['pair']): a['switch'] for a in study['air']}, elasticity=F.GC_ELAST)
+    # what the study's total takes for the plane: this model's result, pair by pair (a car share of 70, 55 and 40 % gives low, central, high)
+    sw = {'-'.join(r['pair']): {lev: next(x for x in out['recalibrated'][car]['pairs'] if x['pair'] == r['pair'])['from_air'] for lev, car in (('low', 'high'), ('central', 'central'), ('high', 'low'))}
+          for r in out['recalibrated']['central']['pairs']}
+    F.AIR_MODEL = {'_about': 'Air passengers a year who move to the through train, by city pair: Ivaldi and Vibes\' model, model/intermodal.py. Read by model/french.py.', 'pairs': sw}
+    json.dump(F.AIR_MODEL, open(os.path.join(HERE, 'inputs', 'air_switch.json'), 'w'), indent=1)
+    study = F.france(1)                                # air_switch: what rail's share by rail time would give instead (the comparison)
+    out['study'] = dict(air_switch=study['air_pax_curve'], pairs={'-'.join(a['pair']): a['switch_curve'] for a in study['air']}, elasticity=F.GC_ELAST)
     json.dump(out, open(os.path.join(HERE, 'outputs', 'intermodal.json'), 'w'), indent=1)
     page(out)
     for name in ('recalibrated', 'recalibrated_price_reaction', 'recalibrated_time_only', 'transplanted', 'transplanted_time_only'):
