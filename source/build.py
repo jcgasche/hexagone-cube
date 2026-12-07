@@ -122,6 +122,16 @@ def render_gloss(text, gloss, where, problems):
 
 CITE = re.compile(r'\[\[([a-z0-9_]+(?:\s*,\s*[a-z0-9_]+)*)\]\]')
 def find_cites(text): return [k.strip() for mo in CITE.finditer(text) for k in mo.group(1).split(',')]
+DL_ICON = '<svg class="dl-i" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.5v8.2M4.6 6.6 8 10l3.4-3.4M2.5 12.2v1.6h11v-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+REPORTS = {}                           # source key -> file kept in reports/ at the root of the repository (src/data/reports.json, written by tools/fetch_reports.py)
+def report_link(k, short=False):
+    """A download link to the copy of a source kept in the repository, with a small download icon; '' when there is none."""
+    f = REPORTS.get(k)
+    if not f: return ''
+    fr = LANG['v'] == 'fr'; tip = 'Télécharger le document (PDF)' if fr else 'Download the document (PDF)'
+    return f'<a class="dl" href="reports/{html.escape(f, quote=True)}" download title="{tip}" aria-label="{tip}">{DL_ICON}{"" if short else " PDF"}</a>'
+
+
 def render_cites(text, numbers, sources, where, problems):
     def rep(mo):
         out = []
@@ -129,7 +139,7 @@ def render_cites(text, numbers, sources, where, problems):
             if k not in sources: problems.append(f'{where}: unknown source key [[{k}]]'); continue
             s = sources[k]                             # the tooltip of a citation: the document and what it is used for (in French, only what it is used for)
             tip = html.escape(s['about_' + LANG['v']] if 'about_' + LANG['v'] in s else f"{s['publisher']}: {s['about']}", quote=True)
-            out.append(f'<a href="#sources.{k}" title="{tip}">{numbers[k]}</a>')
+            out.append(f'<a href="#sources.{k}" title="{tip}">{numbers[k]}</a>' + report_link(k, short=True))
         return '<sup class="cite">' + ' '.join(out) + '</sup>' if out else ''
     return CITE.sub(rep, text)
 
@@ -148,7 +158,7 @@ def sources_table(numbers, sources, lang='en'):
             if ab not in about: about.append(ab)
         extra = ''.join(f'<span id="sources.{k}"></span>' for k in keys[1:])
         rows.append(f'<tr class="src-row" id="sources.{keys[0]}"><td class="num">{n}{extra}</td><th>{html.escape(s["publisher"])}</th><td>{html.escape(("\u00a0; " if lang == "fr" else "; ").join(about))}</td>'
-                    f'<td><a href="{url}" target="_blank" rel="noopener">{html.escape(host)}</a></td></tr>')
+                    f'<td>{next((report_link(k) + " " for k in keys if k in REPORTS), "")}<a href="{url}" target="_blank" rel="noopener">{html.escape(host)}</a></td></tr>')
     th = ('N°', 'Éditeur et document', 'Utilisé pour', 'Lien') if lang == 'fr' else ('No.', 'Publisher and document', 'Used for', 'Link')
     return (f'<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="num">{th[0]}</th><th>{th[1]}</th><th>{th[2]}</th><th>{th[3]}</th></tr></thead><tbody>'
             + '\n'.join(rows) + '</tbody></table></div>')
@@ -483,6 +493,7 @@ def build(a, lang, out):
     # pass 1: read sections, substitute numbers, number the sources in order of first citation
     by_url = {}
     gloss = jload(SRC, 'data', 'glossary.json')
+    REPORTS.clear(); REPORTS.update({k: f for k, f in jload(SRC, 'data', 'reports.json').items() if os.path.exists(os.path.join(os.path.dirname(ROOT), 'reports', f))} if exists(SRC, 'data', 'reports.json') else {})
     gloss = {k: {lang: substitute(g.get(lang, g['en']), ctx, 'glossary/' + k, problems)} for k, g in gloss.items()}   # definitions carry {{ }} figures too
     numbers, parts, css, js = {}, [], [read(SRC, 'css', 'base.css'), read(SRC, 'css', 'components.css'), read(SRC, 'algorithms', 'algo.css')], [read(SRC, 'js', f) for f in ('core.js', 'charts.js', 'model.js')] + [read(SRC, 'algorithms', 'algo.js')]
     cat = algo_catalogue(); algo_figs = {}
