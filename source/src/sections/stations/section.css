@@ -51,8 +51,28 @@
 #stations .fig-head #stations-walk-title { font-size: inherit; color: inherit }
 /* The stations in three dimensions */
 #stations .st3 { display: flex; flex-direction: column; gap: 10px }
+#stations .st3-card { display: flex; flex-direction: column; border: 1px solid #22324f; border-radius: 12px; overflow: hidden; background: #0f1b31; box-shadow: 0 6px 22px rgba(8,16,32,.18) }
+#stations .st3-card > .st3-bar { padding: 10px 12px 10px; background: #0f1b31; color: #dfe6f2; border-bottom: 1px solid #22324f }
+#stations .st3-card .seg { background: #16264a; border-color: #36507a }
+#stations .st3-card .seg button { color: #cfdbef; border-left-color: #36507a }
+#stations .st3-card .seg button[aria-pressed="true"] { background: #2f6fd6; color: #fff }
+#stations .st3-card .field > span, #stations .st3-card .field > label, #stations .st3-card .slider label, #stations .st3-card .slider output { color: #cfdbef }
+#stations .st3-panel { background: #121f38; color: #dfe6f2; border-top: 1px solid #22324f; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px }
+#stations .st3-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 16px }
+#stations .st3-group { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid #263a5c; border-radius: 10px; background: rgba(255,255,255,.02) }
+#stations .st3-gname { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #9fb4d6 }
+#stations .st3-chips { display: flex; flex-wrap: wrap; gap: 6px }
+#stations .st3-panel .st3-chip { border-color: #36507a; background: transparent; color: #9fb4d6 }
+#stations .st3-panel .st3-chip[aria-pressed="true"] { background: #1f3a63; color: #fff; border-color: #6aa9ff }
+#stations .st3-panel .st3-chip:disabled { opacity: .35; cursor: default }
+#stations .st3-sliderrow { max-width: 420px }
+#stations .st3-panel .st3-foot { color: #9fb4d6 }
+#stations .st3-panel .st3-dl { background: transparent; color: #9fd2ff; border-color: #6aa9ff }
+#stations .st3-hint-ov { position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; border-radius: 7px; background: rgba(11,20,36,.82); color: #dfe6f2; font-size: 12.5px; pointer-events: none; border: 1px solid rgba(255,255,255,.14) }
+#stations .st3-rotating .st3-canvas { cursor: move }
 #stations .st3-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end }
-#stations .st3-wrap { position: relative; border-radius: 10px; overflow: hidden; background: #0b1424 }
+#stations .st3-modes { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end }
+#stations .st3-wrap { position: relative; overflow: hidden; background: #0b1424 }
 #stations .st3-canvas { display: block; touch-action: none; cursor: grab; outline: none }
 #stations .st3-canvas:active { cursor: grabbing }
 #stations .st3-canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent) }

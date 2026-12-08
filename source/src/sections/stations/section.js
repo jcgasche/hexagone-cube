@@ -343,21 +343,35 @@ PTS.section('stations', function (root) {
       platform: ['#ced8e5', 'rgba(255,255,255,.35)'], hall: ['rgba(225,214,192,.10)', 'rgba(243,233,214,.75)'],
       existing: ['rgba(180,180,190,.07)', 'rgba(205,205,215,.55)'], ground: ['rgba(52,64,86,.10)', 'rgba(255,255,255,.07)'],
       tube_tgv: ['rgba(78,163,255,.07)', 'rgba(78,163,255,.22)'], bore_tgv: ['rgba(78,163,255,.08)', 'rgba(78,163,255,.25)'],
-      bore_rerg: ['rgba(63,224,165,.08)', 'rgba(63,224,165,.25)'], bore_rerf: ['rgba(255,194,75,.08)', 'rgba(255,194,75,.25)'],
+      bore_rerg: ['rgba(63,224,165,.08)', 'rgba(63,224,165,.25)'], bore_rerf: ['rgba(255,194,75,.08)', 'rgba(255,194,75,.25)'], bore_rerd: ['rgba(143,209,79,.08)', 'rgba(143,209,79,.25)'],
       esc: ['rgba(68,215,255,.85)', 'rgba(170,240,255,.9)'], lift: ['rgba(68,215,255,.40)', 'rgba(170,240,255,.7)'],
       train_tgv: ['#e9f6ff', '#7cc8f0'], train_ter: ['#ffe1cf', '#e8946a'], train_rer: ['#d4f7e6', '#4cc794'],
-      old_platform: ['rgba(120,200,140,.35)', 'rgba(150,230,170,.6)'], opening: ['rgba(10,18,34,.9)', '#44d7ff'], link: ['rgba(255,214,140,.08)', 'rgba(255,214,140,.45)']
+      old_platform: ['rgba(120,200,140,.35)', 'rgba(150,230,170,.6)'], old_tube: ['rgba(150,185,230,.10)', 'rgba(150,185,230,.3)'], opening: ['rgba(10,18,34,.9)', '#44d7ff'], link: ['rgba(255,214,140,.08)', 'rgba(255,214,140,.45)']
     };
     const LINE = { track_tgv: '#4ea3ff', track_ter: '#ff8a4c', track_rerg: '#3fe0a5', track_rerf: '#ffc24b', surface: 'rgba(210,210,220,.28)',
-      old_rail: 'rgba(150,185,230,.85)', old_metro: 'rgba(240,110,110,.85)', north: '#ffe9a0' };
-    const LW = { surface: 0.7, old_rail: 2.2, old_metro: 2.2, north: 2 };
+      old_rail: 'rgba(150,185,230,.85)', old_metro: 'rgba(240,110,110,.85)', old_walk: 'rgba(235,225,200,.55)', north: '#ffe9a0', track_rerd: '#8fd14f' };
+    const LW = { surface: 0.7, old_rail: 2.2, old_metro: 2.2, old_walk: 0.9, north: 2 };
     const OPAQUE = { platform: 1, esc: 1, train_tgv: 1, train_ter: 1, train_rer: 1 };
-    const LAYERS = [['street', 'Street and halls'], ['concourse', 'Concourse'], ['access', 'Ways down'], ['upper', 'Upper level'], ['lower', 'Lower level'],
-      ['suburban', 'Suburban platforms'], ['tunnels', 'Tunnels'], ['trains', 'Trains'], ['existing', 'What is there today'], ['dims', 'Dimensions'], ['labels', 'Names']];
+    const GROUPS = [
+      ['RER', [['rer_plat', 'RER platforms'], ['rer_tun', 'RER tunnels'], ['rer_trains', 'RER trains']]],
+      ['TGV and TER', [['upper', 'Upper half'], ['lower', 'Lower half'], ['tgv_tun', 'TGV and TER tunnels'], ['tgv_trains', 'TGV and TER trains']]],
+      ['Infrastructure and the rest', [['street', 'Streets and station halls'], ['concourse', 'Exchange halls'], ['access', 'Escalators and lifts'],
+        ['ex_rail', 'Existing train tracks'], ['ex_metro', 'Existing metro lines'], ['ex_plat', 'Existing RER and metro platforms'], ['ex_walk', 'Existing underground passages'], ['dims', 'Dimensions'], ['labels', 'Names']]]];
+    const LAYERS = [].concat.apply([], GROUPS.map(function (g) { return g[1]; }));
+    // the layer a part is shown in: the model's layers split by kind of train and by what already exists
+    const eff = function (l, k) {
+      if (l === 'suburban') return 'rer_plat';
+      if (l === 'tunnels') return /rer/.test(k || '') ? 'rer_tun' : 'tgv_tun';
+      if (l === 'trains') return k === 'train_rer' ? 'rer_trains' : 'tgv_trains';
+      if (l === 'existing') return k === 'old_metro' ? 'ex_metro' : k === 'old_platform' ? 'ex_plat' : k === 'old_walk' ? 'ex_walk' : 'ex_rail';   // old_rail and old_tube
+      return l;
+    };
+    const VARIANT = {}; Object.keys(G.stations).forEach(function (k) { if (G.stations[k].variant_of) VARIANT[G.stations[k].variant_of] = k; });
     const STATIONS = [['nordest', 'Paris Nord-Est'], ['montparnasse', 'Montparnasse'], ['lyon', 'Gare de Lyon'], ['stlazare', 'Saint-Lazare'], ['chatelet', 'Châtelet-Les Halles']].filter(function (s) { return G.stations[s[0]]; });
     const VIEWS = { iso: [-38, 32], above: [0, 90], side: [0, 0], across: [-90, 0], section: [-62, 22] };
-    const view = function (v) { const ny = G.stations[st.key].fig.north_yaw || 0; return v === 'above' ? [ny, 90] : v === 'iso' ? [ny - 35, 34] : VIEWS[v]; };
-    const st = { key: 'nordest', yaw: -38, pitch: 32, zoom: 1, panx: 0, pany: 0, ez: 1, on: {}, cut: 1, slice: 0, view: 'iso' };
+    const view = function (v) { const ny = G.stations[cur()].fig.north_yaw || 0; return v === 'above' ? [ny, 90] : v === 'iso' ? [ny - 35, 34] : VIEWS[v]; };
+    const st = { key: 'nordest', yaw: -38, pitch: 32, zoom: 1, panx: 0, pany: 0, ez: 1, on: {}, cut: 1, slice: 0, view: 'iso', mode: 'project', variant: 'base' };
+    const cur = function () { return st.variant === 'd' && VARIANT[st.key] ? VARIANT[st.key] : st.key; };
     LAYERS.forEach(function (l) { st.on[l[0]] = true; });
     (function () { const vv = view('iso'); st.yaw = vv[0]; st.pitch = vv[1]; })();
 
@@ -370,7 +384,8 @@ PTS.section('stations', function (root) {
     }
     function build(key) {
       const faces = [], lines = [], marks = [];
-      G.stations[key].prims.forEach(function (q) {
+      G.stations[key].prims.forEach(function (q0) {
+        const q = Object.assign({}, q0, { l: q0.t === 'dim' || q0.t === 'label' ? q0.l : eff(q0.l, q0.k) });
         const n = q.n ? say(q.n) : null;
         if (q.t === 'box') {
           const x = q.x, y = q.y, z = q.z;
@@ -393,24 +408,35 @@ PTS.section('stations', function (root) {
             for (let m = 0; m < M; m++) { const t = m / M * 2 * Math.PI, cs = Math.cos(t) * q.r, sn = Math.sin(t) * q.r; ring.push([q.c[i][0] + s1[0] * cs + s2[0] * sn, q.c[i][1] + s1[1] * cs + s2[1] * sn, q.c[i][2] + s1[2] * cs + s2[2] * sn]); }
             rings.push(ring);
           }
-          for (let i = 0; i + 1 < rings.length; i++) for (let m = 0; m < M; m++) { const o = (m + 1) % M; faces.push({ p: [rings[i][m], rings[i][o], rings[i + 1][o], rings[i + 1][m]], k: q.k, l: q.l, n: n, tube: 1 }); }
-          lines.push({ c: q.c, k: q.k, l: q.l, axis: 1 });
+          for (let i = 0; i + 1 < rings.length; i++) {
+            const a = q.c[i], b = q.c[i + 1], run = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+            const g = (b[2] - a[2]) / run * 1000, zr = (a[2] + b[2]) / 2 - (q.up == null ? 3 : q.up);
+            for (let m = 0; m < M; m++) { const o = (m + 1) % M; faces.push({ p: [rings[i][m], rings[i][o], rings[i + 1][o], rings[i + 1][m]], k: q.k, l: q.l, n: n, tube: 1, g: g, zr: zr }); }
+          }
+          if (q.k !== 'old_tube') lines.push({ c: q.c, k: q.k, l: q.l, axis: 1 });
         } else if (q.t === 'line') lines.push({ c: q.c, k: q.k, l: q.l, n: n });
         else marks.push(q);
       });
       return { faces: faces, lines: lines, marks: marks };
     }
-    let mesh = build(st.key);
+    let mesh = build(cur());
 
     // ---- the canvas and its controls
     const wrap = h('div', { class: 'st3-wrap' }), cv = h('canvas', { class: 'st3-canvas', tabindex: '0', role: 'img' }), ui = h('div', { class: 'st3-ui' });
     const bar = h('div', { class: 'st3-bar' }), keys = h('div', { class: 'st3-layers' }), foot = h('div', { class: 'st3-foot' });
-    host.appendChild(bar); wrap.appendChild(cv); wrap.appendChild(ui); host.appendChild(wrap); host.appendChild(keys); host.appendChild(foot);
-    PTS.seg(bar, STATIONS.map(function (s) { return [s[0], s[1]]; }), st.key, function (v) { st.key = v; mesh = build(v); setView(st.view); table(); }, tr('Station'));
+    const card = h('div', { class: 'st3-card' }), panel = h('div', { class: 'st3-panel' });
+    const hintOv = h('div', { class: 'st3-hint-ov', text: tr('Drag to move · Shift + drag to rotate · Scroll to zoom') });
+    host.appendChild(card); card.appendChild(bar); wrap.appendChild(cv); wrap.appendChild(ui); wrap.appendChild(hintOv); card.appendChild(wrap); card.appendChild(panel); panel.appendChild(keys); panel.appendChild(foot);
+    PTS.seg(bar, STATIONS.map(function (s) { return [s[0], s[1]]; }), st.key, function (v) { st.key = v; mesh = build(cur()); present(); varRow.style.display = VARIANT[v] ? '' : 'none'; setView(st.view); table(); }, tr('Station'));
+    const modeRow = h('div', { class: 'st3-modes' }); bar.appendChild(modeRow);
+    PTS.seg(modeRow, [['today', tr('Today')], ['project', tr('With the project')]], 'project', function (v) { st.mode = v; present(); draw(); }, tr('Situation'));
+    const varRow = h('div', { class: 'st3-variant' }); modeRow.appendChild(varRow);
+    PTS.seg(varRow, [['base', tr('The plan')], ['d', tr('With RER D in the RER G tunnel')]], 'base', function (v) { st.variant = v; mesh = build(cur()); present(); fit(); draw(); table(); }, tr('Variant of the project'));
+    varRow.style.display = VARIANT[st.key] ? '' : 'none';
     function setView(v) {
       st.view = v; const vv = view(v); st.yaw = vv[0]; st.pitch = vv[1];
       st.slice = v === 'across' ? 30 : 0;
-      if (v === 'section' || v === 'across') { const b = bounds(), xs = v === 'across' ? G.stations[st.key].fig.xs + 5 : 0; cutSl.set(Math.max(0.05, Math.min(1, (xs - b.x0) / (b.x1 - b.x0))), true); st.cut = cutSl.get(); }
+      if (v === 'section' || v === 'across') { const b = bounds(), xs = v === 'across' ? G.stations[cur()].fig.xs + 5 : 0; cutSl.set(Math.max(0.05, Math.min(1, (xs - b.x0) / (b.x1 - b.x0))), true); st.cut = cutSl.get(); }
       else { cutSl.set(1, true); st.cut = 1; }
       fit(); draw();
     }
@@ -421,12 +447,24 @@ PTS.section('stations', function (root) {
     ui.appendChild(zb('−', function () { st.zoom /= 1.4; draw(); }, 'Zoom out'));
     ui.appendChild(zb('⟲', function () { fit(); draw(); }, 'Back to the platforms'));
     ui.appendChild(zb('⤢', function () { fit(true); draw(); }, 'The whole station with its tunnels'));
-    LAYERS.forEach(function (l) {
-      const b = h('button', { type: 'button', class: 'st3-chip', 'aria-pressed': 'true', 'data-l': l[0], text: tr(l[1]), onclick: function () { st.on[l[0]] = !st.on[l[0]]; b.setAttribute('aria-pressed', String(st.on[l[0]])); draw(); } });
-      keys.appendChild(b);
+    const groupsEl = h('div', { class: 'st3-groups' }), chips = {};
+    keys.appendChild(groupsEl);
+    GROUPS.forEach(function (g) {
+      const col = h('div', { class: 'st3-group' }), list = h('div', { class: 'st3-chips' });
+      col.appendChild(h('div', { class: 'st3-gname', text: tr(g[0]) })); col.appendChild(list); groupsEl.appendChild(col);
+      g[1].forEach(function (l) {
+        const b = h('button', { type: 'button', class: 'st3-chip', 'aria-pressed': 'true', 'data-l': l[0], text: tr(l[1]), onclick: function () { st.on[l[0]] = !st.on[l[0]]; b.setAttribute('aria-pressed', String(st.on[l[0]])); draw(); } });
+        chips[l[0]] = b; list.appendChild(b);
+      });
     });
-    const cutSl = PTS.slider(keys, { label: tr('Cut along the station'), min: 0.05, max: 1, step: 0.01, value: 1, format: function (v) { return v >= 1 ? tr('whole station') : Math.round(v * 100) + ' %'; } }, function (v) { st.cut = v; draw(); });
-    foot.appendChild(h('span', { class: 'st3-hint', text: tr('Drag to turn; Shift + drag to move; Ctrl + wheel or pinch to zoom. Hover a part for its name.') }));
+    function present() {        // grey out the layers this station does not have
+      const has = {};
+      mesh.faces.forEach(function (f) { has[f.l] = 1; }); mesh.lines.forEach(function (f) { has[f.l] = 1; }); mesh.marks.forEach(function (f) { has[f.l] = 1; });
+      Object.keys(chips).forEach(function (l) { const off = !has[l] || (st.mode === 'today' && !TODAY[l]); chips[l].disabled = off; chips[l].title = !has[l] ? tr('Not in this station') : off ? tr('Not built today') : ''; });
+    }
+    const sliderRow = h('div', { class: 'st3-sliderrow' }); keys.appendChild(sliderRow);
+    const cutSl = PTS.slider(sliderRow, { label: tr('Cut along the station'), min: 0.05, max: 1, step: 0.01, value: 1, format: function (v) { return v >= 1 ? tr('whole station') : Math.round(v * 100) + ' %'; } }, function (v) { st.cut = v; draw(); });
+    foot.appendChild(h('span', { class: 'st3-hint', text: tr('Drag to move the model; hold Shift and drag to rotate it; scroll or pinch to zoom. On a touch screen, drag with two fingers to rotate. Hover a part for its name.') }));
     foot.appendChild(h('button', { type: 'button', class: 'st3-dl', text: tr('Download this model (.obj, metres)'), onclick: obj }));
 
     // ---- projection
@@ -437,14 +475,25 @@ PTS.section('stations', function (root) {
       return [u, z * Math.cos(b) + v * Math.sin(b), v * Math.cos(b) - z * Math.sin(b)];   // screen x, screen up, depth (away)
     }
     function P(p) { const r = rot(p); return [ox + st.panx + r[0] * k * st.zoom, oy + st.pany - r[1] * k * st.zoom, r[2]]; }
-    function visible(l) { return st.on[l]; }
+    const TODAY = { street: 1, buildings: 1, ex_rail: 1, ex_metro: 1, ex_plat: 1, ex_walk: 1, labels: 1 };
+    function visible(l) { return st.on[l] && (st.mode === 'project' || TODAY[l]); }
+    function shown(f) {          // with the project, the surface tracks of a station whose surface field closes are gone
+      if (f.k === 'surface' && st.mode === 'project' && G.stations[cur()].fig.surface_closes) return false;
+      if (f.k === 'opening' && st.mode === 'today') return false;
+      // the covered platforms of a terminal under a slab (OpenStreetMap layer -1) close with its surface tracks
+      if ((f.k === 'old_platform' || f.k === 'old_rail' || f.k === 'old_tube') && st.mode === 'project' && G.stations[cur()].fig.surface_closes) {
+        const pts = f.p || f.c;
+        if (pts && Math.max.apply(null, pts.map(function (q) { return q[2]; })) > (f.k === 'old_tube' ? -6 : -9.5)) return false;
+      }
+      return visible(f.l);
+    }
     function cutX() { const b = bounds(); return b.x0 + (b.x1 - b.x0) * st.cut; }
     function bounds() {
       let x0 = 1e9, x1 = -1e9;
       mesh.faces.forEach(function (f) { if (f.l === 'street') return; f.p.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); }); });
       return { x0: x0, x1: x1 };
     }
-    const CORE = { upper: 1, lower: 1, suburban: 1, concourse: 1 };
+    const CORE = { upper: 1, lower: 1, rer_plat: 1, concourse: 1 };
     function fit(all) {
       let a = [1e9, 1e9], b = [-1e9, -1e9];
       mesh.faces.forEach(function (f) { if (f.l === 'street' || !visible(f.l) || (!all && (!CORE[f.l] || f.k === 'fan'))) return; (st.cut < 1 ? clip(f.p, cutX()) || [] : f.p).forEach(function (p) { const r = rot(p); a = [Math.min(a[0], r[0]), Math.min(a[1], r[1])]; b = [Math.max(b[0], r[0]), Math.max(b[1], r[1])]; }); });
@@ -469,14 +518,14 @@ PTS.section('stations', function (root) {
       ctx.fillStyle = '#0b1424'; ctx.fillRect(0, 0, W, Hh);
       const xc = st.cut < 1 ? cutX() : Infinity, items = [];
       mesh.faces.forEach(function (f) {
-        if (!visible(f.l)) return;
+        if (!shown(f)) return;
         const poly = xc < Infinity && f.k !== 'ground' ? clip(f.p, xc) : f.p;
         if (!poly) return;
         const pp = poly.map(P); let d = 0; pp.forEach(function (q) { d += q[2]; });
         items.push({ f: f, pp: pp, d: d / pp.length, cut: poly !== f.p });
       });
       mesh.lines.forEach(function (ln) {
-        if (!visible(ln.l)) return;
+        if (!shown(ln)) return;
         for (let i = 0; i + 1 < ln.c.length; i++) {
           let a3 = ln.c[i], b3 = ln.c[i + 1];
           if (a3[0] > xc && b3[0] > xc) continue;
@@ -506,6 +555,7 @@ PTS.section('stations', function (root) {
       ctx.lineJoin = 'round';
       mesh.marks.forEach(function (q) {
         if (!visible(q.l)) return;
+        if (st.mode === 'today' && !(q.c === 'hall' || q.c === 'old' || q.c === 'north')) return;
         if (q.only && q.only !== (st.slice ? 'across' : '')) return;
         if (!q.only && st.slice) return;
         if (xc < Infinity && (q.t === 'dim' ? Math.max(q.a[0], q.b[0]) : q.at[0]) > xc + 1) return;
@@ -523,7 +573,28 @@ PTS.section('stations', function (root) {
           text(ctx, say(q.txt), p[0] + (q.dx || 0), p[1] + (q.dy || 0) - 6, col, q.c === 'lvl' || q.c === 'lvlL' ? 'left' : 'center', q.c === 'lvlname' || q.c === 'lvlL');
         }
       });
-      cv.setAttribute('aria-label', say(G.stations[st.key].name) + ': ' + tr('three-dimensional model of the station'));
+      compass(ctx);
+      cv.setAttribute('aria-label', say(G.stations[cur()].name) + ': ' + tr('three-dimensional model of the station'));
+    }
+    // a small compass in the corner, turned and tilted with the model: the street plane as a disc, north in red
+    function compass(ctx) {
+      const b = (G.stations[cur()].fig.brg || 0) * Math.PI / 180, R = 30, cx = W - 52, cy = Hh - 56;
+      const dir = function (e, n, z) { const r = rot([e * Math.sin(b) + n * Math.cos(b), -e * Math.cos(b) + n * Math.sin(b), (z || 0) / st.ez]); return [cx + r[0] * R, cy - r[1] * R, r[2]]; };
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) { const t = i / 48 * 2 * Math.PI, q = dir(Math.cos(t), Math.sin(t)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+      ctx.fillStyle = 'rgba(20,34,58,.85)'; ctx.fill(); ctx.strokeStyle = 'rgba(200,220,255,.55)'; ctx.lineWidth = 1; ctx.stroke();
+      const up = dir(0, 0, 0.9 * st.ez); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(up[0], up[1]); ctx.strokeStyle = 'rgba(200,220,255,.35)'; ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]);
+      const arrow = function (e, n, col) {
+        const tip = dir(e * 0.95, n * 0.95), l = dir(-n * 0.18, e * 0.18), r = dir(n * 0.18, -e * 0.18);
+        ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(l[0], l[1]); ctx.lineTo(r[0], r[1]); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+      };
+      arrow(0, -1, 'rgba(225,232,245,.85)'); arrow(0, 1, '#ff5a5a');
+      ctx.font = '600 11px ' + (getComputedStyle(document.body).getPropertyValue('--body') || 'sans-serif'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      [[0, 1.32, FR ? 'N' : 'N', '#ff8080'], [0, -1.32, 'S', '#dfe6f2'], [1.32, 0, FR ? 'E' : 'E', '#dfe6f2'], [-1.32, 0, FR ? 'O' : 'W', '#dfe6f2']].forEach(function (a) {
+        const q = dir(a[0], a[1]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(11,20,36,.9)'; ctx.strokeText(a[2], q[0], q[1]); ctx.fillStyle = a[3]; ctx.fillText(a[2], q[0], q[1]);
+      });
+      ctx.restore(); ctx.textBaseline = 'alphabetic';
     }
     function clip(pts, xc) {
       const one = clip1(pts, xc, 1);
@@ -561,23 +632,34 @@ PTS.section('stations', function (root) {
 
     // ---- interaction
     let drag = null; const touches = new Map();
-    cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 2, d0: null }; });
+    cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, d0: null, m0: null }; });
     cv.addEventListener('pointermove', function (e) {
       if (!drag) { hover(e); return; }
       const prev = touches.get(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]);
-      if (touches.size === 2) {
-        const p = Array.from(touches.values()), d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-        if (drag.d0) st.zoom *= d / drag.d0; drag.d0 = d; draw(); return;
+      if (touches.size === 2) {         // two fingers: pinch to zoom, move together to rotate
+        const p = Array.from(touches.values()), d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), mid = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2];
+        if (drag.d0) st.zoom *= d / drag.d0;
+        if (drag.m0) { st.yaw = (st.yaw + (mid[0] - drag.m0[0]) * 0.4) % 360; st.pitch = Math.max(0, Math.min(90, st.pitch + (mid[1] - drag.m0[1]) * 0.3)); }
+        drag.d0 = d; drag.m0 = mid; draw(); return;
       }
       if (!prev) return;
       const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
-      if (drag.pan) { st.panx += dx; st.pany += dy; } else { st.yaw = (st.yaw + dx * 0.4) % 360; st.pitch = Math.max(0, Math.min(90, st.pitch + dy * 0.3)); }
+      if (e.shiftKey || (e.buttons & 2)) { st.yaw = (st.yaw + dx * 0.4) % 360; st.pitch = Math.max(0, Math.min(90, st.pitch + dy * 0.3)); }
+      else { st.panx += dx; st.pany += dy; }
       draw();
     });
     const end = function (e) { touches.delete(e.pointerId); if (!touches.size) drag = null; };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    cv.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); st.zoom *= Math.exp(-e.deltaY * 0.002); draw(); }, { passive: false });
+    cv.addEventListener('wheel', function (e) {          // zoom towards the cursor
+      e.preventDefault();
+      const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      const f = Math.exp(-Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode === 1 ? 33 : 1))) * 0.0022);
+      const cx = ox + st.panx, cy = oy + st.pany;
+      st.panx += (mx - cx) * (1 - f); st.pany += (my - cy) * (1 - f); st.zoom *= f; draw();
+    }, { passive: false });
+    cv.addEventListener('keydown', function (e) { if (e.key === 'Shift') wrap.classList.add('st3-rotating'); });
+    cv.addEventListener('keyup', function (e) { if (e.key === 'Shift') wrap.classList.remove('st3-rotating'); });
     cv.addEventListener('keydown', function (e) {
       const m = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 4], ArrowDown: [0, -4] }[e.key];
       if (m) { e.preventDefault(); st.yaw += m[0]; st.pitch = Math.max(0, Math.min(90, st.pitch + m[1])); draw(); }
@@ -596,7 +678,11 @@ PTS.section('stations', function (root) {
           continue;
         }
         if (!it.f.n) continue;
-        if (inside(pt, it.pp)) { PTS.tip.show('<b>' + PTS.esc(it.f.n) + '</b>', e); return; }
+        if (inside(pt, it.pp)) {
+          let more = '';
+          if (it.f.g != null) more = '<br>' + tr('Slope') + ' ' + F.n(Math.abs(it.f.g), 1) + ' ‰ ' + (Math.abs(it.f.g) < 0.5 ? tr('(level)') : it.f.g > 0 ? tr('rising away from the station') : tr('falling away from the station')) + '<br>' + tr('Rails at') + ' ' + F.n(-it.f.zr, 1) + ' m';
+          PTS.tip.show('<b>' + PTS.esc(it.f.n) + '</b>' + more, e); return;
+        }
       }
       if (PTS.tip.hide) PTS.tip.hide();
     }
@@ -605,7 +691,7 @@ PTS.section('stations', function (root) {
     // ---- the figures of the station shown, under the model
     const tbl = h('div', { class: 'st3-table' }); host.appendChild(tbl);
     function table() {
-      const f = G.stations[st.key].fig, m = function (x, d) { return F.n(x, d || 0) + (FR ? ' m' : ' m'); };
+      const f = G.stations[cur()].fig, m = function (x, d) { return F.n(x, d || 0) + (FR ? ' m' : ' m'); };
       const rows = f.levels.map(function (l) {
         const kinds = Object.keys(l.kinds).map(function (kk) { return l.kinds[kk] + ' ' + tr(kk); }).join(', ');
         const nm = say(l.name), cut = nm.indexOf(':');
@@ -615,7 +701,8 @@ PTS.section('stations', function (root) {
       PTS.table(tbl, [{ key: 'a', label: tr('Level') }, { key: 'g', label: tr('Trains') }, { key: 'b', label: tr('Rails'), num: 1 }, { key: 'c', label: tr('Platform tracks') }, { key: 'd', label: tr('Length of the box'), num: 1 }, { key: 'e', label: tr('Width of the box'), num: 1 }, { key: 'f', label: tr('Widths of the platforms'), num: 1 }], rows);
       tbl.appendChild(h('ul', { class: 'st3-facts' },
         h('li', { text: tr('Length from the first to the last point of the station:') + ' ' + m(f.length) + (FR ? ' ; ' : '; ') + tr('width of all the boxes side by side:') + ' ' + m(f.width) }),
-        h('li', { text: tr('Exchange hall:') + ' ' + m(-f.hall_floor, 1) + ' ' + tr('below the street,') + ' ' + f.esc_street + ' ' + tr('escalators from the hall at the street') + (FR ? ' ; ' : '; ') + f.esc_plat + ' ' + tr('escalators between the exchange hall and the platforms') }),
+        h('li', { text: tr('Exchange hall:') + ' ' + m(-f.hall_floor, 1) + ' ' + tr('below the street,') + ' ' + f.esc_street + ' ' + tr('escalators up to the street') + (FR ? ' ; ' : '; ') + f.esc_plat + ' ' + tr('escalators between the exchange hall and the platforms') }),
+        h('li', { text: tr('Ways in:') + ' ' + (f.esc_direct ? f.esc_direct + ' ' + tr('escalators straight from the hall at the street to the platforms, in two rows') : tr('from the exchange hall')) }),
         h('li', { text: tr('Excavated volume of the boxes, fans and halls:') + ' ' + F.n(f.vol / 1e3, 0) + (FR ? ' 000 m³' : ',000 m³') + ', ' + F.n(f.vol_vs_magenta, 1) + tr(' times the cavern of Magenta') })));
       const tn = f.tunnels, ids = Object.keys(tn);
       tbl.appendChild(h('h4', { class: 'st3-h', text: tr('The tunnels leaving the station, as drawn') }));
@@ -638,7 +725,7 @@ PTS.section('stations', function (root) {
 
     // ---- export as a Wavefront .obj file, in metres, z up
     function obj() {
-      const out = ['# ' + say(G.stations[st.key].name) + ' - Hexagone3, model/stations3d.py. Metres; x along the tracks, y across, z up (0 = street).'];
+      const out = ['# ' + say(G.stations[cur()].name) + ' - Hexagone3, model/stations3d.py. Metres; x along the tracks, y across, z up (0 = street).'];
       let nv = 0; const groups = {};
       mesh.faces.forEach(function (f) { (groups[f.l + '_' + f.k] = groups[f.l + '_' + f.k] || []).push(f); });
       Object.keys(groups).forEach(function (g) {
@@ -654,6 +741,6 @@ PTS.section('stations', function (root) {
       cv.width = W * dpr; cv.height = Hh * dpr; cv.style.width = W + 'px'; cv.style.height = Hh + 'px';
       fit(); draw();
     });
-    table();
+    present(); table();
   })();
 });

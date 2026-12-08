@@ -56,7 +56,7 @@ GAP_OLD = 5.0        # m, least ground under an existing tunnel or station (Char
 MERGE = 220.0        # m (also in stations_spec.py), length of the chamber where the two single-track tubes of one tunnel join into one two-track tunnel
 ESC_SLOPE = 30.0     # degrees, slope of an escalator
 GAP_BOX = 12.0       # m of ground between two boxes side by side
-LEN = {'TGV': 400.0, 'TER': 350.0, 'TGV/TER': 400.0, 'RER G': 225.0, 'RER F': 225.0}   # replaced by the plan's figures in main()
+LEN = {'TGV': 400.0, 'TER': 350.0, 'TGV/TER': 400.0, 'RER G': 225.0, 'RER F': 225.0, 'RER D': 225.0}   # replaced by the plan's figures in main()
 MAGENTA = {'length': 225.0, 'width': 54.0, 'height': 13.5, 'depth': 30.0}   # [magenta] (also src/sections/stations/data.json)
 
 T = lambda en, fr: {'en': en, 'fr': fr}
@@ -105,7 +105,7 @@ def fan_len(throat, n, tunnels):
 
 
 def kind_key(k):
-    return {'TGV': 'tgv', 'TER': 'ter', 'TGV/TER': 'tgv', 'RER G': 'rerg', 'RER F': 'rerf'}[k]
+    return {'TGV': 'tgv', 'TER': 'ter', 'TGV/TER': 'tgv', 'RER G': 'rerg', 'RER F': 'rerf', 'RER D': 'rerd'}[k]
 
 
 class Model:
@@ -160,7 +160,7 @@ def level(M, lv, throat):
         xe = xa if sgn < 0 else xb
         n, k = len(tracks) // lv.get('dirs', 1), len(names)
         F = fan_len(throat, n, k)
-        gap = 2 * TUBE_R + 6.0
+        gap = 2 * TUBE_R + 6.0 if not (lv.get('dirs', 1) == 2 and len(names) == 2) else 2 * BORE_R + GAP_OWN + 1.5
         ys = [lv['yc']] if k == 1 else [lv['yc'] + gap / 2.0, lv['yc'] - gap / 2.0]
         r_out = BORE_R if lv.get('dirs', 1) == 2 else TUBE_R
         wf = (k - 1) * gap + 2 * r_out + 2 * WALL_T
@@ -274,7 +274,10 @@ def checks(tun, old, boxes):
         worst = {}
         for o in old:
             c = o['dense']
-            g, ia, ib = G.min_gap(a['c'], a['rad'], c, o['r'])
+            ca = a['c']
+            if a.get('joins_old') and any(j in o['name'] for j in a['joins_old']):
+                ca = ca[:max(1, len(ca) - 60)]               # a branch that joins this existing tunnel: its last 300 m meet it on purpose
+            g, ia, ib = G.min_gap(ca, a['rad'], c, o['r'])
             if g < 15:
                 key = o['name']
                 if key not in worst or g < worst[key]['gap']:
@@ -304,6 +307,8 @@ def station(key, sp, throat):
     exits = {}
     for g in levels: exits.update(g['exits'])
     tun = tunnels(F, M, sp, exits)
+    for t in sp['tunnels']:
+        if t.get('joins_old') and t['id'] in tun: tun[t['id']]['joins_old'] = t['joins_old']
 
     # the extent of the model, for the map of what is there
     xs = np.concatenate([t['x'] for t in tun.values()]); ys = np.concatenate([t['y'] for t in tun.values()])
@@ -315,8 +320,15 @@ def station(key, sp, throat):
         d[:, 2] += G.OLD_UP
         o['dense'] = d; old.append(o)
         M.line(o['pts'], 'old_' + o['kind'], 'existing', T(o['name'] + (' (depth estimated)' if o['note'] == 'layer' else ''), o['name'] + (' (profondeur estimée)' if o['note'] == 'layer' else '')))
+        if o['kind'] == 'rail' and len(o['pts']) > 1:       # RER and main-line tunnels drawn as tubes, so that one is seen above the other
+            M.tube([[q[0], q[1], q[2] + G.OLD_UP] for q in o['pts']], G.R_OLD_RAIL, 'old_tube', 'existing',
+                   T(G.line_name(o['name']) + (' tunnel (depth estimated)' if o['note'] == 'layer' else ' tunnel'), 'Tunnel ' + G.line_name(o['name']) + (' (profondeur estimée)' if o['note'] == 'layer' else '')))
+            M.p[-1]['up'] = G.OLD_UP
     for p in E['plat']:
-        M.prism(p['poly'], [p['z'], p['z'] + PLAT_H + 0.3], 'old_platform', 'existing', T(p['name'] or 'platform', p['name'] or 'quai'))
+        M.prism(p['poly'], [p['z'], p['z'] + PLAT_H + 0.3], 'old_platform', 'existing', T(p.get('name_en') or p['name'] or 'platform', p.get('name_fr') or p['name'] or 'quai'))
+    for w in E.get('walk', []):
+        M.line([[a, b, w['z']] for a, b in w['pts']], 'old_walk', 'existing', T('Underground passage of today’s station (' + ('stairs' if w['kind'] == 'steps' else 'corridor') + ', depth estimated)',
+               'Passage souterrain de la gare actuelle (' + ('escalier' if w['kind'] == 'steps' else 'couloir') + ', profondeur estimée)'))
     for s in E['surf']:
         M.line([[a, b, 0.05] for a, b in s], 'surface', 'street')
     for h in E['halls']:
@@ -330,6 +342,10 @@ def station(key, sp, throat):
     # exchange halls across the boxes, ways down, escalators from the street
     y_lo = min(g['y'][0] for g in levels); y_hi = max(g['y'][1] for g in levels)
     halls = []
+    if sp.get('xhall_full'):                                 # one exchange hall over the whole length of the platforms (Charles 8 Dec 2026)
+        xf = sp['xhall_full']
+        x0h = min(g['x'][0] for g in levels) + xf.get('trim', [0.0, 0.0])[0]; x1h = max(g['x'][1] for g in levels) - xf.get('trim', [0.0, 0.0])[1]
+        sp['xhalls'] = [dict(xf, x=[x0h, x1h])] + sp.get('xhalls', [])
     for hx in sp['xhalls']:
         zf = hx['floor']; hy = hx.get('y', [y_lo, y_hi])
         M.box([hx['x'][0], hx['x'][1]], hy, [zf - SLAB, zf], 'slab', 'concourse')
@@ -344,22 +360,49 @@ def station(key, sp, throat):
         for hx in halls:
             if hx['x'][1] < g['x'][0] + 20 or hx['x'][0] > g['x'][1] - 20: continue
             if g['y'][1] < hx.get('y', [-1e9, 1e9])[0] or g['y'][0] > hx.get('y', [-1e9, 1e9])[1]: continue
-            xc = min(max((hx['x'][0] + hx['x'][1]) / 2, g['x'][0] + run / 2 + 15), g['x'][1] - run / 2 - 15)
+            rise_h = hx['floor'] - (g['rail'] + PLAT_H); run_x = rise_h / math.tan(math.radians(ESC_SLOPE))
+            a0, a1 = max(hx['x'][0], g['x'][0]), min(hx['x'][1], g['x'][1])
+            n_up = hx.get('ups', 1)
+            xcs = [a0 + (a1 - a0) * (i + 0.5) / n_up for i in range(n_up)]
+            per = hx.get('per', 3)
+            for xc0 in xcs:
+                xc = min(max(xc0, g['x'][0] + run_x / 2 + 15), g['x'][1] - run_x / 2 - 15)
+                for p0, p1 in g['plats']:
+                    if p1 - p0 < SIDE - 0.1: continue
+                    yc = (p0 + p1) / 2
+                    hy = hx.get('y', [-1e9, 1e9])
+                    dys = (-3.2, 0.0, 3.2) if per == 3 else (-1.6, 1.6)
+                    yl = [yc + dy for dy in dys if hy[0] + 0.7 <= yc + dy <= hy[1] - 0.7]
+                    if not yl: continue
+                    for yy in yl:
+                        M.ramp([xc - run_x / 2, yy, g['rail'] + PLAT_H], [xc + run_x / 2, yy, hx['floor']], 1.4, 'esc', 'access', T('Escalator up from the platform to the exchange hall', 'Escalier mécanique du quai vers la salle d’échanges'))
+                        n_esc += 1
+                    yc = yl[len(yl) // 2] if len(yl) < 3 else yc
+                    M.box([xc + run_x / 2 + 4, xc + run_x / 2 + 7], [yc - 1.5, yc + 1.5], [g['rail'] + PLAT_H, hx['floor'] + HALL_H], 'lift', 'access', T('Lift', 'Ascenseur'))
+                g['xways'].append(round(xc))
+    # the ways in: rows of escalators from the hall at the street straight down to every platform, without stopping at the exchange hall
+    n_direct = 0
+    for row in sp.get('rows', []):
+        for g in levels:
+            if row.get('levels') and g['id'] not in row['levels']: continue
+            zp = g['rail'] + PLAT_H; run_d = -zp / math.tan(math.radians(ESC_SLOPE)); dr = row.get('dir', 1)
+            land = row['land'] if 'land' in row else row['start'] + dr * run_d
+            land = min(max(land, g['x'][0] + 12), g['x'][1] - 12)
+            x_st = land - dr * run_d
             for p0, p1 in g['plats']:
-                if p1 - p0 < ISLAND - 0.1: continue
+                if p1 - p0 < SIDE - 0.1: continue
                 yc = (p0 + p1) / 2
-                hy = hx.get('y', [-1e9, 1e9])
-                yl = [yc + dy for dy in (-3.2, 0.0, 3.2) if hy[0] + 0.7 <= yc + dy <= hy[1] - 0.7]
-                if not yl: continue
-                for yy in yl:
-                    M.ramp([xc - run / 2, yy, g['rail'] + PLAT_H], [xc + run / 2, yy, hx['floor']], 1.4, 'esc', 'access')
-                    n_esc += 1
-                yc = yl[len(yl) // 2] if len(yl) < 3 else yc
-                M.box([xc + run / 2 + 4, xc + run / 2 + 7], [yc - 1.5, yc + 1.5], [g['rail'] + PLAT_H, hx['floor'] + HALL_H], 'lift', 'access')
-            g['xways'].append(round(xc))
+                for yy in (yc - 1.6, yc + 1.6):
+                    M.ramp([x_st, yy, 0.0], [land, yy, zp], 1.4, 'esc', 'access', T('Escalator down from the hall at the street straight to the platform', 'Escalier mécanique du hall au niveau de la rue directement jusqu’au quai'))
+                    n_direct += 1
+                M.box(sorted([x_st, x_st + dr * 8.0]), [yc - 4.0, yc + 4.0], [-0.3, 0.05], 'opening', 'street', T('Way down to the platform', 'Descente vers le quai'))
+                xl = land + dr * 4.0
+                M.box(sorted([xl, xl + dr * 3.0]), [yc - 1.5, yc + 1.5], [zp, 0.0], 'lift', 'access', T('Lift from the street hall to the platform', 'Ascenseur du hall de la rue au quai'))
     zf0 = halls[0]['floor']
     run_h = -zf0 / math.tan(math.radians(ESC_SLOPE))
     n_street = 0
+    for nt in sp.get('notes', []):
+        M.label(nt['at'], nt['txt'], 'labels', 'hall')
     for o in sp.get('openings', []):                         # banks of escalators from the hall at the street down to the exchange hall
         x0, yc, nb = o['x'], o['y'], o['n']
         M.box([x0 - 2, x0 + run_h + 2], [yc - nb * 1.7 - 1, yc + nb * 1.7 + 1], [-0.3, 0.05], 'opening', 'street')
@@ -435,10 +478,10 @@ def station(key, sp, throat):
                'z0': round(float(t['z'][0]), 1), 'z1': round(float(t['z'][-1]), 1), 'zmin': round(float(t['z'].min()), 1), 'joins': t.get('joins')} for k, t in tun.items()}
     fig = {'levels': [lvl_fig(g) for g in levels], 'hall_floor': zf0, 'width': y_hi - y_lo, 'length': length,
            'vol': vol, 'vol_vs_magenta': vol / (MAGENTA['length'] * MAGENTA['width'] * MAGENTA['height']),
-           'esc_plat': n_esc, 'esc_street': n_street, 'run_hall': run_h, 'rise_hall': -zf0, 'runs': runs,
+           'esc_plat': n_esc, 'esc_street': n_street, 'esc_direct': n_direct, 'run_hall': run_h, 'rise_hall': -zf0, 'runs': runs,
            'platform_tracks': sum(len(g['tracks']) for g in levels), 'tunnels': tub,
            'own': own, 'old': olds, 'n_old': len(old), 'n_surf': len(E['surf']),
-           'deepest_rail': min(g['rail'] for g in levels), 'north_yaw': F.north_yaw(), 'brg': sp['brg']}
+           'deepest_rail': min(g['rail'] for g in levels), 'north_yaw': F.north_yaw(), 'brg': sp['brg'], 'surface_closes': bool(sp.get('surface_closes'))}
     byid = {g['id']: g for g in levels}
     fig['rail_up'] = (byid.get('A') or levels[0])['rail']
     fig['rail_low'] = (byid.get('B') or byid.get('A') or levels[0])['rail']
@@ -474,7 +517,7 @@ from stations_spec import specs   # noqa: E402  (the five stations, in their own
 def main():
     N = json.load(open(NE_JSON))
     throat = json.load(open(THROAT_JSON))
-    LEN.update({'TGV': float(N['len']['hs']), 'TGV/TER': float(N['len']['hs']), 'TER': float(N['len']['ter']), 'RER G': float(N['len']['sub']), 'RER F': float(N['len']['sub'])})
+    LEN.update({'TGV': float(N['len']['hs']), 'TGV/TER': float(N['len']['hs']), 'TER': float(N['len']['ter']), 'RER G': float(N['len']['sub']), 'RER F': float(N['len']['sub']), 'RER D': float(N['len']['sub'])})
     S = specs(N)
     only = os.environ.get('ST3_ONLY')
     out = {'params': {'edge': EDGE, 'pair': PAIR, 'wall': WALL, 'island': ISLAND, 'side': SIDE, 'wall_t': WALL_T, 'plat_h': PLAT_H, 'clear': CLEAR,
@@ -486,7 +529,7 @@ def main():
         if only and key != only: continue
         M, fig = station(key, sp, throat)
         fig['xs'] = sp['xs']
-        out['stations'][key] = {'name': sp['name'], 'prims': M.p, 'fig': fig}
+        out['stations'][key] = {'name': sp['name'], 'prims': M.p, 'fig': fig, **({'variant_of': sp['variant_of']} if sp.get('variant_of') else {})}
         bad_own = [c for c in fig['own'] if not c['ok']]; bad_old = [c for c in fig['old'] if not c['ok']]
         print(f"{key:13s} levels {[(l['id'], l['rail'], l['tracks'], round(l['width_out'], 1)) for l in fig['levels']]} length {fig['length']:.0f} "
               f"vol {fig['vol']/1e3:.0f}k = {fig['vol_vs_magenta']:.1f} Magenta; prims {len(M.p)}; own conflicts {len(bad_own)}, old conflicts {len(bad_old)}")
@@ -497,12 +540,14 @@ def main():
         for c in fig['old']:
             print('   old', c['t'], '|', c['old'], c['kind'], 'gap', c['gap'], 'OK' if c['ok'] else 'CONFLICT', 'z old', c['z_old'], 'new', c['z_new'], c['at'], c['note'])
     if only: return out
-    tot = sum(s['fig']['vol'] for s in out['stations'].values())
+    base = [s for s in out['stations'].values() if not s.get('variant_of')]   # the plan's five stations; variants are shown apart
+    tot = sum(s['fig']['vol'] for s in base)
     out['total_vol'] = tot
     out['total_vs_magenta'] = tot / out['params']['magenta_vol']
-    F5 = [s['fig'] for s in out['stations'].values()]
+    F5 = [s['fig'] for s in base]
     out['total_esc_street'] = sum(f['esc_street'] for f in F5)
     out['total_esc_plat'] = sum(f['esc_plat'] for f in F5)
+    out['total_esc_direct'] = sum(f['esc_direct'] for f in F5)
     out['total_cross'] = sum(f['n_cross'] for f in F5)
     out['total_old_checked'] = sum(f['n_old'] for f in F5)
     out['min_own'] = min(f['min_own'] for f in F5 if f['own'])

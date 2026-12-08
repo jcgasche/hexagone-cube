@@ -99,10 +99,54 @@ def existing(frame, elements, box, overrides):
             z = LAYER_Z.get(int(low), -32.0)
             for ov in overrides:
                 if ov[0](t): z = ov[1]; break
-            out['plat'].append({'name': t.get('name') or '', 'poly': simplify(pts, 1.0), 'z': z})
+            out['plat'].append({'name': t.get('name') or '', 'poly': simplify(pts, 1.0), 'z': z,
+                                'mode': 'metro' if t.get('subway') == 'yes' else 'rail' if t.get('train') == 'yes' else None})
+        elif (t.get('indoor') in ('corridor', 'area', 'room') or t.get('highway') in ('footway', 'steps', 'corridor')) and low < 0 and len(pts) > 1:
+            # underground passages of today's stations: the map gives their floor number only; 5 m a floor is our estimate
+            out.setdefault('walk', []).append({'pts': simplify(pts, 1.0), 'z': 5.0 * low, 'kind': t.get('highway') or t.get('indoor')})
         elif t.get('building') == 'train_station' and len(pts) > 3:
             out['halls'].append({'name': t.get('name') or '', 'poly': simplify(pts, 1.5)})
+    name_platforms(frame, elements, out)
     return out
+
+
+def line_name(n):
+    """'RER B - Ligne de Sceaux;RER D - ...' -> 'RER B / RER D'; 'Métro 4' stays; an SNCF line name stays as it is."""
+    parts = [q.split(' - ')[0].strip() for q in (n or '').split(';') if q.strip()]
+    return ' / '.join(dict.fromkeys(parts)) or n
+
+
+def name_platforms(frame, elements, out):
+    """Give each underground platform the line(s) whose tracks run along it and the name of its stop (the platform's own name,
+    else the nearest named station or stop of the map within 250 m), so that line 4 at Châtelet and at Les Halles are told apart."""
+    stops = []
+    for e in elements:
+        t = e.get('tags', {})
+        if e['type'] == 'node' and t.get('name') and (t.get('railway') in ('station', 'stop', 'halt') or t.get('public_transport') in ('station', 'stop_position')):
+            stops.append((np.array(frame.xy(e['lat'], e['lon'])), t['name']))
+    segs = []
+    for o in out['old']:
+        P = np.array([q[:2] for q in o['pts']], float)
+        for i in range(len(P) - 1): segs.append((P[i], P[i + 1], line_name(o['name']), o['pts'][i][2], o['kind']))
+    for p in out['plat']:
+        poly = np.array(p['poly'], float); c = poly.mean(axis=0)
+        near, any_ = {}, {}
+        for a, b, nm, zt, kd in segs:
+            if nm in ('rail', 'metro') or (p.get('mode') and kd != p['mode']): continue
+            d = b - a; L2 = float(d @ d) or 1.0
+            dist = min(float(np.linalg.norm(a + max(0.0, min(1.0, float((q - a) @ d) / L2)) * d - q)) for q in list(poly) + [c])
+            if dist >= 9.0: continue
+            any_[nm] = min(any_.get(nm, 1e9), dist)
+            if abs(zt - p['z']) <= 3.0: near[nm] = min(near.get(nm, 1e9), dist)
+        lines = sorted(near, key=near.get)[:2] or sorted(any_, key=any_.get)[:1]
+        stop = p['name']
+        if not stop and stops:
+            ds = [(float(np.linalg.norm(q - c)), n) for q, n in stops]
+            dmin, n = min(ds)
+            if dmin < 250: stop = n
+        ln = ' / '.join(lines)
+        p['name_en'] = 'Platform' + (', ' + ln if ln else '') + (', ' + stop if stop else '')
+        p['name_fr'] = 'Quai' + (', ' + ln.replace('Métro', 'métro') if ln else '') + (', ' + stop if stop else '')
 
 
 # ---- alignments -----------------------------------------------------------------------------------------------------------------------
