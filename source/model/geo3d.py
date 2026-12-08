@@ -250,3 +250,33 @@ def densify(pts, step=5.0):
         for k in range(n): out.append(a + (b - a) * k / n)
     out.append(np.array(pts[-1], float))
     return np.array(out)
+
+
+# ---- the historic train shed of a station: every way down to the new platforms starts inside it (Charles, 8 Dec 2026) -------------------
+def shed_polys(frame, elements, shed):
+    """Polygons [(x, y)] in the station frame of the shed: the OpenStreetMap building `way`, plus any polygon given on the map ('ll')."""
+    polys = []
+    for e in elements:
+        if e['type'] == 'way' and e['id'] == shed['way'] and e.get('geometry'):
+            polys.append(simplify([frame.xy(p['lat'], p['lon']) for p in e['geometry']], 1.0))
+    assert polys, 'shed way %s not in the OpenStreetMap extract' % shed['way']
+    for poly in shed.get('ll', []):
+        polys.append([frame.xy(a, b) for a, b in poly])
+    return polys
+
+
+def inside(polys, x, y):
+    """True when the point (x, y) lies inside one of the polygons (ray casting)."""
+    for P in polys:
+        c = False
+        for i in range(len(P)):
+            (x1, y1), (x2, y2) = P[i], P[i - 1]
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1): c = not c
+        if c: return True
+    return False
+
+
+def shed_frame(polys, entry):
+    """The x of the entrance end of the shed and of its far end, and the direction e (+1 when the shed runs towards +x from the entrance)."""
+    xs = [p[0] for P in polys for p in P]
+    return (min(xs), max(xs), 1) if entry == 'lo' else (max(xs), min(xs), -1)

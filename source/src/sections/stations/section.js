@@ -349,8 +349,8 @@ PTS.section('stations', function (root) {
       old_platform: ['rgba(120,200,140,.35)', 'rgba(150,230,170,.6)'], old_tube: ['rgba(150,185,230,.10)', 'rgba(150,185,230,.3)'], opening: ['rgba(10,18,34,.9)', '#44d7ff'], link: ['rgba(255,214,140,.08)', 'rgba(255,214,140,.45)']
     };
     const LINE = { track_tgv: '#4ea3ff', track_ter: '#ff8a4c', track_rerg: '#3fe0a5', track_rerf: '#ffc24b', surface: 'rgba(210,210,220,.28)',
-      old_rail: 'rgba(150,185,230,.85)', old_metro: 'rgba(240,110,110,.85)', old_walk: 'rgba(235,225,200,.55)', north: '#ffe9a0', track_rerd: '#8fd14f' };
-    const LW = { surface: 0.7, old_rail: 2.2, old_metro: 2.2, old_walk: 0.9, north: 2 };
+      old_rail: 'rgba(150,185,230,.85)', old_metro: 'rgba(240,110,110,.85)', old_walk: 'rgba(235,225,200,.55)', north: '#ffe9a0', track_rerd: '#8fd14f', shed: '#ffd166' };
+    const LW = { surface: 0.7, old_rail: 2.2, old_metro: 2.2, old_walk: 0.9, north: 2, shed: 2.6 };
     const OPAQUE = { platform: 1, esc: 1, train_tgv: 1, train_ter: 1, train_rer: 1 };
     const GROUPS = [
       ['RER', [['rer_plat', 'RER platforms'], ['rer_tun', 'RER tunnels'], ['rer_trains', 'RER trains']]],
@@ -701,8 +701,8 @@ PTS.section('stations', function (root) {
       PTS.table(tbl, [{ key: 'a', label: tr('Level') }, { key: 'g', label: tr('Trains') }, { key: 'b', label: tr('Rails'), num: 1 }, { key: 'c', label: tr('Platform tracks') }, { key: 'd', label: tr('Length of the box'), num: 1 }, { key: 'e', label: tr('Width of the box'), num: 1 }, { key: 'f', label: tr('Widths of the platforms'), num: 1 }], rows);
       tbl.appendChild(h('ul', { class: 'st3-facts' },
         h('li', { text: tr('Length from the first to the last point of the station:') + ' ' + m(f.length) + (FR ? ' ; ' : '; ') + tr('width of all the boxes side by side:') + ' ' + m(f.width) }),
-        h('li', { text: tr('Exchange hall:') + ' ' + m(-f.hall_floor, 1) + ' ' + tr('below the street,') + ' ' + f.esc_street + ' ' + tr('escalators up to the street') + (FR ? ' ; ' : '; ') + f.esc_plat + ' ' + tr('escalators between the exchange hall and the platforms') }),
-        h('li', { text: tr('Ways in:') + ' ' + (f.esc_direct ? f.esc_direct + ' ' + tr('escalators straight from the hall at the street to the platforms, in two rows') : tr('from the exchange hall')) }),
+        h('li', { text: tr('Exchange hall:') + ' ' + m(-f.hall_floor, 1) + ' ' + tr('below the street,') + ' ' + f.esc_street + ' ' + tr('escalators between the exchange hall and the street, both ways') + (FR ? ' ; ' : '; ') + f.esc_plat + ' ' + tr('escalators between the exchange hall and the platforms') }),
+        h('li', { text: tr('Ways in:') + ' ' + (f.esc_direct ? f.esc_direct + ' ' + tr('escalators straight from the hall at the street to the platforms, in three rows, all starting inside today’s train shed') : tr('from the exchange hall')) }),
         h('li', { text: tr('Excavated volume of the boxes, fans and halls:') + ' ' + F.n(f.vol / 1e3, 0) + (FR ? ' 000 m³' : ',000 m³') + ', ' + F.n(f.vol_vs_magenta, 1) + tr(' times the cavern of Magenta') })));
       const tn = f.tunnels, ids = Object.keys(tn);
       tbl.appendChild(h('h4', { class: 'st3-h', text: tr('The tunnels leaving the station, as drawn') }));

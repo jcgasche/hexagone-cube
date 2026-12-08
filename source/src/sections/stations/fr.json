@@ -188,9 +188,9 @@
   "Not built today": "Pas construit aujourd’hui",
   "Existing underground passages": "Passages souterrains existants",
   "Ways in:": "Entrées :",
-  "escalators straight from the hall at the street to the platforms, in two rows": "escaliers mécaniques directement du hall de la rue aux quais, sur deux rangées",
+  "escalators straight from the hall at the street to the platforms, in three rows, all starting inside today’s train shed": "escaliers mécaniques directement du hall de la rue aux quais, sur trois rangées, tous partant de l’intérieur de la halle actuelle",
   "from the exchange hall": "depuis la salle d’échanges",
-  "escalators up to the street": "escaliers mécaniques vers la rue"
+  "escalators between the exchange hall and the street, both ways": "escaliers mécaniques entre la salle d’échanges et la rue, dans les deux sens"
  },
  "patterns": [
   [

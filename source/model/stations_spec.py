@@ -37,6 +37,23 @@ def origin(anchor_ll, anchor_en, brg, x0, y0):
     return ll_from(anchor_ll, brg, (e, n))
 
 
+def on_shed(anchor_ll, anchor_en, brg, x0, y0, osm, shed, rows):
+    """The origin that centres the platforms between the first row of escalators (pointing back towards the entrance) and the last row
+    (pointing away from it), whose tops lie inside the shed: the landings of these two rows are then the same distance from the two ends
+    of every platform, whatever the depth of the level (Charles, 8 Dec 2026)."""
+    o = origin(anchor_ll, anchor_en, brg, x0, y0)
+    F = G.Frame(o[0], o[1], brg)
+    xe, xfar, e = G.shed_frame(G.shed_polys(F, G.load_osm(osm), shed), shed['entry'])
+    tops = [row_top(r, xe, xfar, e) for r in rows]
+    c = (tops[0] + tops[-1]) / 2
+    return origin(anchor_ll, anchor_en, brg, x0 - c, y0)
+
+
+def row_top(r, xe, xfar, e):
+    """x of the top of a row of escalators: 'at' metres in from the entrance end of the shed, or 'from_far' metres from its far end."""
+    return xe + e * r['at'] if 'at' in r else xfar - e * r['from_far']
+
+
 def toward(frm_xy, F, ll, dist):
     """The point dist metres from frm_xy towards the place ll, in the station frame."""
     tx, ty = F.xy(*ll)
@@ -96,12 +113,14 @@ def specs(N):
     brg = 14.0
     ys = S.place([rerf4, five, five, rerg2])
     y_east = ys[3] - (S.lay(rerg2)[0] + 2 * S.WALL_T) / 2
-    # Charles 8 Dec 2026: platforms moved 200 m south, so that half of them lies under the train shed of the Gare du Nord (x -225 to -22)
-    # and passengers reach both ends easily; 4 m deeper, so that the tubes still pass under RER E after the shorter run to it.
-    SHIFT = 200.0
-    o = origin(NORD, (56.0, 70.0), brg, -330.0 + SHIFT, y_east - 15.0)  # (56, 70): south-west corner of the RER B/D platforms, tracks 41 and 43
+    # Charles 8 Dec 2026: every way down starts inside the historic train shed of the Gare du Nord. Entering from the south facade, the
+    # first row of escalators points back to the south, the next two to the north; the platforms are centred between the landings of the
+    # first and the last row, which puts them about 300 m further south than in the first model, mostly under the shed and the streets south of it.
+    SHED = {'way': 63197091, 'entry': 'lo'}
+    ROWS = [{'at': 45.0, 'dir': 'back', 'lift': False}, {'at': 55.0, 'dir': 'fwd'}, {'from_far': 22.0, 'dir': 'fwd'}]
+    o = on_shed(NORD, (56.0, 70.0), brg, -130.0, y_east - 15.0, 'nordest', SHED, ROWS)  # (56, 70): south-west corner of the RER B/D platforms, tracks 41 and 43
     F = G.Frame(o[0], o[1], brg)
-    UP, LOW, RER = -44.0, -59.0, -43.0
+    UP, LOW, RER = -47.0, -59.0, -43.0
     xs_lo, xs_hi = -540.0, 540.0
     out['nordest'] = {
         'name': T('Paris Nord-Est', 'Paris Nord-Est'), 'osm': 'nordest', 'surface_closes': True, 'origin': o, 'brg': brg, 'xs': -110.0, 'depths': DEPTHS_NORD,
@@ -110,7 +129,7 @@ def specs(N):
              'name': T('RER F, −43 m: both directions', 'RER F, −43 m : les deux sens'), 'short': T('RER F', 'RER F'),
              'ends': {'lo': ['F_SL'], 'hi': ['F_N']}},
             {'id': 'A', 'seq': five, 'rail': UP, 'yc': ys[1], 'layer': 'upper',
-             'name': T('Upper half, −44 m: trains towards Montparnasse and Gare de Lyon', 'Moitié haute, −44 m : trains vers Montparnasse et la gare de Lyon'),
+             'name': T('Upper half, −47 m: trains towards Montparnasse and Gare de Lyon', 'Moitié haute, −47 m : trains vers Montparnasse et la gare de Lyon'),
              'short': T('upper half', 'moitié haute'), 'ends': {'lo': ['A_MP', 'A_LY'], 'hi': ['A_N', 'A_E']}},
             {'id': 'B', 'seq': five, 'rail': LOW, 'yc': ys[2], 'layer': 'lower',
              'name': T('Lower half, −59 m: trains towards the north and the east', 'Moitié basse, −59 m : trains vers le Nord et l’Est'),
@@ -121,9 +140,11 @@ def specs(N):
         ],
         'xhall_full': {'floor': -35.0, 'ups': 3, 'per': 2, 'name': T('Exchange hall over the whole length of the platforms, −35 m: ways out and changes', 'Salle d’échanges sur toute la longueur des quais, −35 m : sorties et correspondances')},
         'xhalls': [],
-        'rows': [{'start': -212.0, 'dir': 1}, {'start': -40.0, 'dir': 1}],   # two rows of escalators from the Gare du Nord hall, the old shed, straight to the platforms
+        'shed': SHED, 'rows': ROWS,           # three rows of escalators from the shed straight to the TGV and TER platforms
         'hall_h': {'Gare du Nord': 30.0},
-        'openings': [{'x': x, 'y': y, 'n': 4} for x in (-200.0, 120.0) for y in (75.0, 0.0, -75.0)],
+        # banks of escalators, both ways, between the exchange hall and the shed, between the rows: RER F and RER G are reached this way,
+        # their platforms lying outside the width of the shed
+        'exits': [{'at': a, 'y': y, 'n': n} for a in (30.0, 110.0) for y, n in ((32.0, 3), (11.1, 3), (-13.0, 4), (-40.1, 3), (-61.0, 3))],
         'tunnels': [
             # south end. The two tubes of the upper half go down to pass at least 5 m under the RER E tunnel to Haussmann; the upper tube to
             # Gare de Lyon passes over the lower tube from Montparnasse; the Montparnasse pair joins at -50 m, the Gare de Lyon pair at -63 m
@@ -150,7 +171,7 @@ def specs(N):
             {'id': 'A_N', 'from': 'A_N', 'kind': 'tgv', 'name': T('upper tube from the north', 'tube haut depuis le Nord'),
              'via': [], 'prof': [(150, UP), (-MERGE, -55.0)]},
             {'id': 'B_N', 'from': 'B_N', 'kind': 'tgv', 'lead': 60.0, 'name': T('lower tube to the north', 'tube bas vers le Nord'),
-             'via': [('xy', 830.0, ys[1] + 7.75 - 2 * 7.6)], 'prof': [(160, LOW), (-MERGE, -55.0)]},
+             'via': [('xy', 830.0, ys[1] + 7.75 - 2 * 7.6)], 'prof': [(60, LOW), (180, -62.5), (260, -62.5), (-MERGE, -55.0)]},   # dips under the upper tube from the east
             {'id': 'NO', 'merge': ['A_N', 'B_N'], 'kind': 'tgv', 'at': ('xy', 1250.0, ys[1] + 7.75 - 7.6), 'z': -55.0,
              'name': T('north lines, towards the ring road', 'lignes du Nord, vers le périphérique'),
              'via': [('xy', 1450.0, ys[1] + 7.75 - 7.6 + 20.0), ('xy', 1900.0, 100.0)], 'prof': [(-1, -38.0)]},
@@ -175,7 +196,12 @@ def specs(N):
     # Nothing deep here: metro 4, 6, 12 and 13 are shallower than 20 m, so the levels are 5 m higher than at Nord-Est.
     brg = 33.0
     ys = S.place([five, five, rerg2])
-    o = origin((48.8400, 2.3180), (-40.0, -120.0), brg, -120.0, 0.0)   # Charles 8 Dec 2026: 120 m north-east, the north end under Hall 1 (x 133 to 230)
+    # Charles 8 Dec 2026: every way down starts inside Hall 1 or the 180 m of covered platforms south of it, freed of their tracks. Entering
+    # from Hall 1, the first row points back to the north, the next two to the south; the platforms are centred between the first and
+    # the last row; the station also moves 30 m south-east, so that the platforms lie under the width of Hall 1.
+    SHED = {'way': 80292544, 'entry': 'hi', 'll': [[(48.83967, 2.319984), (48.84033, 2.320631), (48.841197, 2.318616), (48.840537, 2.31797)]]}
+    ROWS = [{'at': 50.0, 'dir': 'back', 'lift': False}, {'at': 60.0, 'dir': 'fwd'}, {'from_far': 12.0, 'dir': 'fwd'}]
+    o = on_shed((48.8400, 2.3180), (-40.0, -120.0), brg, -120.0, 30.0, 'montparnasse', SHED, ROWS)
     F = G.Frame(o[0], o[1], brg)
     UP, LOW, RER = -35.0, -50.0, -35.0
     yA, yB = exits_y(ys[0]), exits_y(ys[1])
@@ -198,11 +224,11 @@ def specs(N):
              'name': T('RER G, −35 m: both directions', 'RER G, −35 m : les deux sens'), 'short': T('RER G', 'RER G'),
              'ends': {'lo': ['G_N'], 'hi': ['G_CH']}},
         ],
-        'xhall_full': {'floor': -25.5, 'ups': 3, 'per': 2, 'name': T('Exchange hall over the whole length of the platforms, −25.5 m: ways out and changes', 'Salle d’échanges sur toute la longueur des quais, −25,5 m : sorties et correspondances')},
+        'xhall_full': {'floor': -25.5, 'ups': 3, 'per': 2, 'trim': [0.0, 90.0], 'name': T('Exchange hall over the length of the platforms, −25.5 m: ways out and changes', 'Salle d’échanges sur la longueur des quais, −25,5 m : sorties et correspondances')},
         'xhalls': [],
-        'rows': [{'start': 215.0, 'dir': -1}, {'start': -185.0, 'dir': 1}],   # from Hall 1 and from the Vaugirard side (Hall 3), straight to the platforms
+        'shed': SHED, 'rows': ROWS,
         'hall_h': {'Gare Montparnasse - Hall 1': 20.0, 'Gare Montparnasse 2 - Hall Pasteur': 12.0, 'Gare Montparnasse Hall 3': 12.0},
-        'openings': [{'x': x, 'y': y, 'n': 4} for x in (-170.0, 150.0) for y in (50.0, -50.0)],
+        'exits': [{'at': a, 'y': y, 'n': n} for a in (20.0, 120.0) for y, n in ((10.0, 3), (-12.5, 4), (-36.0, 3))],
         'tunnels': end_two(540.0, 1, yA, yB, UP, LOW, 'NE', 'LY', -50.0, -52.0, names,
                            {'via': [('xy', 1900.0, yA[0] - 7.6 + 20.0)], 'prof': [(-1, -50.0)]},
                            {'via': [('xy', 1800.0, yB[1] + 7.6 - 110.0), toward((1800.0, yB[1] + 7.6 - 110.0), F, LYON, 500.0)], 'prof': [(-1, -52.0)]}, m_at=900.0, hold_q=160.0) +
@@ -221,7 +247,11 @@ def specs(N):
     # Nord-Est and Montparnasse), next to the RER A and D station, 20 m under it.
     brg = 122.0
     ys = S.place([four, four])
-    o = origin((48.8440, 2.3740), (140.0, -17.0), brg, 75.0, 0.0)    # Charles 8 Dec 2026: 75 m further west, under the hall (x -161 to 71)
+    # Charles 8 Dec 2026: every way down starts inside the hall of Gare de Lyon. Entering from the west, the first row points back to
+    # the west, the next two to the east, the last close to the east end of the hall; the platforms are centred between the first and the last row.
+    SHED = {'way': 1161318094, 'entry': 'lo'}
+    ROWS = [{'at': 40.0, 'dir': 'back', 'lift': False}, {'at': 50.0, 'dir': 'fwd'}, {'from_far': 28.0, 'dir': 'fwd'}]
+    o = on_shed((48.8440, 2.3740), (140.0, -17.0), brg, 75.0, 0.0, 'lyon', SHED, ROWS)
     F = G.Frame(o[0], o[1], brg)
     UP, LOW = -42.0, -57.0
     yA, yB = exits_y(ys[0]), exits_y(ys[1])
@@ -241,13 +271,13 @@ def specs(N):
              'name': T('Lower half, −57 m: trains towards Paris Nord-Est and Montparnasse', 'Moitié basse, −57 m : trains vers Paris Nord-Est et Montparnasse'),
              'short': T('lower half', 'moitié basse'), 'ends': {'lo': ['B_NE', 'B_MP'], 'hi': ['B_SE']}},
         ],
-        'xhall_full': {'floor': -32.5, 'ups': 3, 'per': 2, 'trim': [60.0, 0.0], 'y': [-44.0, 60.0], 'name': T('Exchange hall over the length of the platforms, −32.5 m: ways out and changes', 'Salle d’échanges sur la longueur des quais, −32,5 m : sorties et correspondances')},
+        'xhall_full': {'floor': -32.5, 'ups': 3, 'per': 2, 'trim': [85.0, 0.0], 'y': [-44.0, 60.0], 'name': T('Exchange hall over the length of the platforms, −32.5 m: ways out and changes', 'Salle d’échanges sur la longueur des quais, −32,5 m : sorties et correspondances')},
         'xhalls': [],
-        'rows': [{'start': -150.0, 'dir': 1}, {'start': 55.0, 'dir': 1}],    # two rows from the hall of Gare de Lyon straight to the platforms
+        'shed': SHED, 'rows': ROWS,
         'hall_h': {'Gare de Lyon': 25.0},
-        'openings': [{'x': x, 'y': y, 'n': 4} for x in (-150.0, 170.0) for y in (30.0, -30.0)],
+        'exits': [{'at': a, 'y': y, 'n': n} for a in (15.0, 110.0) for y, n in ((29.2, 3), (0.0, 4), (-29.2, 3))],
         'tunnels': end_two(-485.0, -1, yA, yB, UP, LOW, 'NE', 'MP', -60.0, -50.0, names,
-                           {'via': [('xy', -1650.0, yA[0] - 7.6 + 60.0), toward((-1650.0, yA[0] - 7.6 + 60.0), F, NORD, 500.0)], 'prof': [(-1, -60.0)]},
+                           {'via': [('xy', -1720.0, yA[0] - 7.6 + 60.0), toward((-1720.0, yA[0] - 7.6 + 60.0), F, NORD, 500.0)], 'prof': [(-1, -60.0)]},
                            {'via': [('xy', -1700.0, yB[1] + 7.6 - 60.0), toward((-1700.0, yB[1] + 7.6 - 60.0), F, MONTPARNASSE, 500.0)], 'prof': [(-1, -50.0)]}, m_at=900.0) +
                    end_one(400.0, 1, yA[0], yB[0], UP, LOW, 'SE', -47.0, names, {'via': [('xy', 1700.0, (yA[0] + yB[0]) / 2)], 'prof': [(-1, -34.0)]}),
         'existing_boxes': [],

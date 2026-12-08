@@ -28,6 +28,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import geo3d as G
 
+
+def S_row_top(r, xe, xfar, e):
+    import stations_spec
+    return stations_spec.row_top(r, xe, xfar, e)
+
 NE_JSON = os.path.join(HERE, 'outputs', 'nordest.json')
 THROAT_JSON = os.path.join(HERE, '..', 'src', 'data', 'throat.json')
 OUT = os.path.join(HERE, '..', 'src', 'data', 'stations3d.json')
@@ -380,29 +385,59 @@ def station(key, sp, throat):
                     yc = yl[len(yl) // 2] if len(yl) < 3 else yc
                     M.box([xc + run_x / 2 + 4, xc + run_x / 2 + 7], [yc - 1.5, yc + 1.5], [g['rail'] + PLAT_H, hx['floor'] + HALL_H], 'lift', 'access', T('Lift', 'Ascenseur'))
                 g['xways'].append(round(xc))
+    # the historic train shed of the station: every way down starts inside it (Charles, 8 Dec 2026)
+    shed = None
+    if sp.get('shed'):
+        shed = G.shed_polys(F, G.load_osm(sp['osm']), sp['shed'])
+        sxe, sxf, e_in = G.shed_frame(shed, sp['shed']['entry'])
+        for P in shed:
+            M.line([[a, b, 0.4] for a, b in list(P) + [P[0]]], 'shed', 'street', T('Today’s train shed: every way down starts inside it', 'Halle actuelle : toutes les descentes partent de l’intérieur'))
+    box_in = lambda xa, xb, ya, yb: shed is None or all(G.inside(shed, x, y) for x in (xa, xb) for y in (ya, yb))
+    n_out = 0
     # the ways in: rows of escalators from the hall at the street straight down to every platform, without stopping at the exchange hall
     n_direct = 0
+    row_fig = []
     for row in sp.get('rows', []):
+        if 'start' in row: x_top, dr = row['start'], row.get('dir', 1)
+        else: x_top, dr = S_row_top(row, sxe, sxf, e_in), (-e_in if row['dir'] == 'back' else e_in)
+        rf = {'top': round(x_top, 1), 'dir': row.get('dir'), 'land': {}}
         for g in levels:
             if row.get('levels') and g['id'] not in row['levels']: continue
-            zp = g['rail'] + PLAT_H; run_d = -zp / math.tan(math.radians(ESC_SLOPE)); dr = row.get('dir', 1)
-            land = row['land'] if 'land' in row else row['start'] + dr * run_d
-            land = min(max(land, g['x'][0] + 12), g['x'][1] - 12)
-            x_st = land - dr * run_d
+            zp = g['rail'] + PLAT_H; run_d = -zp / math.tan(math.radians(ESC_SLOPE))
+            land = x_top + dr * run_d
+            if not (g['x'][0] + 10 <= land <= g['x'][1] - 10): continue
             for p0, p1 in g['plats']:
                 if p1 - p0 < SIDE - 0.1: continue
-                yc = (p0 + p1) / 2
+                # the pair of escalators in the middle of the platform, or moved across it so that its top stays inside the shed
+                yc = next((c for c in [(p0 + p1) / 2 + dy for dy in (0.0, -1.5, 1.5, -3.0, 3.0)] if p0 + 4.0 <= c <= p1 - 4.0 and
+                           box_in(min(x_top, x_top + dr * 8.0), max(x_top, x_top + dr * 8.0), c - 4.0, c + 4.0)), None)
+                if yc is None:
+                    n_out += 1; continue                         # its top would lie outside the shed: this platform is reached through the exchange hall
                 for yy in (yc - 1.6, yc + 1.6):
-                    M.ramp([x_st, yy, 0.0], [land, yy, zp], 1.4, 'esc', 'access', T('Escalator down from the hall at the street straight to the platform', 'Escalier mécanique du hall au niveau de la rue directement jusqu’au quai'))
+                    M.ramp([x_top, yy, 0.0], [land, yy, zp], 1.4, 'esc', 'access', T('Escalator down from the hall at the street straight to the platform', 'Escalier mécanique du hall au niveau de la rue directement jusqu’au quai'))
                     n_direct += 1
-                M.box(sorted([x_st, x_st + dr * 8.0]), [yc - 4.0, yc + 4.0], [-0.3, 0.05], 'opening', 'street', T('Way down to the platform', 'Descente vers le quai'))
-                xl = land + dr * 4.0
-                M.box(sorted([xl, xl + dr * 3.0]), [yc - 1.5, yc + 1.5], [zp, 0.0], 'lift', 'access', T('Lift from the street hall to the platform', 'Ascenseur du hall de la rue au quai'))
+                M.box(sorted([x_top, x_top + dr * 8.0]), [yc - 4.0, yc + 4.0], [-0.3, 0.05], 'opening', 'street', T('Way down to the platform', 'Descente vers le quai'))
+                if row.get('lift', True):                        # a lift just behind the top of the row, inside the shed, straight down to the platform
+                    xl = x_top - dr * 6.0
+                    M.box(sorted([xl, xl - dr * 3.0]), [yc - 1.5, yc + 1.5], [zp, 0.0], 'lift', 'access', T('Lift from the street hall to the platform', 'Ascenseur du hall de la rue au quai'))
+            rf['land'][g['id']] = round(land, 1)
+        row_fig.append(rf)
     zf0 = halls[0]['floor']
     run_h = -zf0 / math.tan(math.radians(ESC_SLOPE))
     n_street = 0
     for nt in sp.get('notes', []):
         M.label(nt['at'], nt['txt'], 'labels', 'hall')
+    for o in sp.get('exits', []):                            # banks of escalators, both ways, between the exchange hall and the shed
+        x0, yc, nb = sxe + e_in * o['at'], o['y'], o['n']
+        xb = x0 + e_in * run_h                               # the bottom lies further in from the entrance: going up, passengers face the way out
+        hw = nb * 1.7 + 1
+        hx0 = halls[0]
+        assert box_in(min(x0, x0 - e_in * 4), max(x0, x0 - e_in * 4), yc - hw, yc + hw), f'{key}: exit at {o} starts outside the shed'
+        assert hx0['x'][0] <= xb <= hx0['x'][1] and hx0.get('y', [y_lo, y_hi])[0] <= yc - hw and yc + hw <= hx0.get('y', [y_lo, y_hi])[1], f'{key}: exit at {o} lands outside the exchange hall'
+        M.box(sorted([x0 - e_in * 4, xb]), [yc - hw, yc + hw], [-0.3, 0.05], 'opening', 'street', T('Way up from the exchange hall', 'Montée depuis la salle d’échanges'))
+        for i in range(nb):
+            yy = yc + (i - (nb - 1) / 2) * 3.2
+            M.ramp([x0, yy, 0.0], [xb, yy, zf0], 1.4, 'esc', 'access', T('Escalator between the exchange hall and the shed', 'Escalier mécanique entre la salle d’échanges et la halle')); n_street += 1
     for o in sp.get('openings', []):                         # banks of escalators from the hall at the street down to the exchange hall
         x0, yc, nb = o['x'], o['y'], o['n']
         M.box([x0 - 2, x0 + run_h + 2], [yc - nb * 1.7 - 1, yc + nb * 1.7 + 1], [-0.3, 0.05], 'opening', 'street')
@@ -489,6 +524,11 @@ def station(key, sp, throat):
     fig['n_cross'] = sum(len(c['cross']) for c in own)
     fig['min_own'] = min([c['gap'] for c in own] or [0])
     fig['min_old'] = min([c['gap'] for c in olds] or [0])
+    fig['rows'] = row_fig
+    fig['rows_outside_shed'] = n_out
+    if shed is not None:
+        fig['shed_len'] = round(abs(sxf - sxe))
+        fig['shed_x'] = [round(min(sxe, sxf)), round(max(sxe, sxf))]
     fig['fan_max'] = max(f for g in fig['levels'] for f in g['fans'].values())
     return M, fig
 
