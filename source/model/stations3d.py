@@ -412,14 +412,16 @@ def station(key, sp, throat):
                 yc = next((c for c in [(p0 + p1) / 2 + dy for dy in (0.0, -1.5, 1.5, -3.0, 3.0)] if p0 + 4.0 <= c <= p1 - 4.0 and
                            box_in(min(x_top, x_top + dr * 8.0), max(x_top, x_top + dr * 8.0), c - 4.0, c + 4.0)), None)
                 if yc is None:
-                    n_out += 1; continue                         # its top would lie outside the shed: this platform is reached through the exchange hall
+                    n_out += 1; os.environ.get('ST3_DBG') and print('OUT', key, g['id'], round((p0 + p1) / 2, 1), round(x_top)); continue   # its top would lie outside the shed: this platform is reached through the exchange hall
                 for yy in (yc - 1.6, yc + 1.6):
                     M.ramp([x_top, yy, 0.0], [land, yy, zp], 1.4, 'esc', 'access', T('Escalator down from the hall at the street straight to the platform', 'Escalier mécanique du hall au niveau de la rue directement jusqu’au quai'))
                     n_direct += 1
                 M.box(sorted([x_top, x_top + dr * 8.0]), [yc - 4.0, yc + 4.0], [-0.3, 0.05], 'opening', 'street', T('Way down to the platform', 'Descente vers le quai'))
-                if row.get('lift', True):                        # a lift just behind the top of the row, inside the shed, straight down to the platform
-                    xl = x_top - dr * 6.0
-                    M.box(sorted([xl, xl - dr * 3.0]), [yc - 1.5, yc + 1.5], [zp, 0.0], 'lift', 'access', T('Lift from the street hall to the platform', 'Ascenseur du hall de la rue au quai'))
+                if row.get('lift', True):                        # a lift beside the top of the row, inside the shed, straight down to the platform
+                    for yl in (yc + 4.3, yc - 4.3):
+                        if p0 + 0.3 <= yl - 1.5 and yl + 1.5 <= p1 - 0.3 and box_in(x_top - 1.5, x_top + 1.5, yl - 1.5, yl + 1.5):
+                            M.box([x_top - 1.5, x_top + 1.5], [yl - 1.5, yl + 1.5], [zp, 0.0], 'lift', 'access', T('Lift from the street hall to the platform', 'Ascenseur du hall de la rue au quai'))
+                            break
             rf['land'][g['id']] = round(land, 1)
         row_fig.append(rf)
     zf0 = halls[0]['floor']
@@ -430,11 +432,11 @@ def station(key, sp, throat):
     for o in sp.get('exits', []):                            # banks of escalators, both ways, between the exchange hall and the shed
         x0, yc, nb = sxe + e_in * o['at'], o['y'], o['n']
         xb = x0 + e_in * run_h                               # the bottom lies further in from the entrance: going up, passengers face the way out
-        hw = nb * 1.7 + 1
+        hw = nb * 1.6 + 0.4
         hx0 = halls[0]
-        assert box_in(min(x0, x0 - e_in * 4), max(x0, x0 - e_in * 4), yc - hw, yc + hw), f'{key}: exit at {o} starts outside the shed'
+        assert box_in(min(x0 - e_in, x0 + e_in * 8), max(x0 - e_in, x0 + e_in * 8), yc - hw, yc + hw), f'{key}: exit at {o} starts outside the shed'
         assert hx0['x'][0] <= xb <= hx0['x'][1] and hx0.get('y', [y_lo, y_hi])[0] <= yc - hw and yc + hw <= hx0.get('y', [y_lo, y_hi])[1], f'{key}: exit at {o} lands outside the exchange hall'
-        M.box(sorted([x0 - e_in * 4, xb]), [yc - hw, yc + hw], [-0.3, 0.05], 'opening', 'street', T('Way up from the exchange hall', 'Montée depuis la salle d’échanges'))
+        M.box(sorted([x0 - e_in * 1.0, x0 + e_in * 8.0]), [yc - hw, yc + hw], [-0.3, 0.05], 'opening', 'street', T('Way up from the exchange hall', 'Montée depuis la salle d’échanges'))
         for i in range(nb):
             yy = yc + (i - (nb - 1) / 2) * 3.2
             M.ramp([x0, yy, 0.0], [xb, yy, zf0], 1.4, 'esc', 'access', T('Escalator between the exchange hall and the shed', 'Escalier mécanique entre la salle d’échanges et la halle')); n_street += 1
