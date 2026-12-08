@@ -588,10 +588,15 @@ LINK_KM = 5.0                       # the direct TGV link between the city ends 
 TUNNELS = {'tgv': ['north', 'east', 'nelyon', 'nemont', 'southeast', 'atlantic', 'link'],   # the triangle and its four approaches
            'n': ['east', 'nemont', 'atlantic'],                                               # suburban line N (formerly P and N)
            'h': ['north', 'nesl', 'slwest']}                                                  # suburban line H (formerly H, K and L)
-TUNNEL_KM = {k: sum(LINK_KM if c == 'link' else CORRIDOR_KM[c] for c in v) for k, v in TUNNELS.items()}
+# The TGV approach tunnels reach the drawn two-level stations (35 to 59 m deep) at a grade of at most 2.5 % (model/levels.py, APPROACH_GRADE;
+# Charles's choice of 8 Dec 2026): their mouths move further out than the corridor lengths above by these km (model/levels.py approaches(),
+# src/data/levels.json 'approaches'). The suburban tunnels of the same corridors keep their lengths.
+APPROACH_EXTRA_KM = {'north': 1.25, 'east': 0.87, 'southeast': 0.47, 'atlantic': 0.38}
+TGV_KM = {c: CORRIDOR_KM[c] + APPROACH_EXTRA_KM.get(c, 0.0) for c in CORRIDOR_KM}
+TUNNEL_KM = {k: sum(LINK_KM if c == 'link' else (TGV_KM if k == 'tgv' else CORRIDOR_KM)[c] for c in v) for k, v in TUNNELS.items()}
 ROUTE_KM = sum(CORRIDOR_KM.values())
 TER_CORRIDORS = ['north', 'east', 'nelyon', 'nemont', 'southeast', 'atlantic']               # version 4.1: regional express trains run in the TGV tunnels, all but the link
-FEE_KM = sum(v for k, v in TUNNEL_KM.items() if k != 'tgv') + sum(CORRIDOR_KM[c] for c in TER_CORRIDORS)   # km of tunnel used by regional and suburban trains (authority fee; ASSUMPTION: TGV tunnel km count when regional trains use them)
+FEE_KM = sum(v for k, v in TUNNEL_KM.items() if k != 'tgv') + sum(TGV_KM[c] for c in TER_CORRIDORS)   # km of tunnel used by regional and suburban trains (authority fee; ASSUMPTION: TGV tunnel km count when regional trains use them)
 # stations: TGV tracks by direction from the service rule (3 each way); regional express and suburban tracks from the platform rule of each line (ASSUMPTION)
 # junctions: TGV 4 (where north and east meet, where the two southern sides part, the two ends of the link), regional express 1 (north and east meet)
 # portals and tie-ins to existing lines: TGV 4, regional express 3 (north, east, Atlantic), line N 2 (east, Atlantic), line H 2 (north, west of Saint-Lazare)
@@ -802,7 +807,7 @@ if __name__ == '__main__':
     def stage(km, plat_m, halls, junc, portals, sid, london):
         hard = km * (RATE['tunnel_civil'] + RATE['tunnel_systems']) + plat_m * RATE['platform_m'] + sum(RATE['hall'][h] for h in halls) + junc * RATE['junction'] + portals * RATE['portal'] + sid + london
         return {'hard': hard, 'total': hard * f, 'km': km, 'platform_m': plat_m}
-    skm = {k: sum(CORRIDOR_KM[c] for c in v) for k, v in STAGE_CORRIDORS.items()}
+    skm = {k: sum(TGV_KM[c] for c in v) for k, v in STAGE_CORRIDORS.items()}
     km1 = skm['first'] + TUNNEL_KM['h']; km2 = skm['second'] + LINK_KM + TUNNEL_KM['n']
     pm1 = 6 * LEN['hs'] + 8 * LEN['hs'] + (SUB_TRACKS['Paris Nord-Est']['h'] + SUB_TRACKS['Saint-Lazare']['h']) * LEN['sub']; pm2 = cost()['platform_total'] - pm1     # stage 1: Nord-Est TGV and H, Gare de Lyon (8), Saint-Lazare
     tl1 = 0.5                       # TER links in stage 1: the Nord-Est throats and the north and east portal ramps; the rest (0.15) with Montparnasse

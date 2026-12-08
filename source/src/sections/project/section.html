@@ -147,7 +147,7 @@
       <tr><th>Saint-Lazare to Pont-Cardinet</th><td data-l="From and to">Saint-Lazare to the Batignolles tracks near Pont-Cardinet</td><td data-l="Route km" class="num">{{ m.corridor_km.slwest | 1 }}</td><td data-l="Tunnels" class="num">{{ len(d.project.corridors[8].tunnels) | 0 }}</td><td data-l="Carries">RER F</td></tr>
       <tr class="total"><th>Total</th><td data-l="From and to"></td><td data-l="Route km" class="num">{{ sum(m.corridor_km.values()) + m.cost.link_km | 1 }}</td><td data-l="Tunnels" class="num"></td><td data-l="Carries">{{ m.cost.tunnel_km | 1 }} km of twin-track tunnel</td></tr>
     </tbody></table></div>
-  <p class="note">The corridor lengths are planning estimates read from maps <span class="tag assume">assumption</span>. Each kilometre of route counts once for each tunnel in it. The RER F tunnel is {{ m.tunnels.km.h | 1 }} km in all; for comparison, the RER E tunnel between Magenta and Haussmann-Saint-Lazare is 2.46 km (the plan).</p>
+  <p class="note">The corridor lengths are planning estimates read from maps <span class="tag assume">assumption</span>. Each kilometre of route counts once for each tunnel in it. The TGV approach tunnels are {{ d.levels.approaches.counted_total_km | 1 }} km longer than their corridors, so that they reach the two-level stations at no more than {{ d.levels.approaches.grade | pct1 }} (annex <a class="xref" href="#operation.approaches">Operation on two levels</a>). The RER F tunnel is {{ m.tunnels.km.h | 1 }} km in all; for comparison, the RER E tunnel between Magenta and Haussmann-Saint-Lazare is 2.46 km (the plan).</p>
   <div class="cols">
     <div class="card">
       <h4>Left as it is</h4>

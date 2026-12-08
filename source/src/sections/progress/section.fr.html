@@ -1,4 +1,4 @@
-<!-- en: 2277481548 -->
+<!-- en: 778c2b697c -->
 <p class="lede">Cette étude progresse grâce aux remarques de celles et ceux qui la lisent. Ce chapitre en garde la trace : pour chaque contribution, la plus récente en premier, ce que disait le rapport et quel était le problème, ce qui a été fait avec les calculs, et ce qui a changé dans le rapport. C’est aussi la manière de rendre à chacun ce qui lui revient.</p>
 
 <div class="block" id="progress.how">
@@ -44,14 +44,14 @@
       <tr><th>Itinéraires qui se coupent dans les aiguillages d’un niveau</th><td data-l="Résultat">{{ d.levels.summary.rule_rule.fan_conflicts | 0 }} chevauchement sur {{ d.levels.summary.rule_rule.fan_pairs | 0 }} couples de trains</td></tr>
       <tr><th>Parcours de six minutes, avec {{ d.levels.params.margins.plan | pct }} de marge</th><td data-l="Résultat">{{ d.levels.summary.runs_rule_max | 0 }} secondes au plus pour un TGV avec le freinage de la règle</td></tr>
       <tr><th>Une journée ordinaire de retards</th><td data-l="Résultat">Trains avec plus de 15 minutes de retard&nbsp;: {{ d.disruption.cases.normal_fcfs.entry_over15 | pct }} à l’entrée dans Paris, {{ d.disruption.cases.normal_fcfs.exit_over15 | pct }} à la sortie</td></tr>
-      <tr><th>Tunnels d’accès à {{ d.levels.approaches.grade | pct1 }}</th><td data-l="Résultat">{{ d.levels.approaches.extra_km | 1 }}&nbsp;km de plus que compté, environ {{ d.levels.approaches.cost_bn | 2 }}&nbsp;Md€ pas encore dans le coût</td></tr>
+      <tr><th>Tunnels d’accès à {{ d.levels.approaches.grade | pct1 }}</th><td data-l="Résultat">{{ d.levels.approaches.counted_total_km | 1 }}&nbsp;km de plus, environ {{ d.levels.approaches.cost_bn | 2 }}&nbsp;Md€, désormais dans le coût</td></tr>
     </tbody>
   </table></div>
   <h3>Résultat</h3>
   <ul>
     <li><strong>Une nouvelle annexe,</strong> <a class="xref" href="#operation">l’exploitation sur deux niveaux</a>, avec les deux modèles et leurs algorithmes.</li>
     <li><strong>Deux minutes partout.</strong> Le rapport donne désormais deux minutes comme condition dans chaque chapitre&nbsp;; aucun train de l’horaire ne circule plus près.</li>
-    <li><strong>Reste ouvert&nbsp;:</strong> le freinage qu’une étude de signalisation retiendrait pour un TGV long dans la descente&nbsp;; la longueur des tunnels d’accès et son coût&nbsp;; les temps d’arrêt mesurés sur des TGV longs à deux niveaux&nbsp;; l’entretien des trains et les phases de travaux.</li>
+    <li><strong>Reste ouvert&nbsp;:</strong> le freinage qu’une étude de signalisation retiendrait pour un TGV long dans la descente&nbsp;; les profils des tunnels d’accès&nbsp;; les temps d’arrêt mesurés sur des TGV longs à deux niveaux&nbsp;; l’entretien des trains et les phases de travaux.</li>
   </ul>
 </div>
 

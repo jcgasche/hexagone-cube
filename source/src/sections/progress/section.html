@@ -43,14 +43,14 @@
       <tr><th>Routes crossing in the points of a level</th><td data-l="Result">{{ d.levels.summary.rule_rule.fan_conflicts | 0 }} overlaps in {{ d.levels.summary.rule_rule.fan_pairs | 0 }} pairs of trains</td></tr>
       <tr><th>Six-minute run, with a {{ d.levels.params.margins.plan | pct }} margin</th><td data-l="Result">{{ d.levels.summary.runs_rule_max | 0 }} seconds at most for a TGV with the braking of the rule</td></tr>
       <tr><th>An ordinary day of delays</th><td data-l="Result">Trains over 15 minutes late: {{ d.disruption.cases.normal_fcfs.entry_over15 | pct }} entering Paris, {{ d.disruption.cases.normal_fcfs.exit_over15 | pct }} leaving</td></tr>
-      <tr><th>Approach tunnels at {{ d.levels.approaches.grade | pct1 }}</th><td data-l="Result">{{ d.levels.approaches.extra_km | 1 }} km longer than counted, about €{{ d.levels.approaches.cost_bn | 2 }} billion not yet in the cost</td></tr>
+      <tr><th>Approach tunnels at {{ d.levels.approaches.grade | pct1 }}</th><td data-l="Result">{{ d.levels.approaches.counted_total_km | 1 }} km longer, about €{{ d.levels.approaches.cost_bn | 2 }} billion, now in the cost</td></tr>
     </tbody>
   </table></div>
   <h3>Result</h3>
   <ul>
     <li><strong>A new annex,</strong> <a class="xref" href="#operation">operation on two levels</a>, with the two models and their algorithms.</li>
     <li><strong>Two minutes everywhere.</strong> The report now states two minutes as its condition in every chapter; no train of the timetable runs closer.</li>
-    <li><strong>Still open:</strong> the braking a signalling design would count on for a long TGV on the descent; the length of the approach tunnels and its cost; the stop times measured on long double-deck TGVs; the servicing of the trains and the stages of works.</li>
+    <li><strong>Still open:</strong> the braking a signalling design would count on for a long TGV on the descent; the profiles of the approach tunnels; the stop times measured on long double-deck TGVs; the servicing of the trains and the stages of works.</li>
   </ul>
 </div>
 

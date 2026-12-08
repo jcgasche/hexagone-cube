@@ -69,8 +69,8 @@ SIGNAL = {                              # block: m in the tunnel; throat: m in t
 }
 UIC_PEAK = N.UIC_PEAK                   # 75% of the hour at most (UIC code 406)
 
-TUBES = {                               # km (nordest.CORRIDOR_KM, LINK_KM: read from maps, ASSUMPTION)
-    'north': N.CORRIDOR_KM['north'], 'east': N.CORRIDOR_KM['east'], 'southeast': N.CORRIDOR_KM['southeast'], 'atlantic': N.CORRIDOR_KM['atlantic'],
+TUBES = {                               # km (nordest.TGV_KM, LINK_KM: read from maps, approaches lengthened to 2.5 %, ASSUMPTION)
+    'north': N.TGV_KM['north'], 'east': N.TGV_KM['east'], 'southeast': N.TGV_KM['southeast'], 'atlantic': N.TGV_KM['atlantic'],
     'nemont': N.CORRIDOR_KM['nemont'], 'nelyon': N.CORRIDOR_KM['nelyon'], 'link': N.LINK_KM}
 SIDE = {'N': 'north', 'E': 'east', 'S': 'southeast', 'A': 'atlantic'}
 BETWEEN = {frozenset(('MP', 'NE')): 'nemont', frozenset(('LY', 'NE')): 'nelyon', frozenset(('MP', 'LY')): 'link'}

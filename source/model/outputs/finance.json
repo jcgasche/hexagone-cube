@@ -74,7 +74,7 @@
    },
    "layout": {
     "tunnels": {
-     "tgv": 26.8,
+     "tgv": 29.77,
      "n": 11.5,
      "h": 6.2
     },
@@ -156,11 +156,11 @@
     ]
    },
    "tunnel_km": {
-    "tgv": 26.8,
+    "tgv": 29.77,
     "n": 11.5,
     "h": 6.2
    },
-   "fee_km": 39.5
+   "fee_km": 42.47
   },
   "r": 0.03,
   "n": 60,
@@ -171,23 +171,23 @@
   "fare_response": -0.7,
   "layout": {
    "capex": {
-    "low": 26.86431,
-    "central": 39.99944375,
-    "high": 59.53506000000001
+    "low": 27.42443715,
+    "central": 40.758538625,
+    "high": 60.7118928
    },
    "systems": {
-    "low": 2.0559000000000007,
-    "central": 2.76345,
-    "high": 4.859400000000001
+    "low": 2.1931140000000005,
+    "central": 2.947887,
+    "high": 5.1837240000000016
    },
-   "tunnel_km": 44.5,
+   "tunnel_km": 47.47,
    "platform_m": 13950,
-   "fee_km": 39.5,
-   "om_low": 0.6099871598684327,
-   "om_high": 1.195680087242538,
+   "fee_km": 42.47,
+   "om_low": 0.606184964641387,
+   "om_high": 1.2039457290404623,
    "items": {
-    "Tunnels, civil works": 5.785,
-    "Tunnels, rail systems": 2.0025,
+    "Tunnels, civil works": 6.1711,
+    "Tunnels, rail systems": 2.1361499999999998,
     "Stations": 13.950000000000001,
     "Historic halls": 1.8,
     "Underground junctions": 1.0,
@@ -197,10 +197,10 @@
     "TER links into the TGV tunnels": 0.65,
     "Links into Ch\u00e2telet-Les Halles": 0.2
    },
-   "hard": 27.387500000000003,
-   "soft": 5.477500000000001,
-   "land": 1.9171250000000004,
-   "risk": 5.21731875,
+   "hard": 27.90725,
+   "soft": 5.58145,
+   "land": 1.9535075000000002,
+   "risk": 5.3163311250000005,
    "stations": {
     "Paris Nord-Est": {
      "hs": 6,
@@ -6278,18 +6278,18 @@
  },
  "cases": {
   "central": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -6317,33 +6317,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.3878320137912734,
-   "ops_cover": 2.0523113097068864,
-   "ops_cover_before_renewal": 2.3101707653442203,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.3807799291707926,
+   "ops_cover": 2.007405927631422,
+   "ops_cover_before_renewal": 2.2710752434100163,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3878320137912734,
+    "Surplus of the operations account": 0.3807799291707926,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3312016119821413,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.40355819131357795,
-   "grant_bn": 9.305094078518664,
-   "grant_share": 0.23263058698206684,
+   "cap_sources_total": 1.3241495273616604,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4435319156515558,
+   "grant_bn": 10.226793287306698,
+   "grant_share": 0.25091167721685453,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 31.056958000317913,
-   "public_share": 0.7764347473036526,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 31.978657209105947,
+   "public_share": 0.7845879240992033,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -6356,11 +6356,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.1073666589631046,
-   "econ_cover_transport_net": 0.8709070549464843,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.0754497786910364,
+   "econ_cover_transport_net": 0.8458054899175588,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6369,28 +6369,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "no_charge": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.96601531182168,
     "cross": 16.34647653095181,
@@ -6418,32 +6418,32 @@
     "Track charges on new TGV journeys": 0.4270734881439869,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.02810005038519125,
     "Share of the operators\u2019 saving on trainsets": 0.02635
    },
-   "ops_rev_total": 0.544048883714218,
-   "ops_balance": 0.17549633637031348,
-   "ops_cover": 1.4761772442900902,
-   "ops_cover_before_renewal": 1.661649233279532,
+   "ops_rev_total": 0.546424883714218,
+   "ops_balance": 0.16844425174983269,
+   "ops_cover": 1.445642547541177,
+   "ops_cover_before_renewal": 1.6355252095996466,
    "charge_cover": 0.0,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.17549633637031348,
+    "Surplus of the operations account": 0.16844425174983269,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.1188659345611813,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.6158938687345379,
-   "grant_bn": 14.201050838055133,
-   "grant_share": 0.35503120810411604,
+   "cap_sources_total": 1.1118138499407004,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.6558675930725157,
+   "grant_bn": 15.12275004684317,
+   "grant_share": 0.37103268559210195,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 35.95291475985438,
-   "public_share": 0.8988353684257018,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 36.87461396864242,
+   "public_share": 0.9047089324744508,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.35381969598165924,
     "Time saved by TGV passengers crossing Paris": 0.6639028674105681,
@@ -6456,11 +6456,11 @@
    "benefit_total": 1.524542026208441,
    "benefit_time": 1.1654696023540148,
    "benefit_transport": 1.2060480144632382,
-   "econ_cover_capital": 0.8788202397312275,
-   "econ_cover_all": 0.724829113348202,
-   "econ_cover_transport": 0.5734041423264953,
-   "econ_cover_net": 0.9777321527416855,
-   "econ_cover_transport_net": 0.7734728864271754,
+   "econ_cover_capital": 0.8624529222921998,
+   "econ_cover_all": 0.7105228936035306,
+   "econ_cover_transport": 0.5620866531258554,
+   "econ_cover_net": 0.9532932541445375,
+   "econ_cover_transport_net": 0.7541395491874915,
    "tax": {
     "VAT inside the new ticket money": 0.11373957375551971,
     "Fuel duty lost on car trips moved to rail": -0.026194854015229953,
@@ -6469,28 +6469,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.4035149935913134,
-   "tax_share_of_annuity": 0.2326056857120567,
+   "tax_share_of_annuity": 0.22827359261263483,
    "tax_pv": 9.30409804156959,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25800272229416066
   },
   "tgv_charge_only": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -6518,31 +6518,31 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475
    },
-   "ops_rev_total": 0.663839264135178,
-   "ops_balance": 0.2952867167912735,
-   "ops_cover": 1.8012065549929164,
-   "ops_cover_before_renewal": 2.0275163451130154,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.666215264135178,
+   "ops_balance": 0.2882346321707926,
+   "ops_cover": 1.7625645543604231,
+   "ops_cover_before_renewal": 1.9940743768964984,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.2952867167912735,
+    "Surplus of the operations account": 0.2882346321707926,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.2386563149821412,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.496103488313578,
-   "grant_bn": 11.438968978459217,
-   "grant_share": 0.2859782013458429,
+   "cap_sources_total": 1.2316042303616603,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.5360772126515558,
+   "grant_bn": 12.360668187247253,
+   "grant_share": 0.30326573533393586,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 33.190832900258464,
-   "public_share": 0.8297823616674286,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 34.1125321090465,
+   "public_share": 0.8369419822162846,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -6555,11 +6555,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.0361728469339404,
-   "econ_cover_transport_net": 0.814915489133233,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.0081761069049766,
+   "econ_cover_transport_net": 0.7928969840523972,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6568,28 +6568,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "low_running": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.173398,
+    "Running and maintaining tunnels and stations": 0.17636799999999997,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.25768554734390453,
+   "ops_cost_total": 0.2634011319643853,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -6617,33 +6617,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.4986990137912734,
-   "ops_cover": 2.9353006753060726,
-   "ops_cover_before_renewal": 3.49291871148742,
-   "charge_cover": 0.7056397611238784,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.4953594291707927,
+   "ops_cover": 2.880627564037085,
+   "ops_cover_before_renewal": 3.4564844848038794,
+   "charge_cover": 0.6903279675252666,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.4986990137912734,
+    "Surplus of the operations account": 0.4953594291707927,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.4420686119821413,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.2926911913135779,
-   "grant_bn": 6.748764192498533,
-   "grant_share": 0.16872145109514264,
+   "cap_sources_total": 1.4387290273616604,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.32895241565155575,
+   "grant_bn": 7.584861962609145,
+   "grant_share": 0.1860925886571613,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 28.500628114297783,
-   "public_share": 0.7125256114167283,
-   "yearly_cost": 1.9924453506396238,
+   "public_bn": 29.336725884408395,
+   "public_share": 0.7197688355395101,
+   "yearly_cost": 2.0310825749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -6656,11 +6656,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7485991651661994,
-   "econ_cover_transport": 0.5887483508675998,
-   "econ_cover_net": 1.2066905922370357,
-   "econ_cover_transport_net": 0.9490220257315878,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.7343585851720216,
+   "econ_cover_transport": 0.5775486082321548,
+   "econ_cover_net": 1.1722998658363422,
+   "econ_cover_transport_net": 0.9219748629832137,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6669,28 +6669,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "high_running": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.33989,
+    "Running and maintaining tunnels and stations": 0.3502849999999999,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.42417754734390456,
+   "ops_cost_total": 0.43731813196438524,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -6718,33 +6718,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.3322070137912734,
-   "ops_cover": 1.7831791566325752,
-   "ops_cover_before_renewal": 1.9746881817438853,
-   "charge_cover": 0.4286723076490569,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.32144242917079274,
+   "ops_cover": 1.7350311036199402,
+   "ops_cover_before_renewal": 1.9285537919482967,
+   "charge_cover": 0.4157915137340726,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3322070137912734,
+    "Surplus of the operations account": 0.32144242917079274,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.2755766119821412,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.459183191313578,
-   "grant_bn": 10.587674557018758,
-   "grant_share": 0.2646955448478895,
+   "cap_sources_total": 1.2648120273616605,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.5028694156515556,
+   "grant_bn": 11.594975204484209,
+   "grant_share": 0.2844796598613135,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 32.33953847881801,
-   "public_share": 0.8084997051694752,
-   "yearly_cost": 2.158937350639624,
+   "public_bn": 33.346839126283456,
+   "public_share": 0.8181559067436622,
+   "yearly_cost": 2.2049995749776015,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -6757,11 +6757,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.690869017429432,
-   "econ_cover_transport": 0.5433455093244639,
-   "econ_cover_net": 1.0634486896247908,
-   "econ_cover_transport_net": 0.8363670324290327,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6764368315777336,
+   "econ_cover_transport": 0.5319950750533868,
+   "econ_cover_net": 1.0313253285605326,
+   "econ_cover_transport_net": 0.8111030771229809,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6770,28 +6770,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "shops_full": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -6819,33 +6819,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.05591163766331695,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7843403799668365,
-   "ops_balance": 0.41578783262293195,
-   "ops_cover": 2.1281643163761697,
-   "ops_cover_before_renewal": 2.395554204806855,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.7867163799668364,
+   "ops_balance": 0.40873574800245105,
+   "ops_cover": 2.0813669099345904,
+   "ops_cover_before_renewal": 2.3547508735229576,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.41578783262293195,
+    "Surplus of the operations account": 0.40873574800245105,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3591574308137997,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.3756023724819195,
-   "grant_bn": 8.660499247166388,
-   "grant_share": 0.2165154920977217,
+   "cap_sources_total": 1.3521053461933188,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4155760968198974,
+   "grant_bn": 9.582198455954423,
+   "grant_share": 0.23509671296401694,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 30.412363168965637,
-   "public_share": 0.7603196524193074,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 31.33406237775367,
+   "public_share": 0.7687729598463657,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -6858,11 +6858,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.130837469857138,
-   "econ_cover_transport_net": 0.8893660672595952,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.0975736054826548,
+   "econ_cover_transport_net": 0.8632051440242448,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6871,28 +6871,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "no_fleet": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -6920,32 +6920,32 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.730034561135178,
-   "ops_balance": 0.3614820137912734,
-   "ops_cover": 1.9808153990425863,
-   "ops_cover_before_renewal": 2.2296918624228517,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.732410561135178,
+   "ops_balance": 0.35442992917079263,
+   "ops_cover": 1.9376933609767293,
+   "ops_cover_before_renewal": 2.1922060510335393,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3614820137912734,
+    "Surplus of the operations account": 0.35442992917079263,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3048516119821412,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.42990819131357805,
-   "grant_bn": 9.91266253889579,
-   "grant_share": 0.2478200097194049,
+   "cap_sources_total": 1.2977995273616605,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4698819156515557,
+   "grant_bn": 10.83436174768382,
+   "grant_share": 0.2658182092190706,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 31.664526460695036,
-   "public_share": 0.7916241700409906,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 32.58622566948307,
+   "public_share": 0.7994944561014194,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -6958,11 +6958,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.0861188737832341,
-   "econ_cover_transport_net": 0.8541963784371664,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.055398074241443,
+   "econ_cover_transport_net": 0.8300354911303418,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -6971,28 +6971,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "package_low_running": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.173398,
+    "Running and maintaining tunnels and stations": 0.17636799999999997,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.25768554734390453,
+   "ops_cost_total": 0.2634011319643853,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -7020,33 +7020,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.05591163766331695,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7843403799668365,
-   "ops_balance": 0.5266548326229319,
-   "ops_cover": 3.0437887885115407,
-   "ops_cover_before_renewal": 3.622016273375124,
-   "charge_cover": 0.7056397611238784,
+   "ops_rev_total": 0.7867163799668364,
+   "ops_balance": 0.5233152480024511,
+   "ops_cover": 2.986761575774887,
+   "ops_cover_before_renewal": 3.5838354028682677,
+   "charge_cover": 0.6903279675252666,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.5266548326229319,
+    "Surplus of the operations account": 0.5233152480024511,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.4700244308137997,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.2647353724819195,
-   "grant_bn": 6.104169361146257,
-   "grant_share": 0.1526063562107975,
+   "cap_sources_total": 1.4666848461933188,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.3009965968198973,
+   "grant_bn": 6.94026713125687,
+   "grant_share": 0.1702776244043237,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 27.856033282945504,
-   "public_share": 0.6964105165323832,
-   "yearly_cost": 1.9924453506396238,
+   "public_bn": 28.69213105305612,
+   "public_share": 0.7039538712866725,
+   "yearly_cost": 2.0310825749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -7059,11 +7059,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7485991651661994,
-   "econ_cover_transport": 0.5887483508675998,
-   "econ_cover_net": 1.2346136820358131,
-   "econ_cover_transport_net": 0.9709826073554108,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.7343585851720216,
+   "econ_cover_transport": 0.5775486082321548,
+   "econ_cover_net": 1.1986366490092528,
+   "econ_cover_transport_net": 0.9426878671939066,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7072,28 +7072,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.22803988434166253,
+   "tax_share_of_annuity": 0.22379282560651023,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "growth": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.4099195110510503,
    "grow_traffic": 1.2206738176011227,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 126.97904697945492,
     "cross": 19.25067576023804,
@@ -7121,33 +7121,33 @@
     "Track charges on new TGV journeys": 0.4779242334861849,
     "New Navigo pass holders": 0.026880125753708583,
     "Fares from new regional express passengers": 0.010869633413946601,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.03412493609740591,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.08080286589623012
    },
-   "ops_rev_total": 0.9105107820854424,
-   "ops_balance": 0.5419582347415379,
-   "ops_cover": 2.4705046502794206,
-   "ops_cover_before_renewal": 2.780907356368653,
-   "charge_cover": 0.602245158899557,
+   "ops_rev_total": 0.9128867820854424,
+   "ops_balance": 0.534906150121057,
+   "ops_cover": 2.415168145894464,
+   "ops_cover_before_renewal": 2.7323963276751315,
+   "charge_cover": 0.58722317671261,
    "pass_holders": 26912.420658498784,
    "cap_sources": {
-    "Surplus of the operations account": 0.5419582347415379,
+    "Surplus of the operations account": 0.534906150121057,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.4853278329324058,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.24943197036331344,
-   "grant_bn": 5.751309229695271,
-   "grant_share": 0.1437847302487868,
+   "cap_sources_total": 1.4782757483119249,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.2894056947012913,
+   "grant_bn": 6.673008438483306,
+   "grant_share": 0.1637205028344734,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 27.50317315149452,
-   "public_share": 0.6875888905703725,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 28.424872360282556,
+   "public_share": 0.6973967497168222,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4759509093904922,
     "Time saved by TGV passengers crossing Paris": 0.9124299145226965,
@@ -7160,11 +7160,11 @@
    "benefit_total": 2.1029554731181808,
    "benefit_time": 1.5966922568454327,
    "benefit_transport": 1.653904551805697,
-   "econ_cover_capital": 1.212245908121089,
-   "econ_cover_all": 0.9998303259516664,
-   "econ_cover_transport": 0.7863333048478223,
-   "econ_cover_net": 1.7630388226829843,
-   "econ_cover_transport_net": 1.3865714091996273,
+   "econ_cover_capital": 1.1896688068034766,
+   "econ_cover_all": 0.9800963057708578,
+   "econ_cover_transport": 0.770813154174318,
+   "econ_cover_net": 1.7058708795051616,
+   "econ_cover_transport_net": 1.3416107228475882,
    "tax": {
     "VAT inside the new ticket money": 0.12756796082983488,
     "Fuel duty lost on car trips moved to rail": -0.0285068282570442,
@@ -7173,28 +7173,28 @@
     "Public money saved or raised by extra employment": 0.22926277826842112
    },
    "tax_total": 0.54239847489267,
-   "tax_share_of_annuity": 0.31266488528395364,
+   "tax_share_of_annuity": 0.30684175422925153,
    "tax_pv": 12.506421491515708,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.35881969661998264
   },
   "low_cost": {
-   "capex": 26.86431,
+   "capex": 27.42443715,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.1650943303749124,
+   "annuity": 1.1893868198062083,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.030604745366962786
+    "Renewal of rail systems, set aside each year": 0.03264735421504996
    },
-   "ops_cost_total": 0.3580197453669628,
+   "ops_cost_total": 0.36674485421505,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -7222,33 +7222,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.39836481576821514,
-   "ops_cover": 2.1126895120264932,
-   "ops_cover_before_renewal": 2.3101707653442203,
-   "charge_cover": 0.5078858650280683,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.392015706920128,
+   "ops_cover": 2.068905813986581,
+   "ops_cover_before_renewal": 2.2710752434100163,
+   "charge_cover": 0.4958029157955308,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.39836481576821514,
+    "Surplus of the operations account": 0.392015706920128,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.341734413959083,
-   "cap_need": 1.1650943303749124,
-   "cap_gap": -0.1766400835841706,
-   "grant_bn": -4.072901086304393,
-   "grant_share": -0.15161011342946806,
+   "cap_sources_total": 1.3353853051109958,
+   "cap_need": 1.1893868198062083,
+   "cap_gap": -0.14599848530478754,
+   "grant_bn": -3.3663785553708427,
+   "grant_share": -0.12275105362995,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
    "public_bn": 21.75186392179925,
-   "public_share": 0.8096937506230105,
-   "yearly_cost": 1.523114075741875,
+   "public_share": 0.7931562570573759,
+   "yearly_cost": 1.5561316740212583,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -7261,11 +7261,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 1.2801906997934995,
-   "econ_cover_all": 0.9792719730474557,
-   "econ_cover_transport": 0.7701648438982017,
-   "econ_cover_net": 1.9453313035604247,
-   "econ_cover_transport_net": 1.5299383837918699,
+   "econ_cover_capital": 1.2540435973312039,
+   "econ_cover_all": 0.9584940342957905,
+   "econ_cover_transport": 0.753823685981261,
+   "econ_cover_net": 1.8705755726834228,
+   "econ_cover_transport_net": 1.4711454872462724,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7274,28 +7274,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.3395385374305477,
+   "tax_share_of_annuity": 0.3326036730157956,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    10.745724000000001,
-    16.118586
+    10.969774860000001,
+    16.454662289999998
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "high_cost": {
-   "capex": 59.53506000000001,
+   "capex": 60.7118928,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 2.5820116304692076,
+   "annuity": 2.6330503961430414,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.07233848904918476
+    "Renewal of rail systems, set aside each year": 0.07716647359920902
    },
-   "ops_cost_total": 0.39975348904918473,
+   "ops_cost_total": 0.411263973599209,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -7323,33 +7323,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.3566310720859932,
-   "ops_cover": 1.8921274781972302,
-   "ops_cover_before_renewal": 2.3101707653442207,
-   "charge_cover": 0.4548632421078289,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.34749658753596896,
+   "ops_cover": 1.8449477947091384,
+   "ops_cover_before_renewal": 2.2710752434100163,
+   "charge_cover": 0.442132498213985,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3566310720859932,
+    "Surplus of the operations account": 0.34749658753596896,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.300000670276861,
-   "cap_need": 2.5820116304692076,
-   "cap_gap": 1.2820109601923466,
-   "grant_bn": 29.560129991296414,
-   "grant_share": 0.49651633829371145,
+   "cap_sources_total": 1.2908661857268369,
+   "cap_need": 2.6330503961430414,
+   "cap_gap": 1.3421842104162045,
+   "grant_bn": 30.94758232504961,
+   "grant_share": 0.5097449757825638,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 51.31199391309566,
-   "public_share": 0.8618785957903738,
-   "yearly_cost": 2.9817651195183923,
+   "public_bn": 52.69944624684886,
+   "public_share": 0.8680250905774569,
+   "yearly_cost": 3.0443143697422506,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -7362,11 +7362,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.5776670052632769,
-   "econ_cover_all": 0.5002214682721248,
-   "econ_cover_transport": 0.3934075513541332,
-   "econ_cover_net": 0.6702417348391572,
-   "econ_cover_transport_net": 0.5271228374688146,
+   "econ_cover_capital": 0.5664695701658228,
+   "econ_cover_all": 0.48994379192658105,
+   "econ_cover_transport": 0.38532450066325186,
+   "econ_cover_net": 0.652595848109617,
+   "econ_cover_transport_net": 0.5132449343197953,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7375,28 +7375,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.1532117130054263,
+   "tax_share_of_annuity": 0.15024187363963779,
    "tax_pv": 9.121468526480836,
    "works_return": [
-    23.814024000000003,
-    35.721036000000005
+    24.284757120000002,
+    36.42713568
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "high_traffic": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 16.784114760230676,
@@ -7424,33 +7424,33 @@
     "Track charges on new TGV journeys": 0.42593605957436603,
     "New Navigo pass holders": 0.0358341317047472,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.02917700634852117,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.8109995511791783,
-   "ops_balance": 0.4424470038352738,
-   "ops_cover": 2.2004991066373414,
-   "ops_cover_before_renewal": 2.47697738704451,
-   "charge_cover": 0.5073969517208495,
+   "ops_rev_total": 0.8133755511791784,
+   "ops_balance": 0.435394919214793,
+   "ops_cover": 2.1518974317599886,
+   "ops_cover_before_renewal": 2.434545458074898,
+   "charge_cover": 0.494740796901126,
    "pass_holders": 35877.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.4424470038352738,
+    "Surplus of the operations account": 0.435394919214793,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3858166020261415,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.3489432012695777,
-   "grant_bn": 8.045802032425872,
-   "grant_share": 0.2011478480229084,
+   "cap_sources_total": 1.3787645174056609,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.3889169256075553,
+   "grant_bn": 8.9675012412139,
+   "grant_share": 0.22001527885284677,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 29.79766595422512,
-   "public_share": 0.7449520083444942,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 30.71936516301315,
+   "public_share": 0.7536915257351956,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.8059532231496198,
@@ -7463,11 +7463,11 @@
    "benefit_total": 1.6726711250524788,
    "benefit_time": 1.2977816068670978,
    "benefit_transport": 1.3401474928381183,
-   "econ_cover_capital": 0.9642090633381731,
-   "econ_cover_all": 0.7952556949251092,
-   "econ_cover_transport": 0.637160473303252,
-   "econ_cover_net": 1.2943237316467322,
-   "econ_cover_transport_net": 1.0370147950230348,
+   "econ_cover_capital": 0.9462514479991477,
+   "econ_cover_all": 0.7795594397453941,
+   "econ_cover_transport": 0.624584601865654,
+   "econ_cover_net": 1.2554890372107046,
+   "econ_cover_transport_net": 1.005900359193969,
    "tax": {
     "VAT inside the new ticket money": 0.1146999017634104,
     "Fuel duty lost on car trips moved to rail": -0.02525036627378839,
@@ -7476,28 +7476,28 @@
     "Public money saved or raised by extra employment": 0.16976981483202574
    },
    "tax_total": 0.41859777375814483,
-   "tax_share_of_annuity": 0.241300134441026,
+   "tax_share_of_annuity": 0.23680611425359357,
    "tax_pv": 9.651871154441258,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16976.981483202573,
    "work_output": 0.2676693474584486
   },
   "low_traffic": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 6.454771634072303,
@@ -7525,33 +7525,33 @@
     "Track charges on new TGV journeys": 0.07525486044128926,
     "New Navigo pass holders": 0.00820732370474721,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.025945924402065702,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.3767808121562384,
-   "ops_balance": 0.008228264812333852,
-   "ops_cover": 1.0223258932047372,
-   "ops_cover_before_renewal": 1.1507744365903771,
-   "charge_cover": 0.36446034655271003,
+   "ops_rev_total": 0.37915681215623837,
+   "ops_balance": 0.0011761801918530046,
+   "ops_cover": 1.00311174724943,
+   "ops_cover_before_renewal": 1.1348687498596617,
+   "charge_cover": 0.35536950247889915,
    "pass_holders": 8217.184325938337,
    "cap_sources": {
-    "Surplus of the operations account": 0.008228264812333852,
+    "Surplus of the operations account": 0.0011761801918530046,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 0.9515978630032017,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.7831619402925175,
-   "grant_bn": 18.057855570758434,
-   "grant_share": 0.4514526672826153,
+   "cap_sources_total": 0.9445457783827208,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.8231356646304954,
+   "grant_bn": 18.979554779546472,
+   "grant_share": 0.46565837294041285,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 39.80971949255768,
-   "public_share": 0.995256827604201,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 40.73141870134572,
+   "public_share": 0.9993346198227615,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.3430103880849511,
@@ -7564,11 +7564,11 @@
    "benefit_total": 1.1650776249989672,
    "benefit_time": 0.8218222954754958,
    "benefit_transport": 0.860613233722922,
-   "econ_cover_capital": 0.6716074598832286,
-   "econ_cover_all": 0.5539251574520843,
-   "econ_cover_transport": 0.40917043703052797,
-   "econ_cover_net": 0.6748081914694655,
-   "econ_cover_transport_net": 0.49846366228496425,
+   "econ_cover_capital": 0.659099313173169,
+   "econ_cover_all": 0.5429921321656064,
+   "econ_cover_transport": 0.40109448908999606,
+   "econ_cover_net": 0.6595381567888285,
+   "econ_cover_transport_net": 0.48718407572044176,
    "tax": {
     "VAT inside the new ticket money": 0.021102348014559288,
     "Fuel duty lost on car trips moved to rail": -0.005918061581989716,
@@ -7577,28 +7577,28 @@
     "Public money saved or raised by extra employment": 0.15544417996901508
    },
    "tax_total": 0.30084428604374314,
-   "tax_share_of_annuity": 0.1734212917962448,
+   "tax_share_of_annuity": 0.170191460250281,
    "tax_pv": 6.9367552062562305,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 15544.417996901506,
    "work_output": 0.20904180854649915
   },
   "ride": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 103.90744959079178,
     "cross": 15.770532211520365,
@@ -7626,33 +7626,33 @@
     "Track charges on new TGV journeys": 0.3895510253848069,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027944771931347423,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7552883687768066,
-   "ops_balance": 0.3867358214329021,
-   "ops_cover": 2.049336992024723,
-   "ops_cover_before_renewal": 2.3068227441528535,
-   "charge_cover": 0.49578257047050195,
+   "ops_rev_total": 0.7576643687768065,
+   "ops_balance": 0.3796837368124212,
+   "ops_cover": 2.0045057992500426,
+   "ops_cover_before_renewal": 2.267794188154076,
+   "charge_cover": 0.48341611665655143,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3867358214329021,
+    "Surplus of the operations account": 0.3796837368124212,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3301054196237698,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.4046543836719494,
-   "grant_bn": 9.330369672577598,
-   "grant_share": 0.23326248562088064,
+   "cap_sources_total": 1.323053335003289,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.44462810800992725,
+   "grant_bn": 10.252068881365634,
+   "grant_share": 0.25153180725369134,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 31.082233594376845,
-   "public_share": 0.7770666459424663,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 32.003932803164886,
+   "public_share": 0.7852080541360402,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.32401962611458285,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -7665,11 +7665,11 @@
    "benefit_total": 1.477989445650457,
    "benefit_time": 1.1189170217960307,
    "benefit_transport": 1.1594954339052541,
-   "econ_cover_capital": 0.8519850660838194,
-   "econ_cover_all": 0.7026961284190605,
-   "econ_cover_transport": 0.5512711573973538,
-   "econ_cover_net": 1.0964118335699355,
-   "econ_cover_transport_net": 0.860144514864611,
+   "econ_cover_capital": 0.8361175320882783,
+   "econ_cover_all": 0.6888267555672231,
+   "econ_cover_transport": 0.5403905150895478,
+   "econ_cover_net": 1.0648356543008892,
+   "econ_cover_transport_net": 0.8353727306070312,
    "tax": {
     "VAT inside the new ticket money": 0.10399347953235609,
     "Fuel duty lost on car trips moved to rail": -0.0231357198826847,
@@ -7678,28 +7678,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.38835533309579395,
-   "tax_share_of_annuity": 0.22386691941904086,
+   "tax_share_of_annuity": 0.21969757878647958,
    "tax_pv": 8.954552250787707,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.23856992320035095
   },
   "best": {
-   "capex": 26.86431,
+   "capex": 27.42443715,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.4099195110510503,
    "grow_traffic": 1.2206738176011227,
-   "annuity": 1.1650943303749124,
+   "annuity": 1.1893868198062083,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.030604745366962786
+    "Renewal of rail systems, set aside each year": 0.03264735421504996
    },
-   "ops_cost_total": 0.3580197453669628,
+   "ops_cost_total": 0.36674485421505,
    "tgv": {
     "paris": 126.97904697945492,
     "cross": 20.487929439426132,
@@ -7727,33 +7727,33 @@
     "Track charges on new TGV journeys": 0.5199289958946206,
     "New Navigo pass holders": 0.0437417863484552,
     "Fares from new regional express passengers": 0.010869633413946601,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.03561560772562153,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.08080286589623012
    },
-   "ops_rev_total": 0.9771778704806996,
-   "ops_balance": 0.6191581251137368,
-   "ops_cover": 2.7293965853171382,
-   "ops_cover_before_renewal": 2.9845238320806913,
-   "charge_cover": 0.6375876865893377,
+   "ops_rev_total": 0.9795538704806996,
+   "ops_balance": 0.6128090162656497,
+   "ops_cover": 2.670941007685724,
+   "ops_cover_before_renewal": 2.931940138674188,
+   "charge_cover": 0.6224190430439532,
    "pass_holders": 43794.339555922306,
    "cap_sources": {
-    "Surplus of the operations account": 0.6191581251137368,
+    "Surplus of the operations account": 0.6128090162656497,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.5625277233046047,
-   "cap_need": 1.1650943303749124,
-   "cap_gap": -0.39743339292969226,
-   "grant_bn": -9.163870764506608,
-   "grant_share": -0.3411169229549022,
+   "cap_sources_total": 1.5561786144565175,
+   "cap_need": 1.1893868198062083,
+   "cap_gap": -0.3667917946503092,
+   "grant_bn": -8.457348233573056,
+   "grant_share": -0.30838730389670205,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
    "public_bn": 21.75186392179925,
-   "public_share": 0.8096937506230105,
-   "yearly_cost": 1.523114075741875,
+   "public_share": 0.7931562570573759,
+   "yearly_cost": 1.5561316740212583,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4759509093904922,
     "Time saved by TGV passengers crossing Paris": 1.13632917431313,
@@ -7766,11 +7766,11 @@
    "benefit_total": 2.358331654783201,
    "benefit_time": 1.829767608605105,
    "benefit_transport": 1.8895000978386107,
-   "econ_cover_capital": 2.024155120576649,
-   "econ_cover_all": 1.54836180187916,
-   "econ_cover_transport": 1.2405506113639435,
-   "econ_cover_net": 4.3197934704751395,
-   "econ_cover_transport_net": 3.461027276867771,
+   "econ_cover_capital": 1.9828130054169038,
+   "econ_cover_all": 1.5155090627317853,
+   "econ_cover_transport": 1.2142289302266323,
+   "econ_cover_net": 4.090222759706544,
+   "econ_cover_transport_net": 3.277094758479887,
    "tax": {
     "VAT inside the new ticket money": 0.1400111669640159,
     "Fuel duty lost on car trips moved to rail": -0.030822460995251915,
@@ -7779,28 +7779,28 @@
     "Public money saved or raised by extra employment": 0.23936177431919708
    },
    "tax_total": 0.5732612291316342,
-   "tax_share_of_annuity": 0.4920298847795149,
+   "tax_share_of_annuity": 0.48198047900433105,
    "tax_pv": 13.218043353981171,
    "works_return": [
-    10.745724000000001,
-    16.118586
+    10.969774860000001,
+    16.454662289999998
    ],
    "jobs": 16976.981483202573,
    "work_output": 0.37739223549196954
   },
   "navigo_all": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -7828,33 +7828,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.07340242568249068,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.8077662591129214,
-   "ops_balance": 0.4392137117690169,
-   "ops_cover": 2.1917261593614135,
-   "ops_cover_before_renewal": 2.467102176482206,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.8101422591129215,
+   "ops_balance": 0.4321616271485361,
+   "ops_cover": 2.1433433107473503,
+   "ops_cover_before_renewal": 2.4248677679806683,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 73490.61441979444,
    "cap_sources": {
-    "Surplus of the operations account": 0.4392137117690169,
+    "Surplus of the operations account": 0.4321616271485361,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3825833099598848,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.35217649333583445,
-   "grant_bn": 8.120354073512974,
-   "grant_share": 0.2030116749689294,
+   "cap_sources_total": 1.3755312253394039,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.3921502176738123,
+   "grant_bn": 9.04205328230101,
+   "grant_share": 0.22184439352678118,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 29.872217995312223,
-   "public_share": 0.7468158352905151,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 30.79391720410026,
+   "public_share": 0.75552064040913,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -7867,11 +7867,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.1512851112617908,
-   "econ_cover_transport_net": 0.9054474572962095,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.1168257545938403,
+   "econ_cover_transport_net": 0.878346319124742,
    "tax": {
     "VAT inside the new ticket money": 0.10917724601366888,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7880,28 +7880,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.40026548835664316,
-   "tax_share_of_annuity": 0.2307325127064932,
+   "tax_share_of_annuity": 0.22643530594197145,
    "tax_pv": 9.229172163299534,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "navigo_low": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -7929,33 +7929,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.006606218311424162,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7409700517418549,
-   "ops_balance": 0.3724175043979504,
-   "ops_cover": 2.0104868548105284,
-   "ops_cover_before_renewal": 2.263091342002825,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.7433460517418549,
+   "ops_balance": 0.3653654197774695,
+   "ops_cover": 1.966624712696643,
+   "ops_cover_before_renewal": 2.2249374860388205,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 6614.1552977815,
    "cap_sources": {
-    "Surplus of the operations account": 0.3724175043979504,
+    "Surplus of the operations account": 0.3653654197774695,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3157871025888181,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.41897270070690107,
-   "grant_bn": 9.660516080020372,
-   "grant_share": 0.24151626058600809,
+   "cap_sources_total": 1.3087350179683372,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4589464250448789,
+   "grant_bn": 10.582215288808408,
+   "grant_share": 0.25963186232387664,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 31.41238000181962,
-   "public_share": 0.7853204209075938,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 32.334079210607655,
+   "public_share": 0.7933081092062254,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -7968,11 +7968,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.094837125247349,
-   "econ_cover_transport_net": 0.8610529933130421,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.0636282417186294,
+   "econ_cover_transport_net": 0.8365082441803426,
    "tax": {
     "VAT inside the new ticket money": 0.10310486352539008,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -7981,28 +7981,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39419310586836437,
-   "tax_share_of_annuity": 0.2272320958322133,
+   "tax_share_of_annuity": 0.22300008150587186,
    "tax_pv": 9.089157435435226,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "tax_high": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -8030,33 +8030,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.3878320137912734,
-   "ops_cover": 2.0523113097068864,
-   "ops_cover_before_renewal": 2.3101707653442203,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.3807799291707926,
+   "ops_cover": 2.007405927631422,
+   "ops_cover_before_renewal": 2.2710752434100163,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3878320137912734,
+    "Surplus of the operations account": 0.3807799291707926,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3312016119821413,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.40355819131357795,
-   "grant_bn": 9.305094078518664,
-   "grant_share": 0.23263058698206684,
+   "cap_sources_total": 1.3241495273616604,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4435319156515558,
+   "grant_bn": 10.226793287306698,
+   "grant_share": 0.25091167721685453,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 31.056958000317913,
-   "public_share": 0.7764347473036526,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 31.978657209105947,
+   "public_share": 0.7845879240992033,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -8069,11 +8069,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.1073666589631046,
-   "econ_cover_transport_net": 0.8709070549464843,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.0754497786910364,
+   "econ_cover_transport_net": 0.8458054899175588,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8082,28 +8082,28 @@
     "Public money saved or raised by extra employment": 0.8735885319785766
    },
    "tax_total": 1.1065759594821771,
-   "tax_share_of_annuity": 0.6378842519753396,
+   "tax_share_of_annuity": 0.6260041727857318,
    "tax_pv": 25.515015255898422,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "tax_low": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -8131,33 +8131,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.3878320137912734,
-   "ops_cover": 2.0523113097068864,
-   "ops_cover_before_renewal": 2.3101707653442203,
-   "charge_cover": 0.49337107932985225,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.3807799291707926,
+   "ops_cover": 2.007405927631422,
+   "ops_cover_before_renewal": 2.2710752434100163,
+   "charge_cover": 0.48106477606493236,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3878320137912734,
+    "Surplus of the operations account": 0.3807799291707926,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3312016119821413,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.40355819131357795,
-   "grant_bn": 9.305094078518664,
-   "grant_share": 0.23263058698206684,
+   "cap_sources_total": 1.3241495273616604,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4435319156515558,
+   "grant_bn": 10.226793287306698,
+   "grant_share": 0.25091167721685453,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 31.056958000317913,
-   "public_share": 0.7764347473036526,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 31.978657209105947,
+   "public_share": 0.7845879240992033,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -8170,11 +8170,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.8597979520245081,
-   "econ_cover_all": 0.7091400027554229,
-   "econ_cover_transport": 0.5577150317337162,
-   "econ_cover_net": 1.1073666589631046,
-   "econ_cover_transport_net": 0.8709070549464843,
+   "econ_cover_capital": 0.843784909336148,
+   "econ_cover_all": 0.6951434447773739,
+   "econ_cover_transport": 0.5467072042996987,
+   "econ_cover_net": 1.0754497786910364,
+   "econ_cover_transport_net": 0.8458054899175588,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8183,28 +8183,28 @@
     "Public money saved or raised by extra employment": 0.0
    },
    "tax_total": 0.08115282817113775,
-   "tax_share_of_annuity": 0.04678044073707643,
+   "tax_share_of_annuity": 0.045909192797093254,
    "tax_pv": 1.871191607862897,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "rate45": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.3173453244623865,
    "af": 0.04845425584626119,
    "grow": 1.333824988412798,
    "grow_traffic": 1.1816952743700149,
-   "annuity": 2.553203989588322,
+   "annuity": 2.601657764981787,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.03575154593240139
+    "Renewal of rail systems, set aside each year": 0.038137660346316715
    },
-   "ops_cost_total": 0.3631665459324014,
+   "ops_cost_total": 0.37223516034631676,
    "tgv": {
     "paris": 122.9243534153214,
     "cross": 18.635963388653714,
@@ -8232,33 +8232,33 @@
     "Track charges on new TGV journeys": 0.4626631619963869,
     "New Navigo pass holders": 0.026021789866888644,
     "Fares from new regional express passengers": 0.010522544396534533,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.03303525900451509,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.0782226696504196
    },
-   "ops_rev_total": 0.8832868203501351,
-   "ops_balance": 0.5201202744177337,
-   "ops_cover": 2.432181130787711,
-   "ops_cover_before_renewal": 2.697759175206191,
-   "charge_cover": 0.5916607623748078,
+   "ops_rev_total": 0.885662820350135,
+   "ops_balance": 0.5134276600038182,
+   "ops_cover": 2.3793099489208385,
+   "ops_cover_before_renewal": 2.650911247016619,
+   "charge_cover": 0.5772463709110127,
    "pass_holders": 26053.053531125992,
    "cap_sources": {
-    "Surplus of the operations account": 0.5201202744177337,
+    "Surplus of the operations account": 0.5134276600038182,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.06383098738937643
    },
-   "cap_sources_total": 1.48395126180711,
-   "cap_need": 2.553203989588322,
-   "cap_gap": 1.0692527277812118,
-   "grant_bn": 16.751311103158187,
-   "grant_share": 0.4187886013579423,
+   "cap_sources_total": 1.4772586473931946,
+   "cap_need": 2.601657764981787,
+   "cap_gap": 1.1243991175885926,
+   "grant_bn": 17.615254965893406,
+   "grant_share": 0.43218563668248805,
    "shortfall_bn": 0.0,
    "levy_bn": 14.099734890671446,
-   "public_bn": 31.851045993829633,
-   "public_share": 0.7962872232149387,
-   "yearly_cost": 2.9163705355207235,
+   "public_bn": 32.714989856564856,
+   "public_share": 0.8026536514853974,
+   "yearly_cost": 2.973892925328104,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4502634449888451,
     "Time saved by TGV passengers crossing Paris": 0.8631853170529392,
@@ -8271,11 +8271,11 @@
    "benefit_total": 1.989457226160001,
    "benefit_time": 1.5105174545730158,
    "benefit_transport": 1.5646419546344104,
-   "econ_cover_capital": 0.7792002653422067,
-   "econ_cover_all": 0.682168881467176,
-   "econ_cover_transport": 0.5365031416884208,
-   "econ_cover_net": 0.9785417153828676,
-   "econ_cover_transport_net": 0.7695905205276444,
+   "econ_cover_capital": 0.764688289496804,
+   "econ_cover_all": 0.6689740606382147,
+   "econ_cover_transport": 0.5261258538626727,
+   "econ_cover_net": 0.9527001940147729,
+   "econ_cover_transport_net": 0.7492670232579169,
    "tax": {
     "VAT inside the new ticket money": 0.12349446207495718,
     "Fuel duty lost on car trips moved to rail": -0.02759654852336185,
@@ -8284,28 +8284,28 @@
     "Public money saved or raised by extra employment": 0.216889276423589
    },
    "tax_total": 0.5153079726704685,
-   "tax_share_of_annuity": 0.20182796782859352,
+   "tax_share_of_annuity": 0.19806908487599478,
    "tax_pv": 8.073006446336636,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.33945390069086206
   },
   "rate45_flat": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.3173453244623865,
    "af": 0.04845425584626119,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 2.553203989588322,
+   "annuity": 2.601657764981787,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.03575154593240139
+    "Renewal of rail systems, set aside each year": 0.038137660346316715
    },
-   "ops_cost_total": 0.3631665459324014,
+   "ops_cost_total": 0.37223516034631676,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.770532211520365,
@@ -8333,33 +8333,33 @@
     "Track charges on new TGV journeys": 0.3915249320456509,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027955818831658475,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7563845611351779,
-   "ops_balance": 0.39321801520277655,
-   "ops_cover": 2.0827484513839796,
-   "ops_cover_before_renewal": 2.3101707653442203,
-   "charge_cover": 0.5006881005682569,
+   "ops_rev_total": 0.758760561135178,
+   "ops_balance": 0.3865254007888612,
+   "ops_cover": 2.0383903563254187,
+   "ops_cover_before_renewal": 2.2710752434100163,
+   "charge_cover": 0.48849003920977363,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.39321801520277655,
+    "Surplus of the operations account": 0.3865254007888612,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.06383098738937643
    },
-   "cap_sources_total": 1.357049002592153,
-   "cap_need": 2.553203989588322,
-   "cap_gap": 1.1961549869961687,
-   "grant_bn": 18.73940911644503,
-   "grant_share": 0.4684917428744252,
+   "cap_sources_total": 1.3503563881782377,
+   "cap_need": 2.601657764981787,
+   "cap_gap": 1.2513013768035495,
+   "grant_bn": 19.60335297918025,
+   "grant_share": 0.4809630973166485,
    "shortfall_bn": 0.0,
    "levy_bn": 14.099734890671446,
-   "public_bn": 33.839144007116474,
-   "public_share": 0.8459903647314214,
-   "yearly_cost": 2.9163705355207235,
+   "public_bn": 34.7030878698517,
+   "public_share": 0.8514311121195578,
+   "yearly_cost": 2.973892925328104,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6471503567196605,
@@ -8372,11 +8372,11 @@
    "benefit_total": 1.491542926128098,
    "benefit_time": 1.1324705022736716,
    "benefit_transport": 1.173048914382895,
-   "econ_cover_capital": 0.5841847859436387,
-   "econ_cover_all": 0.5114380727556556,
-   "econ_cover_transport": 0.40222903780415714,
-   "econ_cover_net": 0.6905336163362817,
-   "econ_cover_transport_net": 0.5430817275175104,
+   "econ_cover_capital": 0.5733048159539691,
+   "econ_cover_all": 0.5015456048954885,
+   "econ_cover_transport": 0.3944489407780123,
+   "econ_cover_net": 0.6733425732197882,
+   "econ_cover_transport_net": 0.5295615437456219,
    "tax": {
     "VAT inside the new ticket money": 0.10450618256114673,
     "Fuel duty lost on car trips moved to rail": -0.02335335439000898,
@@ -8385,28 +8385,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39559442490412106,
-   "tax_share_of_annuity": 0.15494039117802985,
+   "tax_share_of_annuity": 0.15205475148530553,
    "tax_pv": 6.197529461528601,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25449658211516907
   },
   "resp05": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 104.0237327519608,
     "cross": 15.932985150182468,
@@ -8434,33 +8434,33 @@
     "Track charges on new TGV journeys": 0.3970402093132293,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.027971251860831377,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.7627437814191059,
-   "ops_balance": 0.3941912340752014,
-   "ops_cover": 2.0695658920717563,
-   "ops_cover_before_renewal": 2.329593272816169,
-   "charge_cover": 0.4956190898052854,
+   "ops_rev_total": 0.765119781419106,
+   "ops_balance": 0.3871391494547206,
+   "ops_cover": 2.0242301237572358,
+   "ops_cover_before_renewal": 2.2901092687586884,
+   "charge_cover": 0.4832567137387514,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.3941912340752014,
+    "Surplus of the operations account": 0.3871391494547206,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.3375608322660693,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.39719897102964996,
-   "grant_bn": 9.15846555187331,
-   "grant_share": 0.22896482283890035,
+   "cap_sources_total": 1.3305087476455884,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.4371726953676278,
+   "grant_bn": 10.080164760661345,
+   "grant_share": 0.24731418497125632,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 30.910329473672558,
-   "public_share": 0.772768983160486,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 31.832028682460596,
+   "public_share": 0.7809904318536052,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.3375731065922238,
     "Time saved by TGV passengers crossing Paris": 0.6518756305002801,
@@ -8473,11 +8473,11 @@
    "benefit_total": 1.4962681999087175,
    "benefit_time": 1.1371957760542912,
    "benefit_transport": 1.1777741881635146,
-   "econ_cover_capital": 0.8625218298614528,
-   "econ_cover_all": 0.7113865895636935,
-   "econ_cover_transport": 0.5599616185419868,
-   "econ_cover_net": 1.1161444735189727,
-   "econ_cover_transport_net": 0.8785631822237476,
+   "econ_cover_capital": 0.8464580571475346,
+   "econ_cover_all": 0.6973456898725942,
+   "econ_cover_transport": 0.5489094493949189,
+   "econ_cover_net": 1.083826411469022,
+   "econ_cover_transport_net": 0.8531243074977989,
    "tax": {
     "VAT inside the new ticket money": 0.10593872211116709,
     "Fuel duty lost on car trips moved to rail": -0.02365739983316407,
@@ -8486,28 +8486,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.39706852021077477,
-   "tax_share_of_annuity": 0.2288896246364591,
+   "tax_share_of_annuity": 0.22462674017436413,
    "tax_pv": 9.15545766560466,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.25528924541743625
   },
   "charge_double": {
-   "capex": 39.99944375,
+   "capex": 40.758538625,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.0,
    "grow_traffic": 1.0,
-   "annuity": 1.7347598032957192,
+   "annuity": 1.7676814430132162,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.284265,
+    "Running and maintaining tunnels and stations": 0.2909475,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.04113754734390451
+    "Renewal of rail systems, set aside each year": 0.04388313196438533
    },
-   "ops_cost_total": 0.3685525473439045,
+   "ops_cost_total": 0.37798063196438536,
    "tgv": {
     "paris": 103.3551276390525,
     "cross": 15.24151084768286,
@@ -8535,33 +8535,33 @@
     "Track charges on new TGV journeys": 0.36221508495174914,
     "New Navigo pass holders": 0.022020727704747205,
     "Fares from new regional express passengers": 0.008904617480292717,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.02784204431636763,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.06619529699999999
    },
-   "ops_rev_total": 0.8353417609155672,
-   "ops_balance": 0.4667892135716627,
-   "ops_cover": 2.2665472452591446,
-   "ops_cover_before_renewal": 2.551324041096368,
-   "charge_cover": 0.7874426362100421,
+   "ops_rev_total": 0.8377177609155672,
+   "ops_balance": 0.4597371289511818,
+   "ops_cover": 2.21629811178923,
+   "ops_cover_before_renewal": 2.507405056654321,
+   "charge_cover": 0.7678012176289378,
    "pass_holders": 22047.18432593833,
    "cap_sources": {
-    "Surplus of the operations account": 0.4667892135716627,
+    "Surplus of the operations account": 0.4597371289511818,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.4101588117625306,
-   "cap_need": 1.7347598032957192,
-   "cap_gap": 0.32460099153318867,
-   "grant_bn": 7.484528450197602,
-   "grant_share": 0.18711581333421923,
+   "cap_sources_total": 1.4031067271420496,
+   "cap_need": 1.7676814430132162,
+   "cap_gap": 0.3645747158711665,
+   "grant_bn": 8.406227658985637,
+   "grant_share": 0.20624457948130462,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
-   "public_bn": 29.23639237199685,
-   "public_share": 0.730919973655805,
-   "yearly_cost": 2.103312350639624,
+   "public_bn": 30.158091580784884,
+   "public_share": 0.7399208263636534,
+   "yearly_cost": 2.1456620749776016,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.28765938484235243,
     "Time saved by TGV passengers crossing Paris": 0.631762695526726,
@@ -8574,11 +8574,11 @@
    "benefit_total": 1.4262415431852922,
    "benefit_time": 1.067169119330866,
    "benefit_transport": 1.1077475314400893,
-   "econ_cover_capital": 0.8221550559770292,
-   "econ_cover_all": 0.6780930767375409,
-   "econ_cover_transport": 0.5266681057158342,
-   "econ_cover_net": 1.1248222590838477,
-   "econ_cover_transport_net": 0.8736381903630461,
+   "econ_cover_capital": 0.8068430818361139,
+   "econ_cover_all": 0.6647093033977313,
+   "econ_cover_transport": 0.516273062920056,
+   "econ_cover_net": 1.0904451572222262,
+   "econ_cover_transport_net": 0.8469378394251347,
    "tax": {
     "VAT inside the new ticket money": 0.09689323526402939,
     "Fuel duty lost on car trips moved to rail": -0.021111887563644946,
@@ -8587,28 +8587,28 @@
     "Public money saved or raised by extra employment": 0.1626069974005204
    },
    "tax_total": 0.38888221569851184,
-   "tax_share_of_annuity": 0.22417064020027921,
+   "tax_share_of_annuity": 0.21999564301337995,
    "tax_pv": 8.966700913092557,
    "works_return": [
-    15.9997775,
-    23.999666249999997
+    16.30341545,
+    24.455123175
    ],
    "jobs": 16260.699740052038,
    "work_output": 0.2514215162095363
   },
   "all_levers": {
-   "capex": 26.86431,
+   "capex": 27.42443715,
    "idc": 1.2002780759053804,
    "af": 0.03613295873804389,
    "grow": 1.4099195110510503,
    "grow_traffic": 1.2206738176011227,
-   "annuity": 1.1650943303749124,
+   "annuity": 1.1893868198062083,
    "ops_cost": {
-    "Running and maintaining tunnels and stations": 0.173398,
+    "Running and maintaining tunnels and stations": 0.17636799999999997,
     "Extra running of regional trains": 0.04315,
-    "Renewal of rail systems, set aside each year": 0.030604745366962786
+    "Renewal of rail systems, set aside each year": 0.03264735421504996
    },
-   "ops_cost_total": 0.24715274536696277,
+   "ops_cost_total": 0.25216535421504993,
    "tgv": {
     "paris": 126.97904697945492,
     "cross": 20.487929439426132,
@@ -8636,33 +8636,33 @@
     "Track charges on new TGV journeys": 0.5199289958946206,
     "New Navigo pass holders": 0.0437417863484552,
     "Fares from new regional express passengers": 0.010869633413946601,
-    "Fee paid by the regional transport authority": 0.0316,
+    "Fee paid by the regional transport authority": 0.033976,
     "Shops in the new station halls": 0.07123121545124306,
     "Share of the operators\u2019 saving on trainsets": 0.02635,
     "Charge on regional express passengers": 0.08080286589623012
    },
-   "ops_rev_total": 1.012793478206321,
-   "ops_balance": 0.7656407328393583,
-   "ops_cover": 4.097844337931852,
-   "ops_cover_before_renewal": 4.676992990959607,
-   "charge_cover": 0.9235947626756105,
+   "ops_rev_total": 1.0151694782063212,
+   "ops_balance": 0.7630041239912713,
+   "ops_cover": 4.02580870542815,
+   "ops_cover_before_renewal": 4.624538662917489,
+   "charge_cover": 0.9052353044786429,
    "pass_holders": 43794.339555922306,
    "cap_sources": {
-    "Surplus of the operations account": 0.7656407328393583,
+    "Surplus of the operations account": 0.7630041239912713,
     "Regional business tax package": 0.9,
     "Payroll transport levy": 0.0,
     "European grant": 0.043369598190867824
    },
-   "cap_sources_total": 1.709010331030226,
-   "cap_need": 1.1650943303749124,
-   "cap_gap": -0.5439160006553136,
-   "grant_bn": -12.541412033875934,
-   "grant_share": -0.46684288685903097,
+   "cap_sources_total": 1.7063737221821391,
+   "cap_need": 1.1893868198062083,
+   "cap_gap": -0.5169869023759308,
+   "grant_bn": -11.92049094161981,
+   "grant_share": -0.43466674909022923,
    "shortfall_bn": 0.0,
    "levy_bn": 20.75186392179925,
    "public_bn": 21.75186392179925,
-   "public_share": 0.8096937506230105,
-   "yearly_cost": 1.4122470757418752,
+   "public_share": 0.7931562570573759,
+   "yearly_cost": 1.4415521740212582,
    "benefits": {
     "Time saved by TGV passengers from the Paris region": 0.4759509093904922,
     "Time saved by TGV passengers crossing Paris": 1.13632917431313,
@@ -8675,11 +8675,11 @@
    "benefit_total": 2.358331654783201,
    "benefit_time": 1.829767608605105,
    "benefit_transport": 1.8895000978386107,
-   "econ_cover_capital": 2.024155120576649,
-   "econ_cover_all": 1.6699143480572145,
-   "econ_cover_transport": 1.337938757526566,
-   "econ_cover_net": 5.903893892389573,
-   "econ_cover_transport_net": 4.730211742980814,
+   "econ_cover_capital": 1.9828130054169038,
+   "econ_cover_all": 1.635966909338117,
+   "econ_cover_transport": 1.310740000875436,
+   "econ_cover_net": 5.531021023908504,
+   "econ_cover_transport_net": 4.431465245622235,
    "tax": {
     "VAT inside the new ticket money": 0.1400111669640159,
     "Fuel duty lost on car trips moved to rail": -0.030822460995251915,
@@ -8688,11 +8688,11 @@
     "Public money saved or raised by extra employment": 0.23936177431919708
    },
    "tax_total": 0.5732612291316342,
-   "tax_share_of_annuity": 0.4920298847795149,
+   "tax_share_of_annuity": 0.48198047900433105,
    "tax_pv": 13.218043353981171,
    "works_return": [
-    10.745724000000001,
-    16.118586
+    10.969774860000001,
+    16.454662289999998
    ],
    "jobs": 16976.981483202573,
    "work_output": 0.37739223549196954
@@ -8703,10 +8703,10 @@
   "breakeven_charge_tgv_only": 0.0
  },
  "irr": {
-  "central": 0.015202210227955093,
-  "growth": 0.0299936149219856,
-  "low_cost": 0.029001596985377964,
-  "best": 0.0482839559823528
+  "central": 0.014335227151129337,
+  "growth": 0.02924397283289004,
+  "low_cost": 0.027979683877370598,
+  "best": 0.04735971405023054
  },
  "charge_curve": [
   {
@@ -8717,7 +8717,7 @@
    "new_paris": 2.833103919416612,
    "new_cross": 11.162932227154343,
    "pay_share": 0.5069620773471255,
-   "ops_cover": 1.6557860883397604
+   "ops_cover": 1.620771354157483
   },
   {
    "charge": 0.25,
@@ -8727,7 +8727,7 @@
    "new_paris": 2.7271720542476623,
    "new_cross": 11.104207329009082,
    "pay_share": 0.491937363589632,
-   "ops_cover": 1.702543268812231
+   "ops_cover": 1.6663622562102935
   },
   {
    "charge": 0.5,
@@ -8737,7 +8737,7 @@
    "new_paris": 2.6237285576830645,
    "new_cross": 11.045992170477284,
    "pay_share": 0.48317317388198283,
-   "ops_cover": 1.7479902371640292
+   "ops_cover": 1.7106756271575416
   },
   {
    "charge": 0.75,
@@ -8747,7 +8747,7 @@
    "new_paris": 2.523796355072156,
    "new_cross": 10.988279759939616,
    "pay_share": 0.45881834599119026,
-   "ops_cover": 1.788862433188194
+   "ops_cover": 1.750528335699668
   },
   {
    "charge": 1.0,
@@ -8757,7 +8757,7 @@
    "new_paris": 2.428111295159749,
    "new_cross": 10.931063236527685,
    "pay_share": 0.44533833320742056,
-   "ops_cover": 1.8294032379755132
+   "ops_cover": 1.7900579189962695
   },
   {
    "charge": 1.25,
@@ -8767,7 +8767,7 @@
    "new_paris": 2.335539265801005,
    "new_cross": 10.874335867033572,
    "pay_share": 0.4332760181376313,
-   "ops_cover": 1.8685253630438625
+   "ops_cover": 1.828204209128949
   },
   {
    "charge": 1.5,
@@ -8777,7 +8777,7 @@
    "new_paris": 2.245240090090018,
    "new_cross": 10.818091042907582,
    "pay_share": 0.42500324198949313,
-   "ops_cover": 1.9075046890761116
+   "ops_cover": 1.8662112621048477
   },
   {
    "charge": 1.75,
@@ -8787,7 +8787,7 @@
    "new_paris": 2.1572215295016477,
    "new_cross": 10.762322277341134,
    "pay_share": 0.4123126050480448,
-   "ops_cover": 1.9430848584474585
+   "ops_cover": 1.9009039446070901
   },
   {
    "charge": 2.0,
@@ -8797,7 +8797,7 @@
    "new_paris": 2.0714853569941014,
    "new_cross": 10.707023202432094,
    "pay_share": 0.40367140070644736,
-   "ops_cover": 1.9791285502701585
+   "ops_cover": 1.936048587780729
   },
   {
    "charge": 2.25,
@@ -8807,7 +8807,7 @@
    "new_paris": 1.988063754718807,
    "new_cross": 10.65218756642967,
    "pay_share": 0.393062706061027,
-   "ops_cover": 2.012672289068873
+   "ops_cover": 1.9687556350107829
   },
   {
    "charge": 2.5,
@@ -8817,7 +8817,7 @@
    "new_paris": 1.9068075526731698,
    "new_cross": 10.597809231056459,
    "pay_share": 0.38366039314431255,
-   "ops_cover": 2.045540754288384
+   "ops_cover": 2.0008042522136793
   },
   {
    "charge": 2.75,
@@ -8827,7 +8827,7 @@
    "new_paris": 1.8274130297596523,
    "new_cross": 10.54388216890489,
    "pay_share": 0.37551372238645964,
-   "ops_cover": 2.0780165059926725
+   "ops_cover": 2.032469951472712
   },
   {
    "charge": 3.0,
@@ -8837,7 +8837,7 @@
    "new_paris": 1.7504146713968243,
    "new_cross": 10.490400460905857,
    "pay_share": 0.3604229667481577,
-   "ops_cover": 2.103460728112038
+   "ops_cover": 2.057279510704731
   },
   {
    "charge": 3.25,
@@ -8847,7 +8847,7 @@
    "new_paris": 1.676489759027367,
    "new_cross": 10.437358293867057,
    "pay_share": 0.34906854452283315,
-   "ops_cover": 2.130234681121093
+   "ops_cover": 2.0833856329488016
   },
   {
    "charge": 3.5,
@@ -8857,7 +8857,7 @@
    "new_paris": 1.6046293559945606,
    "new_cross": 10.384749958078839,
    "pay_share": 0.3400240821609164,
-   "ops_cover": 2.1576716465675316
+   "ops_cover": 2.110138229911559
   },
   {
    "charge": 3.75,
@@ -8867,7 +8867,7 @@
    "new_paris": 1.5361749943728231,
    "new_cross": 10.332569844985414,
    "pay_share": 0.3170870817011241,
-   "ops_cover": 2.1692354557962408
+   "ops_cover": 2.1214135995676457
   },
   {
    "charge": 4.0,
@@ -8877,7 +8877,7 @@
    "new_paris": 1.4720311866202591,
    "new_cross": 10.280812444919302,
    "pay_share": 0.298743039984136,
-   "ops_cover": 2.182860444136316
+   "ops_cover": 2.134698735724408
   },
   {
    "charge": 4.25,
@@ -8887,7 +8887,7 @@
    "new_paris": 1.4111631470465071,
    "new_cross": 10.22947234489704,
    "pay_share": 0.2874906863078486,
-   "ops_cover": 2.2024443322266056
+   "ops_cover": 2.1537941370021487
   },
   {
    "charge": 4.5,
@@ -8897,7 +8897,7 @@
    "new_paris": 1.352979679548138,
    "new_cross": 10.178544226474184,
    "pay_share": 0.27114891214515247,
-   "ops_cover": 2.2140510590662754
+   "ops_cover": 2.1651113537623146
   },
   {
    "charge": 4.75,
@@ -8907,7 +8907,7 @@
    "new_paris": 1.2976090912762719,
    "new_cross": 10.128022863657758,
    "pay_share": 0.26500003488851687,
-   "ops_cover": 2.237002222748219
+   "ops_cover": 2.187490039663565
   },
   {
    "charge": 5.0,
@@ -8917,7 +8917,7 @@
    "new_paris": 1.2434721775042898,
    "new_cross": 10.077903120874364,
    "pay_share": 0.2590625107246221,
-   "ops_cover": 2.2593482492265955
+   "ops_cover": 2.209278682480576
   },
   {
    "charge": 5.25,
@@ -8927,7 +8927,7 @@
    "new_paris": 1.1911659359238354,
    "new_cross": 10.02817995099215,
    "pay_share": 0.24695328013869236,
-   "ops_cover": 2.2717708039855995
+   "ops_cover": 2.221391377718837
   },
   {
    "charge": 5.5,
@@ -8937,7 +8937,7 @@
    "new_paris": 1.1409112409040103,
    "new_cross": 9.978848393395086,
    "pay_share": 0.2398507257040201,
-   "ops_cover": 2.2902278128326796
+   "ops_cover": 2.2393880078413595
   },
   {
    "charge": 5.75,
@@ -8947,7 +8947,7 @@
    "new_paris": 1.0923061091107833,
    "new_cross": 9.92990357210778,
    "pay_share": 0.23178871044448923,
-   "ops_cover": 2.306135145495874
+   "ops_cover": 2.254898559120134
   },
   {
    "charge": 6.0,
@@ -8957,7 +8957,7 @@
    "new_paris": 1.045614689433279,
    "new_cross": 9.881340693969413,
    "pay_share": 0.22119348925240315,
-   "ops_cover": 2.3166658082745086
+   "ops_cover": 2.265166552408878
   },
   {
    "charge": 6.25,
@@ -8967,7 +8967,7 @@
    "new_paris": 1.0016455996757692,
    "new_cross": 9.833155046855211,
    "pay_share": 0.21059886303058828,
-   "ops_cover": 2.325768194831854
+   "ops_cover": 2.2740418953998236
   },
   {
    "charge": 6.5,
@@ -8977,7 +8977,7 @@
    "new_paris": 0.9593334177887967,
    "new_cross": 9.785341997944045,
    "pay_share": 0.19651013196336292,
-   "ops_cover": 2.327037884040606
+   "ops_cover": 2.2752799143686495
   },
   {
    "charge": 6.75,
@@ -8987,7 +8987,7 @@
    "new_paris": 0.9198395873452003,
    "new_cross": 9.737896992030716,
    "pay_share": 0.18781468274251428,
-   "ops_cover": 2.3365838355212305
+   "ops_cover": 2.284587758309545
   },
   {
    "charge": 7.0,
@@ -8997,7 +8997,7 @@
    "new_paris": 0.8823496365232866,
    "new_cross": 9.690815549881627,
    "pay_share": 0.1794902922908807,
-   "ops_cover": 2.345660916460386
+   "ops_cover": 2.293438426887949
   },
   {
    "charge": 7.25,
@@ -9007,7 +9007,7 @@
    "new_paris": 0.8461581080699221,
    "new_cross": 9.644093266632503,
    "pay_share": 0.17232389915670876,
-   "ops_cover": 2.355907228275145
+   "ops_cover": 2.303429161864458
   },
   {
    "charge": 7.5,
@@ -9017,7 +9017,7 @@
    "new_paris": 0.8115785360220311,
    "new_cross": 9.597725810226923,
    "pay_share": 0.161966341240608,
-   "ops_cover": 2.3584694117961575
+   "ops_cover": 2.30592743607106
   },
   {
    "charge": 7.75,
@@ -9027,7 +9027,7 @@
    "new_paris": 0.779090383445395,
    "new_cross": 9.551708919894413,
    "pay_share": 0.15356466192758525,
-   "ops_cover": 2.363849512920493
+   "ops_cover": 2.3111733397144203
   },
   {
    "charge": 8.0,
@@ -9037,7 +9037,7 @@
    "new_paris": 0.7482423862109332,
    "new_cross": 9.50603840466696,
    "pay_share": 0.14738981147264477,
-   "ops_cover": 2.3730375618630406
+   "ops_cover": 2.3201322083879226
   },
   {
    "charge": 8.25,
@@ -9047,7 +9047,7 @@
    "new_paris": 0.7185048611479778,
    "new_cross": 9.460710141932829,
    "pay_share": 0.1428387656327505,
-   "ops_cover": 2.385082332636075
+   "ops_cover": 2.3318765428198347
   },
   {
    "charge": 8.5,
@@ -9057,7 +9057,7 @@
    "new_paris": 0.6898465254223458,
    "new_cross": 9.415720076026496,
    "pay_share": 0.1375767186117785,
-   "ops_cover": 2.394783566173744
+   "ops_cover": 2.341335795570709
   },
   {
    "charge": 8.75,
@@ -9067,7 +9067,7 @@
    "new_paris": 0.6625699189489476,
    "new_cross": 9.37106421685376,
    "pay_share": 0.1304092693395178,
-   "ops_cover": 2.399095206314077
+   "ops_cover": 2.345539889173842
   },
   {
    "charge": 9.0,
@@ -9077,7 +9077,7 @@
    "new_paris": 0.6364708680656879,
    "new_cross": 9.326738638550932,
    "pay_share": 0.12526798918279974,
-   "ops_cover": 2.407480203157927
+   "ops_cover": 2.353715736518747
   },
   {
    "charge": 9.25,
@@ -9087,7 +9087,7 @@
    "new_paris": 0.6112955967711763,
    "new_cross": 9.282739478177113,
    "pay_share": 0.12142268078729246,
-   "ops_cover": 2.418464258602585
+   "ops_cover": 2.3644258133638405
   },
   {
    "charge": 9.5,
@@ -9097,7 +9097,7 @@
    "new_paris": 0.5867505997257468,
    "new_cross": 9.239062934438646,
    "pay_share": 0.11911425943596571,
-   "ops_cover": 2.432940485443388
+   "ops_cover": 2.378540955323307
   },
   {
    "charge": 9.75,
@@ -9107,7 +9107,7 @@
    "new_paris": 0.5626975173451438,
    "new_cross": 9.195705266444797,
    "pay_share": 0.1164350153526319,
-   "ops_cover": 2.4460386489543238
+   "ops_cover": 2.3913124074011396
   },
   {
    "charge": 10.0,
@@ -9117,7 +9117,7 @@
    "new_paris": 0.539263686351588,
    "new_cross": 9.152662792493707,
    "pay_share": 0.11370548388582734,
-   "ops_cover": 2.45858222111944
+   "ops_cover": 2.403543101471944
   }
  ],
  "params": {
@@ -9127,8 +9127,8 @@
   "rex_through": 5.1,
   "fare_response_low": -0.5,
   "navigo_new": 0.3,
-  "om_low": 0.6099871598684327,
-  "om_high": 1.195680087242538,
+  "om_low": 0.606184964641387,
+  "om_high": 1.2039457290404623,
   "station_low": 0.7,
   "shop_net": 0.5,
   "growth": 0.015,

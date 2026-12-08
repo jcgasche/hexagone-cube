@@ -1,4 +1,4 @@
-<!-- en: b4e78c091c -->
+<!-- en: 82e580a3e4 -->
 <p class="lede">Trois gares TGV entièrement souterraines sous les gares actuelles, reliées en triangle, et une quatrième gare souterraine à Saint-Lazare pour le RER F, une nouvelle ligne qui réunit les lignes de banlieue H, K et L d’aujourd’hui. Il y a deux types de tunnel : les tunnels TGV + TER, que les TGV partagent avec les TER, et les tunnels RER, pour le RER G (les lignes P et N d’aujourd’hui, réunies), qui s’arrête à Châtelet-Les Halles, et le RER F : {{ m.cost.tunnel_km | 1 }} km de tunnel à double voie en tout, pour que tous les trains de la gare du Nord, de la gare de l’Est et de Montparnasse, et tous les TER de la gare de Lyon, puissent quitter la surface et que leurs voies deviennent des parcs. Chaque TGV s’arrête dans deux des trois gares, et chacune des trois a des TGV directs vers les quatre directions. Rien de tout cela n’a été conçu : la carte et les quantités sont des hypothèses de planification.</p>
 
 <div class="block" id="project.network">
@@ -152,7 +152,7 @@
       <tr><th>Saint-Lazare à Pont-Cardinet</th><td data-l="D’où à où">De Saint-Lazare aux voies des Batignolles près de Pont-Cardinet</td><td data-l="Km de tracé" class="num">{{ m.corridor_km.slwest | 1 }}</td><td data-l="Tunnels" class="num">{{ len(d.project.corridors[8].tunnels) | 0 }}</td><td data-l="Trafic">RER F</td></tr>
       <tr class="total"><th>Total</th><td data-l="D’où à où"></td><td data-l="Km de tracé" class="num">{{ sum(m.corridor_km.values()) + m.cost.link_km | 1 }}</td><td data-l="Tunnels" class="num"></td><td data-l="Trafic">{{ m.cost.tunnel_km | 1 }} km de tunnel à double voie</td></tr>
     </tbody></table></div>
-  <p class="note">Les longueurs des corridors sont des estimations de planification relevées sur des cartes <span class="tag assume">hypothèse</span>. Chaque kilomètre de tracé compte une fois pour chaque tunnel qui l’emprunte. Le tunnel du RER F mesure {{ m.tunnels.km.h | 1 }} km en tout ; à titre de comparaison, le tunnel du RER E entre Magenta et Haussmann-Saint-Lazare mesure 2,46 km (d’après le plan).</p>
+  <p class="note">Les longueurs des corridors sont des estimations de planification relevées sur des cartes <span class="tag assume">hypothèse</span>. Chaque kilomètre de tracé compte une fois pour chaque tunnel qui l’emprunte. Les tunnels d’accès des TGV sont plus longs que leurs corridors de {{ d.levels.approaches.counted_total_km | 1 }}&nbsp;km, pour rejoindre les gares à deux niveaux avec une pente d’au plus {{ d.levels.approaches.grade | pct1 }} (annexe <a class="xref" href="#operation.approaches">L’exploitation sur deux niveaux</a>). Le tunnel du RER F mesure {{ m.tunnels.km.h | 1 }} km en tout ; à titre de comparaison, le tunnel du RER E entre Magenta et Haussmann-Saint-Lazare mesure 2,46 km (d’après le plan).</p>
   <div class="cols">
     <div class="card">
       <h4>Laissé en l’état</h4>

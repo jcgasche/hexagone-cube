@@ -324,7 +324,7 @@ def setup():
 
 
 def approaches():
-    """Each approach tunnel, each way: the plan's length (nordest.CORRIDOR_KM), the steepest grade the drawn depth asks at that length,
+    """Each approach tunnel, each way: the corridor's length (nordest.CORRIDOR_KM), the steepest grade the drawn depth asks at that length,
     and the length at APPROACH_GRADE; the extra length and what it costs at the study's rates (nordest.RATE, with design, client, land
     and risk as for every other item)."""
     global APPROACH_GRADE
@@ -332,8 +332,10 @@ def approaches():
     for track in TRACKS:
         (tube, use), way = track
         if use == 'tun': continue
+        was = H.TUBES[tube]; H.TUBES[tube] = N.CORRIDOR_KM[tube]          # the corridor's length before the approaches were lengthened
         APPROACH_GRADE = None; D0, xs, zs = level_profile(track); g0 = max(abs(g) for a, b, g in slopes(D0, xs, zs))
         APPROACH_GRADE = keep; D1, xs, zs = level_profile(track); g1 = max(abs(g) for a, b, g in slopes(D1, xs, zs))
+        H.TUBES[tube] = was
         out[use + ' ' + way] = {'tube': tube, 'use': use, 'plan_km': D0 / 1000.0, 'grade_at_plan': g0, 'km': D1 / 1000.0, 'grade': g1, 'extra_km': (D1 - D0) / 1000.0}
     APPROACH_GRADE = keep
     by_tube = {}
@@ -341,6 +343,8 @@ def approaches():
     f = (1 + N.RATE['design'] + N.RATE['client'] + N.RATE['land']) * (1 + N.RATE['risk'])
     rate = N.RATE['tunnel_civil'] + N.RATE['tunnel_systems']
     return {'tracks': out, 'by_tube': by_tube, 'extra_km': sum(by_tube.values()), 'rate_bn_km': rate, 'gross_up': f,
+            'counted_km': dict(N.APPROACH_EXTRA_KM), 'counted_total_km': sum(N.APPROACH_EXTRA_KM.values()),
+            'counted': all(N.APPROACH_EXTRA_KM.get(t, 0.0) >= v - 0.01 for t, v in by_tube.items()),
             'cost_bn': sum(by_tube.values()) * rate * f, 'grade': APPROACH_GRADE, 'steepest_at_plan': max(v['grade_at_plan'] for v in out.values())}
 
 

@@ -2,21 +2,21 @@
  "parts": {
   "T": {
    "pv_benefits": 46.78,
-   "pv_costs": 27.86,
-   "npv": 18.92,
-   "ratio": 1.68,
+   "pv_costs": 28.66,
+   "npv": 18.12,
+   "ratio": 1.63,
    "name": "TGV and TER triangle",
-   "capex": 29.71,
-   "capex_low": 20.13,
-   "capex_high": 43.59,
+   "capex": 30.47,
+   "capex_low": 20.69,
+   "capex_high": 44.77,
    "first_year": {
     "benefits": 2.746,
-    "running": 0.245
+    "running": 0.252
    },
    "items": {
-    "Building the tunnels and stations": -21.6,
-    "Renewing the rail systems every thirty years": -0.32,
-    "Running the tunnels and stations": -2.51,
+    "Building the tunnels and stations": -22.15,
+    "Renewing the rail systems every thirty years": -0.36,
+    "Running the tunnels and stations": -2.6,
     "Running the extra regional trains": -0.52,
     "TGV travellers of the Paris region: a nearer station": 7.51,
     "TGV travellers crossing Paris: no change of station": 14.39,
@@ -36,7 +36,7 @@
     "TGV travellers arrive later: a known through platform": 2.49,
     "Carbon emitted by the works": -0.3,
     "Roads: fewer accidents, less noise, pollution and congestion": 0.37,
-    "Cost of raising the public money": -2.6,
+    "Cost of raising the public money": -2.73,
     "Cost of raising the public money for these items": 0.08
    }
   },
@@ -69,7 +69,7 @@
   "G": {
    "pv_benefits": 2.68,
    "pv_costs": 5.74,
-   "npv": -3.07,
+   "npv": -3.06,
    "ratio": 0.47,
    "name": "RER G",
    "capex": 5.64,
@@ -91,7 +91,7 @@
     "Less crowding on line 4 and the metro and RER in Paris, relieved by RER G": 1.03,
     "Carbon emitted by the works": -0.06,
     "Roads: fewer accidents, less noise, pollution and congestion": 0.05,
-    "Cost of raising the public money": -0.9
+    "Cost of raising the public money": -0.89
    }
   },
   "S": {
@@ -120,21 +120,21 @@
  "combos": {
   "T": {
    "pv_benefits": 46.78,
-   "pv_costs": 27.86,
-   "npv": 18.92,
-   "ratio": 1.68
+   "pv_costs": 28.66,
+   "npv": 18.12,
+   "ratio": 1.63
   },
   "T+F": {
    "pv_benefits": 52.05,
-   "pv_costs": 32.54,
-   "npv": 19.51,
-   "ratio": 1.6
+   "pv_costs": 33.34,
+   "npv": 18.71,
+   "ratio": 1.56
   },
   "T+G": {
    "pv_benefits": 49.46,
-   "pv_costs": 33.6,
-   "npv": 15.85,
-   "ratio": 1.47
+   "pv_costs": 34.4,
+   "npv": 15.05,
+   "ratio": 1.44
   },
   "F+G+S": {
    "pv_benefits": 8.98,
@@ -145,7 +145,7 @@
   "F+S": {
    "pv_benefits": 6.3,
    "pv_costs": 4.68,
-   "npv": 1.62,
+   "npv": 1.63,
    "ratio": 1.35
   },
   "G+S": {
@@ -156,19 +156,19 @@
   },
   "plan": {
    "pv_benefits": 55.76,
-   "pv_costs": 38.28,
-   "npv": 17.48,
-   "ratio": 1.46
+   "pv_costs": 39.08,
+   "npv": 16.68,
+   "ratio": 1.43
   }
  },
  "shares": {
   "cost": {
-   "T": 0.7426745778183479,
-   "F": 0.11629392971246008,
-   "G": 0.14103149246919217
+   "T": 0.7474670560517429,
+   "F": 0.11412804916285195,
+   "G": 0.1384048947854052
   },
   "stage1_of_triangle_gains": 0.362,
-  "stage1_of_triangle_cost": 0.552,
+  "stage1_of_triangle_cost": 0.538,
   "stage1_items": {
    "TGV travellers of the Paris region: a nearer station": 0.444,
    "TGV travellers crossing Paris: no change of station": 0.322,
@@ -201,9 +201,9 @@
  "stages": {
   "counted": {
    "pv_benefits": 55.76,
-   "pv_costs": 38.28,
-   "npv": 17.48,
-   "ratio": 1.46,
+   "pv_costs": 39.08,
+   "npv": 16.68,
+   "ratio": 1.43,
    "name": "As the economic return counts it: everything opens in 2040",
    "opens": {
     "T": 2040,
@@ -213,9 +213,9 @@
   },
   "works": {
    "pv_benefits": 57.97,
-   "pv_costs": 38.52,
-   "npv": 19.45,
-   "ratio": 1.51,
+   "pv_costs": 39.31,
+   "npv": 18.66,
+   "ratio": 1.47,
    "name": "The order of the Works chapter: north, east and south-east TGVs with RER F in 2037, the rest in 2040",
    "opens": {
     "T1": 2037,
@@ -226,9 +226,9 @@
   },
   "triangle": {
    "pv_benefits": 60.42,
-   "pv_costs": 38.51,
-   "npv": 21.91,
-   "ratio": 1.57,
+   "pv_costs": 39.32,
+   "npv": 21.1,
+   "ratio": 1.54,
    "name": "The triangle first: every TGV and TER in 2037, RER F and RER G in 2040",
    "opens": {
     "T": 2037,
@@ -238,9 +238,9 @@
   },
   "triangle_f": {
    "pv_benefits": 60.94,
-   "pv_costs": 38.58,
-   "npv": 22.36,
-   "ratio": 1.58,
+   "pv_costs": 39.39,
+   "npv": 21.55,
+   "ratio": 1.55,
    "name": "The triangle and RER F in 2037, RER G in 2040 (if the money of nine years allowed it)",
    "opens": {
     "T": 2037,
@@ -250,9 +250,9 @@
   },
   "later5": {
    "pv_benefits": 59.0,
-   "pv_costs": 36.78,
-   "npv": 22.21,
-   "ratio": 1.6,
+   "pv_costs": 37.64,
+   "npv": 21.36,
+   "ratio": 1.57,
    "name": "The triangle in 2037, RER F and RER G in 2045",
    "opens": {
     "T": 2037,
@@ -262,9 +262,9 @@
   },
   "later10": {
    "pv_benefits": 57.75,
-   "pv_costs": 35.45,
-   "npv": 22.3,
-   "ratio": 1.63,
+   "pv_costs": 36.31,
+   "npv": 21.44,
+   "ratio": 1.59,
    "name": "The triangle in 2037, RER F and RER G in 2050",
    "opens": {
     "T": 2037,
@@ -274,9 +274,9 @@
   },
   "no_g": {
    "pv_benefits": 56.71,
-   "pv_costs": 33.63,
-   "npv": 23.08,
-   "ratio": 1.69,
+   "pv_costs": 34.48,
+   "npv": 22.23,
+   "ratio": 1.64,
    "name": "The triangle in 2037, RER F in 2040, no RER G (the surface of Gare de l’Est and Montparnasse not freed)",
    "opens": {
     "T": 2037,
@@ -285,9 +285,9 @@
   },
   "triangle_only": {
    "pv_benefits": 51.44,
-   "pv_costs": 29.71,
-   "npv": 21.73,
-   "ratio": 1.73,
+   "pv_costs": 30.57,
+   "npv": 20.87,
+   "ratio": 1.68,
    "name": "The triangle alone in 2037, no suburban tunnel",
    "opens": {
     "T": 2037
@@ -298,10 +298,10 @@
   "years": 3,
   "benefits_sum": 7.91,
   "benefits": 4.66,
-  "running": 0.43,
+  "running": 0.45,
   "public_money": 0.21,
   "works": 0.0,
-  "net": 4.44,
+  "net": 4.42,
   "per_year": 1.5,
   "after": 0.0
  },
@@ -376,10 +376,10 @@
     },
     "with_plan": {
      "pv_benefits": 58.1,
-     "pv_costs": 42.5,
-     "npv": 15.6,
-     "ratio": 1.37,
-     "capex": 43.0
+     "pv_costs": 43.3,
+     "npv": 14.8,
+     "ratio": 1.34,
+     "capex": 43.7
     }
    },
    "own": {
@@ -418,10 +418,10 @@
     },
     "with_plan": {
      "pv_benefits": 58.6,
-     "pv_costs": 42.2,
-     "npv": 16.4,
-     "ratio": 1.39,
-     "capex": 42.5
+     "pv_costs": 43.0,
+     "npv": 15.6,
+     "ratio": 1.36,
+     "capex": 43.2
     }
    },
    "items_own": {
@@ -806,12 +806,12 @@
   }
  },
  "stage1_sensitivity": {
-  "0.25": 18.9,
-  "0.5": 20.12
+  "0.25": 18.11,
+  "0.5": 19.32
  },
  "spend": {
-  "triangle_by_2036": 29.7,
-  "spent_by_2036_at_the_plan_rate": 30.0,
+  "triangle_by_2036": 30.5,
+  "spent_by_2036_at_the_plan_rate": 30.6,
   "stage1_of_the_works_chapter": 21.0
  },
  "rerd": {
@@ -856,8 +856,8 @@
      "ratio": 0.41
     },
     "with_plan": {
-     "npv": 15.65,
-     "ratio": 1.381
+     "npv": 14.85,
+     "ratio": 1.355
     }
    },
    "growth": {
@@ -894,8 +894,8 @@
      "ratio": 0.81
     },
     "with_plan": {
-     "npv": 16.39,
-     "ratio": 1.388
+     "npv": 15.59,
+     "ratio": 1.363
     }
    }
   },
@@ -1064,8 +1064,8 @@
  },
  "need": {
   "to_pay": 1.44,
-  "to_match_plan": 6.23,
+  "to_match_plan": 5.92,
   "to_pay_year": 0.082,
-  "to_match_plan_year": 0.354
+  "to_match_plan_year": 0.337
  }
 }
