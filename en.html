@@ -538,6 +538,7 @@ body[data-page="presentation"] .menu-btn { display: none }
 .pz-vs small { grid-column: 1 / -1; font-size: 14px; color: var(--text) }
 .pz-in.on .pz-vs i { width: var(--w) }
 .pz-curve figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px }
+.pz-curve-note { font-size: 13px; color: var(--muted); margin: 8px 0 0 }
 
 /* cross-France bars */
 .pz-bars { display: flex; flex-direction: column; gap: 9px }
@@ -2404,10 +2405,10 @@ body[data-page="presentation"] .menu-btn { display: none }
         <ul class="pz-ticks">
           <li><b>Running fully financed.</b> Its own income covers 205% of the running costs. Building is paid by a regional business tax package and a grant of €9.3bn from the State, the Region and the City, 23% of the cost, and each year the benefits give the country back the yearly cost and 27% more.</li>
           <li><b>A return for the country.</b> +€29.0bn net in today's money at the State's 4.5% rate, counted as the Grand Paris Express was, with the corrections of the State's reviewers: 1.76 euros of benefits for each euro of cost. Without jobs and productivity, under the strictest French rules: +€17.5bn.</li>
-          <li><b>Paid back by 2061.</b> Public budgets also get about €396 million a year back in taxes.</li>
+          <li><b>Paid back by 2061, 21 years after opening.</b> From then on every year adds to the gain: the benefits last as long as the tunnels. Public budgets also get about €396 million a year back in taxes.</li>
         </ul>
       </div>
-      <figure class="pz-stage pz-curve"><figcaption>Running total in today's money, € billion</figcaption><svg id="pz-curve-svg" role="img" aria-label="The running total of benefits minus costs, in today's money, falls during the works and climbs back above zero"></svg></figure>
+      <figure class="pz-stage pz-curve"><figcaption>Benefits minus costs so far, in today's money, € billion: the works, then the first 50 years of service</figcaption><svg id="pz-curve-svg" data-years="50" role="img" aria-label="The running total of benefits minus costs, in today's money, falls during the works and climbs back above zero"></svg><p class="pz-curve-note">The tunnels serve for more than a century. Over the whole period the State counts, to 2140, the gain reaches +€29.0bn.</p></figure>
     </div>
     <p class="pz-more"><a href="#financing">Financing</a><a href="#economy">The economic return</a><a href="#risks">Risks and what to verify</a></p>
   </div>
@@ -10610,10 +10611,12 @@ PTS.section('presentation', function (root) {
 
   // ---------------------------------------------------------------- the running total, in today's money
   (function () {
-    const svg = $('#pz-curve-svg'), LD = D.review.ladder, RT = LD[LD.retained], T = { years: LD.years, cum_npv: RT.cum, break_even: RT.paid },      // the figure retained (annex G)
-         W = 520, H = 300, m = { l: 44, r: 14, t: 40, b: 28 };
+    const svg = $('#pz-curve-svg'), LD = D.review.ladder, RT = LD[LD.retained], OPEN = D.review.rate.open, SPAN = +svg.getAttribute('data-years'), END = OPEN + SPAN,      // the figure retained (annex G), shown over its first SPAN years of service
+         KEEP = LD.years.filter(function (y) { return y <= END; }).length,
+         T = { years: LD.years.slice(0, KEEP), cum_npv: RT.cum.slice(0, KEEP), break_even: RT.paid },
+         W = 520, H = 300, m = { l: 44, r: 14, t: 44, b: 28 };
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    const yrs = T.years, v = T.cum_npv, last = yrs.length - 1;
+    const yrs = T.years, v = T.cum_npv, last = yrs.length - 1, at = function (y) { return v[yrs.indexOf(y)]; };
     const lo = Math.min.apply(0, v), hi = Math.max.apply(0, v);
     const X = function (y) { return m.l + (y - yrs[0]) / (yrs[last] - yrs[0]) * (W - m.l - m.r); }, Y = function (x) { return m.t + (hi - x) / (hi - lo) * (H - m.t - m.b); };
     const glow = defs(svg);
@@ -10621,14 +10624,20 @@ PTS.section('presentation', function (root) {
     add(lg, 'stop', { offset: '0', 'stop-color': '#ff7a59' }); add(lg, 'stop', { offset: ((T.break_even - yrs[0]) / (yrs[last] - yrs[0])).toFixed(3), 'stop-color': '#ffc24b' }); add(lg, 'stop', { offset: '1', 'stop-color': '#3fe0a5' });
     const step = Math.ceil((hi - lo) / 4 / 10) * 10;
     for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) { add(svg, 'line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.08)' }); add(svg, 'text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end', class: 'dim', text: (t > 0 ? '+' : '') + t }); }
-    [yrs[0], 2050, 2075, 2100, 2125, yrs[last]].filter(function (y, i, a) { return a.indexOf(y) === i && y <= yrs[last]; }).forEach(function (y) { add(svg, 'text', { x: X(y), y: H - 8, 'text-anchor': 'middle', class: 'dim', text: y }); });
+    const ticks = [yrs[0], OPEN]; for (let y = Math.ceil((OPEN + 6) / 10) * 10; y < END - 5; y += 10) ticks.push(y); ticks.push(END);
+    ticks.forEach(function (y) { add(svg, 'text', { x: X(y), y: H - 8, 'text-anchor': y === END ? 'end' : 'middle', class: 'dim', text: y }); });
     const d = yrs.map(function (y, i) { return (i ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Y(v[i]).toFixed(1); }).join(' ');
     add(svg, 'path', { d: d + ' L' + X(yrs[last]) + ' ' + Y(0) + ' L' + X(yrs[0]) + ' ' + Y(0) + 'Z', fill: 'rgba(68,215,255,.07)' });
     const line = add(svg, 'path', { d: d, fill: 'none', stroke: 'url(#pz-curve-grad)', 'stroke-width': 3.5, filter: glow, 'stroke-linejoin': 'round' });
     const be = add(svg, 'g', { opacity: calm ? 1 : 0, style: 'transition: opacity .6s ease 1.6s' });
+    add(be, 'circle', { cx: X(OPEN), cy: Y(at(OPEN)), r: 4, fill: '#ff7a59' });
+    add(be, 'text', { x: X(OPEN) + 12, y: Y(at(OPEN)) + 6, class: 'dim', text: 'Opening, ' + OPEN });
     add(be, 'circle', { cx: X(T.break_even), cy: Y(0), r: 6, fill: '#ffc24b', filter: glow });
-    add(be, 'text', { x: X(T.break_even), y: Y(0) - 14, 'text-anchor': 'middle', class: 'big', text: 'Paid back, ' + T.break_even });
-    add(be, 'text', { x: X(yrs[last]) - 4, y: Y(v[last]) - 12, 'text-anchor': 'end', class: 'big', text: '+' + F.bn(RT.npv, 1), style: 'fill: #3fe0a5' });
+    add(be, 'text', { x: X(T.break_even) - 10, y: Y(0) - 30, 'text-anchor': 'end', class: 'big', text: 'Paid back, ' + T.break_even });
+    add(be, 'text', { x: X(T.break_even) - 10, y: Y(0) - 12, 'text-anchor': 'end', class: 'dim', text: (T.break_even - OPEN) + ' years after opening' });
+    add(be, 'circle', { cx: X(END), cy: Y(v[last]), r: 5, fill: '#3fe0a5', filter: glow });
+    add(be, 'text', { x: X(END) - 4, y: Y(v[last]) - 28, 'text-anchor': 'end', class: 'big', text: '+' + F.bn(v[last], 1), style: 'fill: #3fe0a5' });
+    add(be, 'text', { x: X(END) - 4, y: Y(v[last]) - 11, 'text-anchor': 'end', class: 'dim', text: 'after ' + SPAN + ' years of service' });
     if (!calm) { const L = line.getTotalLength(); line.style.strokeDasharray = L + ' ' + L; line.style.strokeDashoffset = L; line.style.transition = 'stroke-dashoffset 2s cubic-bezier(.3,.6,.2,1)'; }
     whenShown(svg, function () { line.style.strokeDashoffset = 0; be.setAttribute('opacity', 1); });
   })();

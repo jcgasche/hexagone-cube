@@ -1,4 +1,4 @@
-<!-- en: 0f09e0bbfe -->
+<!-- en: 44972ae41b -->
 <div class="pz">
 <nav class="pz-dots" id="pz-dots" aria-label="Parties de la présentation"></nav>
 
@@ -277,10 +277,10 @@
         <ul class="pz-ticks">
           <li><b>Exploitation entièrement financée.</b> Ses propres recettes couvrent {{ f.central.ops_cover | pct }} des coûts d’exploitation. La construction est payée par un bouquet de taxes régionales sur les entreprises et une subvention de {{ f.central.grant_bn | 1 }}&nbsp;Md€ de l’État, de la Région et de la Ville, soit {{ f.central.grant_share | pct }} du coût, et chaque année les avantages rendent au pays le coût annuel et {{ d.french.study.central.cover - 1 | pct }} de plus.</li>
           <li><b>Un rendement pour le pays.</b> +{{ v.npv_retained | 1 }}&nbsp;Md€ nets en euros d’aujourd’hui au taux de l’État de {{ v.rate_fr | pct1 }}, comptés comme l’a été le Grand Paris Express, avec les corrections des contre-experts de l’État&nbsp;: {{ v.ratio_retained | 2 }}&nbsp;euros de bénéfices pour chaque euro de coût. Sans l’emploi ni la productivité, selon les règles françaises les plus strictes&nbsp;: +{{ v.npv | 1 }}&nbsp;Md€.</li>
-          <li><b>Remboursé en {{ v.paid_retained | str }}.</b> Les budgets publics récupèrent aussi environ {{ f.central.tax_total | m }}&nbsp;M€ par an en impôts.</li>
+          <li><b>Remboursé en {{ v.paid_retained | str }}, {{ v.paid_retained - d.review.rate.open | 0 }}&nbsp;ans après la mise en service.</b> Ensuite, chaque année ajoute au gain&nbsp;: les avantages durent autant que les tunnels. Les budgets publics récupèrent aussi environ {{ f.central.tax_total | m }}&nbsp;M€ par an en impôts.</li>
         </ul>
       </div>
-      <figure class="pz-stage pz-curve"><figcaption>Cumul en euros d’aujourd’hui, en milliards d’euros</figcaption><svg id="pz-curve-svg" role="img" aria-label="Le cumul des avantages moins les coûts, en euros d’aujourd’hui, baisse pendant les travaux puis repasse au-dessus de zéro"></svg></figure>
+      <figure class="pz-stage pz-curve"><figcaption>Avantages moins coûts cumulés, en euros d’aujourd’hui, en milliards d’euros&nbsp;: les travaux, puis les 50 premières années de service</figcaption><svg id="pz-curve-svg" data-years="50" role="img" aria-label="Le cumul des avantages moins les coûts, en euros d’aujourd’hui, baisse pendant les travaux puis repasse au-dessus de zéro"></svg><p class="pz-curve-note">Les tunnels servent plus d’un siècle. Sur toute la période que compte l’État, jusqu’en {{ d.review.rate.end | str }}, le gain atteint +{{ v.npv_retained | 1 }}&nbsp;Md€.</p></figure>
     </div>
     <p class="pz-more"><a href="#financing">Le financement</a><a href="#economy">Le bilan socio-économique</a><a href="#risks">Risques et points à vérifier</a></p>
   </div>

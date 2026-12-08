@@ -276,10 +276,10 @@
         <ul class="pz-ticks">
           <li><b>Running fully financed.</b> Its own income covers {{ f.central.ops_cover | pct }} of the running costs. Building is paid by a regional business tax package and a grant of €{{ f.central.grant_bn | 1 }}bn from the State, the Region and the City, {{ f.central.grant_share | pct }} of the cost, and each year the benefits give the country back the yearly cost and {{ d.french.study.central.cover - 1 | pct }} more.</li>
           <li><b>A return for the country.</b> +€{{ v.npv_retained | 1 }}bn net in today's money at the State's {{ v.rate_fr | pct1 }} rate, counted as the Grand Paris Express was, with the corrections of the State's reviewers: {{ v.ratio_retained | 2 }} euros of benefits for each euro of cost. Without jobs and productivity, under the strictest French rules: +€{{ v.npv | 1 }}bn.</li>
-          <li><b>Paid back by {{ v.paid_retained | str }}.</b> Public budgets also get about €{{ f.central.tax_total | m }} million a year back in taxes.</li>
+          <li><b>Paid back by {{ v.paid_retained | str }}, {{ v.paid_retained - d.review.rate.open | 0 }} years after opening.</b> From then on every year adds to the gain: the benefits last as long as the tunnels. Public budgets also get about €{{ f.central.tax_total | m }} million a year back in taxes.</li>
         </ul>
       </div>
-      <figure class="pz-stage pz-curve"><figcaption>Running total in today's money, € billion</figcaption><svg id="pz-curve-svg" role="img" aria-label="The running total of benefits minus costs, in today's money, falls during the works and climbs back above zero"></svg></figure>
+      <figure class="pz-stage pz-curve"><figcaption>Benefits minus costs so far, in today's money, € billion: the works, then the first 50 years of service</figcaption><svg id="pz-curve-svg" data-years="50" role="img" aria-label="The running total of benefits minus costs, in today's money, falls during the works and climbs back above zero"></svg><p class="pz-curve-note">The tunnels serve for more than a century. Over the whole period the State counts, to {{ d.review.rate.end | str }}, the gain reaches +€{{ v.npv_retained | 1 }}bn.</p></figure>
     </div>
     <p class="pz-more"><a href="#financing">Financing</a><a href="#economy">The economic return</a><a href="#risks">Risks and what to verify</a></p>
   </div>

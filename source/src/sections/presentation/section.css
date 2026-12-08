@@ -141,6 +141,7 @@ body[data-page="presentation"] .menu-btn { display: none }
 .pz-vs small { grid-column: 1 / -1; font-size: 14px; color: var(--text) }
 .pz-in.on .pz-vs i { width: var(--w) }
 .pz-curve figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px }
+.pz-curve-note { font-size: 13px; color: var(--muted); margin: 8px 0 0 }
 
 /* cross-France bars */
 .pz-bars { display: flex; flex-direction: column; gap: 9px }

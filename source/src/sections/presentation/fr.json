@@ -58,6 +58,18 @@
    "Remboursé en {0}"
   ],
   [
+   "Opening, {0}",
+   "Mise en service, {0}"
+  ],
+  [
+   "{0} years after opening",
+   "{0} ans après la mise en service"
+  ],
+  [
+   "after {0} years of service",
+   "après {0} ans de service"
+  ],
+  [
    "{0} to {1} min",
    "{0} à {1} min"
   ],
