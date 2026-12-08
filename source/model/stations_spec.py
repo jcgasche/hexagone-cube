@@ -100,6 +100,9 @@ def specs(N):
         'the platform tracks of the plan changed: redraw the sequences of tracks below'
     assert N['sub_tracks']['Saint-Lazare'] == {'h': 4} and N['sub_tracks']['Châtelet-Les Halles'] == {'n': 2}
     five = ['S', 'TER', 'TER', 'P', 'TGV', 'TGV', 'P', 'TGV']          # three TGV and two TER tracks of one direction
+    # the same with the TER tracks on the +y side, the side of the tubes of the TER's own tunnels (north and Montparnasse at Nord-Est, Nord-Est
+    # at Montparnasse): a TER then never crosses the route of a TGV of the other tunnel in the fan of points (model/levels.py, 8 Dec 2026)
+    five = five[::-1]
     four = ['TGV', 'P', 'TGV', 'TGV', 'P', 'TGV/TER']                  # Gare de Lyon: three TGV tracks and the fourth shared with the TER
     rerf4 = ['RER F', 'P', 'RER F', 'RER F', 'P', 'RER F']
     rerg2 = ['RER G', 'P', 'RER G']

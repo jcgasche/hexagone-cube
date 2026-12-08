@@ -1,0 +1,17 @@
+{
+ "exact": {
+  "Every tunnel track, hour by hour": "Chaque voie des tunnels, heure par heure",
+  "arriving": "à l’arrivée",
+  "leaving": "au départ",
+  "Trains an hour": "Trains par heure",
+  "Braking of the rule, a driver": "Freinage de la règle, un conducteur",
+  "Central trains, automatic driving": "Trains de l’hypothèse centrale, conduite automatique",
+  "Cautious braking": "Freinage prudent",
+  "Trains and signalling": "Trains et signalisation",
+  "North approach": "Accès Nord",
+  "East approach": "Accès Est",
+  "South-east approach": "Accès Sud-Est",
+  "Atlantic approach": "Accès Atlantique"
+ },
+ "patterns": []
+}

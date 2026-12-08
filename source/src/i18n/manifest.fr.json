@@ -155,5 +155,9 @@
  "headway": {
   "nav_fr": "L’espacement des trains dans les tunnels",
   "heading_fr": "Les trains peuvent-ils se suivre d’aussi près que l’horaire le demande ?"
+ },
+ "operation": {
+  "nav_fr": "L’exploitation sur deux niveaux",
+  "heading_fr": "Les gares telles que dessinées tiennent-elles l’horaire, et un jour de perturbation ?"
  }
 }

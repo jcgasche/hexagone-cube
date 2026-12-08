@@ -880,6 +880,117 @@
    "run": "import contextlib, io\nwith contextlib.redirect_stdout(io.StringIO()):\n    import headway as H\nimport throat as TH\nres = TH.study(H.hours(), 'central', 'auto', H.V_THROAT)\nfor sc, r in res.items():\n    print('--- hour', repr(sc))\n    for e in r['ends']:\n        if len(e['tunnels']) < 2: continue\n        print(f\"   {e['station']} {e['end']}: arrival against departure {e['across']['conflicts']} of {e['across']['pairs']} pairs in conflict, crossing held {round(100 * e['across']['load'])}% of the hour; inside a half {e['arrivals']['conflicts'] + e['departures']['conflicts']} of {e['arrivals']['pairs'] + e['departures']['pairs']}\")"
   },
   {
+   "id": "levels",
+   "title_en": "The stations as drawn: every train, block by block, on the two levels",
+   "title_fr": "Les gares telles que dessinées : chaque train, canton par canton, sur les deux niveaux",
+   "keys": [
+    "d.levels"
+   ],
+   "goal_en": "Here, we replay the three hours of the timetable on the stations as they are drawn in three dimensions: the least time each train needs behind another on every tunnel track, on the real depths and slopes, and whether two routes cross in the points of a level while both are held.",
+   "goal_fr": "Ici, on rejoue les trois heures de l’horaire sur les gares telles qu’elles sont dessinées en trois dimensions : le temps minimal dont chaque train a besoin derrière un autre sur chaque voie des tunnels, sur les profondeurs et les pentes réelles, et si deux itinéraires se coupent dans les aiguillages d’un niveau pendant que les deux sont tenus.",
+   "explain_en": [
+    "<code>drawing()</code> takes from <code>model/stations3d.py</code> the drawn tubes of each station: their depth along their length, the side of the level they leave from, and the order of the platform tracks. <code>level_profile()</code> builds the rail level of each tunnel track from platform to platform, with a straight grade of at most <code>APPROACH_GRADE</code> to the mouth of each approach tunnel; <code>approaches()</code> counts the extra length this asks against the length in the cost.",
+    "<code>run()</code> and <code>prof()</code> run each kind of train metre by metre on that profile, with gravity on the slopes, using the trains and the braking of <code>model/headway.py</code>; the six-minute run between two stations is checked with the running-time margin <code>MARGINS</code>.",
+    "<code>need_table()</code> gives, for each track and each pair of kinds of train, the least time the second train needs behind the first, block by block (UIC code 406); <code>replay()</code> sets the hour of the timetable against it: pairs too close, time in hand, and the share of the hour the track is taken.",
+    "<code>hold()</code> and <code>windows()</code> give the time each train holds a crossing in the fan of points of its level; <code>side_rank()</code> and <code>moves()</code> place each train on its side of the level; <code>fan_conflicts()</code> finds every pair of trains of two tunnels whose routes cross and whether the two holding times overlap. <code>main()</code> writes the windows to <code>model/inputs/level_windows.json</code>, which <code>model/ter_timetable.py</code> reads to place the regional trains where they cross nothing."
+   ],
+   "explain_fr": [
+    "<code>drawing()</code> reprend de <code>model/stations3d.py</code> les tubes dessinés de chaque gare : leur profondeur sur toute leur longueur, le côté du niveau d’où ils partent, et l’ordre des voies à quai. <code>level_profile()</code> construit le niveau du rail de chaque voie de tunnel de quai à quai, avec une pente droite d’au plus <code>APPROACH_GRADE</code> jusqu’à la tête de chaque tunnel d’accès ; <code>approaches()</code> compte la longueur en plus que cela demande par rapport à la longueur comptée dans le coût.",
+    "<code>run()</code> et <code>prof()</code> font rouler chaque type de train mètre par mètre sur ce profil, avec la gravité dans les pentes, avec les trains et le freinage de <code>model/headway.py</code> ; le parcours de six minutes entre deux gares est vérifié avec la marge de régularité <code>MARGINS</code>.",
+    "<code>need_table()</code> donne, pour chaque voie et chaque couple de types de train, le temps minimal dont le second train a besoin derrière le premier, canton par canton (fiche UIC 406) ; <code>replay()</code> y confronte l’heure de l’horaire : couples trop serrés, marge, et part de l’heure où la voie est occupée.",
+    "<code>hold()</code> et <code>windows()</code> donnent le temps pendant lequel chaque train tient un croisement dans le faisceau d’aiguillages de son niveau ; <code>side_rank()</code> et <code>moves()</code> placent chaque train de son côté du niveau ; <code>fan_conflicts()</code> trouve chaque couple de trains de deux tunnels dont les itinéraires se coupent, et si les deux temps se chevauchent. <code>main()</code> écrit ces fenêtres dans <code>model/inputs/level_windows.json</code>, que <code>model/ter_timetable.py</code> lit pour placer les TER là où ils ne coupent rien."
+   ],
+   "code": [
+    [
+     "model/levels.py",
+     [
+      "IN_LEVEL",
+      "APPROACH_GRADE",
+      "ZONE",
+      "CASES",
+      "MARGINS",
+      "drawing",
+      "level_profile",
+      "slopes",
+      "run",
+      "prof",
+      "need_table",
+      "replay",
+      "hold",
+      "windows",
+      "side_rank",
+      "moves",
+      "fan_conflicts",
+      "approaches"
+     ]
+    ]
+   ],
+   "data": [
+    "model/outputs/nordest.json",
+    "model/inputs/ter_timetable.json",
+    "src/data/throat.json",
+    "model/inputs/osm/nordest.json",
+    "model/inputs/osm/montparnasse.json",
+    "model/inputs/osm/lyon.json",
+    "model/inputs/osm/stlazare.json",
+    "model/inputs/osm/chatelet.json"
+   ],
+   "run": "import contextlib, io\nwith contextlib.redirect_stdout(io.StringIO()):\n    import levels as L\nHh = L.setup()\nt = L.need_table('rule', 'rule')\nfor sc, hour in Hh.items():\n    rows = L.replay(hour, t)\n    w = min(rows, key=lambda r: r['worst']['spare']); top = max(rows, key=lambda r: r['taken'])\n    print(f\"hour {sc!r}: {sum(r['short'] for r in rows)} of {sum(r['trains'] for r in rows)} pairs closer than they need; closest pair {w['worst']['spare']:.0f} s in hand; busiest track {top['way']} taken {100 * top['taken']:.0f}% of the hour\")\nW = L.windows('rule', 'rule')\nfor sc, hour in Hh.items():\n    fc = L.fan_conflicts(hour, W)\n    print(f\"hour {sc!r}: {len(fc)} pairs of routes crossing in the points, {sum(1 for f in fc if f['hand'] < 0)} overlapping\")"
+  },
+  {
+   "id": "disruption",
+   "title_en": "Late trains and disrupted days on the drawn stations",
+   "title_fr": "Les trains en retard et les journées perturbées sur les gares dessinées",
+   "keys": [
+    "d.disruption"
+   ],
+   "goal_en": "Here, we draw delays for the trains reaching Paris from SNCF's published punctuality, run many days on the drawn stations, and measure what Paris adds to late trains and to the others; then we count what the plan does when a line beyond Paris, a track or a tunnel of the triangle is closed.",
+   "goal_fr": "Ici, on tire des retards pour les trains qui arrivent à Paris d’après la ponctualité publiée par SNCF, on joue de nombreuses journées sur les gares dessinées, et on mesure ce que Paris ajoute aux trains en retard et aux autres ; puis on compte ce que fait le projet quand une ligne au-delà de Paris, une voie ou un tunnel du triangle est fermé.",
+   "explain_en": [
+    "<code>lognormal_fit()</code> fits the delays of late trains to SNCF's shares late by more than 60 and 120 minutes; <code>draw()</code> gives each train its delay, with a share <code>SMALL</code> of small delays among the trains counted on time.",
+    "<code>route()</code> finds the earliest path of one train through the drawn stations: the approach tunnel, a platform track of its kind on its level, the crossings of the fans of points, the tunnel to the second station, a platform track there and the way out, with the least times between trains of <code>model/levels.py</code>; a late train may shorten its stops to <code>STOP_MIN</code>. <code>simulate()</code> places the trains first come, first served (or, for comparison, the trains on time first).",
+    "<code>run_case()</code> repeats this over <code>DAYS</code> days and gives the shares of trains late on entering and on leaving Paris. <code>closures()</code> counts, for a line closed beyond Paris, the trains that turn at the yard beyond the mouth (<code>YARDS</code>); for one track of a tunnel of the triangle blocked, the trains the other track carries both ways through scissors crossovers; for a whole tunnel closed, the load the detour would put on the third station's approach."
+   ],
+   "explain_fr": [
+    "<code>lognormal_fit()</code> ajuste les retards des trains en retard aux parts publiées par SNCF de plus de 60 et de 120 minutes ; <code>draw()</code> donne à chaque train son retard, avec une part <code>SMALL</code> de petits retards parmi les trains comptés à l’heure.",
+    "<code>route()</code> trouve le chemin le plus tôt d’un train à travers les gares dessinées : le tunnel d’accès, une voie à quai de son type sur son niveau, les croisements des faisceaux d’aiguillages, le tunnel vers la deuxième gare, une voie à quai là-bas et la sortie, avec les temps minimaux entre trains de <code>model/levels.py</code> ; un train en retard peut raccourcir ses arrêts à <code>STOP_MIN</code>. <code>simulate()</code> place les trains dans l’ordre d’arrivée (ou, pour comparaison, les trains à l’heure d’abord).",
+    "<code>run_case()</code> répète cela sur <code>DAYS</code> journées et donne les parts de trains en retard à l’entrée et à la sortie de Paris. <code>closures()</code> compte, pour une ligne fermée au-delà de Paris, les trains qui font demi-tour au faisceau au-delà de la tête du tunnel (<code>YARDS</code>) ; pour une voie d’un tunnel du triangle bloquée, les trains que l’autre voie porte dans les deux sens grâce à des communications croisées ; pour un tunnel entier fermé, la charge que le détour mettrait sur le tunnel d’accès de la troisième gare."
+   ],
+   "code": [
+    [
+     "model/disruption.py",
+     [
+      "SNCF",
+      "SMALL",
+      "THRESHOLD",
+      "DAYS",
+      "YARDS",
+      "TURN_MIN",
+      "BATCH",
+      "STOP_MIN",
+      "lognormal_fit",
+      "draw",
+      "route",
+      "simulate",
+      "run_case",
+      "closures"
+     ]
+    ]
+   ],
+   "data": [
+    "model/outputs/nordest.json",
+    "model/inputs/ter_timetable.json",
+    "model/inputs/level_windows.json",
+    "src/data/throat.json",
+    "model/inputs/osm/nordest.json",
+    "model/inputs/osm/montparnasse.json",
+    "model/inputs/osm/lyon.json",
+    "model/inputs/osm/stlazare.json",
+    "model/inputs/osm/chatelet.json"
+   ],
+   "run": "import contextlib, io\nwith contextlib.redirect_stdout(io.StringIO()):\n    import disruption as DI\n    L = DI.L\n    Hh = L.setup()\nc = DI.closures(Hh['full'], None)\nfor line, v in c['lines'].items():\n    print(f\"line {line} closed: {v['trains_out']} trains an hour turn at {v['yard']}, {v['turn_cycle_min']:.0f} minutes to the yard and back, {v['sets_at_yard']} trains needed there\")\nfor pair, v in c['tunnels'].items():\n    s = v['single_track']\n    print(f\"tunnel {pair}, one track blocked: {s['per_hour_each_way']:.0f} trains an hour each way on the other track for {s['needed_each_way']} needed\")"
+  },
+  {
    "id": "stations3d",
    "title_en": "The underground stations in three dimensions, on the real map: levels, platforms, tunnels and clearances",
    "title_fr": "Les gares souterraines en trois dimensions, sur la vraie carte : niveaux, quais, tunnels et distances",

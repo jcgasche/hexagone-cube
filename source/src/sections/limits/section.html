@@ -39,7 +39,7 @@
 <div class="block" id="limits.assumed">
   <h2>The main assumptions with no data behind them yet</h2>
   <ul>
-    <li><strong>Signalling.</strong> Regional trains share the TGV tunnels only if trains can follow each other about {{ m.ter_paths.signal_min[0] | 1 }} minutes apart.</li>
+    <li><strong>Signalling.</strong> Regional trains share the TGV tunnels only if trains can follow each other {{ m.ter_paths.signal_min[0] | g }} minutes apart.</li>
     <li><strong>The platform rule.</strong> {{ m.stop_min | 0 }}-minute stops, {{ m.reserve_min | 0 }} minutes held for a late train and {{ m.clear_min | 0 }} to clear the track: {{ m.per_track | 0 }} trains an hour per track.</li>
     <li><strong>Cost.</strong> €{{ m.cost.total | 1 }}bn, from few records of deep stations built under working ones: €{{ m.cost_low | 0 }} to {{ m.cost_high | 0 }}bn across the range of prices and of risk. The ground under Gare de Lyon and Montparnasse is not investigated.</li>
     <li><strong>Boarding in a deep station.</strong> Taken as long as today; two minutes more for every passenger would remove {{ 1 - d.french.study.central.tests['Every passenger takes 2 minutes longer to board than today'].benefits / d.french.study.central.benefit_total | pct }} of the benefits.</li>

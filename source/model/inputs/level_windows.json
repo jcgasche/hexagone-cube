@@ -1,0 +1,266 @@
+{
+ "_note": "Written by model/levels.py: seconds each kind of train holds the crossing in the middle of the fan of points of its level, counted from its stop (arrivals) or its start (departures): the earliest start and latest end over the cases rule_rule, central_auto, central_long. Read by model/ter_timetable.py.",
+ "in_level": {
+  "NE": "A",
+  "MP": "B",
+  "LY": "B"
+ },
+ "windows": {
+  "MP arr A tgv": [
+   -109.1,
+   -10.8
+  ],
+  "MP arr A ter": [
+   -84.7,
+   -13.9
+  ],
+  "NE arr E tgv": [
+   -108.9,
+   -10.8
+  ],
+  "NE arr E ter": [
+   -77.0,
+   -13.9
+  ],
+  "MP arr LY tgv": [
+   -78.4,
+   -10.8
+  ],
+  "MP arr LY ter": [
+   -74.6,
+   -14.1
+  ],
+  "LY arr MP tgv": [
+   -79.7,
+   -10.8
+  ],
+  "LY arr MP ter": [
+   -74.6,
+   -14.1
+  ],
+  "NE arr LY tgv": [
+   -79.7,
+   -10.8
+  ],
+  "NE arr LY ter": [
+   -74.6,
+   -14.1
+  ],
+  "LY arr NE tgv": [
+   -75.6,
+   -10.8
+  ],
+  "LY arr NE ter": [
+   -73.4,
+   -14.1
+  ],
+  "NE arr MP tgv": [
+   -110.6,
+   -10.8
+  ],
+  "NE arr MP ter": [
+   -73.3,
+   -13.9
+  ],
+  "MP arr NE tgv": [
+   -76.8,
+   -10.8
+  ],
+  "MP arr NE ter": [
+   -71.7,
+   -13.9
+  ],
+  "NE arr N tgv": [
+   -108.9,
+   -10.8
+  ],
+  "NE arr N ter": [
+   -76.0,
+   -13.9
+  ],
+  "LY arr S tgv": [
+   -109.2,
+   -10.9
+  ],
+  "LY arr S ter": [
+   -87.0,
+   -13.9
+  ],
+  "MP dep A tgv": [
+   -18.0,
+   66.8
+  ],
+  "MP dep A ter": [
+   -18.0,
+   55.7
+  ],
+  "NE dep E tgv": [
+   -18.0,
+   66.8
+  ],
+  "NE dep E ter": [
+   -18.0,
+   55.7
+  ],
+  "LY dep MP tgv": [
+   -18.0,
+   68.4
+  ],
+  "LY dep MP ter": [
+   -18.0,
+   58.1
+  ],
+  "MP dep LY tgv": [
+   -18.0,
+   68.4
+  ],
+  "MP dep LY ter": [
+   -18.0,
+   58.1
+  ],
+  "LY dep NE tgv": [
+   -18.0,
+   68.4
+  ],
+  "LY dep NE ter": [
+   -18.0,
+   58.1
+  ],
+  "NE dep LY tgv": [
+   -18.0,
+   68.4
+  ],
+  "NE dep LY ter": [
+   -18.0,
+   58.1
+  ],
+  "MP dep NE tgv": [
+   -18.0,
+   66.8
+  ],
+  "MP dep NE ter": [
+   -18.0,
+   55.7
+  ],
+  "NE dep MP tgv": [
+   -18.0,
+   66.8
+  ],
+  "NE dep MP ter": [
+   -18.0,
+   55.7
+  ],
+  "NE dep N tgv": [
+   -18.0,
+   66.8
+  ],
+  "NE dep N ter": [
+   -18.0,
+   55.7
+  ],
+  "LY dep S tgv": [
+   -18.0,
+   66.8
+  ],
+  "LY dep S ter": [
+   -18.0,
+   55.7
+  ]
+ },
+ "sides": {
+  "NE": {
+   "in": {
+    "pos": {
+     "tgv 1": 0,
+     "tgv 2": 1,
+     "tgv 3": 2,
+     "ter 0": 3,
+     "ter 1": 4,
+     "ter 2": 5
+    },
+    "side": {
+     "A_MP": 1,
+     "A_LY": -1,
+     "A_N": 1,
+     "A_E": -1
+    }
+   },
+   "out": {
+    "pos": {
+     "tgv 1": 0,
+     "tgv 2": 1,
+     "tgv 3": 2,
+     "ter 0": 3,
+     "ter 1": 4,
+     "ter 2": 5
+    },
+    "side": {
+     "B_MP": 1,
+     "B_LY": -1,
+     "B_N": 1,
+     "B_E": -1
+    }
+   }
+  },
+  "MP": {
+   "in": {
+    "pos": {
+     "tgv 1": 0,
+     "tgv 2": 1,
+     "tgv 3": 2,
+     "ter 0": 3,
+     "ter 1": 4
+    },
+    "side": {
+     "B_AT": 0,
+     "B_NE": 1,
+     "B_LY": -1
+    }
+   },
+   "out": {
+    "pos": {
+     "tgv 1": 0,
+     "tgv 2": 1,
+     "tgv 3": 2,
+     "ter 0": 3,
+     "ter 1": 4
+    },
+    "side": {
+     "A_AT": 0,
+     "A_NE": 1,
+     "A_LY": -1
+    }
+   }
+  },
+  "LY": {
+   "in": {
+    "pos": {
+     "tgv 1": 0,
+     "tgv 2": 1,
+     "tgv 3": 2,
+     "ter 0": 3,
+     "tgv 4": 3
+    },
+    "side": {
+     "B_NE": 1,
+     "B_MP": -1,
+     "B_SE": 0
+    }
+   },
+   "out": {
+    "pos": {
+     "tgv 1": 0,
+     "tgv 2": 1,
+     "tgv 3": 2,
+     "ter 0": 3,
+     "tgv 4": 3
+    },
+    "side": {
+     "A_NE": 1,
+     "A_MP": -1,
+     "A_SE": 0
+    }
+   }
+  }
+ }
+}

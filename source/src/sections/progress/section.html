@@ -15,12 +15,43 @@
   <div class="tbl-wrap"><table class="tbl stack-sm">
     <thead><tr><th>Date</th><th>Contributor</th><th>Remark</th><th>What changed</th></tr></thead>
     <tbody>
+      <tr><th>18 November to 8 December 2026</th><td data-l="Contributor">Elie Arnal, SMA und Partner</td><td data-l="Remark">Check the timetable at full capacity with blocks, braking on the ramps and published margins; what happens with large delays?</td><td data-l="What changed"><a class="xref" href="#progress.levels">Two-level stations checked block by block; delays and closures simulated</a></td></tr>
       <tr><th>30 November to 7 December 2026</th><td data-l="Contributor">Marc Ivaldi, Toulouse School of Economics</td><td data-l="Remark">The return rests on new traffic; the plane and the car are missing</td><td data-l="What changed"><a class="xref" href="#progress.benefits">Benefits counted again, his model applied</a></td></tr>
       <tr><th>18 November 2026</th><td data-l="Contributor">Elie Arnal, SMA und Partner</td><td data-l="Remark">Trains 1.5 minutes apart in the tunnels are not credible</td><td data-l="What changed"><a class="xref" href="#progress.spacing">Spacing checked block by block: two minutes</a></td></tr>
       <tr><th>14 November 2026</th><td data-l="Contributor">Alon Levy, Transit Costs Project</td><td data-l="Remark">Why these pairs of lines, and why not double the RER B and D tunnel first?</td><td data-l="What changed"><a class="xref" href="#progress.rerd">RER D option studied, trains counted</a></td></tr>
       <tr><th>30 October 2026</th><td data-l="Contributor">Michel Bierlaire, EPFL</td><td data-l="Remark">Without a demand model, the traffic is a scenario, not a forecast</td><td data-l="What changed"><a class="xref" href="#progress.traffic">Traffic shown as an exploratory scenario</a></td></tr>
     </tbody>
   </table></div>
+</div>
+
+<div class="block pg-entry" id="progress.levels">
+  <h2>8 December 2026. Do the stations as drawn hold the timetable, and what does a bad day do?</h2>
+  <p class="pg-who"><strong>Contribution:</strong> Elie Arnal, partner at SMA und Partner, in the call of 18 November 2026: the block-by-block check, the braking on the ramps, the margins planners use, and the spread of large delays.</p>
+  <h3>Situation and problem</h3>
+  <p>The spacing of the trains had been checked on simple profiles, and the ends of the stations on one level, where an arriving train and a departing train needed the same crossing {{ d.throat.cases.central_auto.full.sum.across.conflicts | 0 }} times in the hour. The report still named 1.5 minutes as its condition in several chapters, the regional trains were not drawn minute by minute against the station layouts, and nothing said what late trains or a closed line would do.</p>
+  <h3>Action</h3>
+  <ul>
+    <li><strong>The stations were drawn on two levels, one for each direction</strong> (annex <a class="xref" href="#stations.model3d">the stations in three dimensions</a>), so that the tunnels in and the tunnels out never cross on one level: they only join or part.</li>
+    <li><strong>A model replays the timetable on those drawings</strong> (<code>model/levels.py</code>): every train metre by metre on the drawn depths and slopes, block by block on the {{ d.headway.cases.central_auto.hours.full.sum.tracks | 0 }} tunnel tracks, and through the points of each level.</li>
+    <li><strong>The regional timetable was drawn again</strong> (<code>model/ter_timetable.py</code>) with two minutes as the floor everywhere and the times when each regional train would cross a TGV route kept free; at Nord-Est regional trains may use a free TGV platform track.</li>
+    <li><strong>Late trains and closures were simulated</strong> (<code>model/disruption.py</code>) with SNCF's published punctuality for {{ d.disruption.params.sncf.year | str }}, over {{ d.disruption.params.days | 0 }} days drawn at random.</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl stack-sm">
+    <thead><tr><th>Calculation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Two minutes between trains, all three hours, braking of the European rule</th><td data-l="Result">{{ d.levels.summary.rule_rule.short | 0 }} of {{ d.levels.summary.rule_rule.pairs | 0 }} pairs too close; {{ d.levels.summary.rule_rule.spare_min | 0 }} seconds in hand on the closest; busiest track taken {{ d.levels.summary.rule_rule.taken_max | pct }} of the hour</td></tr>
+      <tr><th>Routes crossing in the points of a level</th><td data-l="Result">{{ d.levels.summary.rule_rule.fan_conflicts | 0 }} overlaps in {{ d.levels.summary.rule_rule.fan_pairs | 0 }} pairs of trains</td></tr>
+      <tr><th>Six-minute run, with a {{ d.levels.params.margins.plan | pct }} margin</th><td data-l="Result">{{ d.levels.summary.runs_rule_max | 0 }} seconds at most for a TGV with the braking of the rule</td></tr>
+      <tr><th>An ordinary day of delays</th><td data-l="Result">Trains over 15 minutes late: {{ d.disruption.cases.normal_fcfs.entry_over15 | pct }} entering Paris, {{ d.disruption.cases.normal_fcfs.exit_over15 | pct }} leaving</td></tr>
+      <tr><th>Approach tunnels at {{ d.levels.approaches.grade | pct1 }}</th><td data-l="Result">{{ d.levels.approaches.extra_km | 1 }} km longer than counted, about €{{ d.levels.approaches.cost_bn | 2 }} billion not yet in the cost</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Result</h3>
+  <ul>
+    <li><strong>A new annex,</strong> <a class="xref" href="#operation">operation on two levels</a>, with the two models and their algorithms.</li>
+    <li><strong>Two minutes everywhere.</strong> The report now states two minutes as its condition in every chapter; no train of the timetable runs closer.</li>
+    <li><strong>Still open:</strong> the braking a signalling design would count on for a long TGV on the descent; the length of the approach tunnels and its cost; the stop times measured on long double-deck TGVs; the servicing of the trains and the stages of works.</li>
+  </ul>
 </div>
 
 <div class="block pg-entry" id="progress.benefits">
@@ -79,7 +110,7 @@
       <tr><th>Least time between two trains, signalling of the plan</th><td data-l="Result">{{ d.headway.cases.central_auto.need.min | 0 }} to {{ d.headway.cases.central_auto.need.max | 0 }} seconds according to the place and the trains; the longest is a TGV arriving at a station behind another train</td></tr>
       <tr><th>Trains two minutes apart, hour with the southern lines full</th><td data-l="Result">{{ d.headway.cases.central_auto.hours.full.sum.short | 0 }} of {{ d.headway.cases.central_auto.hours.full.sum.pairs | 0 }} pairs too close; {{ d.headway.cases.central_long.hours.full.sum.spare_min | 0 }} to {{ d.headway.cases.central_auto.hours.full.sum.spare_min | 0 }} seconds in hand on the closest pair</td></tr>
       <tr><th>Busiest track, the Atlantic approach into Montparnasse</th><td data-l="Result">{{ d.headway.load.full.approach.trains | 0 }} trains an hour; taken {{ d.headway.cases.central_auto.hours.full.sum.taken_max | pct }} to {{ d.headway.cases.central_long.hours.full.sum.taken_max | pct }} of the hour, for a limit of {{ d.headway.params.uic_peak | pct }}</td></tr>
-      <tr><th>Trains 1.5 minutes apart, fullest hour</th><td data-l="Result">{{ d.headway.cases.central_auto.hours.max.sum.close_short | 0 }} to {{ d.headway.cases.central_long.hours.max.sum.close_short | 0 }} of the {{ d.headway.cases.central_auto.hours.max.sum.close | 0 }} pairs too close: a TGV needs {{ d.headway.cases.central_auto.need.arrive.ter_tgv | 0 }} seconds at best behind a regional express train</td></tr>
+      <tr><th>Trains 1.5 minutes apart, fullest hour</th><td data-l="Result">1 to 5 of the 7 pairs too close in the timetable of that day: a TGV needs {{ d.headway.cases.central_auto.need.arrive.ter_tgv | 0 }} seconds at best behind a regional express train</td></tr>
       <tr><th>Least braking the European rule allows a high-speed train</th><td data-l="Result">A TGV needs at most {{ d.headway.rule.case.need.tgv_second | 0 }} seconds; two minutes hold, with {{ d.headway.rule.case.hours.full.sum.spare_min | 0 }} seconds in hand</td></tr>
       <tr><th>Braking of {{ d.headway.params.perf.cautious.tgv.brk | 1 }} m/s², half that least value</th><td data-l="Result">A TGV needs up to {{ d.headway.cases.cautious_auto.need.tgv_second | 0 }} seconds; two minutes no longer hold</td></tr>
     </tbody>
@@ -87,11 +118,11 @@
   <h3>Result</h3>
   <ul>
     <li><strong>A new annex,</strong> <a class="xref" href="#headway">train spacing in the tunnels</a>, with the model, the simulator and the algorithm. The project and timetable chapters point to it.</li>
-    <li><strong>Two minutes hold; a minute and a half does not.</strong> The condition of the plan is to be read as two minutes. The hour with Nord-Est filled too, which places {{ d.headway.cases.central_auto.hours.max.sum.close | 0 }} pairs of trains 1.5 minutes apart, needs more than signalling.</li>
+    <li><strong>Two minutes hold; a minute and a half does not.</strong> The condition of the plan is to be read as two minutes. The hour with Nord-Est filled too, which then placed 7 pairs of trains 1.5 minutes apart, needed more than signalling (settled on 8 December, above).</li>
     <li><strong>The tight place is identified:</strong> the arrival at a station down an approach tunnel, not the triangle.</li>
     <li><strong>The stations were added to the check</strong> (<code>model/throat.py</code>): every train on its platform track, through the points at each end. Where two tunnels meet at one end of a station, an arrival and a departure need the same crossing {{ d.throat.cases.central_auto.full.sum.across.conflicts | 0 }} times in the hour if everything is on one level. One track must pass under another at the four junctions the plan already prices.</li>
     <li><strong>The intervals were set against the timetable rules of the track owner:</strong> two minutes around a regional express train are below today's rules, which give two and a half to four minutes with today's signalling.</li>
-    <li><strong>Still open:</strong> the braking values a signalling design would use for TGVs in service; the wording of 1.5 minutes elsewhere in the report; the length of the stop, the spread of delays, the servicing of the trains and the stages of works, which have not been treated yet (see <a class="xref" href="#next">what comes next</a>).</li>
+    <li><strong>Still open:</strong> the braking values a signalling design would use for TGVs in service; the length of the stop, the spread of delays, the servicing of the trains and the stages of works, which have not been treated yet (see <a class="xref" href="#next">what comes next</a>).</li>
   </ul>
 </div>
 

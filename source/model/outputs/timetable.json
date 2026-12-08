@@ -13080,26 +13080,7 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 2.0,
-         "dep_abs": 7.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 13.0,
-         "dep_abs": 18.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 7.0,
+         "arr_abs": 6.5,
          "dep_abs": 13.0,
          "track": 1
         },
@@ -13131,37 +13112,38 @@
        ]
       },
       {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 16.0,
-         "dep_abs": 21.0,
-         "track": 1
-        },
-        {
-         "st": "LY",
-         "arr_abs": 27.0,
-         "dep_abs": 34.0,
-         "track": 0
-        }
-       ]
-      },
-      {
        "line": "NA",
        "from": "N",
        "to": "A",
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 18.0,
-         "dep_abs": 23.0,
-         "track": 0
+         "arr_abs": 17.0,
+         "dep_abs": 22.0,
+         "track": 1
         },
         {
          "st": "MP",
+         "arr_abs": 28.0,
+         "dep_abs": 34.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "ES",
+       "from": "E",
+       "to": "S",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 18.0,
+         "dep_abs": 23.0,
+         "track": 3,
+         "tgv_track": 2
+        },
+        {
+         "st": "LY",
          "arr_abs": 29.0,
          "dep_abs": 34.0,
          "track": 0
@@ -13177,7 +13159,7 @@
          "st": "NE",
          "arr_abs": 23.0,
          "dep_abs": 28.0,
-         "track": 1
+         "track": 0
         },
         {
          "st": "MP",
@@ -13194,13 +13176,13 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 27.0,
-         "dep_abs": 32.0,
-         "track": 0
+         "arr_abs": 26.0,
+         "dep_abs": 32.5,
+         "track": 1
         },
         {
          "st": "LY",
-         "arr_abs": 38.0,
+         "arr_abs": 38.5,
          "dep_abs": 46.0,
          "track": 0
         }
@@ -13214,31 +13196,32 @@
         {
          "st": "NE",
          "arr_abs": 30.0,
-         "dep_abs": 35.0,
-         "track": 1
+         "dep_abs": 36.0,
+         "track": 0
         },
         {
          "st": "MP",
-         "arr_abs": 41.0,
-         "dep_abs": 46.0,
+         "arr_abs": 42.0,
+         "dep_abs": 50.0,
          "track": 0
         }
        ]
       },
       {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
+       "line": "ES",
+       "from": "E",
+       "to": "S",
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 37.0,
-         "dep_abs": 42.0,
-         "track": 1
+         "arr_abs": 37.5,
+         "dep_abs": 42.5,
+         "track": 2,
+         "tgv_track": 1
         },
         {
-         "st": "MP",
-         "arr_abs": 48.0,
+         "st": "LY",
+         "arr_abs": 48.5,
          "dep_abs": 54.0,
          "track": 0
         }
@@ -13251,33 +13234,33 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 39.0,
-         "dep_abs": 44.0,
-         "track": 0
+         "arr_abs": 38.5,
+         "dep_abs": 43.5,
+         "track": 1
         },
         {
          "st": "MP",
-         "arr_abs": 50.0,
-         "dep_abs": 56.0,
+         "arr_abs": 49.5,
+         "dep_abs": 54.5,
          "track": 1
         }
        ]
       },
       {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
+       "line": "NA",
+       "from": "N",
+       "to": "A",
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 44.0,
-         "dep_abs": 49.0,
-         "track": 1
+         "arr_abs": 41.0,
+         "dep_abs": 46.0,
+         "track": 0
         },
         {
-         "st": "LY",
-         "arr_abs": 55.0,
-         "dep_abs": 62.0,
+         "st": "MP",
+         "arr_abs": 52.0,
+         "dep_abs": 57.0,
          "track": 0
         }
        ]
@@ -13291,7 +13274,7 @@
          "st": "NE",
          "arr_abs": 46.0,
          "dep_abs": 53.0,
-         "track": 0
+         "track": 1
         },
         {
          "st": "MP",
@@ -13310,7 +13293,7 @@
          "st": "NE",
          "arr_abs": 51.0,
          "dep_abs": 56.0,
-         "track": 1
+         "track": 0
         },
         {
          "st": "MP",
@@ -13321,19 +13304,39 @@
        ]
       },
       {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 56.0,
+         "dep_abs": 63.0,
+         "track": 1
+        },
+        {
+         "st": "MP",
+         "arr_abs": 69.0,
+         "dep_abs": 74.0,
+         "track": 0
+        }
+       ]
+      },
+      {
        "line": "ES",
        "from": "E",
        "to": "S",
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 55.0,
-         "dep_abs": 60.0,
-         "track": 0
+         "arr_abs": 57.0,
+         "dep_abs": 62.0,
+         "track": 4,
+         "tgv_track": 3
         },
         {
          "st": "LY",
-         "arr_abs": 66.0,
+         "arr_abs": 68.0,
          "dep_abs": 74.0,
          "track": 0
         }
@@ -13347,14 +13350,14 @@
         {
          "st": "NE",
          "arr_abs": 58.0,
-         "dep_abs": 63.0,
-         "track": 1
+         "dep_abs": 66.0,
+         "track": 0
         },
         {
          "st": "MP",
-         "arr_abs": 69.0,
-         "dep_abs": 74.0,
-         "track": 0
+         "arr_abs": 72.0,
+         "dep_abs": 77.0,
+         "track": 1
         }
        ]
       },
@@ -13366,14 +13369,14 @@
         {
          "st": "MP",
          "arr_abs": 2.0,
-         "dep_abs": 9.0,
-         "track": 1
+         "dep_abs": 10.0,
+         "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 15.0,
-         "dep_abs": 20.0,
-         "track": 0
+         "arr_abs": 16.0,
+         "dep_abs": 21.0,
+         "track": 1
         }
        ]
       },
@@ -13385,14 +13388,52 @@
         {
          "st": "MP",
          "arr_abs": 6.0,
-         "dep_abs": 11.0,
+         "dep_abs": 13.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 19.0,
+         "dep_abs": 26.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 15.0,
+         "dep_abs": 20.0,
          "track": 0
         },
         {
          "st": "NE",
+         "arr_abs": 26.0,
+         "dep_abs": 31.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
          "arr_abs": 17.0,
          "dep_abs": 22.0,
          "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 28.0,
+         "dep_abs": 33.0,
+         "track": 0
         }
        ]
       },
@@ -13403,44 +13444,6 @@
        "stops": [
         {
          "st": "LY",
-         "arr_abs": 10.0,
-         "dep_abs": 16.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 22.0,
-         "dep_abs": 27.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 14.0,
-         "dep_abs": 19.0,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 25.0,
-         "dep_abs": 30.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
          "arr_abs": 18.0,
          "dep_abs": 23.0,
          "track": 0
@@ -13449,26 +13452,8 @@
          "st": "NE",
          "arr_abs": 29.0,
          "dep_abs": 34.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "SE",
-       "from": "S",
-       "to": "E",
-       "stops": [
-        {
-         "st": "LY",
-         "arr_abs": 18.0,
-         "dep_abs": 26.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 32.0,
-         "dep_abs": 37.0,
-         "track": 1
+         "track": 3,
+         "tgv_track": 2
         }
        ]
       },
@@ -13481,13 +13466,13 @@
          "st": "MP",
          "arr_abs": 22.0,
          "dep_abs": 30.0,
-         "track": 1
+         "track": 0
         },
         {
          "st": "NE",
          "arr_abs": 36.0,
          "dep_abs": 42.0,
-         "track": 0
+         "track": 1
         }
        ]
       },
@@ -13500,13 +13485,13 @@
          "st": "MP",
          "arr_abs": 26.0,
          "dep_abs": 33.0,
-         "track": 0
+         "track": 1
         },
         {
          "st": "NE",
          "arr_abs": 39.0,
          "dep_abs": 46.0,
-         "track": 1
+         "track": 0
         }
        ]
       },
@@ -13517,15 +13502,15 @@
        "stops": [
         {
          "st": "MP",
-         "arr_abs": 34.0,
-         "dep_abs": 39.0,
-         "track": 1
+         "arr_abs": 36.0,
+         "dep_abs": 41.0,
+         "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 45.0,
-         "dep_abs": 50.0,
-         "track": 0
+         "arr_abs": 47.0,
+         "dep_abs": 54.0,
+         "track": 1
         }
        ]
       },
@@ -13537,14 +13522,14 @@
         {
          "st": "MP",
          "arr_abs": 38.0,
-         "dep_abs": 43.0,
-         "track": 0
+         "dep_abs": 45.0,
+         "track": 1
         },
         {
          "st": "NE",
-         "arr_abs": 49.0,
-         "dep_abs": 54.0,
-         "track": 1
+         "arr_abs": 51.0,
+         "dep_abs": 56.0,
+         "track": 0
         }
        ]
       },
@@ -13556,33 +13541,15 @@
         {
          "st": "LY",
          "arr_abs": 38.0,
-         "dep_abs": 46.0,
+         "dep_abs": 44.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 52.0,
-         "dep_abs": 57.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 42.0,
-         "dep_abs": 50.0,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 56.0,
-         "dep_abs": 62.0,
-         "track": 1
+         "arr_abs": 50.0,
+         "dep_abs": 55.0,
+         "track": 2,
+         "tgv_track": 1
         }
        ]
       },
@@ -13594,32 +13561,13 @@
         {
          "st": "MP",
          "arr_abs": 46.0,
-         "dep_abs": 53.0,
+         "dep_abs": 52.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 59.0,
-         "dep_abs": 65.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 56.0,
-         "dep_abs": 61.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 67.0,
-         "dep_abs": 74.0,
+         "arr_abs": 58.0,
+         "dep_abs": 63.0,
          "track": 1
         }
        ]
@@ -13631,15 +13579,73 @@
        "stops": [
         {
          "st": "LY",
-         "arr_abs": 57.0,
-         "dep_abs": 62.0,
+         "arr_abs": 46.0,
+         "dep_abs": 53.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 68.0,
-         "dep_abs": 73.0,
+         "arr_abs": 59.0,
+         "dep_abs": 66.0,
          "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 55.0,
+         "dep_abs": 60.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 66.0,
+         "dep_abs": 74.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 58.0,
+         "dep_abs": 63.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 69.0,
+         "dep_abs": 76.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "SE",
+       "from": "S",
+       "to": "E",
+       "stops": [
+        {
+         "st": "LY",
+         "arr_abs": 58.0,
+         "dep_abs": 64.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 70.0,
+         "dep_abs": 75.0,
+         "track": 4,
+         "tgv_track": 3
         }
        ]
       }
@@ -13648,15 +13654,15 @@
       "min_gap": 2.0,
       "close": 0,
       "pairs": 1114,
-      "min_meet": 0.0,
-      "close_meet": 7,
-      "longer_stops": 27,
+      "min_meet": 1.0,
+      "close_meet": 0,
+      "longer_stops": 33,
       "stops": 60,
       "max_stop": 8.0,
       "busy": {
-       "NE": 221.0,
-       "MP": 181.0,
-       "LY": 73.0
+       "NE": 236.0,
+       "MP": 184.0,
+       "LY": 64.0
       }
      }
     },
@@ -13669,14 +13675,53 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 2.0,
+         "arr_abs": 0.0,
+         "dep_abs": 6.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 12.0,
+         "dep_abs": 18.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "ES",
+       "from": "E",
+       "to": "S",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 1.0,
          "dep_abs": 7.0,
+         "track": 2,
+         "tgv_track": 1
+        },
+        {
+         "st": "LY",
+         "arr_abs": 13.0,
+         "dep_abs": 18.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 2.0,
+         "dep_abs": 10.0,
          "track": 1
         },
         {
          "st": "MP",
-         "arr_abs": 13.0,
-         "dep_abs": 18.0,
+         "arr_abs": 16.0,
+         "dep_abs": 22.0,
          "track": 1
         }
        ]
@@ -13685,17 +13730,573 @@
        "line": "NA",
        "from": "N",
        "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 10.5,
+         "dep_abs": 17.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 23.0,
+         "dep_abs": 30.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 14.0,
+         "dep_abs": 20.0,
+         "track": 1
+        },
+        {
+         "st": "MP",
+         "arr_abs": 26.0,
+         "dep_abs": 34.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "ES",
+       "from": "E",
+       "to": "S",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 21.0,
+         "dep_abs": 26.0,
+         "track": 4,
+         "tgv_track": 3
+        },
+        {
+         "st": "LY",
+         "arr_abs": 32.0,
+         "dep_abs": 38.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 22.0,
+         "dep_abs": 27.0,
+         "track": 1
+        },
+        {
+         "st": "MP",
+         "arr_abs": 33.0,
+         "dep_abs": 38.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 27.0,
+         "dep_abs": 32.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 38.0,
+         "dep_abs": 46.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "ES",
+       "from": "E",
+       "to": "S",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 30.0,
+         "dep_abs": 36.5,
+         "track": 1
+        },
+        {
+         "st": "LY",
+         "arr_abs": 42.5,
+         "dep_abs": 50.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 34.0,
+         "dep_abs": 40.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 46.0,
+         "dep_abs": 54.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "ES",
+       "from": "E",
+       "to": "S",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 41.0,
+         "dep_abs": 46.0,
+         "track": 3,
+         "tgv_track": 2
+        },
+        {
+         "st": "LY",
+         "arr_abs": 52.0,
+         "dep_abs": 58.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 42.0,
+         "dep_abs": 47.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 53.0,
+         "dep_abs": 58.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 45.0,
+         "dep_abs": 50.0,
+         "track": 1
+        },
+        {
+         "st": "MP",
+         "arr_abs": 56.0,
+         "dep_abs": 62.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 50.0,
+         "dep_abs": 58.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 64.0,
+         "dep_abs": 70.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 55.0,
+         "dep_abs": 60.0,
+         "track": 1
+        },
+        {
+         "st": "MP",
+         "arr_abs": 66.0,
+         "dep_abs": 74.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 2.0,
+         "dep_abs": 8.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 14.0,
+         "dep_abs": 19.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "SE",
+       "from": "S",
+       "to": "E",
+       "stops": [
+        {
+         "st": "LY",
+         "arr_abs": 2.0,
+         "dep_abs": 7.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 13.0,
+         "dep_abs": 18.0,
+         "track": 2,
+         "tgv_track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 6.0,
+         "dep_abs": 14.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 20.0,
+         "dep_abs": 26.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "SE",
+       "from": "S",
+       "to": "E",
+       "stops": [
+        {
+         "st": "LY",
+         "arr_abs": 10.0,
+         "dep_abs": 17.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 23.0,
+         "dep_abs": 29.5,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 14.0,
+         "dep_abs": 22.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 28.0,
+         "dep_abs": 33.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 22.0,
+         "dep_abs": 28.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 34.0,
+         "dep_abs": 39.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "SE",
+       "from": "S",
+       "to": "E",
+       "stops": [
+        {
+         "st": "LY",
+         "arr_abs": 22.0,
+         "dep_abs": 27.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 33.0,
+         "dep_abs": 38.0,
+         "track": 4,
+         "tgv_track": 3
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 26.0,
+         "dep_abs": 33.5,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 39.5,
+         "dep_abs": 46.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 30.0,
+         "dep_abs": 36.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 42.0,
+         "dep_abs": 49.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 38.0,
+         "dep_abs": 44.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 50.0,
+         "dep_abs": 58.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 42.0,
+         "dep_abs": 48.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 54.0,
+         "dep_abs": 60.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "SE",
+       "from": "S",
+       "to": "E",
+       "stops": [
+        {
+         "st": "LY",
+         "arr_abs": 42.0,
+         "dep_abs": 47.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 53.0,
+         "dep_abs": 59.0,
+         "track": 3,
+         "tgv_track": 2
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 46.0,
+         "dep_abs": 54.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 60.0,
+         "dep_abs": 65.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 50.0,
+         "dep_abs": 56.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 62.0,
+         "dep_abs": 70.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 58.0,
+         "dep_abs": 64.0,
+         "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 70.0,
+         "dep_abs": 75.0,
+         "track": 1
+        }
+       ]
+      }
+     ],
+     "measures": {
+      "min_gap": 2.0,
+      "close": 0,
+      "pairs": 1204,
+      "min_meet": 1.0,
+      "close_meet": 0,
+      "longer_stops": 40,
+      "stops": 60,
+      "max_stop": 8.0,
+      "busy": {
+       "NE": 237.0,
+       "MP": 190.5,
+       "LY": 62.5
+      }
+     }
+    },
+    "max": {
+     "trains": [
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 2.0,
+         "dep_abs": 10.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 16.0,
+         "dep_abs": 22.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "ES",
+       "from": "E",
+       "to": "S",
        "stops": [
         {
          "st": "NE",
          "arr_abs": 6.0,
-         "dep_abs": 11.0,
-         "track": 0
+         "dep_abs": 13.5,
+         "track": 1
         },
         {
-         "st": "MP",
-         "arr_abs": 17.0,
-         "dep_abs": 22.0,
+         "st": "LY",
+         "arr_abs": 19.5,
+         "dep_abs": 26.0,
          "track": 0
         }
        ]
@@ -13707,15 +14308,15 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 11.0,
-         "dep_abs": 18.0,
-         "track": 1
+         "arr_abs": 7.0,
+         "dep_abs": 12.0,
+         "track": 2
         },
         {
          "st": "MP",
-         "arr_abs": 24.0,
-         "dep_abs": 30.0,
-         "track": 1
+         "arr_abs": 18.0,
+         "dep_abs": 26.0,
+         "track": 0
         }
        ]
       },
@@ -13734,82 +14335,6 @@
          "st": "MP",
          "arr_abs": 26.0,
          "dep_abs": 34.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 20.0,
-         "dep_abs": 25.0,
-         "track": 1
-        },
-        {
-         "st": "LY",
-         "arr_abs": 31.0,
-         "dep_abs": 38.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 22.0,
-         "dep_abs": 27.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 33.0,
-         "dep_abs": 38.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 27.0,
-         "dep_abs": 32.0,
-         "track": 1
-        },
-        {
-         "st": "MP",
-         "arr_abs": 38.0,
-         "dep_abs": 46.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 34.0,
-         "dep_abs": 39.0,
-         "track": 1
-        },
-        {
-         "st": "MP",
-         "arr_abs": 45.0,
-         "dep_abs": 50.0,
          "track": 1
         }
        ]
@@ -13821,547 +14346,34 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 35.0,
-         "dep_abs": 41.0,
-         "track": 0
-        },
-        {
-         "st": "LY",
-         "arr_abs": 47.0,
-         "dep_abs": 54.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 41.0,
-         "dep_abs": 46.0,
-         "track": 1
-        },
-        {
-         "st": "MP",
-         "arr_abs": 52.0,
-         "dep_abs": 58.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 43.0,
-         "dep_abs": 48.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 54.0,
-         "dep_abs": 62.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 48.0,
-         "dep_abs": 53.0,
-         "track": 1
-        },
-        {
-         "st": "LY",
-         "arr_abs": 59.0,
-         "dep_abs": 66.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 50.0,
-         "dep_abs": 57.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 63.0,
-         "dep_abs": 70.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 55.0,
-         "dep_abs": 60.0,
-         "track": 1
-        },
-        {
-         "st": "MP",
-         "arr_abs": 66.0,
-         "dep_abs": 74.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 59.0,
-         "dep_abs": 64.0,
-         "track": 0
-        },
-        {
-         "st": "LY",
-         "arr_abs": 70.0,
-         "dep_abs": 78.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 2.0,
-         "dep_abs": 7.0,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 13.0,
-         "dep_abs": 18.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "SE",
-       "from": "S",
-       "to": "E",
-       "stops": [
-        {
-         "st": "LY",
-         "arr_abs": 2.0,
-         "dep_abs": 10.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 16.0,
-         "dep_abs": 21.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 6.0,
-         "dep_abs": 14.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 20.0,
-         "dep_abs": 26.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 10.0,
-         "dep_abs": 17.0,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 23.0,
-         "dep_abs": 30.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
          "arr_abs": 18.0,
-         "dep_abs": 23.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 29.0,
-         "dep_abs": 34.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 22.0,
-         "dep_abs": 27.0,
+         "dep_abs": 24.5,
          "track": 1
         },
         {
-         "st": "NE",
-         "arr_abs": 33.0,
+         "st": "LY",
+         "arr_abs": 30.5,
          "dep_abs": 38.0,
          "track": 0
         }
        ]
       },
       {
-       "line": "SE",
-       "from": "S",
-       "to": "E",
-       "stops": [
-        {
-         "st": "LY",
-         "arr_abs": 22.0,
-         "dep_abs": 30.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 36.0,
-         "dep_abs": 41.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 26.0,
-         "dep_abs": 34.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 40.0,
-         "dep_abs": 46.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 30.0,
-         "dep_abs": 37.0,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 43.0,
-         "dep_abs": 49.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 38.0,
-         "dep_abs": 44.5,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 50.5,
-         "dep_abs": 58.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "SE",
-       "from": "S",
-       "to": "E",
-       "stops": [
-        {
-         "st": "LY",
-         "arr_abs": 38.0,
-         "dep_abs": 45.5,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 51.5,
-         "dep_abs": 57.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 46.0,
-         "dep_abs": 53.0,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 59.0,
-         "dep_abs": 64.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 50.0,
-         "dep_abs": 55.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 61.0,
-         "dep_abs": 66.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "SE",
-       "from": "S",
-       "to": "E",
-       "stops": [
-        {
-         "st": "LY",
-         "arr_abs": 54.0,
-         "dep_abs": 60.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 66.0,
-         "dep_abs": 71.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 58.0,
-         "dep_abs": 63.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 69.0,
-         "dep_abs": 74.0,
-         "track": 0
-        }
-       ]
-      }
-     ],
-     "measures": {
-      "min_gap": 2.0,
-      "close": 0,
-      "pairs": 1204,
-      "min_meet": 0.0,
-      "close_meet": 7,
-      "longer_stops": 31,
-      "stops": 60,
-      "max_stop": 8.0,
-      "busy": {
-       "NE": 224.0,
-       "MP": 183.5,
-       "LY": 74.5
-      }
-     }
-    },
-    "max": {
-     "trains": [
-      {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 1.0,
-         "dep_abs": 6.0,
-         "track": 0
-        },
-        {
-         "st": "LY",
-         "arr_abs": 12.0,
-         "dep_abs": 18.0,
-         "track": 0
-        }
-       ]
-      },
-      {
        "line": "NA",
        "from": "N",
        "to": "A",
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 6.0,
-         "dep_abs": 11.0,
-         "track": 1
-        },
-        {
-         "st": "MP",
-         "arr_abs": 17.0,
-         "dep_abs": 22.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 8.0,
-         "dep_abs": 13.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 19.0,
+         "arr_abs": 21.0,
          "dep_abs": 26.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 14.0,
-         "dep_abs": 19.0,
-         "track": 1
+         "track": 2
         },
         {
          "st": "MP",
-         "arr_abs": 25.0,
-         "dep_abs": 30.0,
+         "arr_abs": 32.0,
+         "dep_abs": 38.0,
          "track": 0
-        }
-       ]
-      },
-      {
-       "line": "ES",
-       "from": "E",
-       "to": "S",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 15.0,
-         "dep_abs": 20.5,
-         "track": 0
-        },
-        {
-         "st": "LY",
-         "arr_abs": 26.5,
-         "dep_abs": 34.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 22.5,
-         "dep_abs": 27.5,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 33.5,
-         "dep_abs": 38.5,
-         "track": 1
         }
        ]
       },
@@ -14374,13 +14386,13 @@
          "st": "NE",
          "arr_abs": 26.0,
          "dep_abs": 33.0,
-         "track": 1
+         "track": 0
         },
         {
          "st": "MP",
          "arr_abs": 39.0,
          "dep_abs": 46.0,
-         "track": 0
+         "track": 1
         }
        ]
       },
@@ -14393,12 +14405,31 @@
          "st": "NE",
          "arr_abs": 31.0,
          "dep_abs": 36.0,
-         "track": 0
+         "track": 1
         },
         {
          "st": "MP",
          "arr_abs": 42.0,
          "dep_abs": 50.0,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 34.0,
+         "dep_abs": 42.0,
+         "track": 2
+        },
+        {
+         "st": "MP",
+         "arr_abs": 48.0,
+         "dep_abs": 54.0,
          "track": 1
         }
        ]
@@ -14410,14 +14441,14 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 35.0,
-         "dep_abs": 40.0,
-         "track": 1
+         "arr_abs": 38.0,
+         "dep_abs": 45.0,
+         "track": 0
         },
         {
          "st": "LY",
-         "arr_abs": 46.0,
-         "dep_abs": 54.0,
+         "arr_abs": 51.0,
+         "dep_abs": 58.0,
          "track": 0
         }
        ]
@@ -14429,34 +14460,15 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 38.0,
-         "dep_abs": 43.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 49.0,
-         "dep_abs": 54.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 43.0,
-         "dep_abs": 49.0,
+         "arr_abs": 42.5,
+         "dep_abs": 49.5,
          "track": 1
         },
         {
          "st": "MP",
-         "arr_abs": 55.0,
+         "arr_abs": 55.5,
          "dep_abs": 62.0,
-         "track": 1
+         "track": 0
         }
        ]
       },
@@ -14469,12 +14481,31 @@
          "st": "NE",
          "arr_abs": 46.0,
          "dep_abs": 52.0,
-         "track": 0
+         "track": 2
         },
         {
          "st": "MP",
          "arr_abs": 58.0,
          "dep_abs": 66.0,
+         "track": 1
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 50.0,
+         "dep_abs": 58.0,
+         "track": 0
+        },
+        {
+         "st": "MP",
+         "arr_abs": 64.0,
+         "dep_abs": 70.0,
          "track": 0
         }
        ]
@@ -14486,53 +14517,34 @@
        "stops": [
         {
          "st": "NE",
-         "arr_abs": 51.0,
-         "dep_abs": 56.0,
+         "arr_abs": 54.0,
+         "dep_abs": 61.0,
          "track": 1
         },
         {
          "st": "LY",
-         "arr_abs": 62.0,
-         "dep_abs": 70.0,
-         "track": 0
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 54.0,
-         "dep_abs": 59.0,
-         "track": 0
-        },
-        {
-         "st": "MP",
-         "arr_abs": 65.0,
-         "dep_abs": 70.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "NA",
-       "from": "N",
-       "to": "A",
-       "stops": [
-        {
-         "st": "NE",
-         "arr_abs": 58.0,
-         "dep_abs": 63.0,
-         "track": 1
-        },
-        {
-         "st": "MP",
-         "arr_abs": 69.0,
+         "arr_abs": 67.0,
          "dep_abs": 74.0,
          "track": 0
+        }
+       ]
+      },
+      {
+       "line": "NA",
+       "from": "N",
+       "to": "A",
+       "stops": [
+        {
+         "st": "NE",
+         "arr_abs": 57.0,
+         "dep_abs": 62.0,
+         "track": 2
+        },
+        {
+         "st": "MP",
+         "arr_abs": 68.0,
+         "dep_abs": 74.0,
+         "track": 1
         }
        ]
       },
@@ -14544,13 +14556,13 @@
         {
          "st": "MP",
          "arr_abs": 2.0,
-         "dep_abs": 7.5,
+         "dep_abs": 8.0,
          "track": 1
         },
         {
          "st": "NE",
-         "arr_abs": 13.5,
-         "dep_abs": 18.5,
+         "arr_abs": 14.0,
+         "dep_abs": 22.0,
          "track": 0
         }
        ]
@@ -14569,7 +14581,7 @@
         {
          "st": "NE",
          "arr_abs": 18.5,
-         "dep_abs": 25.0,
+         "dep_abs": 25.5,
          "track": 1
         }
        ]
@@ -14582,14 +14594,14 @@
         {
          "st": "MP",
          "arr_abs": 10.0,
-         "dep_abs": 15.0,
+         "dep_abs": 16.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 21.0,
-         "dep_abs": 26.0,
-         "track": 0
+         "arr_abs": 22.0,
+         "dep_abs": 27.0,
+         "track": 2
         }
        ]
       },
@@ -14601,12 +14613,12 @@
         {
          "st": "MP",
          "arr_abs": 14.0,
-         "dep_abs": 22.0,
+         "dep_abs": 21.0,
          "track": 1
         },
         {
          "st": "NE",
-         "arr_abs": 28.0,
+         "arr_abs": 27.0,
          "dep_abs": 34.0,
          "track": 0
         }
@@ -14620,33 +14632,14 @@
         {
          "st": "MP",
          "arr_abs": 18.0,
-         "dep_abs": 24.0,
+         "dep_abs": 25.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 30.0,
+         "arr_abs": 31.0,
          "dep_abs": 38.0,
-         "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 26.0,
-         "dep_abs": 31.0,
-         "track": 0
-        },
-        {
-         "st": "NE",
-         "arr_abs": 37.0,
-         "dep_abs": 42.0,
-         "track": 0
+         "track": 2
         }
        ]
       },
@@ -14657,14 +14650,14 @@
        "stops": [
         {
          "st": "LY",
-         "arr_abs": 26.0,
-         "dep_abs": 34.0,
+         "arr_abs": 22.0,
+         "dep_abs": 28.5,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 40.0,
-         "dep_abs": 45.0,
+         "arr_abs": 34.5,
+         "dep_abs": 42.0,
          "track": 1
         }
        ]
@@ -14676,15 +14669,34 @@
        "stops": [
         {
          "st": "MP",
-         "arr_abs": 30.0,
-         "dep_abs": 38.0,
+         "arr_abs": 26.0,
+         "dep_abs": 32.0,
          "track": 1
         },
         {
          "st": "NE",
-         "arr_abs": 44.0,
-         "dep_abs": 50.0,
+         "arr_abs": 38.0,
+         "dep_abs": 46.0,
          "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 30.0,
+         "dep_abs": 37.0,
+         "track": 0
+        },
+        {
+         "st": "NE",
+         "arr_abs": 43.0,
+         "dep_abs": 50.0,
+         "track": 2
         }
        ]
       },
@@ -14696,33 +14708,14 @@
         {
          "st": "MP",
          "arr_abs": 34.0,
-         "dep_abs": 41.0,
-         "track": 0
+         "dep_abs": 40.0,
+         "track": 1
         },
         {
          "st": "NE",
-         "arr_abs": 47.0,
+         "arr_abs": 46.0,
          "dep_abs": 53.0,
          "track": 1
-        }
-       ]
-      },
-      {
-       "line": "AN",
-       "from": "A",
-       "to": "N",
-       "stops": [
-        {
-         "st": "MP",
-         "arr_abs": 41.5,
-         "dep_abs": 46.5,
-         "track": 1
-        },
-        {
-         "st": "NE",
-         "arr_abs": 52.5,
-         "dep_abs": 57.5,
-         "track": 0
         }
        ]
       },
@@ -14733,15 +14726,34 @@
        "stops": [
         {
          "st": "LY",
-         "arr_abs": 42.0,
-         "dep_abs": 49.0,
+         "arr_abs": 38.0,
+         "dep_abs": 44.5,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 55.0,
-         "dep_abs": 61.0,
+         "arr_abs": 50.5,
+         "dep_abs": 57.5,
+         "track": 0
+        }
+       ]
+      },
+      {
+       "line": "AN",
+       "from": "A",
+       "to": "N",
+       "stops": [
+        {
+         "st": "MP",
+         "arr_abs": 42.0,
+         "dep_abs": 48.0,
          "track": 1
+        },
+        {
+         "st": "NE",
+         "arr_abs": 54.0,
+         "dep_abs": 62.0,
+         "track": 2
         }
        ]
       },
@@ -14753,14 +14765,14 @@
         {
          "st": "MP",
          "arr_abs": 46.0,
-         "dep_abs": 53.5,
+         "dep_abs": 54.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 59.5,
-         "dep_abs": 64.5,
-         "track": 0
+         "arr_abs": 60.0,
+         "dep_abs": 65.0,
+         "track": 1
         }
        ]
       },
@@ -14778,8 +14790,8 @@
         {
          "st": "NE",
          "arr_abs": 63.0,
-         "dep_abs": 69.5,
-         "track": 1
+         "dep_abs": 70.0,
+         "track": 0
         }
        ]
       },
@@ -14791,14 +14803,14 @@
         {
          "st": "LY",
          "arr_abs": 54.0,
-         "dep_abs": 60.5,
+         "dep_abs": 61.0,
          "track": 0
         },
         {
          "st": "NE",
-         "arr_abs": 66.5,
-         "dep_abs": 71.5,
-         "track": 0
+         "arr_abs": 67.0,
+         "dep_abs": 73.5,
+         "track": 1
         }
        ]
       },
@@ -14816,25 +14828,25 @@
         {
          "st": "NE",
          "arr_abs": 71.5,
-         "dep_abs": 76.5,
-         "track": 1
+         "dep_abs": 77.0,
+         "track": 2
         }
        ]
       }
      ],
      "measures": {
-      "min_gap": 1.5,
-      "close": 7,
+      "min_gap": 2.0,
+      "close": 0,
       "pairs": 1301,
-      "min_meet": 0.0,
-      "close_meet": 14,
-      "longer_stops": 32,
+      "min_meet": 1.0,
+      "close_meet": 0,
+      "longer_stops": 54,
       "stops": 60,
       "max_stop": 8.0,
       "busy": {
-       "NE": 224.5,
-       "MP": 182.5,
-       "LY": 73.5
+       "NE": 260.5,
+       "MP": 193.0,
+       "LY": 70.5
       }
      }
     }
@@ -14844,7 +14856,7 @@
     "gap": 2.0,
     "stop_max": 8.0,
     "sep": 2.0,
-    "floor": 1.5,
+    "floor": 2.0,
     "meet": 1.0,
     "tol": {
      "NA": 3.0,
@@ -14862,6 +14874,14 @@
      "ES": 4,
      "AN": 11,
      "SE": 4
+    },
+    "more": {
+     "max": {
+      "NE": 3
+     }
+    },
+    "share": {
+     "NE": 3
     }
    }
   }

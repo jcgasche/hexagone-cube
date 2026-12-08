@@ -321,7 +321,8 @@ def ter_check(sc, tt, ter):
             if st == 'NE': put(('end', end, d), x, who)
         for x in (a, b):
             if not p['stop'] <= x['dep_abs'] - x['arr_abs'] <= p['stop_max']: raise SystemExit(f'TER hour {sc}: a stop of {x["dep_abs"] - x["arr_abs"]} minutes')
-            plat.setdefault((x['st'], 'S' if t['from'] in 'NE' else 'N', x['track']), []).append((x['arr_abs'] % 60, x['dep_abs'] - x['arr_abs'] + p['gap']))
+            k = ('tgv', x['tgv_track']) if 'tgv_track' in x else x['track']           # a free place on a TGV track (Nord-Est, model/ter_timetable.py SHARE)
+            plat.setdefault((x['st'], 'S' if t['from'] in 'NE' else 'N', k), []).append((x['arr_abs'] % 60, x['dep_abs'] - x['arr_abs'] + p['gap']))
     def dist(x, y): d = abs(x - y) % 60; return min(d, 60 - d)
     gaps = []; meets = []
     for k, xs in ev.items():
@@ -331,8 +332,18 @@ def ter_check(sc, tt, ter):
                 if k[0] == 'end':
                     if w[:2] != w2[:2] and not (w.startswith('TGV') and w2.startswith('TGV')): meets.append(dist(x, y))
                 else: gaps.append(dist(x, y))
+    tracks = ter['hours'][sc].get('tracks', {'NE': 2, 'MP': 2, 'LY': 1})
+    tgv_busy = {}                                             # the TGVs on their tracks: a TGV holds its track G_SLOT minutes from its arrival
+    for t in tt['trains']:
+        a, b = t['stops']
+        tgv_busy.setdefault((a['st'], 'in', a['track']), []).append(a['arr_abs'] % 60); tgv_busy.setdefault((b['st'], 'out', b['track']), []).append(b['arr_abs'] % 60)
+    half_of = lambda st, d: 'in' if (st == 'NE') == (d == 'S') else 'out'      # TER going south use the 'in' half of Nord-Est and the 'out' half beyond
     for (st, d, k), xs in plat.items():
-        if k >= {'NE': 2, 'MP': 2, 'LY': 1}[st]: raise SystemExit(f'TER hour {sc}: platform track {k} at {st}')
+        if isinstance(k, tuple):
+            for x, n in xs:
+                for y in tgv_busy.get((st, half_of(st, d), k[1]), []):
+                    if (y - x) % 60 < n or (x - y) % 60 < G_SLOT: raise SystemExit(f'TER hour {sc}: a TER on TGV track {k[1]} at {st} at minute {x} clashes with a TGV at {y}')
+        elif k >= tracks[st]: raise SystemExit(f'TER hour {sc}: platform track {k} at {st}')
         for i, (x, n) in enumerate(xs):
             for y, n2 in xs[i + 1:]:
                 e = (y - x) % 60

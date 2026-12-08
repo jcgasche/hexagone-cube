@@ -1,0 +1,11 @@
+/* Annex: operation on two levels. One table drawn by the script. */
+#operation .op-ctl { margin-block: 6px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+#operation .op-rows thead th { white-space: normal; vertical-align: bottom; }
+#operation .op-rows th:first-child { min-width: 13rem; font-weight: 500; }
+#operation .op-rows tbody tr.op-group th { background: var(--surface-2); font-weight: 600; }
+#operation .op-bar { display: inline-block; vertical-align: middle; width: 90px; height: 8px; margin-right: 8px; background: var(--surface-2); border-radius: 4px; position: relative; overflow: hidden; }
+#operation .op-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+#operation .op-bar b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: .55; }
+#operation .op-rows tr.op-bad td.op-spare, #operation .op-rows tr.op-over td.op-taken { color: var(--warn); font-weight: 600; }
+#operation .op-rows tr.op-over .op-bar i, #operation .op-rows tr.op-bad .op-bar i { background: var(--warn); }
+@media (max-width: 640px) { #operation .op-bar { width: 48px; } }

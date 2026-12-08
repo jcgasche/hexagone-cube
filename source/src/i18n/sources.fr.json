@@ -483,5 +483,6 @@
  "points_course": "Aiguillages du réseau français selon la tangente de leur angle, avec longueur et vitesse en voie déviée : 0,11, 28 m, 40 km/h ; 0,085, 40 m, 70 km/h ; 0,05, 63 m, 100 km/h ; 0,034, 88 m, 120 km/h. Un forum de cheminots donne 60 km/h pour 0,085 et 90 pour 0,05",
  "tgv_duplex_wp": "Une rame : 200 m, 380 t, 8 800 kW sous 25 kV, 320 km/h ; deux rames circulent accouplées",
  "allenbach_te": "Une rame de TGV dispose de 212 kN d’effort de traction au démarrage ; calcul fait ici : 212 kN pour environ 425 t en charge donnent 0,5 m/s²",
- "ter2nng_wp": "Rame régionale à deux niveaux de trois voitures : 81 m, 193 t, 2 550 kW, 160 km/h"
+ "ter2nng_wp": "Rame régionale à deux niveaux de trois voitures : 81 m, 193 t, 2 550 kW, 160 km/h",
+ "sncf_quality24": "Ponctualité des TGV intérieurs de SNCF : 88,2 % à l’heure en 2024 selon la règle française (en retard = plus de 5, 10 ou 15 minutes selon la durée du trajet), 1,8 % en retard de plus de 60 minutes, 0,5 % de plus de 120 minutes, retard moyen d’un train en retard 40,7 minutes (tableau A, p. 4)"
 }

@@ -1,4 +1,4 @@
-<!-- en: d32036e48e -->
+<!-- en: 2277481548 -->
 <p class="lede">Cette étude progresse grâce aux remarques de celles et ceux qui la lisent. Ce chapitre en garde la trace : pour chaque contribution, la plus récente en premier, ce que disait le rapport et quel était le problème, ce qui a été fait avec les calculs, et ce qui a changé dans le rapport. C’est aussi la manière de rendre à chacun ce qui lui revient.</p>
 
 <div class="block" id="progress.how">
@@ -16,12 +16,43 @@
   <div class="tbl-wrap"><table class="tbl stack-sm">
     <thead><tr><th>Date</th><th>Contributeur</th><th>Remarque</th><th>Ce qui a changé</th></tr></thead>
     <tbody>
+      <tr><th>18 novembre au 8 décembre 2026</th><td data-l="Contributeur">Elie Arnal, SMA und Partner</td><td data-l="Remarque">Vérifier l’horaire à pleine capacité avec les cantons, le freinage dans les rampes et les marges publiées ; que se passe-t-il avec de gros retards ?</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.levels">Gares à deux niveaux vérifiées canton par canton ; retards et fermetures simulés</a></td></tr>
       <tr><th>30 novembre au 7 décembre 2026</th><td data-l="Contributeur">Marc Ivaldi, Toulouse School of Economics</td><td data-l="Remarque">La rentabilité repose sur le trafic nouveau ; l’avion et la voiture manquent</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.benefits">Bénéfices recomptés, son modèle appliqué</a></td></tr>
       <tr><th>18 novembre 2026</th><td data-l="Contributeur">Elie Arnal, SMA und Partner</td><td data-l="Remarque">Des trains à 1,5 minute d’intervalle dans les tunnels ne sont pas crédibles</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.spacing">Espacement vérifié canton par canton : deux minutes</a></td></tr>
       <tr><th>14 novembre 2026</th><td data-l="Contributeur">Alon Levy, Transit Costs Project</td><td data-l="Remarque">Pourquoi ces paires de lignes, et pourquoi ne pas doubler d’abord le tunnel des RER B et D ?</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.rerd">Option RER D étudiée, trains comptés</a></td></tr>
       <tr><th>30 octobre 2026</th><td data-l="Contributeur">Michel Bierlaire, EPFL</td><td data-l="Remarque">Sans modèle de demande, le trafic est un scénario, pas une prévision</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.traffic">Trafic présenté comme un scénario exploratoire</a></td></tr>
     </tbody>
   </table></div>
+</div>
+
+<div class="block pg-entry" id="progress.levels">
+  <h2>8 décembre 2026. Les gares telles que dessinées tiennent-elles l’horaire, et que fait une mauvaise journée&nbsp;?</h2>
+  <p class="pg-who"><strong>Contribution&nbsp;:</strong> Elie Arnal, associé chez SMA und Partner, lors de l’échange du 18 novembre 2026&nbsp;: la vérification canton par canton, le freinage dans les rampes, les marges qu’utilisent les horairistes, et la propagation des gros retards.</p>
+  <h3>Situation et problème</h3>
+  <p>L’espacement des trains avait été vérifié sur des profils simples, et les extrémités des gares sur un seul niveau, où une arrivée et un départ avaient besoin du même croisement {{ d.throat.cases.central_auto.full.sum.across.conflicts | 0 }} fois dans l’heure. Le rapport donnait encore 1,5 minute comme condition dans plusieurs chapitres, les TER n’étaient pas dessinés minute par minute face aux plans des gares, et rien ne disait ce que feraient des trains en retard ou une ligne fermée.</p>
+  <h3>Action</h3>
+  <ul>
+    <li><strong>Les gares ont été dessinées sur deux niveaux, un par sens</strong> (annexe <a class="xref" href="#stations.model3d">les gares en trois dimensions</a>), pour que les tunnels d’entrée et de sortie ne se croisent jamais sur un même niveau&nbsp;: ils ne font que se rejoindre ou se séparer.</li>
+    <li><strong>Un modèle rejoue l’horaire sur ces dessins</strong> (<code>model/levels.py</code>)&nbsp;: chaque train mètre par mètre sur les profondeurs et les pentes dessinées, canton par canton sur les {{ d.headway.cases.central_auto.hours.full.sum.tracks | 0 }} voies des tunnels, et à travers les aiguillages de chaque niveau.</li>
+    <li><strong>L’horaire des TER a été redessiné</strong> (<code>model/ter_timetable.py</code>) avec deux minutes comme plancher partout et en laissant libres les moments où chaque TER couperait l’itinéraire d’un TGV&nbsp;; à Nord-Est, les TER peuvent prendre une voie à quai TGV libre.</li>
+    <li><strong>Les retards et les fermetures ont été simulés</strong> (<code>model/disruption.py</code>) avec la ponctualité publiée par SNCF pour {{ d.disruption.params.sncf.year | str }}, sur {{ d.disruption.params.days | 0 }} journées tirées au hasard.</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl stack-sm">
+    <thead><tr><th>Calcul</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><th>Deux minutes entre les trains, les trois heures, freinage de la règle européenne</th><td data-l="Résultat">{{ d.levels.summary.rule_rule.short | 0 }} couples trop serrés sur {{ d.levels.summary.rule_rule.pairs | 0 }}&nbsp;; {{ d.levels.summary.rule_rule.spare_min | 0 }} secondes de marge sur le plus serré&nbsp;; voie la plus chargée occupée {{ d.levels.summary.rule_rule.taken_max | pct }} de l’heure</td></tr>
+      <tr><th>Itinéraires qui se coupent dans les aiguillages d’un niveau</th><td data-l="Résultat">{{ d.levels.summary.rule_rule.fan_conflicts | 0 }} chevauchement sur {{ d.levels.summary.rule_rule.fan_pairs | 0 }} couples de trains</td></tr>
+      <tr><th>Parcours de six minutes, avec {{ d.levels.params.margins.plan | pct }} de marge</th><td data-l="Résultat">{{ d.levels.summary.runs_rule_max | 0 }} secondes au plus pour un TGV avec le freinage de la règle</td></tr>
+      <tr><th>Une journée ordinaire de retards</th><td data-l="Résultat">Trains avec plus de 15 minutes de retard&nbsp;: {{ d.disruption.cases.normal_fcfs.entry_over15 | pct }} à l’entrée dans Paris, {{ d.disruption.cases.normal_fcfs.exit_over15 | pct }} à la sortie</td></tr>
+      <tr><th>Tunnels d’accès à {{ d.levels.approaches.grade | pct1 }}</th><td data-l="Résultat">{{ d.levels.approaches.extra_km | 1 }}&nbsp;km de plus que compté, environ {{ d.levels.approaches.cost_bn | 2 }}&nbsp;Md€ pas encore dans le coût</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Résultat</h3>
+  <ul>
+    <li><strong>Une nouvelle annexe,</strong> <a class="xref" href="#operation">l’exploitation sur deux niveaux</a>, avec les deux modèles et leurs algorithmes.</li>
+    <li><strong>Deux minutes partout.</strong> Le rapport donne désormais deux minutes comme condition dans chaque chapitre&nbsp;; aucun train de l’horaire ne circule plus près.</li>
+    <li><strong>Reste ouvert&nbsp;:</strong> le freinage qu’une étude de signalisation retiendrait pour un TGV long dans la descente&nbsp;; la longueur des tunnels d’accès et son coût&nbsp;; les temps d’arrêt mesurés sur des TGV longs à deux niveaux&nbsp;; l’entretien des trains et les phases de travaux.</li>
+  </ul>
 </div>
 
 <div class="block pg-entry" id="progress.benefits">
@@ -80,7 +111,7 @@
       <tr><th>Temps minimal entre deux trains, signalisation du projet</th><td data-l="Résultat">{{ d.headway.cases.central_auto.need.min | 0 }} à {{ d.headway.cases.central_auto.need.max | 0 }} secondes selon l’endroit et les trains ; le plus long est celui d’un TGV qui arrive en gare derrière un autre train</td></tr>
       <tr><th>Trains à deux minutes, heure où les lignes du sud sont pleines</th><td data-l="Résultat">{{ d.headway.cases.central_auto.hours.full.sum.short | 0 }} intervalle trop court sur {{ d.headway.cases.central_auto.hours.full.sum.pairs | 0 }} ; {{ d.headway.cases.central_long.hours.full.sum.spare_min | 0 }} à {{ d.headway.cases.central_auto.hours.full.sum.spare_min | 0 }} secondes de marge pour les deux trains les plus serrés</td></tr>
       <tr><th>Voie la plus chargée, l’accès Atlantique vers Montparnasse</th><td data-l="Résultat">{{ d.headway.load.full.approach.trains | 0 }} trains par heure ; occupée de {{ d.headway.cases.central_auto.hours.full.sum.taken_max | pct }} à {{ d.headway.cases.central_long.hours.full.sum.taken_max | pct }} de l’heure, pour une limite de {{ d.headway.params.uic_peak | pct }}</td></tr>
-      <tr><th>Trains à 1,5 minute, heure la plus chargée</th><td data-l="Résultat">{{ d.headway.cases.central_auto.hours.max.sum.close_short | 0 }} à {{ d.headway.cases.central_long.hours.max.sum.close_short | 0 }} des {{ d.headway.cases.central_auto.hours.max.sum.close | 0 }} intervalles trop courts : il faut à un TGV {{ d.headway.cases.central_auto.need.arrive.ter_tgv | 0 }} secondes au mieux derrière un TER</td></tr>
+      <tr><th>Trains à 1,5 minute, heure la plus chargée</th><td data-l="Résultat">1 à 5 des 7 intervalles trop courts dans l’horaire de ce jour-là : il faut à un TGV {{ d.headway.cases.central_auto.need.arrive.ter_tgv | 0 }} secondes au mieux derrière un TER</td></tr>
       <tr><th>Freinage minimal que la règle européenne admet pour un train à grande vitesse</th><td data-l="Résultat">Il faut à un TGV au plus {{ d.headway.rule.case.need.tgv_second | 0 }} secondes ; deux minutes tiennent, avec {{ d.headway.rule.case.hours.full.sum.spare_min | 0 }} secondes de marge</td></tr>
       <tr><th>Freinage de {{ d.headway.params.perf.cautious.tgv.brk | 1 }} m/s², la moitié de ce minimum</th><td data-l="Résultat">Il faut à un TGV jusqu’à {{ d.headway.cases.cautious_auto.need.tgv_second | 0 }} secondes ; deux minutes ne tiennent plus</td></tr>
     </tbody>
@@ -88,11 +119,11 @@
   <h3>Résultat</h3>
   <ul>
     <li><strong>Une nouvelle annexe,</strong> <a class="xref" href="#headway">l’espacement des trains dans les tunnels</a>, avec le modèle, le simulateur et l’algorithme. Les chapitres sur le projet et sur l’horaire y renvoient.</li>
-    <li><strong>Deux minutes tiennent ; une minute et demie ne tient pas.</strong> La condition du projet est à lire comme deux minutes. L’heure où Nord-Est est aussi au maximum, qui place {{ d.headway.cases.central_auto.hours.max.sum.close | 0 }} intervalles à 1,5 minute, demande plus que de la signalisation.</li>
+    <li><strong>Deux minutes tiennent ; une minute et demie ne tient pas.</strong> La condition du projet est à lire comme deux minutes. L’heure où Nord-Est est aussi au maximum, qui plaçait alors 7 intervalles à 1,5 minute, demandait plus que de la signalisation (réglé le 8 décembre, plus haut).</li>
     <li><strong>L’endroit serré est identifié :</strong> l’arrivée en gare par un tunnel d’accès, en descente, et non le triangle.</li>
     <li><strong>Les gares ont été ajoutées à la vérification</strong> (<code>model/throat.py</code>) : chaque train sur sa voie à quai, à travers les aiguillages de chaque extrémité. Là où deux tunnels se rejoignent à une extrémité de gare, une arrivée et un départ ont besoin du même croisement {{ d.throat.cases.central_auto.full.sum.across.conflicts | 0 }} fois dans l’heure si tout est sur un seul niveau. Une voie doit passer sous une autre aux quatre bifurcations que le projet chiffre déjà.</li>
     <li><strong>Les intervalles ont été confrontés aux règles horaires du gestionnaire du réseau :</strong> deux minutes autour d’un TER sont en dessous des règles actuelles, qui donnent deux minutes et demie à quatre minutes avec la signalisation d’aujourd’hui.</li>
-    <li><strong>Reste ouvert :</strong> les valeurs de freinage qu’un projet de signalisation retiendrait pour les TGV en service ; la mention de 1,5 minute ailleurs dans le rapport ; la durée de l’arrêt, la propagation des retards, l’entretien des trains et les phases de travaux, qui ne sont pas encore traités (voir <a class="xref" href="#next">la suite</a>).</li>
+    <li><strong>Reste ouvert :</strong> les valeurs de freinage qu’un projet de signalisation retiendrait pour les TGV en service ; la durée de l’arrêt, la propagation des retards, l’entretien des trains et les phases de travaux, qui ne sont pas encore traités (voir <a class="xref" href="#next">la suite</a>).</li>
   </ul>
 </div>
 

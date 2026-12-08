@@ -36,6 +36,7 @@
     {"id": "carbon",    "group": "Annexes", "sub": true, "nav": "Carbon, oil and cars",   "heading": "Carbon, oil and cars: what the report counts, and what could differ"},
     {"id": "otherben",  "group": "Annexes", "sub": true, "nav": "Other benefits",         "heading": "Other benefits: what remains to examine"},
     {"id": "headway",   "group": "Annexes", "nav": "Train spacing in the tunnels", "heading": "Can the trains follow each other as closely as the timetable asks?"},
+    {"id": "operation", "group": "Annexes", "nav": "Operation on two levels", "heading": "Do the stations as drawn work with the timetable, and on a bad day?"},
     {"id": "method",    "group": "Annexes", "nav": "Method and assumptions", "heading": "How the numbers are made"},
     {"id": "about",     "group": "Annexes", "nav": "About this study",       "heading": "Who wrote it, and how to reuse it"},
     {"id": "sources",   "group": "Annexes", "nav": "Sources",                "heading": "Sources"},
