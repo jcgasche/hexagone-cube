@@ -370,3 +370,6 @@ body[data-page="presentation"] .menu-btn { display: none }
 #presentation .pz-rg-tgv .pz-trip-t b { font-size: 20px }
 #presentation .pz-rg .pz-bar > span:first-child { display: flex; flex-direction: column; line-height: 1.2; white-space: normal }
 #presentation .pz-rg-ch { color: var(--muted); font-size: 11px }
+
+/* the stations in three dimensions: the viewer of the chapter on the stations */
+.pz-st3 { margin: 6px 0 18px }

@@ -700,4 +700,6 @@ PTS.section('presentation', function (root) {
     if (calm || bs.length < 2) return;
     bs.slice(1).forEach(function (b, i) { setTimeout(function () { if (PTS.current() === 'presentation') b.click(); }, 2200 * (i + 1)); });
   });
+  // the stations in three dimensions: the same viewer as in the chapter on the stations (stations/section.js), without its tables
+  if (PTS.st3view) PTS.st3view($('#pz-st3'), { compact: true });
 });
