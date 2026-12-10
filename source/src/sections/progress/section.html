@@ -15,6 +15,7 @@
   <div class="tbl-wrap"><table class="tbl stack-sm">
     <thead><tr><th>Date</th><th>Contributor</th><th>Remark</th><th>What changed</th></tr></thead>
     <tbody>
+      <tr><th>10 December 2026</th><td data-l="Contributor">Elie Arnal, SMA und Partner</td><td data-l="Remark">Resilience: how long does the timetable take to come back after an incident?</td><td data-l="What changed"><a class="xref" href="#progress.resilience">Incidents simulated on today's published train paths</a></td></tr>
       <tr><th>18 November to 8 December 2026</th><td data-l="Contributor">Elie Arnal, SMA und Partner</td><td data-l="Remark">Check the timetable at full capacity with blocks, braking on the ramps and published margins; what happens with large delays?</td><td data-l="What changed"><a class="xref" href="#progress.levels">Two-level stations checked block by block; delays and closures simulated</a></td></tr>
       <tr><th>30 November to 7 December 2026</th><td data-l="Contributor">Marc Ivaldi, Toulouse School of Economics</td><td data-l="Remark">The return rests on new traffic; the plane and the car are missing</td><td data-l="What changed"><a class="xref" href="#progress.benefits">Benefits counted again, his model applied</a></td></tr>
       <tr><th>18 November 2026</th><td data-l="Contributor">Elie Arnal, SMA und Partner</td><td data-l="Remark">Trains 1.5 minutes apart in the tunnels are not credible</td><td data-l="What changed"><a class="xref" href="#progress.spacing">Spacing checked block by block: two minutes</a></td></tr>
@@ -22,6 +23,33 @@
       <tr><th>30 October 2026</th><td data-l="Contributor">Michel Bierlaire, EPFL</td><td data-l="Remark">Without a demand model, the traffic is a scenario, not a forecast</td><td data-l="What changed"><a class="xref" href="#progress.traffic">Traffic shown as an exploratory scenario</a></td></tr>
     </tbody>
   </table></div>
+</div>
+
+<div class="block pg-entry" id="progress.resilience">
+  <h2>10 December 2026. After an incident, how long until the timetable is back?</h2>
+  <p class="pg-who"><strong>Contribution:</strong> Elie Arnal, partner at SMA und Partner, in the call of 18 November 2026: a through station must be judged on its resilience, the time it takes to come back to the timetable after a train stuck at a platform or in a tunnel, or a series of late trains on one branch.</p>
+  <h3>Situation and problem</h3>
+  <p>The model had run ordinary days of delays drawn from SNCF's national punctuality, and counted what a closed line or tunnel does. It had not run a single incident through the day, nor measured the time back to normal, and the trains of the plan's hour were not tied to today's train paths or branches.</p>
+  <h3>Action</h3>
+  <ul>
+    <li><strong>Today's paths read from SNCF's open timetable</strong> (<code>model/sillons.py</code>): {{ d.resilience.fit['NE in'].per_day + d.resilience.fit['A in'].per_day + d.resilience.fit['S in'].per_day | 0 }} TGV paths a day reach the four stations; each place of the plan's hour gets the branch of today's train of the same rank.</li>
+    <li><strong>Each line's delays and today's incidents</strong> read from SNCF's punctuality file by city pair (2023-2025, and the incidents written out at Montparnasse in 2018-2019).</li>
+    <li><strong>Three kinds of incident simulated</strong> (<code>model/resilience.py</code>) at every place and every 5 minutes of the hour, on a quiet day and on ordinary days: a train held at a platform, a train stopped in a tunnel, a branch late for an hour.</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl stack-sm">
+    <thead><tr><th>Calculation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Today's busiest hour in the plan's places</th><td data-l="Result">Fits at every station; paths move by {{ d.resilience.fit['NE in'].max_move | 0 }} minutes at most</td></tr>
+      <tr><th>Train held 30 minutes at a platform</th><td data-l="Result">Back to normal within the hour: {{ d.resilience.summary.platform['30'].quiet.in_hour | pct }} on a quiet day, {{ d.resilience.summary.platform['30'].day.in_hour | pct }} on an ordinary day</td></tr>
+      <tr><th>Train stopped 20 minutes in a tunnel</th><td data-l="Result">Back within the hour: {{ d.resilience.summary.tunnel['20'].quiet.in_hour | pct }} on a quiet day; {{ d.resilience.summary.tunnel['20'].day.hit | 0 }} other trains delayed by {{ d.resilience.summary.tunnel['20'].day.added_min | 0 }} minutes on an ordinary day</td></tr>
+      <tr><th>A branch late by 60 minutes for an hour</th><td data-l="Result">Back within the next hour in {{ d.resilience.summary.branch['60'].day.in_hour | pct }} of cases on an ordinary day</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Result</h3>
+  <ul>
+    <li><strong>Two new parts of the annex</strong> <a class="xref" href="#operation.sillons">operation on two levels</a>: today's train paths, and the incidents with the time to come back.</li>
+    <li><strong>The weak point is a train stopped more than about 15 minutes in a tunnel,</strong> as at today's terminus approaches. The remedies to study with the track owner: crossovers for single-track working, holding a faulty train at its platform, and dispatching rules.</li>
+  </ul>
 </div>
 
 <div class="block pg-entry" id="progress.levels">

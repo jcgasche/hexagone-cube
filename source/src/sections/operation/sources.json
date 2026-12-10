@@ -3,5 +3,15 @@
   "publisher": "SNCF Voyageurs, Rapport qualité de l’offre longue distance TGV INOUI et Intercités 2023-2024 (EU regulation 1371/2007), December 2025, copy hosted by the European Union Agency for Railways",
   "about": "Punctuality of SNCF's domestic TGVs: 88.2% on time in 2024 by the French rule (late = more than 5, 10 or 15 minutes by length of trip), 1.8% late by more than 60 minutes, 0.5% by more than 120 minutes, average delay of a late train 40.7 minutes (table A, p. 4)",
   "url": "https://www.era.europa.eu/sites/default/files/2025-12/rapport%20qualit%C3%A9%20tgv%20-%20ic%202023-24%20version%20decembre_0.pdf"
+ },
+ "sncf_gtfs_dec26": {
+  "publisher": "SNCF, timetable open data 'Horaires SNCF' (GTFS), feed of 9 December 2026",
+  "about": "Every TGV, OUIGO, ICE, Lyria and regional express train at Paris Nord, Est, Lyon and Montparnasse on Tuesday 19 January 2027: 789 paths a day (two coupled trains counted once), with the branch each runs on beyond Paris (own count, model/sillons.py)",
+  "url": "https://www.data.gouv.fr/datasets/horaires-sncf"
+ },
+ "aqst_tgv": {
+  "publisher": "SNCF, monthly punctuality of TGVs by city pair (regularite-mensuelle-tgv-aqst, published for the Autorité de la qualité de service dans les transports), 2018 to 2026",
+  "about": "For every city pair and month: trains planned and cancelled, trains late by more than 15, 30 and 60 minutes on arrival and their average delay, trains leaving late; for 2018-2019, the incidents of the month with the TGVs delayed and the minutes lost (own count for the Paris stations, 2023-2025, model/resilience.py)",
+  "url": "https://ressources.data.sncf.com/explore/dataset/regularite-mensuelle-tgv-aqst/"
  }
 }

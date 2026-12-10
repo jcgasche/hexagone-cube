@@ -62,5 +62,13 @@
  "merge_chamber": {
   "en": "The junction chamber: an underground chamber, about {{ d.stations3d.params.merge | 0 }} m long, where two single-track tubes, one from each platform level, join into one tunnel with two tracks.",
   "fr": "La chambre de jonction : une chambre souterraine d’environ {{ d.stations3d.params.merge | 0 }} m de long, où deux tubes à une voie, un par niveau de quais, se rejoignent en un tunnel à deux voies."
+ },
+ "train_path": {
+  "en": "A train path (sillon in French): the slot of track and time the track owner, SNCF Réseau, allots to one train, minute by minute along its route. The timetable passengers see is the paths of the trains that run.",
+  "fr": "Un sillon : la place de voie et de temps que le gestionnaire du réseau, SNCF Réseau, attribue à un train, minute par minute le long de son parcours. L’horaire que voient les voyageurs est celui des sillons des trains qui circulent."
+ },
+ "back_to_normal": {
+  "en": "Back to normal: the moment after which no train leaves Paris more than {{ d.resilience.params.back | 0 }} minutes later than it would have without the incident (the reserve the plan keeps after each stop). Later chance meetings of ordinary delays, after {{ d.resilience.params.gap | 0 }} minutes with none, do not count.",
+  "fr": "Retour à la normale : le moment après lequel plus aucun train ne quitte Paris plus de {{ d.resilience.params.back | 0 }} minutes plus tard qu’il ne l’aurait fait sans l’incident (la réserve que le projet garde après chaque arrêt). Les rencontres fortuites de retards ordinaires plus tard, après {{ d.resilience.params.gap | 0 }} minutes sans aucun, ne comptent pas."
  }
 }

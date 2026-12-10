@@ -484,5 +484,7 @@
  "tgv_duplex_wp": "Une rame : 200 m, 380 t, 8 800 kW sous 25 kV, 320 km/h ; deux rames circulent accouplées",
  "allenbach_te": "Une rame de TGV dispose de 212 kN d’effort de traction au démarrage ; calcul fait ici : 212 kN pour environ 425 t en charge donnent 0,5 m/s²",
  "ter2nng_wp": "Rame régionale à deux niveaux de trois voitures : 81 m, 193 t, 2 550 kW, 160 km/h",
- "sncf_quality24": "Ponctualité des TGV intérieurs de SNCF : 88,2 % à l’heure en 2024 selon la règle française (en retard = plus de 5, 10 ou 15 minutes selon la durée du trajet), 1,8 % en retard de plus de 60 minutes, 0,5 % de plus de 120 minutes, retard moyen d’un train en retard 40,7 minutes (tableau A, p. 4)"
+ "sncf_quality24": "Ponctualité des TGV intérieurs de SNCF : 88,2 % à l’heure en 2024 selon la règle française (en retard = plus de 5, 10 ou 15 minutes selon la durée du trajet), 1,8 % en retard de plus de 60 minutes, 0,5 % de plus de 120 minutes, retard moyen d’un train en retard 40,7 minutes (tableau A, p. 4)",
+ "sncf_gtfs_dec26": "Chaque TGV, OUIGO, ICE, Lyria et TER à Paris Nord, Est, Lyon et Montparnasse le mardi 19 janvier 2027 : 789 sillons par jour (deux trains couplés comptés une fois), avec la branche que chacun parcourt au-delà de Paris (comptage propre, model/sillons.py)",
+ "aqst_tgv": "Pour chaque liaison et chaque mois : trains prévus et supprimés, trains en retard de plus de 15, 30 et 60 minutes à l’arrivée et leur retard moyen, trains partis en retard ; pour 2018-2019, les incidents du mois avec les TGV retardés et les minutes perdues (comptage propre pour les gares parisiennes, 2023-2025, model/resilience.py)"
 }

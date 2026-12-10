@@ -1,4 +1,4 @@
-<!-- en: 778c2b697c -->
+<!-- en: 66de00e7e8 -->
 <p class="lede">Cette étude progresse grâce aux remarques de celles et ceux qui la lisent. Ce chapitre en garde la trace : pour chaque contribution, la plus récente en premier, ce que disait le rapport et quel était le problème, ce qui a été fait avec les calculs, et ce qui a changé dans le rapport. C’est aussi la manière de rendre à chacun ce qui lui revient.</p>
 
 <div class="block" id="progress.how">
@@ -16,6 +16,7 @@
   <div class="tbl-wrap"><table class="tbl stack-sm">
     <thead><tr><th>Date</th><th>Contributeur</th><th>Remarque</th><th>Ce qui a changé</th></tr></thead>
     <tbody>
+      <tr><th>10 décembre 2026</th><td data-l="Contributeur">Elie Arnal, SMA und Partner</td><td data-l="Remarque">Résilience : combien de temps faut-il à l’horaire pour revenir après un incident ?</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.resilience">Incidents simulés sur les sillons publiés d’aujourd’hui</a></td></tr>
       <tr><th>18 novembre au 8 décembre 2026</th><td data-l="Contributeur">Elie Arnal, SMA und Partner</td><td data-l="Remarque">Vérifier l’horaire à pleine capacité avec les cantons, le freinage dans les rampes et les marges publiées ; que se passe-t-il avec de gros retards ?</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.levels">Gares à deux niveaux vérifiées canton par canton ; retards et fermetures simulés</a></td></tr>
       <tr><th>30 novembre au 7 décembre 2026</th><td data-l="Contributeur">Marc Ivaldi, Toulouse School of Economics</td><td data-l="Remarque">La rentabilité repose sur le trafic nouveau ; l’avion et la voiture manquent</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.benefits">Bénéfices recomptés, son modèle appliqué</a></td></tr>
       <tr><th>18 novembre 2026</th><td data-l="Contributeur">Elie Arnal, SMA und Partner</td><td data-l="Remarque">Des trains à 1,5 minute d’intervalle dans les tunnels ne sont pas crédibles</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.spacing">Espacement vérifié canton par canton : deux minutes</a></td></tr>
@@ -23,6 +24,33 @@
       <tr><th>30 octobre 2026</th><td data-l="Contributeur">Michel Bierlaire, EPFL</td><td data-l="Remarque">Sans modèle de demande, le trafic est un scénario, pas une prévision</td><td data-l="Ce qui a changé"><a class="xref" href="#progress.traffic">Trafic présenté comme un scénario exploratoire</a></td></tr>
     </tbody>
   </table></div>
+</div>
+
+<div class="block pg-entry" id="progress.resilience">
+  <h2>10 décembre 2026. Après un incident, combien de temps pour retrouver l’horaire&nbsp;?</h2>
+  <p class="pg-who"><strong>Contribution&nbsp;:</strong> Elie Arnal, associé chez SMA und Partner, lors de l’échange du 18 novembre 2026&nbsp;: une gare traversante doit être jugée sur sa résilience, le temps qu’il lui faut pour retrouver l’horaire après un train bloqué à quai ou dans un tunnel, ou une série de trains en retard sur une branche.</p>
+  <h3>Situation et problème</h3>
+  <p>Le modèle avait joué des journées ordinaires de retards tirés de la ponctualité nationale de SNCF, et compté ce que fait une ligne ou un tunnel fermé. Il n’avait pas joué un incident précis au fil de la journée, ni mesuré le temps du retour à la normale, et les trains de l’heure du projet n’étaient pas rattachés aux sillons ni aux branches d’aujourd’hui.</p>
+  <h3>Action</h3>
+  <ul>
+    <li><strong>Les sillons d’aujourd’hui lus dans l’horaire ouvert de SNCF</strong> (<code>model/sillons.py</code>)&nbsp;: {{ d.resilience.fit['NE in'].per_day + d.resilience.fit['A in'].per_day + d.resilience.fit['S in'].per_day | 0 }} sillons TGV par jour arrivent aux quatre gares&nbsp;; chaque place de l’heure du projet reçoit la branche du train d’aujourd’hui de même rang.</li>
+    <li><strong>Les retards de chaque ligne et les incidents d’aujourd’hui</strong> lus dans le fichier de ponctualité de SNCF par liaison (2023-2025, et les incidents détaillés à Montparnasse en 2018-2019).</li>
+    <li><strong>Trois types d’incident simulés</strong> (<code>model/resilience.py</code>) à chaque lieu et toutes les 5 minutes de l’heure, un jour calme et des journées ordinaires&nbsp;: un train retenu à quai, un train arrêté dans un tunnel, une branche en retard pendant une heure.</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl stack-sm">
+    <thead><tr><th>Calcul</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><th>L’heure la plus chargée d’aujourd’hui dans les places du projet</th><td data-l="Résultat">Tient dans chaque gare&nbsp;; les sillons se déplacent de {{ d.resilience.fit['NE in'].max_move | 0 }} minutes au plus</td></tr>
+      <tr><th>Train retenu 30 minutes à quai</th><td data-l="Résultat">Retour à la normale dans l’heure&nbsp;: {{ d.resilience.summary.platform['30'].quiet.in_hour | pct }} un jour calme, {{ d.resilience.summary.platform['30'].day.in_hour | pct }} une journée ordinaire</td></tr>
+      <tr><th>Train arrêté 20 minutes dans un tunnel</th><td data-l="Résultat">Retour dans l’heure&nbsp;: {{ d.resilience.summary.tunnel['20'].quiet.in_hour | pct }} un jour calme&nbsp;; {{ d.resilience.summary.tunnel['20'].day.hit | 0 }} autres trains retardés de {{ d.resilience.summary.tunnel['20'].day.added_min | 0 }} minutes une journée ordinaire</td></tr>
+      <tr><th>Une branche en retard de 60 minutes pendant une heure</th><td data-l="Résultat">Retour dans l’heure suivante dans {{ d.resilience.summary.branch['60'].day.in_hour | pct }} des cas une journée ordinaire</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Résultat</h3>
+  <ul>
+    <li><strong>Deux nouvelles parties de l’annexe</strong> <a class="xref" href="#operation.sillons">l’exploitation sur deux niveaux</a>&nbsp;: les sillons d’aujourd’hui, et les incidents avec le temps du retour.</li>
+    <li><strong>Le point faible est un train arrêté plus d’un quart d’heure environ dans un tunnel,</strong> comme aujourd’hui à l’entrée des terminus. Les remèdes à étudier avec le gestionnaire du réseau&nbsp;: des communications pour circuler sur une seule voie, retenir à quai un train défaillant, et les règles de régulation.</li>
+  </ul>
 </div>
 
 <div class="block pg-entry" id="progress.levels">

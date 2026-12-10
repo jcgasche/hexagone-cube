@@ -991,6 +991,67 @@
    "run": "import contextlib, io\nwith contextlib.redirect_stdout(io.StringIO()):\n    import disruption as DI\n    L = DI.L\n    Hh = L.setup()\nc = DI.closures(Hh['full'], None)\nfor line, v in c['lines'].items():\n    print(f\"line {line} closed: {v['trains_out']} trains an hour turn at {v['yard']}, {v['turn_cycle_min']:.0f} minutes to the yard and back, {v['sets_at_yard']} trains needed there\")\nfor pair, v in c['tunnels'].items():\n    s = v['single_track']\n    print(f\"tunnel {pair}, one track blocked: {s['per_hour_each_way']:.0f} trains an hour each way on the other track for {s['needed_each_way']} needed\")"
   },
   {
+   "id": "resilience",
+   "title_en": "Incidents on the drawn stations, on today's published train paths, and the time to come back to normal",
+   "title_fr": "Les incidents sur les gares dessinées, sur les sillons publiés d’aujourd’hui, et le temps du retour à la normale",
+   "keys": [
+    "d.resilience"
+   ],
+   "goal_en": "Here, we read today's train paths at the four stations from SNCF's open timetable and check they fit the plan's hour; we read each line's delays and today's incidents from SNCF's punctuality file; then we run a train held at a platform, a train stopped in a tunnel and a late series on one branch, at every place and time of the hour, on a quiet day and on ordinary days, and measure the trains delayed, the minutes added, and the time until no train leaves Paris more than 3 minutes later than without the incident.",
+   "goal_fr": "Ici, on lit les sillons d’aujourd’hui aux quatre gares dans l’horaire ouvert de SNCF et on vérifie qu’ils tiennent dans l’heure du projet ; on lit les retards de chaque ligne et les incidents d’aujourd’hui dans le fichier de ponctualité de SNCF ; puis on joue un train retenu à quai, un train arrêté dans un tunnel et une série en retard sur une branche, à chaque lieu et chaque moment de l’heure, un jour calme et des journées ordinaires, et on mesure les trains retardés, les minutes ajoutées, et le temps jusqu’à ce qu’aucun train ne quitte Paris plus de 3 minutes plus tard que sans l’incident.",
+   "explain_en": [
+    "<code>model/sillons.py</code> reads SNCF's GTFS timetable for one weekday and keeps every TGV, OUIGO, ICE, Lyria and regional express train at the four stations, with the branch beyond Paris (<code>BRANCH</code>); two coupled trains are one path. <code>fit()</code> moves today's busiest hour into the plan's places, in order, at the best offset (<code>match()</code>, an order-keeping least-move match); <code>label_branches()</code> gives each train of the plan's hour the branch of today's train of the same rank.",
+    "<code>laws()</code> reads the shares of TGVs late by more than 15, 30 and 60 minutes on reaching each Paris station (2023-2025) and <code>drawer()</code> draws delays from them; <code>incidents()</code> reads the incidents SNCF wrote out at the entry of Montparnasse in 2018-2019, with the TGVs delayed and the minutes lost.",
+    "<code>make_incident()</code> builds each incident: the train on a platform track held <code>T</code> minutes longer, the train entering a tunnel track stopped <code>T</code> minutes with the track blocked behind it, or every train of a branch late for one hour. <code>simulate()</code> places all trains first come, first served with <code>model/disruption.py</code>'s rule and least times; <code>measure()</code> compares with the same day without the incident: trains delayed, minutes added, time back to normal (<code>BACK</code>, <code>GAP</code>), trains with no path, and how the delays were absorbed."
+   ],
+   "explain_fr": [
+    "<code>model/sillons.py</code> lit l’horaire GTFS de SNCF pour un jour de semaine et garde chaque TGV, OUIGO, ICE, Lyria et TER des quatre gares, avec la branche au-delà de Paris (<code>BRANCH</code>) ; deux trains couplés forment un seul sillon. <code>fit()</code> place l’heure la plus chargée d’aujourd’hui dans les places du projet, dans l’ordre, au meilleur décalage (<code>match()</code>, un appariement qui garde l’ordre et déplace le moins) ; <code>label_branches()</code> donne à chaque train de l’heure du projet la branche du train d’aujourd’hui de même rang.",
+    "<code>laws()</code> lit les parts de TGV en retard de plus de 15, 30 et 60 minutes à l’arrivée à chaque gare parisienne (2023-2025) et <code>drawer()</code> en tire des retards ; <code>incidents()</code> lit les incidents que SNCF a détaillés à l’entrée de Montparnasse en 2018-2019, avec les TGV retardés et les minutes perdues.",
+    "<code>make_incident()</code> construit chaque incident : le train d’une voie à quai retenu <code>T</code> minutes de plus, le train qui entre sur une voie de tunnel arrêté <code>T</code> minutes avec la voie bloquée derrière lui, ou chaque train d’une branche en retard pendant une heure. <code>simulate()</code> place tous les trains dans l’ordre d’arrivée avec la règle et les temps minimaux de <code>model/disruption.py</code> ; <code>measure()</code> compare avec la même journée sans l’incident : trains retardés, minutes ajoutées, temps du retour à la normale (<code>BACK</code>, <code>GAP</code>), trains sans sillon, et la façon dont les retards ont été absorbés."
+   ],
+   "code": [
+    [
+     "model/sillons.py",
+     [
+      "BRANCH",
+      "main"
+     ]
+    ],
+    [
+     "model/resilience.py",
+     [
+      "BACK",
+      "GAP",
+      "DURATIONS",
+      "fit",
+      "match",
+      "label_branches",
+      "laws",
+      "drawer",
+      "incidents",
+      "route",
+      "simulate",
+      "make_incident",
+      "measure"
+     ]
+    ]
+   ],
+   "data": [
+    "model/outputs/nordest.json",
+    "model/inputs/ter_timetable.json",
+    "model/inputs/level_windows.json",
+    "src/data/throat.json",
+    "model/inputs/osm/nordest.json",
+    "model/inputs/osm/montparnasse.json",
+    "model/inputs/osm/lyon.json",
+    "model/inputs/osm/stlazare.json",
+    "model/inputs/osm/chatelet.json",
+    "model/inputs/sillons/paris_20270119.json",
+    "model/inputs/traffic/raw/sncf_regularite-mensuelle-tgv-aqst.csv"
+   ],
+   "run": "import contextlib, io, json\nwith contextlib.redirect_stdout(io.StringIO()):\n    import resilience as R\n    L, D = R.L, R.D\n    Hh = L.setup()\nD.TER_GAP = json.load(open('model/inputs/ter_timetable.json'))['params']['gap']\nneed = L.need_table('rule', 'rule'); W = L.windows('rule', 'rule')\nhour = Hh['full']; trains = D.trains_of(hour, R.HOURS)\nsil = R.read_sillons(); lab = R.label_branches(trains, sil)\nfor k, v in R.fit(sil, hour).items():\n    print(f\"{k}: today's busiest hour {v['today']} TGV paths for {v['plan']} places; average move {v['mean_move']:.1f} min, largest {v['max_move']:.0f}\")\nfor line, v in R.laws().items():\n    print(f\"trains reaching {v['station']}: {100 * v['over15']:.1f}% over 15 min late, {100 * v['over60']:.1f}% over 60\")\nzero = [0.0] * len(trains); base = R.simulate(trains, need, W, zero)\nfor kind, where, T in (('platform', ('NE', 'in', ('tgv', 1)), 30), ('tunnel', L.TRACK_INTO[('MP', 'A')], 20), ('branch', ('A', 'Bordeaux and Toulouse'), 30)):\n    inc = R.make_incident(trains, kind, where, 3600.0 + 600.0, T, lab); delays = list(zero)\n    for i, e in inc.get('extra', {}).items(): delays[i] += e\n    r = R.measure(trains, base, R.simulate(trains, need, W, delays, inc), inc, delays)\n    print(f\"{kind} {R.name(kind, where)}, {T} min, quiet day: {r['hit']} other trains delayed, {r['added_min']:.0f} minutes added, back to normal {r['back_min']:.0f} min after the end\")"
+  },
+  {
    "id": "stations3d",
    "title_en": "The underground stations in three dimensions, on the real map: levels, platforms, tunnels and clearances",
    "title_fr": "Les gares souterraines en trois dimensions, sur la vraie carte : niveaux, quais, tunnels et distances",
