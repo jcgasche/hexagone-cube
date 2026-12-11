@@ -158,7 +158,7 @@ def drawer(law):
     def seg(a, b, pa, pb):
         k = math.log(pb / pa) / (b - a); return pa * (math.exp(k * (b - a)) - 1) / k
     known = seg(15, 30, p15, p30) + seg(30, 60, p30, p60)
-    tail = max(5.0, (law['mean_over15'] - 15) * p15 - known) / p60       # mean minutes beyond 60 of a train over 60
+    tail = max(5.0, ((law['mean_over15'] - 15) * p15 - known) / p60)     # mean minutes beyond 60 of a train over 60 (at least 5)
     def draw(rng):
         u = rng.random()
         if u < p60: return 60.0 * (60 + rng.expovariate(1.0 / tail))
@@ -410,7 +410,7 @@ def one_lever(case):
 
 
 def main():
-    Hh = L.setup(); ter = json.load(open(os.path.join(HERE, 'inputs', 'ter_timetable.json'))); D.TER_GAP = ter['params']['gap']
+    Hh = L.setup(); D.apply_layout(); ter = json.load(open(os.path.join(HERE, 'inputs', 'ter_timetable.json'))); D.TER_GAP = ter['params']['gap']
     need = L.need_table('rule', 'rule'); W = L.windows('rule', 'rule')
     hour = Hh['full']; trains = D.trains_of(hour, HOURS)
     sil = read_sillons(); lab = label_branches(trains, sil); lw = laws(); inc_today = incidents()
@@ -429,7 +429,7 @@ def main():
             if got: res.setdefault(kind, {})[name(kind, where)] = got
             print(kind, name(kind, where), {T: (round(v['quiet']['in_hour'], 2), round(v['day']['in_hour'], 2), round(v['day']['back_p50']), round(v['day']['hit'], 1))
                                             for T, v in got.items()}, flush=True)
-        lev = [(k, w, T) for k, w in allc if k == 'tunnel' for T in (10, 20, 30)]
+        lev = []          # the lever of shorter stops is gone: 7 minutes is the least stop of a TGV (Charles, 11 Dec 2026)
         levers = {}
         for (k, w, T), got in zip(lev, pool.imap(one_lever, lev)): levers.setdefault(str(T), {})[name(k, w)] = got
     lever_sum = {}
@@ -450,7 +450,7 @@ def main():
                     'how': {k: sum(v['how'].get(k, 0) * v['runs'] for _, v in vs) / runs for k in ('other platform track', 'shortened stop', 'held before Paris', 'held at a platform', 'won back')}}
     branches = collections.Counter((trains[i]['from'], lab[i]['in']) for i in lab if trains[i]['kind'] == 'tgv' and trains[i]['h'] == 0)
     out = {'params': {'hours': HOURS, 'days': DAYS, 'starts': STARTS, 'back': BACK, 'gap': GAP, 'felt': FELT, 'max_wait': MAX_WAIT, 'durations': DURATIONS, 'small': SMALL,
-                      'years': YEARS, 'stop_min': D.STOP_MIN, 'trains_per_hour': len(trains) // HOURS, 'sillons_date': sil['date'], 'peak': PEAK},
+                      'years': YEARS, 'stop_min': D.STOP_MIN, 'layout': D.LAYOUT, 'trains_per_hour': len(trains) // HOURS, 'sillons_date': sil['date'], 'peak': PEAK},
            'laws': lw, 'fit': fit(sil, hour), 'branches': {'%s: %s' % k: v for k, v in sorted(branches.items())},
            'today_incidents': inc_today, 'results': res, 'summary': summ,
            'lever': {'stops': LEVER_STOPS, 'tunnel': lever_sum}}

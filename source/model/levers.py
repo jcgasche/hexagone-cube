@@ -187,7 +187,7 @@ stage1_hard = None
 def stage_cost():
     f = up(N.RATE); tun = N.RATE['tunnel_civil'] + N.RATE['tunnel_systems']
     km1 = sum(N.CORRIDOR_KM[c] for c in N.STAGE_CORRIDORS['first'])
-    h1 = km1 * tun + (6 + 8) * N.LEN['hs'] * N.RATE['platform_m'] + sum(N.RATE['hall'][h] for h in ('Nord', 'Est', 'Lyon')) + (N.JUNCTIONS['tgv'] - 2) * N.RATE['junction'] + (N.PORTALS['tgv'] - 1) * N.RATE['portal'] + 0.4 + 0.5 + N.RATE['london_hall']
+    h1 = km1 * tun + (N.LAYOUT['stations']['Paris Nord-Est']['hs'] + N.LAYOUT['stations']['Gare de Lyon']['hs']) * N.LEN['hs'] * N.RATE['platform_m'] + sum(N.RATE['hall'][h] for h in ('Nord', 'Est', 'Lyon')) + (N.JUNCTIONS['tgv'] - 2) * N.RATE['junction'] + (N.PORTALS['tgv'] - 1) * N.RATE['portal'] + 0.4 + 0.5 + N.RATE['london_hall']
     return h1 * f
 t1_cost = stage_cost() / cost['T']['central']                                               # share of the triangle's cost in stage 1 (nordest's stages, without RER F)
 

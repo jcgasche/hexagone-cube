@@ -101,7 +101,7 @@ def fan_len(throat, n, tunnels):
     """Length of the fan of points between the n platform tracks of one direction and the tunnel tracks: model/throat.py, points of
     0.085 (60 to 70 km/h on the turning track); one tunnel or two."""
     if n >= 4:
-        f = throat['fan']['p085']['t%d' % min(5, n)]['two' if tunnels == 2 else 'one']
+        f = throat['fan']['p085']['t%d' % min(6, n)]['two' if tunnels == 2 else 'one']
     elif n > 1:
         f = (n - 1) / 2.0 * throat['track_gap'] / 0.085 + 40.0 + (throat['tunnel_gap'] / 0.085 + 40.0 if tunnels == 2 else 0)
     else:

@@ -96,14 +96,15 @@ def exits_y(ys_c, gap=2 * 4.75 + 6.0):
 def specs(N):
     import stations3d as S
     D = N['cost']['detail']
-    assert D['Paris Nord-Est'] == {'hs': 6, 'ter': 4, 'sub': 6} and D['Montparnasse'] == {'hs': 6, 'ter': 4, 'sub': 2} and D['Gare de Lyon']['hs'] == 8, \
+    assert D['Paris Nord-Est'] == {'hs': 8, 'ter': 4, 'sub': 6} and D['Montparnasse'] == {'hs': 8, 'ter': 4, 'sub': 2} and D['Gare de Lyon']['hs'] == 10, \
         'the platform tracks of the plan changed: redraw the sequences of tracks below'
     assert N['sub_tracks']['Saint-Lazare'] == {'h': 4} and N['sub_tracks']['Châtelet-Les Halles'] == {'n': 2}
-    five = ['S', 'TER', 'TER', 'P', 'TGV', 'TGV', 'P', 'TGV']          # three TGV and two TER tracks of one direction
+    five = ['S', 'TER', 'TER', 'P', 'TGV', 'TGV', 'P', 'TGV', 'TGV', 'S']   # four TGV and two TER tracks of one direction, every one 400 m (the
+    # fourth TGV track, along a platform by the wall, is the reserve that keeps a disrupted hour within reach of normal: annex I1, 11 Dec 2026)
     # the same with the TER tracks on the +y side, the side of the tubes of the TER's own tunnels (north and Montparnasse at Nord-Est, Nord-Est
     # at Montparnasse): a TER then never crosses the route of a TGV of the other tunnel in the fan of points (model/levels.py, 8 Dec 2026)
     five = five[::-1]
-    four = ['TGV', 'P', 'TGV', 'TGV', 'P', 'TGV/TER']                  # Gare de Lyon: three TGV tracks and the fourth shared with the TER
+    four = ['S', 'TGV', 'TGV', 'P', 'TGV', 'TGV', 'P', 'TGV/TER']     # Gare de Lyon: four TGV tracks and the fifth shared with the TER
     rerf4 = ['RER F', 'P', 'RER F', 'RER F', 'P', 'RER F']
     rerg2 = ['RER G', 'P', 'RER G']
     out = {}
@@ -147,7 +148,8 @@ def specs(N):
         'hall_h': {'Gare du Nord': 30.0},
         # banks of escalators, both ways, between the exchange hall and the shed, between the rows: RER F and RER G are reached this way,
         # their platforms lying outside the width of the shed
-        'exits': [{'at': a, 'y': y, 'n': n} for a in (25.0, 125.0) for y, n in ((32.0, 3), (11.1, 3), (-13.0, 4), (-40.1, 3), (-61.0, 3))],
+        # (placed from the east wall, which keeps its 15 m from the RER B and D platforms: y_east + 113.55 was 0 with three TGV tracks a level)
+        'exits': [{'at': a, 'y': y + y_east + 113.55, 'n': n} for a in (25.0, 125.0) for y, n in ((32.0, 3), (11.1, 3), (-13.0, 4), (-40.1, 3), (-61.0, 3))],
         'tunnels': [
             # south end. The two tubes of the upper half go down to pass at least 5 m under the RER E tunnel to Haussmann; the upper tube to
             # Gare de Lyon passes over the lower tube from Montparnasse; the Montparnasse pair joins at -50 m, the Gare de Lyon pair at -63 m
@@ -156,14 +158,14 @@ def specs(N):
              'via': [], 'prof': [(40, UP), (-MERGE, -55.0)]},
             {'id': 'B_MP', 'from': 'B_MP', 'kind': 'tgv', 'lead': 330.0, 'name': T('lower tube from Montparnasse', 'tube bas depuis Montparnasse'),
              'via': [('xy', -1100.0, ys[1] + 7.75 - 2 * 7.6)], 'prof': [(150, LOW), (380, -66.0), (520, -66.0), (-MERGE, -55.0)]},
-            {'id': 'MP', 'merge': ['A_MP', 'B_MP'], 'kind': 'tgv', 'at': ('xy', -1600.0, ys[1] + 7.75 - 7.6), 'z': -55.0,
+            {'id': 'MP', 'merge': ['A_MP', 'B_MP'], 'kind': 'tgv', 'at': ('xy', -1660.0, ys[1] + 7.75 - 7.6), 'z': -55.0,
              'name': T('to Montparnasse, 6 km', 'vers Montparnasse, 6 km'),
              'via': [('xy', -1850.0, ys[1] + 7.75 - 7.6 + 40.0), toward((-1850.0, ys[1] + 7.75 - 7.6 + 40.0), F, MONTPARNASSE, 400.0)], 'prof': [(-1, -55.0)]},
             {'id': 'A_LY', 'from': 'A_LY', 'kind': 'tgv', 'lead': 330.0, 'name': T('upper tube to Gare de Lyon', 'tube haut vers la gare de Lyon'),
              'via': [('xy', -1100.0, ys[2] - 7.75 + 2 * 7.6)], 'prof': [(40, UP), (280, -51.0), (480, -51.0), (-MERGE, -67.0)]},
             {'id': 'B_LY', 'from': 'B_LY', 'kind': 'tgv', 'name': T('lower tube from Gare de Lyon', 'tube bas depuis la gare de Lyon'),
              'via': [], 'prof': [(200, LOW), (-MERGE, -67.0)]},
-            {'id': 'LY', 'merge': ['A_LY', 'B_LY'], 'kind': 'tgv', 'at': ('xy', -1800.0, ys[2] - 7.75 + 7.6), 'z': -67.0,
+            {'id': 'LY', 'merge': ['A_LY', 'B_LY'], 'kind': 'tgv', 'at': ('xy', -1830.0, ys[2] - 7.75 + 7.6), 'z': -67.0,
              'name': T('to Gare de Lyon, 5 km', 'vers la gare de Lyon, 5 km'),
              'via': [('xy', -2100.0, ys[2] - 7.75 + 7.6 - 60.0), toward((-2100.0, ys[2] - 7.75 + 7.6 - 60.0), F, LYON, 400.0)], 'prof': [(-1, -67.0)]},
             {'id': 'F_SL', 'from': 'F_SL', 'kind': 'rerf', 'bore': True, 'name': T('RER F to Saint-Lazare', 'RER F vers Saint-Lazare'),
@@ -175,7 +177,7 @@ def specs(N):
              'via': [], 'prof': [(150, UP), (-MERGE, -55.0)]},
             {'id': 'B_N', 'from': 'B_N', 'kind': 'tgv', 'lead': 60.0, 'name': T('lower tube to the north', 'tube bas vers le Nord'),
              'via': [('xy', 830.0, ys[1] + 7.75 - 2 * 7.6)], 'prof': [(60, LOW), (180, -62.5), (260, -62.5), (-MERGE, -55.0)]},   # dips under the upper tube from the east
-            {'id': 'NO', 'merge': ['A_N', 'B_N'], 'kind': 'tgv', 'at': ('xy', 1250.0, ys[1] + 7.75 - 7.6), 'z': -55.0,
+            {'id': 'NO', 'merge': ['A_N', 'B_N'], 'kind': 'tgv', 'at': ('xy', 1310.0, ys[1] + 7.75 - 7.6), 'z': -55.0,
              'name': T('north lines, towards the ring road', 'lignes du Nord, vers le périphérique'),
              'via': [('xy', 1450.0, ys[1] + 7.75 - 7.6 + 20.0), ('xy', 1900.0, 100.0)], 'prof': [(-1, -38.0)]},
             {'id': 'A_E', 'from': 'A_E', 'kind': 'tgv', 'lead': 60.0, 'name': T('upper tube from the east', 'tube haut depuis l’Est'),
@@ -227,14 +229,14 @@ def specs(N):
              'name': T('RER G, −35 m: both directions', 'RER G, −35 m : les deux sens'), 'short': T('RER G', 'RER G'),
              'ends': {'lo': ['G_N'], 'hi': ['G_CH']}},
         ],
-        'xhall_full': {'floor': -25.5, 'ups': 3, 'per': 2, 'trim': [0.0, 90.0], 'name': T('Exchange hall over the length of the platforms, −25.5 m: ways out and changes', 'Salle d’échanges sur la longueur des quais, −25,5 m : sorties et correspondances')},
+        'xhall_full': {'floor': -25.5, 'ups': 3, 'per': 2, 'trim': [0.0, 90.0], 'y': [-86.0, 200.0], 'name': T('Exchange hall over the length of the platforms, −25.5 m: ways out and changes', 'Salle d’échanges sur la longueur des quais, −25,5 m : sorties et correspondances')},
         'xhalls': [],
         'shed': SHED, 'rows': ROWS,
         'hall_h': {'Gare Montparnasse - Hall 1': 20.0, 'Gare Montparnasse 2 - Hall Pasteur': 12.0, 'Gare Montparnasse Hall 3': 12.0},
         'exits': [{'at': a, 'y': y, 'n': n} for a in (20.0, 125.0) for y, n in ((10.0, 3), (-12.5, 4), (-36.0, 3))],
         'tunnels': end_two(540.0, 1, yA, yB, UP, LOW, 'NE', 'LY', -50.0, -52.0, names,
                            {'via': [('xy', 1900.0, yA[0] - 7.6 + 20.0)], 'prof': [(-1, -50.0)]},
-                           {'via': [('xy', 1800.0, yB[1] + 7.6 - 110.0), toward((1800.0, yB[1] + 7.6 - 110.0), F, LYON, 500.0)], 'prof': [(-1, -52.0)]}, m_at=900.0, hold_q=160.0) +
+                           {'via': [('xy', 1800.0, yB[1] + 7.6 - 110.0), toward((1800.0, yB[1] + 7.6 - 110.0), F, LYON, 500.0)], 'prof': [(-1, -52.0)]}, m_at=950.0, hold_q=160.0) +
                    end_one(-455.0, -1, yA[0], yB[0], UP, LOW, 'AT', -42.0, names, {'via': [('xy', -1700.0, (yA[0] + yB[0]) / 2)], 'prof': [(-1, -30.0)]}) + [
             {'id': 'G_CH', 'from': 'G_CH', 'kind': 'rerg', 'bore': True, 'name': T('RER G to Châtelet-Les Halles', 'RER G vers Châtelet-Les Halles'),
              'via': [('xy', 900.0, ys[2]), toward((900.0, ys[2]), F, CHATELET, 700.0)], 'prof': [(100, RER), (-1, -35.0)]},

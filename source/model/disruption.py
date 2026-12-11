@@ -159,13 +159,44 @@ def clear(kind):
     return 60.0 * (TT.G_B if kind == 'tgv' else TER_GAP)
 
 
+LAYOUT = os.environ.get('STATION_LAYOUT', 'both')     # the platforms of each level (model/dispatch.py LAYOUTS). The plan, as drawn ('both', Charles's
+# choice of 11 Dec 2026): four TGV tracks a level (five at Gare de Lyon, one shared with regional trains), every track 400 m and open to every
+# train. 'extra': the same, each kind on its own tracks; 'mixed': one TGV track fewer, open to every train; 'plain': one fewer, each kind its own.
+MIXED = False
+
+
+def apply_layout(layout=None):
+    """After L.setup(): one TGV platform track fewer on each level than drawn ('plain', 'mixed'), and every track open to every train
+    ('mixed', 'both')."""
+    global MIXED
+    layout = layout or LAYOUT
+    if layout in ('plain', 'mixed'):
+        for st in ('NE', 'MP', 'LY'):
+            for lv in L.DRAW[st]['levels'].values():
+                if 'tracks' in lv:
+                    tr = list(lv['tracks']); i = max(i for i, t in enumerate(tr) if t == 'TGV') if tr[0] != 'TGV' else tr.index('TGV')
+                    del tr[i]; lv['tracks'] = tr
+    MIXED = layout in ('mixed', 'both')
+    return layout
+
+
 def options(st, half, kind):
-    """Platform tracks a train of this kind may take on its level: TGV its TGV tracks; TER its TER tracks and, at Nord-Est, the TGV ones."""
-    pos, _ = L.side_rank(st, half); tg = sorted(k for k in pos if k[0] == 'tgv'); te = sorted(k for k in pos if k[0] == 'ter' and k[1] < BASE_TRACKS[st])
+    """Platform tracks a train of this kind may take on its level: TGV its TGV tracks; TER its TER tracks and, at Nord-Est, the TGV ones;
+    with MIXED every track of the level, its own kind first."""
+    pos, _ = L.side_rank(st, half)
+    if MIXED:
+        tg = sorted(k for k in pos if k[0] == 'tgv'); te = sorted(k for k in pos if k[0] == 'ter' and k not in tg); seen = set(); out = []
+        for k in (tg + te if kind == 'tgv' else te + tg):
+            if pos[k] not in seen: seen.add(pos[k]); out.append(k)
+        return out
+    tg = sorted(k for k in pos if k[0] == 'tgv'); te = sorted(k for k in pos if k[0] == 'ter' and k[1] < BASE_TRACKS[st])
     return tg if kind == 'tgv' else te + (tg if st in SHARE else [])
 
 
-STOP_MIN = {'tgv': 5.0, 'ter': 4.0}     # minutes: the shortest stop of a late train (ASSUMPTION; FNAUT 2017: 3 minutes is SNCF's norm, 4 to 5 in the largest stations)
+STOP_MIN = {'tgv': float(os.environ.get('DWELL_TGV', 10)), 'ter': float(os.environ.get('DWELL_TER', 6))}
+# minutes a train actually stands at a platform, at least: a TGV is timed 7 minutes, the absolute minimum to get off and on, and at the peak
+# it may take longer, so every TGV is counted 9 minutes, its whole place but the 3 minutes of clearing (Charles, 11 Dec 2026: "realistic,
+# the worst realistic numbers"; 10 tried as a check); a regional train timed 5 is counted 6. A train never leaves before its time.
 
 
 def route(world, tr, ready, max_wait):
@@ -303,11 +334,11 @@ TER_GAP = 2.0
 
 def main():
     global TER_GAP
-    Hh = L.setup(); ter = json.load(open(os.path.join(HERE, 'inputs', 'ter_timetable.json'))); TER_GAP = ter['params']['gap']
+    Hh = L.setup(); apply_layout(); ter = json.load(open(os.path.join(HERE, 'inputs', 'ter_timetable.json'))); TER_GAP = ter['params']['gap']
     need = L.need_table('rule', 'rule'); W = L.windows('rule', 'rule')
     mu, sig = lognormal_fit(); hour = Hh['full']; trains = trains_of(hour, HOURS)
     out = {'params': {'sncf': SNCF, 'small': SMALL, 'threshold': THRESHOLD, 'days': DAYS, 'hours': HOURS, 'step': STEP, 'mu': mu, 'sigma': sig,
-                      'yards': YARDS, 'turn_min': TURN_MIN, 'yard_kmh': YARD_KMH, 'stop_min': STOP_MIN, 'batch': BATCH, 'xover_kmh': XOVER_KMH, 'case': 'rule', 'hour': 'full', 'trains_per_hour': len(trains) // HOURS},
+                      'yards': YARDS, 'turn_min': TURN_MIN, 'yard_kmh': YARD_KMH, 'stop_min': STOP_MIN, 'layout': LAYOUT, 'batch': BATCH, 'xover_kmh': XOVER_KMH, 'case': 'rule', 'hour': 'full', 'trains_per_hour': len(trains) // HOURS},
            'cases': {}}
     cases = {'normal': (1.0, SMALL), 'more_small': (1.0, 0.40), 'bad_day': (2.0, 0.40), 'very_bad_day': (3.0, 0.50)}
     for name, (scale, small) in cases.items():

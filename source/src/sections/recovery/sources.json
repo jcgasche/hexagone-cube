@@ -13,5 +13,10 @@
   "publisher": "SNCF Réseau, Document de référence du réseau ferré national (network statement), timetable 2026",
   "about": "How SNCF Réseau allocates train paths each year, and the rules they follow; the paths allocated to each operator are not published train by train: the timetable each operator publishes from them (SNCF's open timetable) is the public trace",
   "url": "https://www.sncf-reseau.com/fr/drr/network-statement-national-rail-network-timetable-2026"
+ },
+ "sncf_drr28": {
+  "publisher": "SNCF Réseau, Document de référence du réseau ferré national, horaire de service 2028, version 1 of 10 December 2026",
+  "about": "Signalling and train spacing (2.3.10: with ETCS the least spacing depends on the following train; a ceiling of about 2 minutes 45 seconds planned on the Paris-Lyon high-speed line around 2030, for a 3-minute pattern, 4.2.2.2); paths drawn by annex 4.1 and the robustness reference AR01424 (4.2.1); priority between late trains, on time below 5 minutes (6.3.2.2); minutes lost counted from 5 minutes in the performance scheme (5.7)",
+  "url": "https://www.sncf-reseau.com/fr/drr/network-statement-national-rail-network-timetable-2026"
  }
 }

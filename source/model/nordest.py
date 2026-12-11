@@ -534,7 +534,11 @@ CLEAR_MIN = 3.0                         # minutes from a departure to the next a
 RESERVE_MIN = 2.0                       # minutes the track stays held after the planned departure, for a late train (ASSUMPTION, as in the timetable)
 UTIL = (STOP_MIN + CLEAR_MIN) / (STOP_MIN + RESERVE_MIN + CLEAR_MIN)      # share of each 12-minute place used by the stop and the clearing time
 PER_TRACK = 60 * UTIL / (STOP_MIN + CLEAR_MIN)                             # trains a platform track takes an hour: 5, one every 12 minutes
-TRACKS_PER_DIRECTION = 3                # TGV platform tracks each way at every station (ASSUMPTION: two would do on paper, the third takes late trains)
+TRACKS_PER_DIRECTION = 3                # TGV platform tracks each way that the timetable's hour uses at every station (ASSUMPTION: two would do on paper, the third takes late trains)
+RESERVE_TRACKS = 1                      # one more TGV platform track each way at every station, which the timetable leaves free: with every stop counted at
+# its worst realistic 9 minutes, three tracks are 93 % taken and delays spread; the fourth, and every platform track 400 m long and open to every
+# train, keep a disrupted hour within reach of normal (annex I1, model/dispatch.py; Charles's choice of 11 December 2026)
+BUILT_PER_DIRECTION = TRACKS_PER_DIRECTION + RESERVE_TRACKS
 
 
 def service(H=HOUR_TODAY):
@@ -557,7 +561,7 @@ def service(H=HOUR_TODAY):
         key = {'Paris Nord-Est': 'nordest', 'Gare de Lyon': 'lyon', 'Montparnasse': 'montparnasse'}[n]
         out[key + '_stops'] = 2 * sd                                        # both directions together
         out[key + '_tracks_calc'] = 2 * math.ceil(sd / PER_TRACK - 1e-9)   # what the rule asks for, by direction
-        out[key + '_load'] = sd / (LAYOUT['stations'][n]['hs'] / 2)          # trains an hour on each of the provided tracks (Gare de Lyon: 4 each way, version 4.1)
+        out[key + '_load'] = sd / (LAYOUT['stations'][n]['hs'] / 2 - RESERVE_TRACKS)   # trains an hour on each track the hour uses (the reserve track left out; Gare de Lyon: 4 each way)
     return out
 
 
@@ -597,18 +601,19 @@ TUNNEL_KM = {k: sum(LINK_KM if c == 'link' else (TGV_KM if k == 'tgv' else CORRI
 ROUTE_KM = sum(CORRIDOR_KM.values())
 TER_CORRIDORS = ['north', 'east', 'nelyon', 'nemont', 'southeast', 'atlantic']               # version 4.1: regional express trains run in the TGV tunnels, all but the link
 FEE_KM = sum(v for k, v in TUNNEL_KM.items() if k != 'tgv') + sum(TGV_KM[c] for c in TER_CORRIDORS)   # km of tunnel used by regional and suburban trains (authority fee; ASSUMPTION: TGV tunnel km count when regional trains use them)
-# stations: TGV tracks by direction from the service rule (3 each way); regional express and suburban tracks from the platform rule of each line (ASSUMPTION)
+# stations: TGV tracks by direction from the service rule (3 each way) and one reserve (RESERVE_TRACKS): 4 each way, 5 at Gare de Lyon where the
+# fifth is shared with the regional trains; regional express and suburban tracks from the platform rule of each line (ASSUMPTION)
 # junctions: TGV 4 (where north and east meet, where the two southern sides part, the two ends of the link), regional express 1 (north and east meet)
 # portals and tie-ins to existing lines: TGV 4, regional express 3 (north, east, Atlantic), line N 2 (east, Atlantic), line H 2 (north, west of Saint-Lazare)
 JUNCTIONS = {'tgv': 4, 'ter': 0, 'n': 0, 'h': 0}      # version 4.1: no regional express tunnel, so no junction or portal of its own
 PORTALS = {'tgv': 4, 'ter': 0, 'n': 2, 'h': 2}
 LAYOUT = {'tunnels': TUNNEL_KM, 'junctions': JUNCTIONS, 'portals': PORTALS, 'halls': ['Nord', 'Est', 'Lyon', 'Montparnasse'],
-          'stations': {'Paris Nord-Est': {'hs': 6, 'ter': 4, 'sub': 6}, 'Gare de Lyon': {'hs': 8, 'ter': 0, 'sub': 0},
-                       'Montparnasse': {'hs': 6, 'ter': 4, 'sub': 2}, 'Saint-Lazare': {'hs': 0, 'ter': 0, 'sub': 4},
+          'stations': {'Paris Nord-Est': {'hs': 8, 'ter': 4, 'sub': 6}, 'Gare de Lyon': {'hs': 10, 'ter': 0, 'sub': 0},
+                       'Montparnasse': {'hs': 8, 'ter': 4, 'sub': 2}, 'Saint-Lazare': {'hs': 0, 'ter': 0, 'sub': 4},
                        'Châtelet-Les Halles': {'hs': 0, 'ter': 0, 'sub': 2}}}
 # suburban tracks by line: every suburban stop is a stop in passing, one RER G track each way, two RER F tracks each way (REG_PLATFORMS; ASSUMPTION)
 SUB_TRACKS = {'Paris Nord-Est': {'n': 2, 'h': 4}, 'Montparnasse': {'n': 2}, 'Saint-Lazare': {'h': 4}, 'Châtelet-Les Halles': {'n': 2}}
-LEN = {'hs': 400, 'ter': 350, 'sub': 225}   # platform lengths: a double TGV; regional express trains of 270 to 330 m; suburban as on RER E
+LEN = {'hs': 400, 'ter': 400, 'sub': 225}   # platform lengths: a double TGV; regional express tracks as long, so that any train may use any track (annex I1); suburban as on RER E
 STAGE_CORRIDORS = {'first': ('north', 'east', 'nelyon', 'southeast'), 'second': ('nemont', 'atlantic')}
 
 
@@ -761,7 +766,7 @@ if __name__ == '__main__':
     out['AF'] = AF; out['idc'] = idc(); out['ratios'] = {'comfort': R_COMFORT, 'wider': R_WIDER}
     out['params'] = {'uplift_direct': UPLIFT_DIRECT, 'uplift_direct_high': UPLIFT_DIRECT_HIGH, 'reg_uplift': REG_UPLIFT, 'reg_uplift_high': REG_UPLIFT_HIGH, 'reg_uplift_low': REG_UPLIFT_LOW, 'new_money': NEW_MONEY,
                      'build_years': BUILD_YEARS, 'fin_rate': r_, 'fin_years': n_, 'renew_year': RENEW_YEAR, 'om_tunnel': OM_TUNNEL, 'om_tunnel_low': OM_TUNNEL_LOW, 'om_tunnel_high': OM_TUNNEL_HIGH, 'om_station': OM_STATION, 'reg_trainkm': REG_TRAINKM, 'reg_trainkm_cost': REG_TRAINKM_COST, 'g_trains_h': G_TRAINS_H, 'g_stop_sets': G_STOP_SETS, 'g_stop_run': G_STOP_RUN, 'ter_trip': TER_TRIP, 'old_ne': 30.0,
-                     'stop_min': STOP_MIN, 'clear_min': CLEAR_MIN, 'util': UTIL, 'per_track': PER_TRACK, 'tracks_per_direction': TRACKS_PER_DIRECTION, 'second_min': SECOND_MIN, 'ter_through_share': TER_THROUGH_SHARE, 'park_ha': PARK_HA, 'direct_share': DIRECT_SHARE,
+                     'stop_min': STOP_MIN, 'clear_min': CLEAR_MIN, 'util': UTIL, 'per_track': PER_TRACK, 'tracks_per_direction': TRACKS_PER_DIRECTION, 'reserve_tracks': RESERVE_TRACKS, 'built_per_direction': BUILT_PER_DIRECTION, 'second_min': SECOND_MIN, 'ter_through_share': TER_THROUGH_SHARE, 'park_ha': PARK_HA, 'direct_share': DIRECT_SHARE,
                      'transit_share': TRANSIT_SHARE, 'cross_share': CROSS_SHARE, 'change_loss': CHANGE_LOSS, 'easy_change': EASY_CHANGE, 'cross_today': CROSS_TODAY, 'cross_out': CROSS_OUT, 'cross_change_eq': CROSS_CHANGE_EQ, 'cross_decay': CROSS_DECAY,
                      'corridor': CORRIDOR, 'sub_pair': SUB_PAIR, 'ter_run': TER_RUN, 'south_line': SOUTH_LINE, 'through_trains': THROUGH_TRAINS, 'term_share': TERM_SHARE, 'lines': LINES, 'ter': TER,
                      'change_keep': CHANGE_KEEP, 'station_keep': STATION_KEEP, 'acc_egr': ACC_EGR, 'elast': ELAST}
@@ -809,7 +814,7 @@ if __name__ == '__main__':
         return {'hard': hard, 'total': hard * f, 'km': km, 'platform_m': plat_m}
     skm = {k: sum(TGV_KM[c] for c in v) for k, v in STAGE_CORRIDORS.items()}
     km1 = skm['first'] + TUNNEL_KM['h']; km2 = skm['second'] + LINK_KM + TUNNEL_KM['n']
-    pm1 = 6 * LEN['hs'] + 8 * LEN['hs'] + (SUB_TRACKS['Paris Nord-Est']['h'] + SUB_TRACKS['Saint-Lazare']['h']) * LEN['sub']; pm2 = cost()['platform_total'] - pm1     # stage 1: Nord-Est TGV and H, Gare de Lyon (8), Saint-Lazare
+    pm1 = (LAYOUT['stations']['Paris Nord-Est']['hs'] + LAYOUT['stations']['Gare de Lyon']['hs']) * LEN['hs'] + (SUB_TRACKS['Paris Nord-Est']['h'] + SUB_TRACKS['Saint-Lazare']['h']) * LEN['sub']; pm2 = cost()['platform_total'] - pm1     # stage 1: Nord-Est TGV and H, Gare de Lyon, Saint-Lazare
     tl1 = 0.5                       # TER links in stage 1: the Nord-Est throats and the north and east portal ramps; the rest (0.15) with Montparnasse
     out['stages'] = {'first': stage(km1, pm1, ['Nord', 'Est', 'Lyon'], JUNCTIONS['tgv'] - 2, PORTALS['tgv'] - 1 + PORTALS['h'], 0.4 + tl1, RATE['london_hall']),
                      'second': stage(km2, pm2, ['Montparnasse'], 2 + JUNCTIONS['ter'], 1 + PORTALS['ter'] + PORTALS['n'], 0.2 + RATE['ter_links'] - tl1 + RATE['chatelet_links'], 0.0)}

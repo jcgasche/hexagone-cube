@@ -14,11 +14,11 @@ SNCF's published timetable and today's delays from SNCF's published punctuality.
    approach both ways, speed), how long it lasts (a law, ASSUMPTION from SNCF's incident records) and how often it comes (WEIGHT, from
    the shares of causes SNCF publishes for the TGVs reaching Paris more than 15 minutes late, 2023-2025).
 2. THE MEASURES the dispatcher may take, each modelled: another platform track of the same level (and, at Nord-Est, a TGV track for a
-   regional train); a shorter stop for a late train (SHORT: 5 minutes, or 4 if the stations allow it); the order in which trains take a
+   regional train); no shorter stop than the timetable's (SHORT: 7 minutes for a TGV, the absolute minimum); the order in which trains take a
    path (who goes first at a junction, a platform, a tunnel); holding a train before Paris or at its platform; single-track working
    through the crossovers of a two-track tunnel when one track is closed (SINGLE: after XOVER_SET minutes, trains both ways in turn).
 3. THE SEARCH: for a set of disruptions, the dispatcher places every train with each of several rules of priority (RULES), with
-   normal and shorter stops, then improves the best by swapping the order of trains in conflict (SWAPS); it keeps the resolution with
+   the stops of the timetable, then improves the best by swapping the order of trains in conflict (SWAPS); it keeps the resolution with
    the least passenger delay (OBJECTIVE). A train that finds no path within MAX_WAIT is ended at its first station.
 4. THOUSANDS OF DAYS: each day draws its ordinary delays from SNCF's laws per line, and one to three disruptions from the library (by
    WEIGHT), at random places and times; it is run with the simple rule (first come, first served) and with the dispatcher, both
@@ -26,7 +26,7 @@ SNCF's published timetable and today's delays from SNCF's published punctuality.
    station (EXTRA_TRACK), to see what one more platform per direction buys in stability.
 Every figure that is not from the model or a source is marked ASSUMPTION.
 """
-import collections, contextlib, io, json, math, os, random, sys
+import collections, contextlib, io, json, math, multiprocessing as mp, os, random, sys
 with contextlib.redirect_stdout(io.StringIO()):
     import resilience as R
     D, L = R.D, R.L
@@ -39,12 +39,13 @@ def _cached_side_rank(st, half):
 L.side_rank = _cached_side_rank            # the drawing does not change during a run (setup_world clears the cache)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'src', 'data', 'dispatch.json')
+OUT = os.environ.get('OUT') or os.path.join(HERE, '..', 'src', 'data', 'dispatch.json')
 
 HOURS = 5                   # hours of the timetable in a row; disruptions start in the second or third
 MAX_WAIT = 5400.0           # s
-SHORT = (5.0, 4.0)          # minutes: shortest stops of a late TGV the dispatcher may use (4: if the stations allow it; ASSUMPTION)
-SHORT_TER = {5.0: 4.0, 4.0: 3.0}
+SHORT = (D.STOP_MIN['tgv'],)        # minutes a TGV stands at a platform, late or not (model/disruption.py STOP_MIN: 10, never under 7)
+SHORT_TER = {D.STOP_MIN['tgv']: D.STOP_MIN['ter']}
+XOVER_TURN = 2.0            # minutes to turn single-track working round: the single track empty, then points and route set the other way (ASSUMPTION)
 XOVER_SET = 10.0            # minutes to set up single-track working through the crossovers (authorisation, points; ASSUMPTION)
 APPROACH_SINGLE = 4.5       # minutes for a train to clear a single track between the crossovers of an approach tunnel (ASSUMPTION)
 WEIGHT_TRAIN = {'tgv': 1.5, 'ter': 1.0}      # passengers of a TGV against a regional train (seats: about 600 and 400; ASSUMPTION)
@@ -171,8 +172,8 @@ def route(world, tr, ready, stop_tgv, inc):
     speed restrictions lengthen runs)."""
     k = tr['kind']; s1, s2 = tr['s1'], tr['s2']
     stop = (stop_tgv if k == 'tgv' else SHORT_TER[stop_tgv]) * 60; cl = D.clear(k)
-    o1 = [tr['trk1']] + ([] if inc.get('force') == 1 else [o for o in D.options(s1, 'in', k) if o != tr['trk1']])
-    o2 = [tr['trk2']] + ([] if inc.get('force') == 2 else [o for o in D.options(s2, 'out', k) if o != tr['trk2']])
+    o1 = [tr['trk1']] + ([] if inc.get('force') == 1 else [o for o in options(s1, 'in', k) if o != tr['trk1']])
+    o2 = [tr['trk2']] + ([] if inc.get('force') == 2 else [o for o in options(s2, 'out', k) if o != tr['trk2']])
     h1 = inc.get('hold1', 0.0); h2 = inc.get('hold2', 0.0)
     key_in, key_tun, key_out = L.TRACK_INTO[(s1, tr['from'])], L.TRACK_FROM[(s1, s2)], L.TRACK_FROM[(s2, tr['to'])]
     a1 = ready; run = tr['a2'] - tr['d1']
@@ -205,6 +206,20 @@ def route(world, tr, ready, stop_tgv, inc):
                     d1 += D.STEP
         a1 += D.STEP
     return None
+
+
+MIXED = False               # every platform track 400 m long and open to TGVs and regional trains alike (layout 'mixed' and 'both')
+
+
+def options(st, half, kind):
+    """Platform tracks a train may take on its level: as model/disruption.py, or, with MIXED, every track of the level, TGV tracks first
+    for a TGV and regional tracks first for a regional train."""
+    if not MIXED: return D.options(st, half, kind)
+    pos, _ = L.side_rank(st, half); tg = sorted(k for k in pos if k[0] == 'tgv'); te = sorted(k for k in pos if k[0] == 'ter' and k not in tg)
+    seen = set(); out = []
+    for k in (tg + te if kind == 'tgv' else te + tg):
+        if pos[k] not in seen: seen.add(pos[k]); out.append(k)
+    return out
 
 
 def place(world, tr, r):
@@ -256,7 +271,8 @@ def build(trains, lab, items):
                 if half == 'out' and tr['s2'] == st and tr['a2'] <= t0 < tr['d2']: dis['train'].setdefault(i, {}).update({'force': 2, 'hold2': t0 + T - tr['d2']})
         elif kind == 'track':
             opp = opposite(where); pair = tuple(sorted([str(where), str(opp)]))
-            sec = 60.0 * SINGLE_MIN.get(where[0][0], APPROACH_SINGLE)
+            sec = 60.0 * (SINGLE_MIN.get(where[0][0], APPROACH_SINGLE) + XOVER_TURN)   # a train the other way waits until the single track is empty and set
+                                                                                # its way: trains run in batches one way, then the other (an emergency working)
             dis['tblock'][where].append((t0, t0 + T, (pair, sec)))
             if opp: dis['open_single'][opp].append((t0, t0 + T, (pair, sec)))
         elif kind == 'approach':
@@ -398,34 +414,72 @@ def draw_day(seed):
     return bg, items
 
 
+def added(trains, got, delays):
+    """What Paris adds to each train of the middle hours: minutes it leaves Paris later than its own delay on arrival explains."""
+    n = n1 = n5 = n15 = 0; m1 = 0.0
+    for i, tr in enumerate(trains):
+        if not 1 <= tr['h'] <= HOURS - 2: continue
+        n += 1
+        if got[i] is None: n1 += 1; n5 += 1; n15 += 1; m1 += LOST_MIN; continue
+        a = (got[i][3] - tr['d2'] - delays[i]) / 60.0
+        if a > 1: n1 += 1; m1 += a
+        if a > 5: n5 += 1
+        if a > 15: n15 += 1
+    return {'n': n, 'n1': n1, 'n5': n5, 'n15': n15, 'm1': m1}
+
+
 def one_day(args):
-    seed, extra = args; c = CTX['extra' if extra else 'plain']
+    seed, lay = args; c = CTX[lay]
     bg, items = draw_day(seed)
     trains, need, W, lab = c['trains'], c['need'], c['W'], c['lab']
     base = run(trains, need, W, bg, {'tblock': {}, 'pblock': {}, 'slow': {}, 'open_single': {}, 'train': {}, 'extra': {}, 'single_extra': lambda k, t: 0.0, 'starts': [], 'ends': []},
                order(trains, bg, 'arrival'), SHORT[0])
     dis = build(trains, lab, items)
-    out = {'seed': seed, 'items': [{'kind': it['kind'], 'where': str(it['where']), 'start_min': (it['t0'] - 3600) / 60.0, 'T': it['T']} for it in items]}
+    out = {'seed': seed, 'items': [{'kind': it['kind'], 'where': str(it['where']), 'start_min': (it['t0'] - 3600) / 60.0, 'T': it['T']} for it in items],
+           'ordinary': added(trains, base, bg)}
     for tag, search in (('fcfs', False), ('dispatch', True)):
         c_, got, rule, s, _ = dispatch(trains, need, W, bg, base, dis, search)
         delays = [bg[i] + dis['extra'].get(i, 0.0) for i in range(len(trains))]
         m = measures(trains, base, got, dis, delays)
-        out[tag] = dict(m, cost=c_, rule=rule, stop=s)
+        out[tag] = dict(m, cost=c_, rule=rule, stop=s, added=added(trains, got, delays))
     return out
 
 
-def setup_world(extra_track=False):
-    Hh = L.setup()
-    if extra_track:
-        for st in ('NE', 'MP', 'LY'):
-            for lv in L.DRAW[st]['levels'].values():
-                if 'tracks' in lv:
-                    n = sum(1 for t in lv['tracks'] if t == 'TGV'); lv['tracks'] = ['TGV'] * (n + 1) + [t for t in lv['tracks'] if t != 'TGV']
+def setup_world(extra_track=False, mixed=False):
+    global MIXED
+    MIXED = mixed; Hh = L.setup()
+    D.apply_layout({(False, False): 'plain', (False, True): 'mixed', (True, False): 'extra', (True, True): 'both'}[(extra_track, mixed)]); D.MIXED = False
     ter = json.load(open(os.path.join(HERE, 'inputs', 'ter_timetable.json'))); D.TER_GAP = ter['params']['gap']
     need = L.need_table('rule', 'rule'); W = L.windows('rule', 'rule')
     _SR.clear()
     trains = D.trains_of(Hh['full'], HOURS); lab = R.label_branches(trains, R.read_sillons())
     return {'trains': trains, 'need': need, 'W': W, 'lab': lab}
+
+
+LAYOUTS = {'plain': (False, False), 'mixed': (False, True), 'extra': (True, False), 'both': (True, True)}
+EXTRA_M = {'mixed': 8 * (400 - 350), 'extra': 6 * 400, 'both': 8 * (400 - 350) + 6 * 400}     # platform track metres added: the 8 regional
+# tracks of Nord-Est and Montparnasse lengthened from 350 to 400 m (Gare de Lyon's shared track is already 400 m); one 400 m TGV track on each
+# of the six levels
+
+
+def layout_costs():
+    """Cost of each layout against the plan, at the study's rate per metre of platform track in a deep station, with design, client,
+    land and risk (model/nordest.py)."""
+    import nordest as N
+    f = (1 + N.RATE['design'] + N.RATE['client'] + N.RATE['land']) * (1 + N.RATE['risk'])
+    out = {'rate_bn_m': N.RATE['platform_m'], 'rate_low': N.RATE_LOW['platform_m'], 'rate_high': N.RATE_HIGH['platform_m'], 'gross_up': f}
+    for k in LAYOUTS:
+        m = EXTRA_M.get(k, 0)
+        out[k] = {'metres': m, 'cost': m * N.RATE['platform_m'] * f, 'low': m * N.RATE_LOW['platform_m'] * f, 'high': m * N.RATE_HIGH['platform_m'] * f}
+    return out
+
+
+def today():
+    """Today's four Paris terminals (SNCF, 2023-2025): share of TGVs leaving late and their average delay; share arriving over 15."""
+    lw = R.laws(); ran = sum(v['trains'] for v in lw.values())
+    return {'lines': lw, 'leave_late': sum(v['leave_late'] * v['trains'] for v in lw.values()) / ran,
+            'leave_late_mean': sum(v['leave_late_mean'] * v['leave_late'] * v['trains'] for v in lw.values()) / sum(v['leave_late'] * v['trains'] for v in lw.values()),
+            'over15_in': sum(v['over15'] * v['trains'] for v in lw.values()) / ran}
 
 
 def summarise(days, tag):
@@ -437,7 +491,15 @@ def summarise(days, tag):
             'back15': sum(1 for x in xs if x['back_min'] <= 15 and x['lost'] == 0) / n, 'back30': sum(1 for x in xs if x['back_min'] <= 30 and x['lost'] == 0) / n,
             'back_p50': backs[n // 2], 'back_p90': backs[int(0.9 * n)], 'back_p99': backs[int(0.99 * n)], 'hit': sum(x['hit'] for x in xs) / n,
             'cost': sum(x['cost'] for x in xs) / n, 'lost_days': sum(1 for x in xs if x['lost']) / n, 'lost': sum(x['lost'] for x in xs) / n,
-            'how': {k: v / n for k, v in how.items()}}
+            'how': {k: v / n for k, v in how.items()}, 'paris': pool_added([x['added'] for x in xs if 'added' in x])}
+
+
+def pool_added(rows):
+    t = collections.Counter()
+    for r in rows: t.update(r)
+    if not t['n']: return {}
+    return {'trains': t['n'], 'over1': t['n1'] / t['n'], 'over5': t['n5'] / t['n'], 'over15': t['n15'] / t['n'], 'mean_over1': t['m1'] / t['n1'] if t['n1'] else 0.0,
+            'per_train': t['m1'] / t['n']}
 
 
 def by(days, key):
@@ -457,19 +519,24 @@ def main():
     CTX.update(w=w, draws=draws, plain=plain, trains=plain['trains'], lab=plain['lab'])
     import multiprocessing as mp
     seeds = list(range(1, N_DAYS + 1)); res = {}
-    for tag, ex in (('plain', False), ('extra', True)):
-        if ex: CTX['extra'] = setup_world(True)         # the drawing with one more TGV platform track per level; the workers fork it
+    for tag, (ex, mx) in [(k, v) for k, v in LAYOUTS.items() if k in os.environ.get('LAYOUTS', ','.join(LAYOUTS)).split(',')]:
+        CTX[tag] = setup_world(ex, mx)                  # the drawing of this layout; the workers fork it
         days = []
         with mp.get_context('fork').Pool(int(os.environ.get('JOBS', os.cpu_count() or 1))) as pool:
-            for j, d in enumerate(pool.imap_unordered(one_day, [(s, ex) for s in seeds], chunksize=2)):
+            for j, d in enumerate(pool.imap_unordered(one_day, [(s, tag) for s in seeds], chunksize=2)):
                 days.append(d)
                 if (j + 1) % 100 == 0: print(tag, j + 1, flush=True)
         res[tag] = days
-    L.setup()
-    out = {'params': {'days': N_DAYS, 'hours': HOURS, 'short': SHORT, 'xover_set': XOVER_SET, 'approach_single': APPROACH_SINGLE, 'single_min': SINGLE_MIN,
+    L.setup(); setup_world(False, False)
+    out = {'params': {'days': N_DAYS, 'hours': HOURS, 'short': SHORT, 'short_ter': SHORT_TER[SHORT[0]], 'xover_set': XOVER_SET, 'xover_turn': XOVER_TURN, 'approach_single': APPROACH_SINGLE, 'single_min': SINGLE_MIN,
                       'weight_train': WEIGHT_TRAIN, 'lost_min': LOST_MIN, 'back': BACK, 'gap': GAP, 'swaps': SWAPS, 'rules': RULES, 'max_wait': MAX_WAIT},
-           'causes': cs, 'trains_over15': n15, 'library': [dict(k, weight=w[k['id']]) for k in LIBRARY], 'summary': {}, 'by_kind': {}, 'by_count': {}, 'examples': []}
+           'causes': cs, 'trains_over15': n15, 'library': [dict(k, weight=w[k['id']]) for k in LIBRARY], 'summary': {}, 'by_kind': {}, 'by_count': {}, 'examples': [],
+           'layouts': layout_costs(), 'today': today()}
+    import nordest as N
+    tpl = sum(1 for t in plain['trains'] if t['kind'] == 'tgv') * 2 / 6.0 / HOURS     # TGVs an hour on each level (two stops, six levels)
+    out['params'].update(tgv_per_level=tpl, clear_min=N.CLEAR_MIN, taken3=tpl * (SHORT[0] + N.CLEAR_MIN) / (3 * 60.0), taken3_timed=tpl * (N.STOP_MIN + N.CLEAR_MIN) / (3 * 60.0))
     for tag, days in res.items():
+        out.setdefault('ordinary', {})[tag] = pool_added([d['ordinary'] for d in days])
         out['summary'][tag] = {t: summarise(days, t) for t in ('fcfs', 'dispatch')}
         g = by([d for d in days if len(d['items']) == 1], lambda d: d['items'][0]['kind'])
         out['by_kind'][tag] = {k: {t: summarise(v, t) for t in ('fcfs', 'dispatch')} for k, v in g.items()}
@@ -477,7 +544,8 @@ def main():
         out['by_count'][tag] = {k: {t: summarise(v, t) for t in ('fcfs', 'dispatch')} for k, v in g.items()}
         rules = collections.Counter(d['dispatch']['rule'] for d in days); out['summary'][tag]['rules'] = {k: v / len(days) for k, v in rules.items()}
     # a few days to show, worst first
-    worst = sorted(res['plain'], key=lambda d: -d['dispatch']['back_min'])[:5] + sorted(res['plain'], key=lambda d: d['seed'])[:5]
+    ex = res['both'] if 'both' in res else next(iter(res.values()))      # examples from the plan's layout
+    worst = sorted(ex, key=lambda d: -d['dispatch']['back_min'])[:5] + sorted(ex, key=lambda d: d['seed'])[:5]
     out['examples'] = worst
     json.dump(out, open(OUT, 'w'), indent=1, ensure_ascii=False)
     print(json.dumps(out['summary'], indent=1))
@@ -507,6 +575,58 @@ def solve_case(path):
             print(f"  {tr['kind']} {tr['from']}->{tr['to']} due at {tr['s1']} min {tr['a1'] / 60:.0f}: leaves Paris {dd / 60:+.1f} min, tracks {base[i][4]}/{base[i][5]} -> {got[i][4]}/{got[i][5]}")
 
 
+def fair_one(args):
+    """One ordinary day (no disruption) on one layout: for each train of the middle hours, the minutes Paris adds beyond what its own late
+    arrival explains and beyond the stop counted longer than timed (the 'mechanical' part: a TGV timed 7 minutes and counted 10 leaves 3
+    minutes after its time even on a perfect day, which is a counting choice, not a delay caused by the other trains)."""
+    seed, tag = args; c = WORLDS[tag]; tr = c['trains']; S = D.STOP_MIN
+    rng = random.Random(seed); bg = [DRAWS[t['from']][0](rng) for t in tr]
+    b = run(tr, c['need'], c['W'], bg, build(tr, c['lab'], []), order(tr, bg, 'arrival'), SHORT[0])
+    tot = dict.fromkeys(FAIR_KEYS, 0.0)
+    for i, t in enumerate(tr):
+        if not 1 <= t['h'] <= HOURS - 2: continue
+        mech = max(0, S[t['kind']] * 60 - (t['d1'] - t['a1'])) + max(0, S[t['kind']] * 60 - (t['d2'] - t['a2']))
+        tot['n'] += 1; tot['in5'] += bg[i] > 300; tot['in15'] += bg[i] > 900
+        if b[i] is None: tot['o5'] += 1; tot['o15'] += 1; tot['late_n'] += 1; tot['late15'] += 1; continue
+        a = (b[i][3] - t['d2'] - bg[i] - mech) / 60.0; out = (b[i][3] - t['d2'] - mech) / 60.0
+        tot['m'] += max(a, 0); tot['o5'] += a > 5; tot['o15'] += a > 15
+        if out > 5: tot['late_n'] += 1; tot['late_min'] += out
+        tot['late15'] += out > 15; tot['out_min'] += max(out, 0.0); tot['in_min'] += max(bg[i] / 60.0, 0.0)
+        for th in STANDBY:                              # a spare train leaves on time in the place of one more than th minutes late on arrival
+            o2 = max(a, 0.0) if bg[i] > th * 60 else max(out, 0.0)
+            tot['sb%d_min' % th] += o2; tot['sb%d_late5' % th] += o2 > 5; tot['sb%d_n' % th] += bg[i] > th * 60
+    return tag, tot
+
+
+STANDBY = (15, 30)            # minutes late on arrival beyond which a spare train is tried in the place of the late one (ASSUMPTION, a test)
+FAIR_KEYS = ('n', 'o5', 'o15', 'm', 'late_n', 'late_min', 'late15', 'in5', 'in15', 'out_min', 'in_min') + tuple('sb%d_%s' % (t, k) for t in STANDBY for k in ('min', 'late5', 'n'))
+
+
+def fair():
+    """--fair: ordinary days on each layout, with the stop length of DWELL_TGV; merged into src/data/dispatch_fair.json under that length."""
+    global WORLDS, DRAWS
+    lw = R.laws(); DRAWS = {l: R.drawer(lw[l]) for l in lw}; n_days = int(os.environ.get('FAIR_DAYS', 120))
+    tags = [t for t in LAYOUTS if t in os.environ.get('LAYOUTS', ','.join(LAYOUTS)).split(',')]
+    path = os.environ.get('OUT') or os.path.join(HERE, '..', 'src', 'data', 'dispatch_fair.json')
+    out = json.load(open(path)) if os.path.exists(path) else {'params': {'days': n_days, 'hours': HOURS}, 'by_stop': {}}
+    key = '%g' % D.STOP_MIN['tgv']; res = out['by_stop'].setdefault(key, {})
+    for tag in tags:
+        WORLDS = {tag: setup_world(*LAYOUTS[tag])}
+        tot = dict.fromkeys(FAIR_KEYS, 0.0)
+        with mp.get_context('fork').Pool(int(os.environ.get('JOBS', os.cpu_count() or 1))) as pool:
+            for _, t in pool.imap_unordered(fair_one, [(s, tag) for s in range(1, n_days + 1)]):
+                for k in tot: tot[k] += t[k]
+        n = tot['n']; res[tag] = {'over5': tot['o5'] / n, 'over15': tot['o15'] / n, 'mean': tot['m'] / n, 'leave_late5': tot['late_n'] / n,
+                                  'leave_late5_mean': tot['late_min'] / max(tot['late_n'], 1), 'leave_late15': tot['late15'] / n,
+                                  'arrive_late5': tot['in5'] / n, 'arrive_late15': tot['in15'] / n, 'leave_mean': tot['out_min'] / n, 'arrive_mean': tot['in_min'] / n,
+                                  'standby': {str(t): {'leave_mean': tot['sb%d_min' % t] / n, 'leave_late5': tot['sb%d_late5' % t] / n, 'share': tot['sb%d_n' % t] / n,
+                                                       'per_hour': tot['sb%d_n' % t] / n * len(WORLDS[tag]['trains']) / HOURS} for t in STANDBY}}
+        print(key, tag, res[tag], flush=True)
+    out['params']['days'] = n_days
+    json.dump(out, open(path, 'w'), indent=1)
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--case': solve_case(sys.argv[2])
+    elif len(sys.argv) > 1 and sys.argv[1] == '--fair': fair()
     else: main()

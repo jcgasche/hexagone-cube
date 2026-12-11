@@ -167,7 +167,7 @@ def main():
     Hh = H.hours()
     out = {'params': {'zone': ZONE, 'route_s': ROUTE, 'throat': H.THROAT[H.V_THROAT], 'v_throat': H.V_THROAT},
            'holds': {}, 'cases': {}, 'norms': NORMS, 'points': POINTS, 'track_gap': TRACK_GAP, 'tunnel_gap': TUNNEL_GAP,
-           'fan': {k: {'t4': fan(4, v['tan'], v['m']), 't5': fan(5, v['tan'], v['m'])} for k, v in (('p085', POINTS['0.085']), ('p05', POINTS['0.05']))}}
+           'fan': {k: {'t4': fan(4, v['tan'], v['m']), 't5': fan(5, v['tan'], v['m']), 't6': fan(6, v['tan'], v['m'])} for k, v in (('p085', POINTS['0.085']), ('p05', POINTS['0.05']))}}
     # the plan against those rules: minutes
     import table_timetable as TT
     ter = json.load(open(os.path.join(HERE, 'inputs', 'ter_timetable.json')))['params']

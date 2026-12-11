@@ -1,4 +1,4 @@
-<!-- en: 44972ae41b -->
+<!-- en: 2d0557d249 -->
 <div class="pz">
 <nav class="pz-dots" id="pz-dots" aria-label="Parties de la présentation"></nav>
 
@@ -132,7 +132,7 @@
   <div class="pz-in">
     <p class="pz-kicker">L’horaire</p>
     <h2 class="pz-h">Une cadence de {{ d.timetable.table.grid.params.slot | 0 }}&nbsp;minutes, à la suisse</h2>
-    <p class="pz-lead">Chaque TGV s’arrête {{ d.timetable.table.grid.params.stop | 0 }}&nbsp;minutes, aux mêmes minutes chaque heure, dans les trois gares. Chaque gare compte {{ 2 * m.tracks_per_direction | 0 }}&nbsp;voies à quai TGV, {{ m.tracks_per_direction | 0 }} par sens&nbsp;: assez pour la douzaine de TGV par heure et par sens que chaque gare reçoit aujourd’hui, et pour les {{ m.hour_full.Atlantic | 0 }} des lignes du sud à pleine capacité (la gare de Lyon reçoit une quatrième voie par sens pour son {{ m.hour_full.Southeast | 0 }}<sup>e</sup>). Voici pourquoi la cadence est de 12&nbsp;minutes, et plus bas, le maximum que les gares pourraient accueillir, plus que ce que le projet demande.</p>
+    <p class="pz-lead">Chaque TGV s’arrête {{ d.timetable.table.grid.params.stop | 0 }}&nbsp;minutes, aux mêmes minutes chaque heure, dans les trois gares. Chaque gare compte {{ 2 * m.built_per_direction | 0 }}&nbsp;voies à quai TGV, {{ m.built_per_direction | 0 }} par sens, dont une en réserve&nbsp;: {{ m.tracks_per_direction | 0 }} suffisent pour la douzaine de TGV par heure et par sens que chaque gare reçoit aujourd’hui, et pour les {{ m.hour_full.Atlantic | 0 }} des lignes du sud à pleine capacité (la gare de Lyon reçoit une quatrième voie par sens pour son {{ m.hour_full.Southeast | 0 }}<sup>e</sup>). Voici pourquoi la cadence est de 12&nbsp;minutes, et plus bas, le maximum que les gares pourraient accueillir, plus que ce que le projet demande.</p>
     <div class="pz-beat">
       <div class="pz-beat-bar" aria-hidden="true"><span style="flex: {{ d.timetable.table.grid.params.stop | 0 }}">{{ d.timetable.table.grid.params.stop | 0 }}&nbsp;min à quai</span><span class="r" style="flex: {{ d.timetable.table.grid.params.reserve | 0 }}">{{ d.timetable.table.grid.params.reserve | 0 }} de réserve</span><span class="c" style="flex: {{ d.timetable.table.grid.params.b | 0 }}">{{ d.timetable.table.grid.params.b | 0 }} pour libérer</span></div>
       <div class="pz-grid3">
