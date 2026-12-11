@@ -43,7 +43,7 @@ OUT = os.environ.get('OUT') or os.path.join(HERE, '..', 'src', 'data', 'dispatch
 
 HOURS = 5                   # hours of the timetable in a row; disruptions start in the second or third
 MAX_WAIT = 5400.0           # s
-SHORT = (D.STOP_MIN['tgv'],)        # minutes a TGV stands at a platform, late or not (model/disruption.py STOP_MIN: 10, never under 7)
+SHORT = (D.STOP_MIN['tgv'],)        # minutes a TGV stands at a platform, late or not (model/disruption.py STOP_MIN: 8, never under 7)
 SHORT_TER = {D.STOP_MIN['tgv']: D.STOP_MIN['ter']}
 XOVER_TURN = 2.0            # minutes to turn single-track working round: the single track empty, then points and route set the other way (ASSUMPTION)
 XOVER_SET = 10.0            # minutes to set up single-track working through the crossovers (authorisation, points; ASSUMPTION)
@@ -193,8 +193,8 @@ def route(world, tr, ready, stop_tgv, inc):
                 d1 = max(a1x + stop, tr['d1'] if a1x <= tr['a1'] else a1x + stop)
                 if h1: d1 = max(d1, tr['d1'] + h1)
                 while world.plat_ok((s1, 'in', t1), a1x, d1 + cl) and d1 <= a1x + stop + h1 + 1800:
-                    if world.tunnel_ok(key_tun, d1, k) and world.fan_ok(s1, 'in', 'dep', d1, s2, k, t1):
-                        a2 = d1 + (tr['a2'] - tr['d1']) + inc.get('slow', 0.0) + world.slow_extra(key_tun, d1) + world.dis['single_extra'](key_tun, d1)
+                    a2 = d1 + D.run_time(tr, d1) + inc.get('slow', 0.0) + world.slow_extra(key_tun, d1) + world.dis['single_extra'](key_tun, d1)
+                    if world.tunnel_ok(key_tun, d1, k) and world.exit_ok(key_tun, d1, a2, k) and world.fan_ok(s1, 'in', 'dep', d1, s2, k, t1):
                         for t2 in o2:
                             if not world.fan_ok(s2, 'out', 'arr', a2, s1, k, t2): continue
                             d2 = max(a2 + stop, tr['d2'] if a2 <= tr['a2'] else a2 + stop)
@@ -534,7 +534,8 @@ def main():
            'layouts': layout_costs(), 'today': today()}
     import nordest as N
     tpl = sum(1 for t in plain['trains'] if t['kind'] == 'tgv') * 2 / 6.0 / HOURS     # TGVs an hour on each level (two stops, six levels)
-    out['params'].update(tgv_per_level=tpl, clear_min=N.CLEAR_MIN, taken3=tpl * (SHORT[0] + N.CLEAR_MIN) / (3 * 60.0), taken3_timed=tpl * (N.STOP_MIN + N.CLEAR_MIN) / (3 * 60.0))
+    out['params'].update(tgv_per_level=tpl, clear_min=D.CLEAR_COUNT, clear_timed=N.CLEAR_MIN, taken3=tpl * (SHORT[0] + D.CLEAR_COUNT) / (3 * 60.0), taken3_timed=tpl * (N.STOP_MIN + N.CLEAR_MIN) / (3 * 60.0),
+                         fast_vmax=D.FAST_VMAX, fast_vt=D.FAST_VT, fast={'-'.join(sorted(p)): {k: D.fast_run(*sorted(p), k) / 60.0 for k in ('tgv', 'ter')} for p in (('NE', 'MP'), ('NE', 'LY'), ('MP', 'LY'))})
     for tag, days in res.items():
         out.setdefault('ordinary', {})[tag] = pool_added([d['ordinary'] for d in days])
         out['summary'][tag] = {t: summarise(days, t) for t in ('fcfs', 'dispatch')}
@@ -577,7 +578,7 @@ def solve_case(path):
 
 def fair_one(args):
     """One ordinary day (no disruption) on one layout: for each train of the middle hours, the minutes Paris adds beyond what its own late
-    arrival explains and beyond the stop counted longer than timed (the 'mechanical' part: a TGV timed 7 minutes and counted 10 leaves 3
+    arrival explains and beyond the stop counted longer than timed (the 'mechanical' part: a TGV timed 7 minutes and counted 8 leaves 1
     minutes after its time even on a perfect day, which is a counting choice, not a delay caused by the other trains)."""
     seed, tag = args; c = WORLDS[tag]; tr = c['trains']; S = D.STOP_MIN
     rng = random.Random(seed); bg = [DRAWS[t['from']][0](rng) for t in tr]
@@ -609,6 +610,8 @@ def fair():
     tags = [t for t in LAYOUTS if t in os.environ.get('LAYOUTS', ','.join(LAYOUTS)).split(',')]
     path = os.environ.get('OUT') or os.path.join(HERE, '..', 'src', 'data', 'dispatch_fair.json')
     out = json.load(open(path)) if os.path.exists(path) else {'params': {'days': n_days, 'hours': HOURS}, 'by_stop': {}}
+    out['params'].update(fast_vmax=D.FAST_VMAX, fast_vt=D.FAST_VT, clear_min=D.CLEAR_COUNT,
+                         fast={'-'.join(sorted(p)): {k: D.fast_run(*sorted(p), k) / 60.0 for k in ('tgv', 'ter')} for p in (('NE', 'MP'), ('NE', 'LY'), ('MP', 'LY'))})
     key = '%g' % D.STOP_MIN['tgv']; res = out['by_stop'].setdefault(key, {})
     for tag in tags:
         WORLDS = {tag: setup_world(*LAYOUTS[tag])}

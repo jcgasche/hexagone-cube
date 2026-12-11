@@ -12,9 +12,10 @@ model/ter_timetable.py).
    one of a through station with no reserve tracks to park a late train: first come, first served. Every train, on time or late, in the
    order it reaches Paris, takes the earliest time at which its whole path is free: the approach tunnel, a platform track of its kind on
    its level of the first station (a TER may take a free TGV place at Nord-Est), the crossings of the fans of points, the tunnel to the
-   second station, a platform track there, its fans, the approach tunnel out. A late train may shorten its stops to STOP_MIN; a train on
-   time keeps its departure unless a train ahead holds its path. What each train waits beyond its own delay is the delay Paris adds (it is
-   negative when a late train wins time back by shortening its stops). The other rule, 'protect' (trains on time first, late trains in
+   second station, a platform track there, its fans, the approach tunnel out. Every train stands STOP_MIN, never less; a late train may
+   run between the two stations faster than timed, down to its fastest run (fast_run), if it keeps its spacing to the trains in the
+   tunnel; a train on time keeps its departure unless a train ahead holds its path. What each train waits beyond its own delay is the
+   delay Paris adds (it is negative when a late train wins time back in the tunnel). The other rule, 'protect' (trains on time first, late trains in
    the paths left), is run too for comparison: it delays the late trains far more and is not retained.
 2. Disrupted days (counted from the timetable, no drawing of chance): a line beyond Paris closed; a tunnel of the triangle closed. With
    one level per direction, no train can turn back inside a station: a train that cannot go on runs out to the yard beyond the mouth
@@ -101,13 +102,21 @@ def trains_of(hour, n_hours):
 class World:
     """What the trains already placed hold: tunnel tracks (times and kinds), platform tracks (busy intervals), fans (holds)."""
     def __init__(self, need, W):
-        self.need, self.W = need, W; self.tun = {}; self.plat = {}; self.fan = {}
+        self.need, self.W = need, W; self.tun = {}; self.plat = {}; self.fan = {}; self.tex = {}
 
     def tunnel_ok(self, key, t, kind):
         tab = self.need[key]
         for (u, k) in self.tun.get(key, []):
             if u <= t and t - u < tab[k + '_' + kind]['s'] - 1e-6: return False
             if u > t and u - t < tab[kind + '_' + k]['s'] - 1e-6: return False
+        return True
+
+    def exit_ok(self, key, t0, t1, kind):
+        """A train entering the tunnel `key` at t0 and leaving it at t1 keeps, at the exit too, the least spacing to every train in it."""
+        tab = self.need[key]
+        for (u, e, k) in self.tex.get(key, []):
+            if u <= t0 and t1 - e < tab[k + '_' + kind]['s'] - 1e-6: return False
+            if u > t0 and e - t1 < tab[kind + '_' + k]['s'] - 1e-6: return False
         return True
 
     def plat_ok(self, key, a, d):
@@ -128,6 +137,7 @@ class World:
     def place(self, tr, dt, trk1, trk2):
         a1, d1, a2, d2 = tr['a1'] + dt, tr['d1'] + dt, tr['a2'] + dt, tr['d2'] + dt; k = tr['kind']
         for key, t in self.keys(tr, a1, d1, d2): self.tun.setdefault(key, []).append((t, k))
+        self.tex.setdefault(L.TRACK_FROM[(tr['s1'], tr['s2'])], []).append((d1, a2, k))
         for st, half, a, d, trk in ((tr['s1'], 'in', a1, d1, trk1), (tr['s2'], 'out', a2, d2, trk2)):
             self.plat.setdefault((st, half, trk), []).append((a, d + clear(k)))
         for st, half, move, t, stem, trk in self.moves(tr, a1, d1, a2, d2, trk1, trk2):
@@ -154,9 +164,49 @@ class World:
         return True
 
 
+CLEAR_COUNT = float(os.environ.get('CLEAR_MIN', 2.0))
+# minutes from a departure to the next arrival at the stop on the same platform track, as counted in these runs: the leaving train's tail
+# clears the platform and its overlap in 48 s (400 m set, 0.4 m/s2, 60 km/h over the points: model/headway.py), the route is set again in
+# 10 s, and the next train runs in from the platform's entry signal in 41 s (already rolling at 60 km/h) to 80 s (held at the signal before
+# the points): 1.6 to 2.3 minutes, so 2 (the timetable's place keeps 3: model/table_timetable.py G_B).
+
+
+def clear_physics():
+    """Minutes from a departure to the next arrival at the stop on the same platform track, from the train runs of model/headway.py:
+    the leaving TGV's tail clears the platform and the overlap, the route is set again (T_SYS), and the next train runs in to its stop,
+    either already rolling at the speed over the points (least) or from rest at the signal before the points (most)."""
+    acc, brk = H.PERF['central']['tgv']; Lt = H.LEN['tgv']; vt = H.V_THROAT / 3.6
+    leave = H.profile(Lt + H.OVERLAP + 5, acc, brk, 0.0, 99.0, [(0, Lt + H.OVERLAP + 5, vt)])['t'][int(Lt + H.OVERLAP)]
+    best = H.profile(Lt, acc, brk, vt, 0.0, [(0, Lt, vt)])['t'][-1]
+    worst = H.profile(Lt + H.THROAT[H.V_THROAT], acc, brk, 0.0, 0.0, [(0, Lt + H.THROAT[H.V_THROAT], vt)])['t'][-1]
+    return [(leave + H.T_SYS + best) / 60.0, (leave + H.T_SYS + worst) / 60.0]
+
+
 def clear(kind):
-    """Seconds a platform track stays empty after a departure: TGV 3 minutes (the plan's clearing), TER as model/ter_timetable.py."""
-    return 60.0 * (TT.G_B if kind == 'tgv' else TER_GAP)
+    """Seconds a platform track stays empty after a departure (CLEAR_COUNT); regional trains as model/ter_timetable.py if shorter."""
+    return 60.0 * (CLEAR_COUNT if kind == 'tgv' else min(CLEAR_COUNT, TER_GAP))
+
+
+FAST_VMAX = float(os.environ.get('FAST_VMAX', 100))     # km/h, the most a late train runs between two stations (the tunnels as drawn)
+FAST_VT = int(os.environ.get('FAST_VT', 60))            # km/h over the points (model/headway.py THROAT: 60 or 80)
+_FAST = {}
+
+
+def fast_run(s1, s2, kind):
+    """Seconds of the fastest run from a stop at s1 to a stop at s2 (model/headway.py: the drawn tunnel, the train's acceleration and
+    braking, FAST_VT over the points, FAST_VMAX in the tunnel), with no regularity margin: what a late train may win back on the timed 6
+    minutes. A train never runs faster than needed to be on time."""
+    key = (frozenset((s1, s2)), kind)
+    if key not in _FAST:
+        km = H.TUBES[H.BETWEEN[frozenset((s1, s2))]]
+        _FAST[key] = H.between(kind, km, 'central', FAST_VT, FAST_VMAX / 3.6)[0]['t'][-1]
+    return _FAST[key]
+
+
+def run_time(tr, d1):
+    """Seconds from d1 to the arrival at the second station: the timed run, or less for a late train, down to the fastest run."""
+    timed = tr['a2'] - tr['d1']
+    return max(min(timed, fast_run(tr['s1'], tr['s2'], tr['kind'])), tr['a2'] - d1)
 
 
 LAYOUT = os.environ.get('STATION_LAYOUT', 'both')     # the platforms of each level (model/dispatch.py LAYOUTS). The plan, as drawn ('both', Charles's
@@ -193,10 +243,10 @@ def options(st, half, kind):
     return tg if kind == 'tgv' else te + (tg if st in SHARE else [])
 
 
-STOP_MIN = {'tgv': float(os.environ.get('DWELL_TGV', 10)), 'ter': float(os.environ.get('DWELL_TER', 6))}
-# minutes a train actually stands at a platform, at least: a TGV is timed 7 minutes, the absolute minimum to get off and on, and at the peak
-# it may take longer, so every TGV is counted 9 minutes, its whole place but the 3 minutes of clearing (Charles, 11 Dec 2026: "realistic,
-# the worst realistic numbers"; 10 tried as a check); a regional train timed 5 is counted 6. A train never leaves before its time.
+STOP_MIN = {'tgv': float(os.environ.get('DWELL_TGV', 8)), 'ter': float(os.environ.get('DWELL_TER', 6))}
+# minutes a train actually stands at a platform, at least: a TGV is timed 7 minutes, the absolute minimum to get off and on, and is counted
+# 8, one minute of margin (Charles, 11 Dec 2026); a regional train timed 5 is counted 6. With CLEAR_COUNT this leaves 2 minutes of each
+# 12-minute place free, where a train may stay longer if it must. A train never leaves before its time.
 
 
 def route(world, tr, ready, max_wait):
@@ -215,8 +265,8 @@ def route(world, tr, ready, max_wait):
                 if not world.fan_ok(s1, 'in', 'arr', a1, tr['from'], k, t1): continue
                 d1 = max(a1 + stop1, tr['d1'] if a1 <= tr['a1'] else a1 + stop1)   # a train on time keeps its departure
                 while world.plat_ok((s1, 'in', t1), a1, d1 + cl) and d1 <= a1 + stop1 + 1800:
-                    if world.tunnel_ok(key_tun, d1, k) and world.fan_ok(s1, 'in', 'dep', d1, s2, k, t1):
-                        a2 = d1 + run
+                    a2 = d1 + run_time(tr, d1)
+                    if world.tunnel_ok(key_tun, d1, k) and world.exit_ok(key_tun, d1, a2, k) and world.fan_ok(s1, 'in', 'dep', d1, s2, k, t1):
                         for t2 in o2:
                             if not world.fan_ok(s2, 'out', 'arr', a2, s1, k, t2): continue
                             d2 = max(a2 + stop2, tr['d2'] if a2 <= tr['a2'] else a2 + stop2)
@@ -232,6 +282,7 @@ def route(world, tr, ready, max_wait):
 def put(world, tr, a1, d1, a2, d2, t1, t2):
     k = tr['kind']; s1, s2 = tr['s1'], tr['s2']
     for key, t in ((L.TRACK_INTO[(s1, tr['from'])], a1), (L.TRACK_FROM[(s1, s2)], d1), (L.TRACK_FROM[(s2, tr['to'])], d2)): world.tun.setdefault(key, []).append((t, k))
+    world.tex.setdefault(L.TRACK_FROM[(s1, s2)], []).append((d1, a2, k))
     for st, half, a, d, trk in ((s1, 'in', a1, d1, t1), (s2, 'out', a2, d2, t2)): world.plat.setdefault((st, half, trk), []).append((a, d + clear(k)))
     for st, half, move, t, stem, trk in World.moves(tr, a1, d1, a2, d2, t1, t2):
         pos, side = L.side_rank(st, half); w = world.W['%s %s %s %s' % (st, move, stem, k)]
@@ -338,7 +389,7 @@ def main():
     need = L.need_table('rule', 'rule'); W = L.windows('rule', 'rule')
     mu, sig = lognormal_fit(); hour = Hh['full']; trains = trains_of(hour, HOURS)
     out = {'params': {'sncf': SNCF, 'small': SMALL, 'threshold': THRESHOLD, 'days': DAYS, 'hours': HOURS, 'step': STEP, 'mu': mu, 'sigma': sig,
-                      'yards': YARDS, 'turn_min': TURN_MIN, 'yard_kmh': YARD_KMH, 'stop_min': STOP_MIN, 'layout': LAYOUT, 'batch': BATCH, 'xover_kmh': XOVER_KMH, 'case': 'rule', 'hour': 'full', 'trains_per_hour': len(trains) // HOURS},
+                      'yards': YARDS, 'turn_min': TURN_MIN, 'yard_kmh': YARD_KMH, 'stop_min': STOP_MIN, 'clear_min': CLEAR_COUNT, 'clear_physics': clear_physics(), 'fast_vmax': FAST_VMAX, 'fast_vt': FAST_VT, 'layout': LAYOUT, 'batch': BATCH, 'xover_kmh': XOVER_KMH, 'case': 'rule', 'hour': 'full', 'trains_per_hour': len(trains) // HOURS},
            'cases': {}}
     cases = {'normal': (1.0, SMALL), 'more_small': (1.0, 0.40), 'bad_day': (2.0, 0.40), 'very_bad_day': (3.0, 0.50)}
     for name, (scale, small) in cases.items():
