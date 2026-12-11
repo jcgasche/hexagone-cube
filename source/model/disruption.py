@@ -209,23 +209,29 @@ def run_time(tr, d1):
     return max(min(timed, fast_run(tr['s1'], tr['s2'], tr['kind'])), tr['a2'] - d1)
 
 
-LAYOUT = os.environ.get('STATION_LAYOUT', 'both')     # the platforms of each level (model/dispatch.py LAYOUTS). The plan, as drawn ('both', Charles's
-# choice of 11 Dec 2026): four TGV tracks a level (five at Gare de Lyon, one shared with regional trains), every track 400 m and open to every
-# train. 'extra': the same, each kind on its own tracks; 'mixed': one TGV track fewer, open to every train; 'plain': one fewer, each kind its own.
+LAYOUT = os.environ.get('STATION_LAYOUT', 'mixed')    # the platforms of each level (model/dispatch.py LAYOUTS). The plan, as drawn ('mixed', Charles's
+# choice of 11 Dec 2026): three TGV tracks a level (four at Gare de Lyon, one shared with regional trains), every track 400 m and open to every
+# train. 'plain': the same, each kind on its own tracks. 'extra' and 'both' (a fourth TGV track a level, tried in annex I1) need the drawing of
+# 11 Dec 2026 with four TGV tracks a level (commit c8c630c: model/stations_spec.py 'five' and 'four').
 MIXED = False
+TGV_PER_LEVEL = {'plain': 3, 'mixed': 3, 'extra': 4, 'both': 4}
 
 
 def apply_layout(layout=None):
-    """After L.setup(): one TGV platform track fewer on each level than drawn ('plain', 'mixed'), and every track open to every train
-    ('mixed', 'both')."""
+    """After L.setup(): as many TGV platform tracks a level as the layout has (the drawn ones beyond are taken out), and every track open to
+    every train ('mixed', 'both')."""
     global MIXED
-    layout = layout or LAYOUT
-    if layout in ('plain', 'mixed'):
-        for st in ('NE', 'MP', 'LY'):
-            for lv in L.DRAW[st]['levels'].values():
-                if 'tracks' in lv:
-                    tr = list(lv['tracks']); i = max(i for i, t in enumerate(tr) if t == 'TGV') if tr[0] != 'TGV' else tr.index('TGV')
-                    del tr[i]; lv['tracks'] = tr
+    layout = layout or LAYOUT; want = TGV_PER_LEVEL[layout]
+    for st in ('NE', 'MP', 'LY'):
+        for lv in L.DRAW[st]['levels'].values():
+            if 'tracks' in lv:
+                tr = list(lv['tracks'])
+                if tr.count('TGV') < want:
+                    raise ValueError('layout %r needs %d TGV tracks a level; the stations are drawn with %d' % (layout, want, tr.count('TGV')))
+                while tr.count('TGV') > want:
+                    i = max(i for i, t in enumerate(tr) if t == 'TGV') if tr[0] != 'TGV' else tr.index('TGV')
+                    del tr[i]
+                lv['tracks'] = tr
     MIXED = layout in ('mixed', 'both')
     return layout
 

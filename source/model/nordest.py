@@ -535,9 +535,9 @@ RESERVE_MIN = 2.0                       # minutes the track stays held after the
 UTIL = (STOP_MIN + CLEAR_MIN) / (STOP_MIN + RESERVE_MIN + CLEAR_MIN)      # share of each 12-minute place used by the stop and the clearing time
 PER_TRACK = 60 * UTIL / (STOP_MIN + CLEAR_MIN)                             # trains a platform track takes an hour: 5, one every 12 minutes
 TRACKS_PER_DIRECTION = 3                # TGV platform tracks each way that the timetable's hour uses at every station (ASSUMPTION: two would do on paper, the third takes late trains)
-RESERVE_TRACKS = 1                      # one more TGV platform track each way at every station, which the timetable leaves free: with every stop counted at
-# its worst realistic 9 minutes, three tracks are 93 % taken and delays spread; the fourth, and every platform track 400 m long and open to every
-# train, keep a disrupted hour within reach of normal (annex I1, model/dispatch.py; Charles's choice of 11 December 2026)
+RESERVE_TRACKS = 0                      # no TGV platform track left free by the timetable: with every platform track 400 m long and open to every train, three
+# TGV tracks a level keep Paris from becoming a bottleneck (annex I1, model/dispatch.py). A fourth was tried: better on bad days, not crucial, and its
+# cost is to confirm with civil engineers (Charles's choice of 11 December 2026)
 BUILT_PER_DIRECTION = TRACKS_PER_DIRECTION + RESERVE_TRACKS
 
 
@@ -561,7 +561,7 @@ def service(H=HOUR_TODAY):
         key = {'Paris Nord-Est': 'nordest', 'Gare de Lyon': 'lyon', 'Montparnasse': 'montparnasse'}[n]
         out[key + '_stops'] = 2 * sd                                        # both directions together
         out[key + '_tracks_calc'] = 2 * math.ceil(sd / PER_TRACK - 1e-9)   # what the rule asks for, by direction
-        out[key + '_load'] = sd / (LAYOUT['stations'][n]['hs'] / 2 - RESERVE_TRACKS)   # trains an hour on each track the hour uses (the reserve track left out; Gare de Lyon: 4 each way)
+        out[key + '_load'] = sd / (LAYOUT['stations'][n]['hs'] / 2 - RESERVE_TRACKS)   # trains an hour on each track the hour uses (Gare de Lyon: 4 each way)
     return out
 
 
@@ -601,15 +601,15 @@ TUNNEL_KM = {k: sum(LINK_KM if c == 'link' else (TGV_KM if k == 'tgv' else CORRI
 ROUTE_KM = sum(CORRIDOR_KM.values())
 TER_CORRIDORS = ['north', 'east', 'nelyon', 'nemont', 'southeast', 'atlantic']               # version 4.1: regional express trains run in the TGV tunnels, all but the link
 FEE_KM = sum(v for k, v in TUNNEL_KM.items() if k != 'tgv') + sum(TGV_KM[c] for c in TER_CORRIDORS)   # km of tunnel used by regional and suburban trains (authority fee; ASSUMPTION: TGV tunnel km count when regional trains use them)
-# stations: TGV tracks by direction from the service rule (3 each way) and one reserve (RESERVE_TRACKS): 4 each way, 5 at Gare de Lyon where the
-# fifth is shared with the regional trains; regional express and suburban tracks from the platform rule of each line (ASSUMPTION)
+# stations: TGV tracks by direction from the service rule (3 each way; 4 at Gare de Lyon, where the fourth is shared with the regional trains);
+# regional express and suburban tracks from the platform rule of each line (ASSUMPTION)
 # junctions: TGV 4 (where north and east meet, where the two southern sides part, the two ends of the link), regional express 1 (north and east meet)
 # portals and tie-ins to existing lines: TGV 4, regional express 3 (north, east, Atlantic), line N 2 (east, Atlantic), line H 2 (north, west of Saint-Lazare)
 JUNCTIONS = {'tgv': 4, 'ter': 0, 'n': 0, 'h': 0}      # version 4.1: no regional express tunnel, so no junction or portal of its own
 PORTALS = {'tgv': 4, 'ter': 0, 'n': 2, 'h': 2}
 LAYOUT = {'tunnels': TUNNEL_KM, 'junctions': JUNCTIONS, 'portals': PORTALS, 'halls': ['Nord', 'Est', 'Lyon', 'Montparnasse'],
-          'stations': {'Paris Nord-Est': {'hs': 8, 'ter': 4, 'sub': 6}, 'Gare de Lyon': {'hs': 10, 'ter': 0, 'sub': 0},
-                       'Montparnasse': {'hs': 8, 'ter': 4, 'sub': 2}, 'Saint-Lazare': {'hs': 0, 'ter': 0, 'sub': 4},
+          'stations': {'Paris Nord-Est': {'hs': 6, 'ter': 4, 'sub': 6}, 'Gare de Lyon': {'hs': 8, 'ter': 0, 'sub': 0},
+                       'Montparnasse': {'hs': 6, 'ter': 4, 'sub': 2}, 'Saint-Lazare': {'hs': 0, 'ter': 0, 'sub': 4},
                        'Châtelet-Les Halles': {'hs': 0, 'ter': 0, 'sub': 2}}}
 # suburban tracks by line: every suburban stop is a stop in passing, one RER G track each way, two RER F tracks each way (REG_PLATFORMS; ASSUMPTION)
 SUB_TRACKS = {'Paris Nord-Est': {'n': 2, 'h': 4}, 'Montparnasse': {'n': 2}, 'Saint-Lazare': {'h': 4}, 'Châtelet-Les Halles': {'n': 2}}

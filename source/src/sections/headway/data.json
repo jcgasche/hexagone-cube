@@ -498,18 +498,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.25435236992740895,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 87.887285718382,
-        "spare": 62.112714281618,
+        "spare": 32.112714281618,
         "first": "ter",
         "second": "tgv",
-        "minute": 32.5,
+        "minute": 33.0,
         "place": "end"
        },
        "most": 39.31553695707241
@@ -528,12 +528,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 89.29556704560872,
-        "spare": 30.70443295439128,
+        "need": 80.54234675482573,
+        "spare": 39.45765324517427,
         "first": "ter",
-        "second": "tgv",
-        "minute": 13.0,
-        "place": "end"
+        "second": "ter",
+        "minute": 10.0,
+        "place": "start"
        },
        "most": 41.10472246098992
       },
@@ -551,11 +551,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 91.73248065946083,
-        "spare": 28.267519340539167,
-        "first": "tgv",
+        "need": 80.54234675482573,
+        "spare": 39.45765324517427,
+        "first": "ter",
         "second": "ter",
-        "minute": 11.0,
+        "minute": 14.0,
         "place": "start"
        },
        "most": 41.10472246098992
@@ -746,11 +746,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 91.11951008695767,
-        "spare": 28.880489913042325,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 28.0,
+        "need": 100.69040546021856,
+        "spare": 19.309594539781443,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 42.0,
         "place": "end"
        },
        "most": 37.53716266158899
@@ -762,18 +762,18 @@
        "trains": 8,
        "tgv": 4,
        "ter": 4,
-       "gap_min": 120,
+       "gap_min": 150,
        "taken": 0.19142137846658885,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 120,
-        "need": 91.73689386510421,
-        "spare": 28.263106134895793,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 16.0,
+        "gap": 150,
+        "need": 80.54234675482573,
+        "spare": 69.45765324517427,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 29.5,
         "place": "start"
        },
        "most": 41.79261514092763
@@ -854,18 +854,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.25435236992740895,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 87.887285718382,
-        "spare": 62.112714281618,
+        "spare": 32.112714281618,
         "first": "ter",
         "second": "tgv",
-        "minute": 36.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 39.31553695707241
@@ -884,12 +884,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 80.54234675482573,
-        "spare": 39.45765324517427,
+        "need": 89.29556704560872,
+        "spare": 30.70443295439128,
         "first": "ter",
-        "second": "ter",
-        "minute": 54.0,
-        "place": "start"
+        "second": "tgv",
+        "minute": 37.0,
+        "place": "end"
        },
        "most": 41.10472246098992
       },
@@ -907,12 +907,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 91.73248065946083,
-        "spare": 28.267519340539167,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 15.0,
-        "place": "start"
+        "need": 89.29556704560872,
+        "spare": 30.70443295439128,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 41.0,
+        "place": "end"
        },
        "most": 41.10472246098992
       },
@@ -1027,7 +1027,7 @@
        "spare": 17.62162845051553,
        "first": "ter",
        "second": "tgv",
-       "minute": 2.0,
+       "minute": 6.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",
@@ -1060,7 +1060,7 @@
         "spare": 17.62162845051553,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end"
        },
        "most": 36.422669728097404
@@ -1129,7 +1129,7 @@
         "spare": 28.263106134895793,
         "first": "tgv",
         "second": "ter",
-        "minute": 40.0,
+        "minute": 4.0,
         "place": "start"
        },
        "most": 41.49303962160648
@@ -1187,19 +1187,19 @@
        "trains": 11,
        "tgv": 7,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.2804690083007953,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
-        "need": 87.887285718382,
-        "spare": 62.112714281618,
-        "first": "ter",
-        "second": "tgv",
-        "minute": 12.5,
-        "place": "end"
+        "gap": 120,
+        "need": 94.01989814419069,
+        "spare": 25.98010185580931,
+        "first": "tgv",
+        "second": "ter",
+        "minute": 7.0,
+        "place": "start"
        },
        "most": 39.220019590195875
       },
@@ -1234,7 +1234,7 @@
        "tgv": 8,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.4679472005402235,
+       "taken": 0.46940317275139837,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -1244,10 +1244,10 @@
         "spare": 28.267519340539167,
         "first": "tgv",
         "second": "ter",
-        "minute": 19.0,
+        "minute": 11.0,
         "place": "start"
        },
-       "most": 40.60287138819375
+       "most": 40.476931352278335
       },
       {
        "tube": "nemont",
@@ -1267,7 +1267,7 @@
         "spare": 28.267519340539167,
         "first": "tgv",
         "second": "ter",
-        "minute": 31.0,
+        "minute": 7.0,
         "place": "start"
        },
        "most": 40.7709812446894
@@ -1303,7 +1303,7 @@
        "tgv": 10,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.5009259818747417,
+       "taken": 0.5009259818747418,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -1316,7 +1316,7 @@
         "minute": 0.0,
         "place": "start"
        },
-       "most": 41.92236130656749
+       "most": 41.92236130656748
       },
       {
        "tube": "southeast",
@@ -1326,7 +1326,7 @@
        "tgv": 15,
        "ter": 4,
        "gap_min": 120,
-       "taken": 0.542524010428075,
+       "taken": 0.5425240104280751,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -1336,10 +1336,10 @@
         "spare": 18.54424388392127,
         "first": "ter",
         "second": "tgv",
-        "minute": 6.0,
+        "minute": 2.0,
         "place": "end"
        },
-       "most": 35.02149146359103
+       "most": 35.021491463591026
       },
       {
        "tube": "southeast",
@@ -1799,18 +1799,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.21278998408339173,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 74.93515631618988,
-        "spare": 75.06484368381012,
+        "spare": 45.064843683810125,
         "first": "ter",
         "second": "tgv",
-        "minute": 32.5,
+        "minute": 33.0,
         "place": "end"
        },
        "most": 46.99469311525974
@@ -1829,11 +1829,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 78.97403502885089,
-        "spare": 41.02596497114911,
+        "need": 64.84536038949932,
+        "spare": 55.15463961050068,
         "first": "ter",
-        "second": "tgv",
-        "minute": 13.0,
+        "second": "ter",
+        "minute": 10.0,
         "place": "end"
        },
        "most": 49.569751553139916
@@ -1852,12 +1852,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 72.75881469845055,
-        "spare": 47.24118530154945,
-        "first": "tgv",
+        "need": 64.84536038949932,
+        "spare": 55.15463961050068,
+        "first": "ter",
         "second": "ter",
-        "minute": 11.0,
-        "place": "start"
+        "minute": 14.0,
+        "place": "end"
        },
        "most": 49.569751553139916
       },
@@ -2047,11 +2047,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 82.11951008695733,
-        "spare": 37.880489913042666,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 28.0,
+        "need": 91.69040546021822,
+        "spare": 28.309594539781784,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 42.0,
         "place": "end"
        },
        "most": 41.42456417019415
@@ -2063,18 +2063,18 @@
        "trains": 8,
        "tgv": 4,
        "ter": 4,
-       "gap_min": 120,
+       "gap_min": 150,
        "taken": 0.14404583947391242,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 120,
-        "need": 72.76322790409392,
-        "spare": 47.236772095906076,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 16.0,
+        "gap": 150,
+        "need": 56.87802762242726,
+        "spare": 93.12197237757275,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 29.5,
         "place": "start"
        },
        "most": 55.537876201199474
@@ -2155,18 +2155,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.21278998408339173,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 74.93515631618988,
-        "spare": 75.06484368381012,
+        "spare": 45.064843683810125,
         "first": "ter",
         "second": "tgv",
-        "minute": 36.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 46.99469311525974
@@ -2185,11 +2185,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 64.84536038949932,
-        "spare": 55.15463961050068,
+        "need": 78.97403502885089,
+        "spare": 41.02596497114911,
         "first": "ter",
-        "second": "ter",
-        "minute": 54.0,
+        "second": "tgv",
+        "minute": 37.0,
         "place": "end"
        },
        "most": 49.569751553139916
@@ -2208,12 +2208,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 72.75881469845055,
-        "spare": 47.24118530154945,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 15.0,
-        "place": "start"
+        "need": 78.97403502885089,
+        "spare": 41.02596497114911,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 41.0,
+        "place": "end"
        },
        "most": 49.569751553139916
       },
@@ -2328,7 +2328,7 @@
        "spare": 26.62162845051587,
        "first": "ter",
        "second": "tgv",
-       "minute": 2.0,
+       "minute": 6.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",
@@ -2361,7 +2361,7 @@
         "spare": 26.62162845051587,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end"
        },
        "most": 40.07144196901244
@@ -2430,7 +2430,7 @@
         "spare": 47.236772095906076,
         "first": "tgv",
         "second": "ter",
-        "minute": 40.0,
+        "minute": 4.0,
         "place": "start"
        },
        "most": 55.23000942079682
@@ -2488,21 +2488,21 @@
        "trains": 11,
        "tgv": 7,
        "ter": 4,
-       "gap_min": 150,
-       "taken": 0.2350860277086868,
+       "gap_min": 120,
+       "taken": 0.23508602770868675,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
-        "need": 74.93515631618988,
-        "spare": 75.06484368381012,
-        "first": "ter",
-        "second": "tgv",
-        "minute": 12.5,
-        "place": "end"
+        "gap": 120,
+        "need": 76.44295083333162,
+        "spare": 43.55704916666838,
+        "first": "tgv",
+        "second": "ter",
+        "minute": 7.0,
+        "place": "tunnel"
        },
-       "most": 46.79138146666439
+       "most": 46.791381466664404
       },
       {
        "tube": "nelyon",
@@ -2535,7 +2535,7 @@
        "tgv": 8,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.39067612739510116,
+       "taken": 0.3912219108296972,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -2545,10 +2545,10 @@
         "spare": 41.02596497114911,
         "first": "ter",
         "second": "tgv",
-        "minute": 25.0,
+        "minute": 1.0,
         "place": "end"
        },
-       "most": 48.633634531717355
+       "most": 48.56578702277974
       },
       {
        "tube": "nemont",
@@ -2568,7 +2568,7 @@
         "spare": 47.24118530154945,
         "first": "tgv",
         "second": "ter",
-        "minute": 31.0,
+        "minute": 7.0,
         "place": "start"
        },
        "most": 49.03476466987237
@@ -2637,7 +2637,7 @@
         "spare": 27.54424388392161,
         "first": "ter",
         "second": "tgv",
-        "minute": 6.0,
+        "minute": 2.0,
         "place": "end"
        },
        "most": 38.38197663093091
@@ -3100,18 +3100,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.19612331741672506,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 68.93515631618988,
-        "spare": 81.06484368381012,
+        "spare": 51.064843683810125,
         "first": "ter",
         "second": "tgv",
-        "minute": 32.5,
+        "minute": 33.0,
         "place": "end"
        },
        "most": 50.988327811893406
@@ -3130,11 +3130,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 72.97403502885089,
-        "spare": 47.02596497114911,
+        "need": 58.84536038949932,
+        "spare": 61.15463961050068,
         "first": "ter",
-        "second": "tgv",
-        "minute": 13.0,
+        "second": "ter",
+        "minute": 10.0,
         "place": "end"
        },
        "most": 54.03382356948231
@@ -3153,12 +3153,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 66.75881469845055,
-        "spare": 53.24118530154945,
-        "first": "tgv",
+        "need": 58.84536038949932,
+        "spare": 61.15463961050068,
+        "first": "ter",
         "second": "ter",
-        "minute": 11.0,
-        "place": "start"
+        "minute": 14.0,
+        "place": "end"
        },
        "most": 54.03382356948231
       },
@@ -3348,11 +3348,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 76.11951008695733,
-        "spare": 43.880489913042666,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 28.0,
+        "need": 85.69040546021822,
+        "spare": 34.309594539781784,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 42.0,
         "place": "end"
        },
        "most": 44.49665507612755
@@ -3364,18 +3364,18 @@
        "trains": 8,
        "tgv": 4,
        "ter": 4,
-       "gap_min": 120,
+       "gap_min": 150,
        "taken": 0.1307125061405791,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 120,
-        "need": 66.76322790409392,
-        "spare": 53.236772095906076,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 16.0,
+        "gap": 150,
+        "need": 50.87802762242726,
+        "spare": 99.12197237757275,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 29.5,
         "place": "start"
        },
        "most": 61.20301902402617
@@ -3456,18 +3456,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.19612331741672506,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 68.93515631618988,
-        "spare": 81.06484368381012,
+        "spare": 51.064843683810125,
         "first": "ter",
         "second": "tgv",
-        "minute": 36.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 50.988327811893406
@@ -3486,11 +3486,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 58.84536038949932,
-        "spare": 61.15463961050068,
+        "need": 72.97403502885089,
+        "spare": 47.02596497114911,
         "first": "ter",
-        "second": "ter",
-        "minute": 54.0,
+        "second": "tgv",
+        "minute": 37.0,
         "place": "end"
        },
        "most": 54.03382356948231
@@ -3509,12 +3509,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 66.75881469845055,
-        "spare": 53.24118530154945,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 15.0,
-        "place": "start"
+        "need": 72.97403502885089,
+        "spare": 47.02596497114911,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 41.0,
+        "place": "end"
        },
        "most": 54.03382356948231
       },
@@ -3629,7 +3629,7 @@
        "spare": 32.62162845051587,
        "first": "ter",
        "second": "tgv",
-       "minute": 2.0,
+       "minute": 6.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",
@@ -3662,7 +3662,7 @@
         "spare": 32.62162845051587,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end"
        },
        "most": 42.93916578564097
@@ -3731,7 +3731,7 @@
         "spare": 53.236772095906076,
         "first": "tgv",
         "second": "ter",
-        "minute": 40.0,
+        "minute": 4.0,
         "place": "start"
        },
        "most": 60.82935225056272
@@ -3789,19 +3789,19 @@
        "trains": 11,
        "tgv": 7,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.2167526943753534,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
-        "need": 68.93515631618988,
-        "spare": 81.06484368381012,
-        "first": "ter",
-        "second": "tgv",
-        "minute": 12.5,
-        "place": "end"
+        "gap": 120,
+        "need": 70.44295083333162,
+        "spare": 49.55704916666838,
+        "first": "tgv",
+        "second": "ter",
+        "minute": 7.0,
+        "place": "tunnel"
        },
        "most": 50.74908079782002
       },
@@ -3836,7 +3836,7 @@
        "tgv": 8,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.3590094607284345,
+       "taken": 0.35955524416303053,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -3846,10 +3846,10 @@
         "spare": 47.02596497114911,
         "first": "ter",
         "second": "tgv",
-        "minute": 25.0,
+        "minute": 1.0,
         "place": "end"
        },
-       "most": 52.923396395874285
+       "most": 52.84306183387209
       },
       {
        "tube": "nemont",
@@ -3869,7 +3869,7 @@
         "spare": 53.24118530154945,
         "first": "tgv",
         "second": "ter",
-        "minute": 31.0,
+        "minute": 7.0,
         "place": "start"
        },
        "most": 53.39875715442375
@@ -3905,7 +3905,7 @@
        "tgv": 10,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.34221667162610353,
+       "taken": 0.3422166716261036,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -3918,7 +3918,7 @@
         "minute": 0.0,
         "place": "start"
        },
-       "most": 61.36463165343394
+       "most": 61.36463165343393
       },
       {
        "tube": "southeast",
@@ -3938,7 +3938,7 @@
         "spare": 33.54424388392161,
         "first": "ter",
         "second": "tgv",
-        "minute": 6.0,
+        "minute": 2.0,
         "place": "end"
        },
        "most": 41.0050693181277
@@ -4401,18 +4401,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.28856635461083036,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 105.12145662121117,
-        "spare": 44.878543378788834,
+        "spare": 14.878543378788834,
         "first": "ter",
         "second": "tgv",
-        "minute": 32.5,
+        "minute": 33.0,
         "place": "end"
        },
        "most": 34.65407467023074
@@ -4431,11 +4431,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 114.55306880254798,
-        "spare": 5.446931197452017,
+        "need": 85.71813602686848,
+        "spare": 34.28186397313152,
         "first": "ter",
-        "second": "tgv",
-        "minute": 13.0,
+        "second": "ter",
+        "minute": 10.0,
         "place": "end"
        },
        "most": 35.82898272233051
@@ -4454,12 +4454,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 98.70087834316294,
-        "spare": 21.29912165683706,
-        "first": "tgv",
+        "need": 85.71813602686848,
+        "spare": 34.28186397313152,
+        "first": "ter",
         "second": "ter",
-        "minute": 11.0,
-        "place": "start"
+        "minute": 14.0,
+        "place": "end"
        },
        "most": 35.82898272233051
       },
@@ -4564,7 +4564,7 @@
       "tracks": 14,
       "close": 0,
       "close_short": 0,
-      "tracks_short": 3,
+      "tracks_short": 4,
       "tracks_over": 1,
       "spare_min": -31.416936761066978,
       "spare_share": 1.261807806342225,
@@ -4644,16 +4644,16 @@
        "ter": 4,
        "gap_min": 120,
        "taken": 0.2743516676605863,
-       "short": 0,
+       "short": 1,
        "close": 0,
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 103.45135493105784,
-        "spare": 16.548645068942164,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 28.0,
+        "need": 143.4651459634698,
+        "spare": -23.46514596346981,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 42.0,
         "place": "end"
        },
        "most": 29.159655081437986
@@ -4665,18 +4665,18 @@
        "trains": 8,
        "tgv": 4,
        "ter": 4,
-       "gap_min": 120,
+       "gap_min": 150,
        "taken": 0.20227565924864835,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 120,
-        "need": 98.70548234002572,
-        "spare": 21.294517659974275,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 16.0,
+        "gap": 150,
+        "need": 83.34261098375778,
+        "spare": 66.65738901624222,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 29.5,
         "place": "start"
        },
        "most": 39.54998851426785
@@ -4757,18 +4757,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.28856635461083036,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 105.12145662121117,
-        "spare": 44.878543378788834,
+        "spare": 14.878543378788834,
         "first": "ter",
         "second": "tgv",
-        "minute": 36.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 34.65407467023074
@@ -4787,11 +4787,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 85.71813602686848,
-        "spare": 34.28186397313152,
+        "need": 114.55306880254798,
+        "spare": 5.446931197452017,
         "first": "ter",
-        "second": "ter",
-        "minute": 54.0,
+        "second": "tgv",
+        "minute": 37.0,
         "place": "end"
        },
        "most": 35.82898272233051
@@ -4810,12 +4810,12 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 98.70087834316294,
-        "spare": 21.29912165683706,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 15.0,
-        "place": "start"
+        "need": 114.55306880254798,
+        "spare": 5.446931197452017,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 41.0,
+        "place": "end"
        },
        "most": 35.82898272233051
       },
@@ -4828,7 +4828,7 @@
        "ter": 11,
        "gap_min": 120,
        "taken": 0.6265013198396558,
-       "short": 5,
+       "short": 4,
        "close": 0,
        "close_short": 0,
        "worst": {
@@ -4930,7 +4930,7 @@
        "spare": -31.416936761066978,
        "first": "ter",
        "second": "tgv",
-       "minute": 2.0,
+       "minute": 6.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",
@@ -4963,7 +4963,7 @@
         "spare": -31.416936761066978,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end"
        },
        "most": 27.12085962441168
@@ -5032,7 +5032,7 @@
         "spare": 21.294517659974275,
         "first": "tgv",
         "second": "ter",
-        "minute": 40.0,
+        "minute": 4.0,
         "place": "start"
        },
        "most": 39.18259042419791
@@ -5090,18 +5090,18 @@
        "trains": 11,
        "tgv": 7,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.31939394377683167,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 105.12145662121117,
-        "spare": 44.878543378788834,
+        "spare": 14.878543378788834,
         "first": "ter",
         "second": "tgv",
-        "minute": 12.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 34.44022723137784
@@ -5137,7 +5137,7 @@
        "tgv": 8,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.5433503075851064,
+       "taken": 0.5453294403461925,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -5147,10 +5147,10 @@
         "spare": 5.446931197452017,
         "first": "ter",
         "second": "tgv",
-        "minute": 25.0,
+        "minute": 1.0,
         "place": "end"
        },
-       "most": 34.968232712418185
+       "most": 34.84132451741134
       },
       {
        "tube": "nemont",
@@ -5170,7 +5170,7 @@
         "spare": 21.29912165683706,
         "first": "tgv",
         "second": "ter",
-        "minute": 31.0,
+        "minute": 7.0,
         "place": "start"
        },
        "most": 35.3008437627838
@@ -5229,7 +5229,7 @@
        "tgv": 15,
        "ter": 4,
        "gap_min": 120,
-       "taken": 0.746212510269348,
+       "taken": 0.7462125102693479,
        "short": 4,
        "close": 0,
        "close_short": 0,
@@ -5239,10 +5239,10 @@
         "spare": -27.00411376553481,
         "first": "ter",
         "second": "tgv",
-        "minute": 6.0,
+        "minute": 2.0,
         "place": "end"
        },
-       "most": 25.461915658773776
+       "most": 25.46191565877378
       },
       {
        "tube": "southeast",
@@ -5702,18 +5702,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.24970245520809897,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 92.90415399604814,
-        "spare": 57.09584600395186,
+        "spare": 27.095846003951863,
         "first": "ter",
         "second": "tgv",
-        "minute": 32.5,
+        "minute": 33.0,
         "place": "end"
        },
        "most": 40.04766389527937
@@ -5732,11 +5732,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 105.12675854882099,
-        "spare": 14.873241451179013,
+        "need": 75.17917031533602,
+        "spare": 44.82082968466398,
         "first": "ter",
-        "second": "tgv",
-        "minute": 13.0,
+        "second": "ter",
+        "minute": 10.0,
         "place": "end"
        },
        "most": 40.994625784201126
@@ -5755,11 +5755,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 81.03703469172063,
-        "spare": 38.962965308279365,
-        "first": "tgv",
+        "need": 75.17917031533602,
+        "spare": 44.82082968466398,
+        "first": "ter",
         "second": "ter",
-        "minute": 11.0,
+        "minute": 14.0,
         "place": "end"
        },
        "most": 40.994625784201126
@@ -5865,7 +5865,7 @@
       "tracks": 14,
       "close": 0,
       "close_short": 0,
-      "tracks_short": 3,
+      "tracks_short": 4,
       "tracks_over": 1,
       "spare_min": -22.416936761066637,
       "spare_share": 1.186807806342222,
@@ -5945,16 +5945,16 @@
        "ter": 4,
        "gap_min": 120,
        "taken": 0.25435166766058553,
-       "short": 0,
+       "short": 1,
        "close": 0,
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 94.4513549310575,
-        "spare": 25.548645068942506,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 28.0,
+        "need": 134.46514596346947,
+        "spare": -14.465145963469467,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 42.0,
         "place": "end"
        },
        "most": 31.452516406047078
@@ -5966,19 +5966,19 @@
        "trains": 8,
        "tgv": 4,
        "ter": 4,
-       "gap_min": 120,
+       "gap_min": 150,
        "taken": 0.15221853940991908,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 120,
-        "need": 79.31021812098852,
-        "spare": 40.68978187901148,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 16.0,
-        "place": "tunnel"
+        "gap": 150,
+        "need": 57.52272200904167,
+        "spare": 92.47727799095833,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 29.5,
+        "place": "start"
        },
        "most": 52.55601604779747
       },
@@ -6058,18 +6058,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.24970245520809897,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 92.90415399604814,
-        "spare": 57.09584600395186,
+        "spare": 27.095846003951863,
         "first": "ter",
         "second": "tgv",
-        "minute": 36.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 40.04766389527937
@@ -6088,11 +6088,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 75.17917031533602,
-        "spare": 44.82082968466398,
+        "need": 105.12675854882099,
+        "spare": 14.873241451179013,
         "first": "ter",
-        "second": "ter",
-        "minute": 54.0,
+        "second": "tgv",
+        "minute": 37.0,
         "place": "end"
        },
        "most": 40.994625784201126
@@ -6111,11 +6111,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 81.03703469172063,
-        "spare": 38.962965308279365,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 15.0,
+        "need": 105.12675854882099,
+        "spare": 14.873241451179013,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 41.0,
         "place": "end"
        },
        "most": 40.994625784201126
@@ -6129,7 +6129,7 @@
        "ter": 11,
        "gap_min": 120,
        "taken": 0.5790013198396539,
-       "short": 5,
+       "short": 4,
        "close": 0,
        "close_short": 0,
        "worst": {
@@ -6231,7 +6231,7 @@
        "spare": -22.416936761066637,
        "first": "ter",
        "second": "tgv",
-       "minute": 2.0,
+       "minute": 6.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",
@@ -6264,7 +6264,7 @@
         "spare": -22.416936761066637,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end"
        },
        "most": 29.093458644099915
@@ -6333,7 +6333,7 @@
         "spare": 40.68978187901148,
         "first": "tgv",
         "second": "ter",
-        "minute": 40.0,
+        "minute": 4.0,
         "place": "tunnel"
        },
        "most": 52.13386223037992
@@ -6391,18 +6391,18 @@
        "trains": 11,
        "tgv": 7,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.2771363492004439,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 92.90415399604814,
-        "spare": 57.09584600395186,
+        "spare": 27.095846003951863,
         "first": "ter",
         "second": "tgv",
-        "minute": 12.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 39.69165369947214
@@ -6448,7 +6448,7 @@
         "spare": 14.873241451179013,
         "first": "ter",
         "second": "tgv",
-        "minute": 25.0,
+        "minute": 1.0,
         "place": "end"
        },
        "most": 39.88692042035288
@@ -6471,7 +6471,7 @@
         "spare": 38.962965308279365,
         "first": "tgv",
         "second": "ter",
-        "minute": 31.0,
+        "minute": 7.0,
         "place": "end"
        },
        "most": 40.402447433505195
@@ -6507,7 +6507,7 @@
        "tgv": 10,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.3986780028053728,
+       "taken": 0.3988810825138308,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -6520,7 +6520,7 @@
         "minute": 0.0,
         "place": "tunnel"
        },
-       "most": 52.67408748972742
+       "most": 52.64726987716156
       },
       {
        "tube": "southeast",
@@ -6530,7 +6530,7 @@
        "tgv": 15,
        "ter": 4,
        "gap_min": 120,
-       "taken": 0.6987125102693462,
+       "taken": 0.6987125102693461,
        "short": 4,
        "close": 0,
        "close_short": 0,
@@ -6540,10 +6540,10 @@
         "spare": -18.00411376553447,
         "first": "ter",
         "second": "tgv",
-        "minute": 6.0,
+        "minute": 2.0,
         "place": "end"
        },
-       "most": 27.192872205301864
+       "most": 27.19287220530187
       },
       {
        "tube": "southeast",
@@ -7003,18 +7003,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.23303578854143236,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 86.90415399604814,
-        "spare": 63.09584600395186,
+        "spare": 33.09584600395186,
         "first": "ter",
         "second": "tgv",
-        "minute": 32.5,
+        "minute": 33.0,
         "place": "end"
        },
        "most": 42.91186372097546
@@ -7033,11 +7033,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 99.12675854882099,
-        "spare": 20.873241451179013,
+        "need": 69.17917031533602,
+        "spare": 50.82082968466398,
         "first": "ter",
-        "second": "tgv",
-        "minute": 13.0,
+        "second": "ter",
+        "minute": 10.0,
         "place": "end"
        },
        "most": 44.00096422154488
@@ -7056,11 +7056,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 75.03703469172063,
-        "spare": 44.962965308279365,
-        "first": "tgv",
+        "need": 69.17917031533602,
+        "spare": 50.82082968466398,
+        "first": "ter",
         "second": "ter",
-        "minute": 11.0,
+        "minute": 14.0,
         "place": "end"
        },
        "most": 44.00096422154488
@@ -7166,7 +7166,7 @@
       "tracks": 14,
       "close": 0,
       "close_short": 0,
-      "tracks_short": 3,
+      "tracks_short": 4,
       "tracks_over": 1,
       "spare_min": -16.416936761066637,
       "spare_share": 1.136807806342222,
@@ -7246,16 +7246,16 @@
        "ter": 4,
        "gap_min": 120,
        "taken": 0.24101833432725217,
-       "short": 0,
+       "short": 1,
        "close": 0,
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 88.4513549310575,
-        "spare": 31.548645068942506,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 28.0,
+        "need": 128.46514596346947,
+        "spare": -8.465145963469467,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 42.0,
         "place": "end"
        },
        "most": 33.19249559304349
@@ -7267,19 +7267,19 @@
        "trains": 8,
        "tgv": 4,
        "ter": 4,
-       "gap_min": 120,
+       "gap_min": 150,
        "taken": 0.13888520607658578,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 120,
-        "need": 73.31021812098852,
-        "spare": 46.68978187901148,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 16.0,
-        "place": "tunnel"
+        "gap": 150,
+        "need": 51.52272200904167,
+        "spare": 98.47727799095833,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 29.5,
+        "place": "start"
        },
        "most": 57.60152737641864
       },
@@ -7359,18 +7359,18 @@
        "trains": 10,
        "tgv": 6,
        "ter": 4,
-       "gap_min": 150,
+       "gap_min": 120,
        "taken": 0.23303578854143236,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 86.90415399604814,
-        "spare": 63.09584600395186,
+        "spare": 33.09584600395186,
         "first": "ter",
         "second": "tgv",
-        "minute": 36.5,
+        "minute": 37.0,
         "place": "end"
        },
        "most": 42.91186372097546
@@ -7389,11 +7389,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 69.17917031533602,
-        "spare": 50.82082968466398,
+        "need": 99.12675854882099,
+        "spare": 20.873241451179013,
         "first": "ter",
-        "second": "ter",
-        "minute": 54.0,
+        "second": "tgv",
+        "minute": 37.0,
         "place": "end"
        },
        "most": 44.00096422154488
@@ -7412,11 +7412,11 @@
        "close_short": 0,
        "worst": {
         "gap": 120,
-        "need": 75.03703469172063,
-        "spare": 44.962965308279365,
-        "first": "tgv",
-        "second": "ter",
-        "minute": 15.0,
+        "need": 99.12675854882099,
+        "spare": 20.873241451179013,
+        "first": "ter",
+        "second": "tgv",
+        "minute": 41.0,
         "place": "end"
        },
        "most": 44.00096422154488
@@ -7430,7 +7430,7 @@
        "ter": 11,
        "gap_min": 120,
        "taken": 0.5473346531729872,
-       "short": 5,
+       "short": 4,
        "close": 0,
        "close_short": 0,
        "worst": {
@@ -7532,7 +7532,7 @@
        "spare": -16.416936761066637,
        "first": "ter",
        "second": "tgv",
-       "minute": 2.0,
+       "minute": 6.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",
@@ -7565,7 +7565,7 @@
         "spare": -16.416936761066637,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end"
        },
        "most": 30.57606442028473
@@ -7634,7 +7634,7 @@
         "spare": 46.68978187901148,
         "first": "tgv",
         "second": "ter",
-        "minute": 40.0,
+        "minute": 4.0,
         "place": "tunnel"
        },
        "most": 57.094817842860444
@@ -7692,21 +7692,21 @@
        "trains": 11,
        "tgv": 7,
        "ter": 4,
-       "gap_min": 150,
-       "taken": 0.2588030158671106,
+       "gap_min": 120,
+       "taken": 0.2588030158671105,
        "short": 0,
        "close": 0,
        "close_short": 0,
        "worst": {
-        "gap": 150,
+        "gap": 120,
         "need": 86.90415399604814,
-        "spare": 63.09584600395186,
+        "spare": 33.09584600395186,
         "first": "ter",
         "second": "tgv",
-        "minute": 12.5,
+        "minute": 37.0,
         "place": "end"
        },
-       "most": 42.50336868426699
+       "most": 42.503368684266995
       },
       {
        "tube": "nelyon",
@@ -7749,7 +7749,7 @@
         "spare": 20.873241451179013,
         "first": "ter",
         "second": "tgv",
-        "minute": 25.0,
+        "minute": 1.0,
         "place": "end"
        },
        "most": 42.7273583223093
@@ -7772,7 +7772,7 @@
         "spare": 44.962965308279365,
         "first": "tgv",
         "second": "ter",
-        "minute": 31.0,
+        "minute": 7.0,
         "place": "end"
        },
        "most": 43.319468337422
@@ -7808,7 +7808,7 @@
        "tgv": 10,
        "ter": 11,
        "gap_min": 120,
-       "taken": 0.3636780028053728,
+       "taken": 0.3638810825138308,
        "short": 0,
        "close": 0,
        "close_short": 0,
@@ -7821,7 +7821,7 @@
         "minute": 0.0,
         "place": "tunnel"
        },
-       "most": 57.743387936604
+       "most": 57.71116172053767
       },
       {
        "tube": "southeast",
@@ -7831,7 +7831,7 @@
        "tgv": 15,
        "ter": 4,
        "gap_min": 120,
-       "taken": 0.6670458436026796,
+       "taken": 0.6670458436026795,
        "short": 4,
        "close": 0,
        "close_short": 0,
@@ -7841,10 +7841,10 @@
         "spare": -12.00411376553447,
         "first": "ter",
         "second": "tgv",
-        "minute": 6.0,
+        "minute": 2.0,
         "place": "end"
        },
-       "most": 28.483799400326067
+       "most": 28.48379940032607
       },
       {
        "tube": "southeast",
@@ -8253,7 +8253,7 @@
         "spare": 32.62162845051587,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -8340,7 +8340,7 @@
        "tracks": 14,
        "close": 0,
        "close_short": 0,
-       "tracks_short": 3,
+       "tracks_short": 4,
        "tracks_over": 1,
        "spare_min": -16.416936761066637,
        "spare_share": 1.136807806342222,
@@ -8382,7 +8382,7 @@
         "spare": -16.416936761066637,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -8511,7 +8511,7 @@
         "spare": 39.600859612671584,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -8640,7 +8640,7 @@
         "spare": 18.845118032531985,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -8769,7 +8769,7 @@
         "spare": 45.33640908147922,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -8898,13 +8898,13 @@
         "spare": 8.342221065461146,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
         "way": "A MP"
        },
-       "taken_max": 0.7083244682794769,
+       "taken_max": 0.7083244682794767,
        "taken_at": {
         "tube": "atlantic",
         "use": "in",
@@ -9027,13 +9027,13 @@
         "spare": 41.84751912309284,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
         "way": "A MP"
        },
-       "taken_max": 0.5297264913901477,
+       "taken_max": 0.5297264913901478,
        "taken_at": {
         "tube": "atlantic",
         "use": "in",
@@ -9156,13 +9156,13 @@
         "spare": 18.05740521818842,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
         "way": "A MP"
        },
-       "taken_max": 0.6785050314048496,
+       "taken_max": 0.6785050314048495,
        "taken_at": {
         "tube": "atlantic",
         "use": "in",
@@ -9285,7 +9285,7 @@
         "spare": 32.62162845051587,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -9414,7 +9414,7 @@
         "spare": 22.62162845051587,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -9545,7 +9545,7 @@
         "spare": 17.62162845051553,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -9632,7 +9632,7 @@
        "tracks": 14,
        "close": 0,
        "close_short": 0,
-       "tracks_short": 3,
+       "tracks_short": 4,
        "tracks_over": 1,
        "spare_min": -31.416936761066978,
        "spare_share": 1.261807806342225,
@@ -9674,7 +9674,7 @@
         "spare": -31.416936761066978,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -9803,13 +9803,13 @@
         "spare": 16.21719024611464,
         "first": "tgv",
         "second": "ter",
-        "minute": 43.0,
+        "minute": 7.0,
         "place": "start",
         "tube": "nelyon",
         "use": "tun",
-        "way": "NE LY"
+        "way": "LY NE"
        },
-       "taken_max": 0.7111794228223465,
+       "taken_max": 0.7111794228223466,
        "taken_at": {
         "tube": "atlantic",
         "use": "in",
@@ -9932,7 +9932,7 @@
         "spare": 5.6451180325317125,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -10061,13 +10061,13 @@
         "spare": 25.98010185580931,
         "first": "tgv",
         "second": "ter",
-        "minute": 43.0,
+        "minute": 7.0,
         "place": "start",
         "tube": "nelyon",
         "use": "tun",
-        "way": "NE LY"
+        "way": "LY NE"
        },
-       "taken_max": 0.6543561165635413,
+       "taken_max": 0.6543561165635411,
        "taken_at": {
         "tube": "atlantic",
         "use": "in",
@@ -10148,7 +10148,7 @@
        "tracks": 14,
        "close": 0,
        "close_short": 0,
-       "tracks_short": 3,
+       "tracks_short": 4,
        "tracks_over": 1,
        "spare_min": -9.657778934539294,
        "spare_share": 1.0804814911211609,
@@ -10190,7 +10190,7 @@
         "spare": -9.657778934539294,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -10319,11 +10319,11 @@
         "spare": 25.98010185580931,
         "first": "tgv",
         "second": "ter",
-        "minute": 43.0,
+        "minute": 7.0,
         "place": "start",
         "tube": "nelyon",
         "use": "tun",
-        "way": "NE LY"
+        "way": "LY NE"
        },
        "taken_max": 0.6624036510881467,
        "taken_at": {
@@ -10448,7 +10448,7 @@
         "spare": 3.05740521818808,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -10577,7 +10577,7 @@
         "spare": 17.62162845051553,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -10706,7 +10706,7 @@
         "spare": 7.62162845051553,
         "first": "ter",
         "second": "tgv",
-        "minute": 2.0,
+        "minute": 6.0,
         "place": "end",
         "tube": "atlantic",
         "use": "in",
@@ -11040,7 +11040,7 @@
        "spare": 33.19482275730749,
        "first": "tgv",
        "second": "ter",
-       "minute": 0.0,
+       "minute": 4.0,
        "place": "end",
        "tube": "atlantic",
        "use": "in",

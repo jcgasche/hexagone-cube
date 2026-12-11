@@ -457,6 +457,8 @@ def setup_world(extra_track=False, mixed=False):
 
 
 LAYOUTS = {'plain': (False, False), 'mixed': (False, True), 'extra': (True, False), 'both': (True, True)}
+# The four layouts were run together on 11 Dec 2026 on the stations then drawn with four TGV tracks a level (commit c8c630c); the plan kept
+# 'mixed' (three TGV tracks, every track 400 m and open to every train) and the stations are now drawn so: 'extra' and 'both' need that drawing.
 EXTRA_M = {'mixed': 8 * (400 - 350), 'extra': 6 * 400, 'both': 8 * (400 - 350) + 6 * 400}     # platform track metres added: the 8 regional
 # tracks of Nord-Est and Montparnasse lengthened from 350 to 400 m (Gare de Lyon's shared track is already 400 m); one 400 m TGV track on each
 # of the six levels
@@ -545,7 +547,7 @@ def main():
         out['by_count'][tag] = {k: {t: summarise(v, t) for t in ('fcfs', 'dispatch')} for k, v in g.items()}
         rules = collections.Counter(d['dispatch']['rule'] for d in days); out['summary'][tag]['rules'] = {k: v / len(days) for k, v in rules.items()}
     # a few days to show, worst first
-    ex = res['both'] if 'both' in res else next(iter(res.values()))      # examples from the plan's layout
+    ex = res['mixed'] if 'mixed' in res else next(iter(res.values()))    # examples from the plan's layout
     worst = sorted(ex, key=lambda d: -d['dispatch']['back_min'])[:5] + sorted(ex, key=lambda d: d['seed'])[:5]
     out['examples'] = worst
     json.dump(out, open(OUT, 'w'), indent=1, ensure_ascii=False)

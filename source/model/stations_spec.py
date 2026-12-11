@@ -96,15 +96,15 @@ def exits_y(ys_c, gap=2 * 4.75 + 6.0):
 def specs(N):
     import stations3d as S
     D = N['cost']['detail']
-    assert D['Paris Nord-Est'] == {'hs': 8, 'ter': 4, 'sub': 6} and D['Montparnasse'] == {'hs': 8, 'ter': 4, 'sub': 2} and D['Gare de Lyon']['hs'] == 10, \
+    assert D['Paris Nord-Est'] == {'hs': 6, 'ter': 4, 'sub': 6} and D['Montparnasse'] == {'hs': 6, 'ter': 4, 'sub': 2} and D['Gare de Lyon']['hs'] == 8, \
         'the platform tracks of the plan changed: redraw the sequences of tracks below'
     assert N['sub_tracks']['Saint-Lazare'] == {'h': 4} and N['sub_tracks']['Châtelet-Les Halles'] == {'n': 2}
-    five = ['S', 'TER', 'TER', 'P', 'TGV', 'TGV', 'P', 'TGV', 'TGV', 'S']   # four TGV and two TER tracks of one direction, every one 400 m (the
-    # fourth TGV track, along a platform by the wall, is the reserve that keeps a disrupted hour within reach of normal: annex I1, 11 Dec 2026)
+    five = ['S', 'TER', 'TER', 'P', 'TGV', 'TGV', 'P', 'TGV']          # three TGV and two TER tracks of one direction, every one 400 m and open to
+    # every train (annex I1, 11 Dec 2026)
     # the same with the TER tracks on the +y side, the side of the tubes of the TER's own tunnels (north and Montparnasse at Nord-Est, Nord-Est
     # at Montparnasse): a TER then never crosses the route of a TGV of the other tunnel in the fan of points (model/levels.py, 8 Dec 2026)
     five = five[::-1]
-    four = ['S', 'TGV', 'TGV', 'P', 'TGV', 'TGV', 'P', 'TGV/TER']     # Gare de Lyon: four TGV tracks and the fifth shared with the TER
+    four = ['TGV', 'P', 'TGV', 'TGV', 'P', 'TGV/TER']                  # Gare de Lyon: three TGV tracks and the fourth shared with the TER
     rerf4 = ['RER F', 'P', 'RER F', 'RER F', 'P', 'RER F']
     rerg2 = ['RER G', 'P', 'RER G']
     out = {}
