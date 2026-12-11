@@ -1052,6 +1052,62 @@
    "run": "import contextlib, io, json\nwith contextlib.redirect_stdout(io.StringIO()):\n    import resilience as R\n    L, D = R.L, R.D\n    Hh = L.setup()\nD.TER_GAP = json.load(open('model/inputs/ter_timetable.json'))['params']['gap']\nneed = L.need_table('rule', 'rule'); W = L.windows('rule', 'rule')\nhour = Hh['full']; trains = D.trains_of(hour, R.HOURS)\nsil = R.read_sillons(); lab = R.label_branches(trains, sil)\nfor k, v in R.fit(sil, hour).items():\n    print(f\"{k}: today's busiest hour {v['today']} TGV paths for {v['plan']} places; average move {v['mean_move']:.1f} min, largest {v['max_move']:.0f}\")\nfor line, v in R.laws().items():\n    print(f\"trains reaching {v['station']}: {100 * v['over15']:.1f}% over 15 min late, {100 * v['over60']:.1f}% over 60\")\nzero = [0.0] * len(trains); base = R.simulate(trains, need, W, zero)\nfor kind, where, T in (('platform', ('NE', 'in', ('tgv', 1)), 30), ('tunnel', L.TRACK_INTO[('MP', 'A')], 20), ('branch', ('A', 'Bordeaux and Toulouse'), 30)):\n    inc = R.make_incident(trains, kind, where, 3600.0 + 600.0, T, lab); delays = list(zero)\n    for i, e in inc.get('extra', {}).items(): delays[i] += e\n    r = R.measure(trains, base, R.simulate(trains, need, W, delays, inc), inc, delays)\n    print(f\"{kind} {R.name(kind, where)}, {T} min, quiet day: {r['hit']} other trains delayed, {r['added_min']:.0f} minutes added, back to normal {r['back_min']:.0f} min after the end\")"
   },
   {
+   "id": "dispatch",
+   "title_en": "A dispatcher for any set of disruptions, tested on thousands of days, with and without a fourth TGV platform track",
+   "title_fr": "Une régulation pour toute combinaison de perturbations, essayée sur des milliers de journées, avec et sans quatrième voie TGV à quai",
+   "keys": [
+    "d.dispatch"
+   ],
+   "goal_en": "Here, we build a library of nine kinds of disruption with their causes, codes and frequencies; a dispatcher that, for any set of disruptions at any place and time, places every train with several orders of priority and shorter stops and keeps the resolution that delays passengers least; and we run it on thousands of days, each with ordinary delays and one to three disruptions, against first come, first served, then again with one more TGV platform track on each level.",
+   "goal_fr": "Ici, on construit une bibliothèque de neuf types de perturbation avec leurs causes, codes et fréquences ; une régulation qui, pour toute combinaison de perturbations en tout lieu et à tout moment, place chaque train selon plusieurs ordres de priorité et avec des arrêts raccourcis et garde la solution qui retarde le moins les voyageurs ; et on la fait tourner sur des milliers de journées, chacune avec des retards ordinaires et une à trois perturbations, contre la règle du premier arrivé, premier servi, puis à nouveau avec une voie TGV à quai de plus à chaque niveau.",
+   "explain_en": [
+    "<code>LIBRARY</code> lists the nine kinds; <code>causes()</code> reads SNCF's shares of causes for the TGVs reaching Paris more than 15 minutes late (2023-2025) and <code>weights()</code> turns them into how often each kind comes; <code>duration()</code> draws how long it lasts (lognormal around a median, an assumption).",
+    "<code>build()</code> turns a set of disruptions into blocks on the stations and tunnels: platform tracks or whole levels closed, tunnel tracks closed (with single-track working through the crossovers after <code>XOVER_SET</code> minutes), approaches closed both ways, speed restrictions, trains held or late. <code>World</code> and <code>route()</code> extend <code>model/resilience.py</code>'s earliest-path search with these blocks.",
+    "<code>dispatch()</code> places every train with each rule of <code>RULES</code> and each stop of <code>SHORT</code>, keeps the least passenger delay (<code>cost()</code>, TGV weighted 1.5, a train with no path 120 minutes), then swaps the order of the most delayed trains with the train before them while it helps. <code>measures()</code> says what the resolution did and when the timetable is back to normal; <code>one_day()</code> runs one drawn day with first come, first served and with the dispatcher; <code>setup_world(True)</code> adds one TGV platform track to each level."
+   ],
+   "explain_fr": [
+    "<code>LIBRARY</code> liste les neuf types ; <code>causes()</code> lit les parts de causes publiées par SNCF pour les TGV arrivant à Paris avec plus de 15 minutes de retard (2023-2025) et <code>weights()</code> en tire la fréquence de chaque type ; <code>duration()</code> tire sa durée (loi lognormale autour d’une médiane, une hypothèse).",
+    "<code>build()</code> traduit une combinaison de perturbations en blocages sur les gares et les tunnels : voies à quai ou niveaux entiers fermés, voies de tunnel fermées (avec circulation à contre-sens par les communications après <code>XOVER_SET</code> minutes), accès fermés dans les deux sens, limitations de vitesse, trains retenus ou en retard. <code>World</code> et <code>route()</code> étendent la recherche du sillon le plus tôt de <code>model/resilience.py</code> à ces blocages.",
+    "<code>dispatch()</code> place chaque train avec chaque règle de <code>RULES</code> et chaque arrêt de <code>SHORT</code>, garde le moindre retard des voyageurs (<code>cost()</code>, TGV pondéré 1,5, un train sans sillon 120 minutes), puis échange l’ordre des trains les plus retardés avec le train qui les précède tant que cela aide. <code>measures()</code> dit ce que la solution a fait et quand l’horaire revient à la normale ; <code>one_day()</code> joue une journée tirée au sort avec premier arrivé, premier servi et avec la régulation ; <code>setup_world(True)</code> ajoute une voie TGV à quai à chaque niveau."
+   ],
+   "code": [
+    [
+     "model/dispatch.py",
+     [
+      "LIBRARY",
+      "causes",
+      "weights",
+      "duration",
+      "World",
+      "route",
+      "build",
+      "order",
+      "run",
+      "cost",
+      "dispatch",
+      "measures",
+      "draw_day",
+      "one_day",
+      "setup_world"
+     ]
+    ]
+   ],
+   "data": [
+    "model/outputs/nordest.json",
+    "model/inputs/ter_timetable.json",
+    "model/inputs/level_windows.json",
+    "src/data/throat.json",
+    "model/inputs/osm/nordest.json",
+    "model/inputs/osm/montparnasse.json",
+    "model/inputs/osm/lyon.json",
+    "model/inputs/osm/stlazare.json",
+    "model/inputs/osm/chatelet.json",
+    "model/inputs/sillons/paris_20270119.json",
+    "model/inputs/traffic/raw/sncf_regularite-mensuelle-tgv-aqst.csv"
+   ],
+   "run": "import contextlib, io, random\nwith contextlib.redirect_stdout(io.StringIO()):\n    import dispatch as P\ncs, n = P.causes(); w = P.weights(cs)\nfor k in P.LIBRARY: print(f\"{k['en']}: {100 * w[k['id']]:.0f}% of disruptions, median {k['median']:.0f} min\")\nc = P.setup_world(False); trains, need, W, lab = c['trains'], c['need'], c['W'], c['lab']\nHh = P.L.setup(); cl = P.D.closures(Hh['full'], None)\nP.SINGLE_MIN = {'nemont': cl['tunnels']['NE-MP']['single_track']['clear_min'], 'nelyon': cl['tunnels']['NE-LY']['single_track']['clear_min'], 'link': cl['tunnels']['MP-LY']['single_track']['clear_min']}\nbg = [0.0] * len(trains); base = P.run(trains, need, W, bg, P.build(trains, lab, []), P.order(trains, bg, 'arrival'), 5.0)\nitems = [{'kind': 'track', 'where': P.L.TRACK_FROM[('NE', 'MP')], 't0': 3600.0 + 600.0, 'T': 30.0},\n         {'kind': 'hold', 'where': ('MP', 'in', ('tgv', 2)), 't0': 3600.0 + 1200.0, 'T': 15.0}]\ndis = P.build(trains, lab, items)\nfor search in (False, True):\n    c_, got, rule, s, _ = P.dispatch(trains, need, W, bg, base, dis, search); m = P.measures(trains, base, got, dis, bg)\n    print(('dispatcher' if search else 'first come, first served') + f\": rule {rule}, late TGVs stop {s:.0f} min, {m['hit']} trains delayed, back to normal {m['back_min']:.0f} min after the end, passenger delay {c_:.0f}\")"
+  },
+  {
    "id": "stations3d",
    "title_en": "The underground stations in three dimensions, on the real map: levels, platforms, tunnels and clearances",
    "title_fr": "Les gares souterraines en trois dimensions, sur la vraie carte : niveaux, quais, tunnels et distances",

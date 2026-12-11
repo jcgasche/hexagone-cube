@@ -159,5 +159,9 @@
  "operation": {
   "nav_fr": "L’exploitation sur deux niveaux",
   "heading_fr": "Les gares telles que dessinées tiennent-elles l’horaire, et un jour de perturbation ?"
+ },
+ "recovery": {
+  "nav_fr": "Perturbations et retour à la normale",
+  "heading_fr": "Chaque type de perturbation, et comment l’horaire revient"
  }
 }

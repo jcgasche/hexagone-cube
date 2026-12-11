@@ -1,0 +1,1719 @@
+{
+ "params": {
+  "days": 1500,
+  "hours": 5,
+  "short": [
+   5.0,
+   4.0
+  ],
+  "xover_set": 10.0,
+  "approach_single": 4.5,
+  "single_min": {
+   "nemont": 3.230277544773771,
+   "nelyon": 2.7699602228487974,
+   "link": 2.6050000000000004
+  },
+  "weight_train": {
+   "tgv": 1.5,
+   "ter": 1.0
+  },
+  "lost_min": 120.0,
+  "back": 3.0,
+  "gap": 30.0,
+  "swaps": 10,
+  "rules": [
+   "arrival",
+   "tgv_first",
+   "late_last"
+  ],
+  "max_wait": 5400.0
+ },
+ "causes": {
+  "externe": 0.20451336027373498,
+  "infra": 0.24504549535147235,
+  "gestion_trafic": 0.25607162790353394,
+  "materiel_roulant": 0.14493527627713285,
+  "gestion_gare": 0.06900390934972223,
+  "prise_en_charge_voyageurs": 0.0804303308444036
+ },
+ "trains_over15": 61574.0,
+ "library": [
+  {
+   "id": "hold",
+   "en": "Train held at its platform",
+   "fr": "Train retenu à quai",
+   "causes_en": "door or brake fault, passenger taken ill, assistance to a passenger, late crew",
+   "causes_fr": "porte ou frein en défaut, voyageur malade, assistance à un voyageur, équipe en retard",
+   "uic": "50-69 commercial, rolling stock",
+   "sncf": {
+    "materiel_roulant": 0.4,
+    "gestion_gare": 0.6,
+    "prise_en_charge_voyageurs": 0.6
+   },
+   "takes": "the train and its platform track",
+   "median": 8.0,
+   "spread": 0.6,
+   "max": 45.0,
+   "weight": 0.14763465462732864,
+   "uic_fr": "50-69 causes commerciales, matériel roulant"
+  },
+  {
+   "id": "platform",
+   "en": "Platform track out of use",
+   "fr": "Voie à quai hors service",
+   "causes_en": "unattended luggage (safety perimeter), points of that track, track defect at the platform",
+   "causes_fr": "bagage abandonné (périmètre de sécurité), aiguille de cette voie, défaut de voie à quai",
+   "uic": "20-24 infrastructure, 80 external",
+   "sncf": {
+    "infra": 0.1,
+    "externe": 0.1,
+    "gestion_gare": 0.4
+   },
+   "takes": "one platform track (and the train on it)",
+   "median": 30.0,
+   "spread": 0.5,
+   "max": 90.0,
+   "weight": 0.07255744930240962,
+   "uic_fr": "20-24 infrastructure, 80 causes externes"
+  },
+  {
+   "id": "level",
+   "en": "A whole level out of use",
+   "fr": "Un niveau entier hors service",
+   "causes_en": "failure of the points or signals of a level, evacuation of a level, smoke alarm",
+   "causes_fr": "panne des aiguillages ou des signaux d’un niveau, évacuation d’un niveau, alarme incendie",
+   "uic": "20-23 infrastructure, 80 external",
+   "sncf": {
+    "infra": 0.1,
+    "externe": 0.05
+   },
+   "takes": "every platform track of one level",
+   "median": 15.0,
+   "spread": 0.6,
+   "max": 60.0,
+   "weight": 0.034730217548833986,
+   "uic_fr": "20-23 infrastructure, 80 causes externes"
+  },
+  {
+   "id": "tunnel_stop",
+   "en": "Train stopped in a tunnel",
+   "fr": "Train arrêté dans un tunnel",
+   "causes_en": "traction or pantograph fault, passenger alarm, signal passed at danger",
+   "causes_fr": "panne de traction ou de pantographe, signal d’alarme, franchissement de signal",
+   "uic": "60-69 rolling stock, 50 commercial",
+   "sncf": {
+    "materiel_roulant": 0.6,
+    "prise_en_charge_voyageurs": 0.4
+   },
+   "takes": "one tunnel track, behind the train",
+   "median": 12.0,
+   "spread": 0.6,
+   "max": 60.0,
+   "weight": 0.11913329810404114,
+   "uic_fr": "60-69 matériel roulant, 50 causes commerciales"
+  },
+  {
+   "id": "track",
+   "en": "Tunnel track out of use",
+   "fr": "Voie de tunnel hors service",
+   "causes_en": "signalling or points failure, overhead line fault, broken rail",
+   "causes_fr": "panne de signalisation ou d’aiguillage, défaut de caténaire, rail cassé",
+   "uic": "20-24 infrastructure",
+   "sncf": {
+    "infra": 0.45
+   },
+   "takes": "one tunnel track (single-track working on the other)",
+   "median": 30.0,
+   "spread": 0.6,
+   "max": 120.0,
+   "weight": 0.11027047290816257,
+   "uic_fr": "20-24 infrastructure"
+  },
+  {
+   "id": "approach",
+   "en": "Approach closed both ways",
+   "fr": "Accès fermé dans les deux sens",
+   "causes_en": "person or animal on the track, object in the overhead line, police operation",
+   "causes_fr": "personne ou animal sur la voie, objet dans la caténaire, opération de police",
+   "uic": "80-89 external",
+   "sncf": {
+    "externe": 0.45
+   },
+   "takes": "both tracks of one approach tunnel",
+   "median": 25.0,
+   "spread": 0.6,
+   "max": 90.0,
+   "weight": 0.09203101212318074,
+   "uic_fr": "80-89 causes externes"
+  },
+  {
+   "id": "slow",
+   "en": "Speed restriction",
+   "fr": "Limitation de vitesse",
+   "causes_en": "track defect found, works handed back late, rail too hot",
+   "causes_fr": "défaut de voie constaté, travaux rendus en retard, rail trop chaud",
+   "uic": "24-25 infrastructure, 30 works",
+   "sncf": {
+    "infra": 0.35
+   },
+   "takes": "speed on one tunnel track: each train 2 minutes slower and 4 minutes apart",
+   "median": 60.0,
+   "spread": 0.5,
+   "max": 240.0,
+   "weight": 0.08576592337301532,
+   "uic_fr": "24-25 infrastructure, 30 travaux"
+  },
+  {
+   "id": "late_one",
+   "en": "One train very late",
+   "fr": "Un train très en retard",
+   "causes_en": "incident far away, a failed train before Paris, a late set from the depot",
+   "causes_fr": "incident lointain, train en panne avant Paris, rame sortie en retard du dépôt",
+   "uic": "90-99 consequential, 60 rolling stock",
+   "sncf": {
+    "gestion_trafic": 0.4,
+    "materiel_roulant": 0.0
+   },
+   "takes": "nothing in Paris: the train arrives in another train's place",
+   "median": 30.0,
+   "spread": 0.6,
+   "max": 120.0,
+   "weight": 0.10242865116141359,
+   "uic_fr": "90-99 retards induits, 60 matériel roulant"
+  },
+  {
+   "id": "series",
+   "en": "A late series on one branch",
+   "fr": "Une série en retard sur une branche",
+   "causes_en": "incident on a line beyond Paris, slowed section, weather",
+   "causes_fr": "incident sur une ligne au-delà de Paris, section ralentie, météo",
+   "uic": "80-83 external and weather, 90 consequential",
+   "sncf": {
+    "gestion_trafic": 0.6,
+    "externe": 0.4
+   },
+   "takes": "nothing in Paris: an hour of one branch arrives late",
+   "median": 20.0,
+   "spread": 0.6,
+   "max": 90.0,
+   "weight": 0.23544832085161435,
+   "uic_fr": "80-83 causes externes et météo, 90 retards induits"
+  }
+ ],
+ "summary": {
+  "plain": {
+   "fcfs": {
+    "days": 1500,
+    "in_hour": 0.332,
+    "back15": 0.43,
+    "back30": 0.6073333333333333,
+    "back_p50": 20.941123935326473,
+    "back_p90": 88.97073720740809,
+    "back_p99": 158.43625662606124,
+    "hit": 33.833333333333336,
+    "cost": 509.00295536131955,
+    "lost_days": 0.004666666666666667,
+    "lost": 0.018666666666666668,
+    "how": {
+     "held at a platform": 7.1226666666666665,
+     "other platform track": 23.889333333333333,
+     "shorter stop": 16.583333333333332,
+     "held before Paris": 26.71066666666667
+    }
+   },
+   "dispatch": {
+    "days": 1500,
+    "in_hour": 0.406,
+    "back15": 0.5553333333333333,
+    "back30": 0.7673333333333333,
+    "back_p50": 10.879891648758015,
+    "back_p90": 55.20561431627163,
+    "back_p99": 125.80502338675936,
+    "hit": 26.322,
+    "cost": 358.0162802239742,
+    "lost_days": 0.006666666666666667,
+    "lost": 0.048,
+    "how": {
+     "held at a platform": 8.234666666666667,
+     "other platform track": 17.585333333333335,
+     "held before Paris": 18.087333333333333,
+     "shorter stop": 19.238666666666667
+    }
+   },
+   "rules": {
+    "arrival": 0.31533333333333335,
+    "arrival+swap": 0.544,
+    "tgv_first+swap": 0.09533333333333334,
+    "tgv_first": 0.042666666666666665,
+    "late_last+swap": 0.0013333333333333333,
+    "late_last": 0.0013333333333333333
+   }
+  },
+  "extra": {
+   "fcfs": {
+    "days": 1500,
+    "in_hour": 0.4,
+    "back15": 0.5626666666666666,
+    "back30": 0.7453333333333333,
+    "back_p50": 9.643518406797284,
+    "back_p90": 59.51173694731269,
+    "back_p99": 131.00412787286834,
+    "hit": 21.089333333333332,
+    "cost": 356.2114559316652,
+    "lost_days": 0.004,
+    "lost": 0.014,
+    "how": {
+     "shorter stop": 11.420666666666667,
+     "held before Paris": 15.033333333333333,
+     "held at a platform": 6.056,
+     "other platform track": 14.894
+    }
+   },
+   "dispatch": {
+    "days": 1500,
+    "in_hour": 0.43666666666666665,
+    "back15": 0.6306666666666667,
+    "back30": 0.8226666666666667,
+    "back_p50": 3.9059613036976923,
+    "back_p90": 46.08621746662977,
+    "back_p99": 116.02734064924395,
+    "hit": 18.956666666666667,
+    "cost": 287.4785674052952,
+    "lost_days": 0.005333333333333333,
+    "lost": 0.03933333333333333,
+    "how": {
+     "shorter stop": 13.607333333333333,
+     "held before Paris": 12.326666666666666,
+     "held at a platform": 6.63,
+     "other platform track": 12.710666666666667
+    }
+   },
+   "rules": {
+    "arrival": 0.4066666666666667,
+    "tgv_first": 0.036,
+    "arrival+swap": 0.4826666666666667,
+    "tgv_first+swap": 0.07133333333333333,
+    "late_last+swap": 0.0026666666666666666,
+    "late_last": 0.0006666666666666666
+   }
+  }
+ },
+ "by_kind": {
+  "plain": {
+   "platform": {
+    "fcfs": {
+     "days": 74,
+     "in_hour": 0.7432432432432432,
+     "back15": 0.581081081081081,
+     "back30": 0.8243243243243243,
+     "back_p50": 9.046722456704265,
+     "back_p90": 35.574080849344,
+     "back_p99": 92.59614659881287,
+     "hit": 10.824324324324325,
+     "cost": 74.02517939053647,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 7.013513513513513,
+      "held before Paris": 7.094594594594595,
+      "held at a platform": 3.72972972972973,
+      "shorter stop": 3.554054054054054
+     }
+    },
+    "dispatch": {
+     "days": 74,
+     "in_hour": 0.8513513513513513,
+     "back15": 0.7297297297297297,
+     "back30": 0.9459459459459459,
+     "back_p50": 0.0,
+     "back_p90": 25.449931801212188,
+     "back_p99": 40.25,
+     "hit": 8.64864864864865,
+     "cost": 57.54756479813649,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 5.121621621621622,
+      "held at a platform": 4.5,
+      "other platform track": 4.95945945945946,
+      "held before Paris": 4.148648648648648
+     }
+    }
+   },
+   "approach": {
+    "fcfs": {
+     "days": 82,
+     "in_hour": 0.24390243902439024,
+     "back15": 0.04878048780487805,
+     "back30": 0.10975609756097561,
+     "back_p50": 66.126346304612,
+     "back_p90": 129.19351421671647,
+     "back_p99": 197.94104585654574,
+     "hit": 78.78048780487805,
+     "cost": 1356.8322617607273,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held at a platform": 10.439024390243903,
+      "other platform track": 57.78048780487805,
+      "shorter stop": 44.68292682926829,
+      "held before Paris": 68.34146341463415
+     }
+    },
+    "dispatch": {
+     "days": 82,
+     "in_hour": 0.47560975609756095,
+     "back15": 0.0975609756097561,
+     "back30": 0.35365853658536583,
+     "back_p50": 40.49059779024844,
+     "back_p90": 84.88213028787031,
+     "back_p99": 170.94342374084906,
+     "hit": 61.1219512195122,
+     "cost": 900.618624211125,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held at a platform": 13.414634146341463,
+      "other platform track": 41.71951219512195,
+      "held before Paris": 47.707317073170735,
+      "shorter stop": 50.207317073170735
+     }
+    }
+   },
+   "track": {
+    "fcfs": {
+     "days": 87,
+     "in_hour": 0.42528735632183906,
+     "back15": 0.28735632183908044,
+     "back30": 0.4827586206896552,
+     "back_p50": 32.42799785545058,
+     "back_p90": 113.45766141317884,
+     "back_p99": 155.06565791345164,
+     "hit": 39.55172413793103,
+     "cost": 574.7023142419654,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 26.93103448275862,
+      "held before Paris": 30.379310344827587,
+      "held at a platform": 9.172413793103448,
+      "shorter stop": 21.17241379310345
+     }
+    },
+    "dispatch": {
+     "days": 87,
+     "in_hour": 0.5862068965517241,
+     "back15": 0.41379310344827586,
+     "back30": 0.632183908045977,
+     "back_p50": 18.131924001812862,
+     "back_p90": 74.50957031028996,
+     "back_p99": 126.68926703218916,
+     "hit": 31.82758620689655,
+     "cost": 406.45849102126357,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 24.379310344827587,
+      "held before Paris": 21.42528735632184,
+      "held at a platform": 10.402298850574713,
+      "other platform track": 20.24137931034483
+     }
+    }
+   },
+   "hold": {
+    "fcfs": {
+     "days": 151,
+     "in_hour": 0.9602649006622517,
+     "back15": 0.5894039735099338,
+     "back30": 0.8874172185430463,
+     "back_p50": 12.25,
+     "back_p90": 30.246518577015497,
+     "back_p99": 50.59957930402074,
+     "hit": 4.66887417218543,
+     "cost": 28.07002651850289,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 2.5695364238410594,
+      "shorter stop": 0.9735099337748344,
+      "held before Paris": 2.556291390728477,
+      "held at a platform": 2.1125827814569536
+     }
+    },
+    "dispatch": {
+     "days": 151,
+     "in_hour": 1.0,
+     "back15": 0.6357615894039735,
+     "back30": 0.9668874172185431,
+     "back_p50": 11.104550423231665,
+     "back_p90": 24.62468431610176,
+     "back_p99": 34.340863968540546,
+     "hit": 3.6754966887417218,
+     "cost": 23.547061062055057,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 2.0463576158940397,
+      "shorter stop": 1.1125827814569536,
+      "held before Paris": 1.8013245033112584,
+      "held at a platform": 1.8741721854304636
+     }
+    }
+   },
+   "slow": {
+    "fcfs": {
+     "days": 83,
+     "in_hour": 0.2289156626506024,
+     "back15": 0.42168674698795183,
+     "back30": 0.5903614457831325,
+     "back_p50": 21.252053464618104,
+     "back_p90": 102.90445696056328,
+     "back_p99": 155.1653440923929,
+     "hit": 40.08433734939759,
+     "cost": 643.8632691034052,
+     "lost_days": 0.012048192771084338,
+     "lost": 0.060240963855421686,
+     "how": {
+      "other platform track": 27.240963855421686,
+      "shorter stop": 18.240963855421686,
+      "held before Paris": 30.795180722891565,
+      "held at a platform": 9.289156626506024
+     }
+    },
+    "dispatch": {
+     "days": 83,
+     "in_hour": 0.2891566265060241,
+     "back15": 0.5060240963855421,
+     "back30": 0.6987951807228916,
+     "back_p50": 14.83849761796567,
+     "back_p90": 63.081448978493334,
+     "back_p99": 128.37383222337155,
+     "hit": 33.71084337349398,
+     "cost": 503.620291196041,
+     "lost_days": 0.012048192771084338,
+     "lost": 0.14457831325301204,
+     "how": {
+      "shorter stop": 23.228915662650603,
+      "held at a platform": 10.518072289156626,
+      "other platform track": 22.40963855421687,
+      "held before Paris": 23.19277108433735
+     }
+    }
+   },
+   "series": {
+    "fcfs": {
+     "days": 210,
+     "in_hour": 0.2857142857142857,
+     "back15": 0.7142857142857143,
+     "back30": 0.8952380952380953,
+     "back_p50": 0.0,
+     "back_p90": 30.588534977613683,
+     "back_p99": 56.90838151802198,
+     "hit": 8.31904761904762,
+     "cost": 29.854276306072062,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 5.438095238095238,
+      "held at a platform": 3.261904761904762,
+      "held before Paris": 5.057142857142857,
+      "shorter stop": 2.2
+     }
+    },
+    "dispatch": {
+     "days": 210,
+     "in_hour": 0.2904761904761905,
+     "back15": 0.8238095238095238,
+     "back30": 0.9714285714285714,
+     "back_p50": 0.0,
+     "back_p90": 25.16396114195668,
+     "back_p99": 37.86163119580815,
+     "hit": 6.052380952380952,
+     "cost": 21.654883841264542,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 3.8142857142857145,
+      "held at a platform": 3.0095238095238095,
+      "held before Paris": 3.0428571428571427,
+      "shorter stop": 2.3333333333333335
+     }
+    }
+   },
+   "late_one": {
+    "fcfs": {
+     "days": 85,
+     "in_hour": 0.4823529411764706,
+     "back15": 0.8,
+     "back30": 0.9294117647058824,
+     "back_p50": 0.0,
+     "back_p90": 25.405249864595984,
+     "back_p99": 75.0681245723738,
+     "hit": 4.529411764705882,
+     "cost": 15.03116822878711,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 2.8941176470588235,
+      "held before Paris": 2.9647058823529413,
+      "shorter stop": 0.9764705882352941,
+      "held at a platform": 1.5647058823529412
+     }
+    },
+    "dispatch": {
+     "days": 85,
+     "in_hour": 0.5294117647058824,
+     "back15": 0.8823529411764706,
+     "back30": 0.9764705882352941,
+     "back_p50": 0.0,
+     "back_p90": 24.75,
+     "back_p99": 40.157360176279475,
+     "hit": 2.5294117647058822,
+     "cost": 9.031237955550896,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 1.6823529411764706,
+      "held before Paris": 1.4588235294117646,
+      "held at a platform": 1.0705882352941176,
+      "shorter stop": 1.0705882352941176
+     }
+    }
+   },
+   "tunnel_stop": {
+    "fcfs": {
+     "days": 82,
+     "in_hour": 0.6951219512195121,
+     "back15": 0.34146341463414637,
+     "back30": 0.5121951219512195,
+     "back_p50": 27.932121533196188,
+     "back_p90": 66.90251237877588,
+     "back_p99": 109.13813804156106,
+     "hit": 19.20731707317073,
+     "cost": 145.0189045420444,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 8.073170731707316,
+      "held at a platform": 5.914634146341464,
+      "other platform track": 12.207317073170731,
+      "held before Paris": 13.292682926829269
+     }
+    },
+    "dispatch": {
+     "days": 82,
+     "in_hour": 0.8902439024390244,
+     "back15": 0.43902439024390244,
+     "back30": 0.7560975609756098,
+     "back_p50": 20.22944055492103,
+     "back_p90": 39.94278295615683,
+     "back_p99": 55.269242384680034,
+     "hit": 16.975609756097562,
+     "cost": 105.8357594580598,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 10.792682926829269,
+      "held at a platform": 8.036585365853659,
+      "other platform track": 9.841463414634147,
+      "held before Paris": 8.939024390243903
+     }
+    }
+   },
+   "level": {
+    "fcfs": {
+     "days": 37,
+     "in_hour": 0.13513513513513514,
+     "back15": 0.02702702702702703,
+     "back30": 0.05405405405405406,
+     "back_p50": 94.64356143485071,
+     "back_p90": 158.43625662606124,
+     "back_p99": 192.97311076478726,
+     "hit": 76.91891891891892,
+     "cost": 1259.7434498593045,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 59.486486486486484,
+      "shorter stop": 44.13513513513514,
+      "held before Paris": 65.05405405405405,
+      "held at a platform": 11.864864864864865
+     }
+    },
+    "dispatch": {
+     "days": 37,
+     "in_hour": 0.40540540540540543,
+     "back15": 0.0,
+     "back30": 0.21621621621621623,
+     "back_p50": 54.96874640070207,
+     "back_p90": 94.6263792599572,
+     "back_p99": 147.20111546764593,
+     "hit": 55.567567567567565,
+     "cost": 757.8039087763178,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 43.67567567567568,
+      "held at a platform": 14.972972972972974,
+      "other platform track": 40.21621621621622,
+      "held before Paris": 40.5945945945946
+     }
+    }
+   }
+  },
+  "extra": {
+   "platform": {
+    "fcfs": {
+     "days": 74,
+     "in_hour": 0.8648648648648649,
+     "back15": 0.7297297297297297,
+     "back30": 0.9864864864864865,
+     "back_p50": 0.0,
+     "back_p90": 17.220711492972836,
+     "back_p99": 34.58295190259945,
+     "hit": 2.054054054054054,
+     "cost": 25.710206888016444,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 0.4864864864864865,
+      "held before Paris": 1.0405405405405406,
+      "other platform track": 1.162162162162162,
+      "held at a platform": 1.0135135135135136
+     }
+    },
+    "dispatch": {
+     "days": 74,
+     "in_hour": 0.8783783783783784,
+     "back15": 0.7567567567567568,
+     "back30": 1.0,
+     "back_p50": 0.0,
+     "back_p90": 16.182113048235138,
+     "back_p99": 24.190704654625826,
+     "hit": 1.662162162162162,
+     "cost": 24.473720401529956,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 0.5,
+      "held before Paris": 0.8243243243243243,
+      "other platform track": 0.918918918918919,
+      "held at a platform": 0.8378378378378378
+     }
+    }
+   },
+   "approach": {
+    "fcfs": {
+     "days": 82,
+     "in_hour": 0.4146341463414634,
+     "back15": 0.06097560975609756,
+     "back30": 0.2804878048780488,
+     "back_p50": 42.60016368479141,
+     "back_p90": 89.4526790797077,
+     "back_p99": 171.44342374084906,
+     "hit": 52.170731707317074,
+     "cost": 902.8861373409316,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held at a platform": 11.121951219512194,
+      "other platform track": 38.18292682926829,
+      "held before Paris": 41.048780487804876,
+      "shorter stop": 30.853658536585368
+     }
+    },
+    "dispatch": {
+     "days": 82,
+     "in_hour": 0.524390243902439,
+     "back15": 0.0975609756097561,
+     "back30": 0.4878048780487805,
+     "back_p50": 30.754308998535105,
+     "back_p90": 76.9743605087711,
+     "back_p99": 154.37907456463392,
+     "hit": 46.30487804878049,
+     "cost": 710.657567078587,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held at a platform": 13.073170731707316,
+      "other platform track": 31.378048780487806,
+      "held before Paris": 33.23170731707317,
+      "shorter stop": 35.80487804878049
+     }
+    }
+   },
+   "track": {
+    "fcfs": {
+     "days": 87,
+     "in_hour": 0.5057471264367817,
+     "back15": 0.3793103448275862,
+     "back30": 0.5862068965517241,
+     "back_p50": 22.000271348361974,
+     "back_p90": 76.48644193565494,
+     "back_p99": 139.81565791345164,
+     "hit": 27.275862068965516,
+     "cost": 434.7940802555336,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held before Paris": 19.17241379310345,
+      "shorter stop": 15.816091954022989,
+      "held at a platform": 8.10344827586207,
+      "other platform track": 19.080459770114942
+     }
+    },
+    "dispatch": {
+     "days": 87,
+     "in_hour": 0.6206896551724138,
+     "back15": 0.5172413793103449,
+     "back30": 0.6666666666666666,
+     "back_p50": 14.197111306041522,
+     "back_p90": 64.3477609790378,
+     "back_p99": 124.51626081874763,
+     "hit": 25.03448275862069,
+     "cost": 348.88660729654,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 16.32183908045977,
+      "held at a platform": 9.183908045977011,
+      "shorter stop": 19.011494252873565,
+      "held before Paris": 15.850574712643677
+     }
+    }
+   },
+   "hold": {
+    "fcfs": {
+     "days": 151,
+     "in_hour": 1.0,
+     "back15": 0.7748344370860927,
+     "back30": 0.9801324503311258,
+     "back_p50": 7.0,
+     "back_p90": 18.0,
+     "back_p99": 35.25843767091578,
+     "hit": 1.9867549668874172,
+     "cost": 15.432169331091526,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held before Paris": 0.8543046357615894,
+      "other platform track": 1.0,
+      "held at a platform": 1.1324503311258278,
+      "shorter stop": 0.3509933774834437
+     }
+    },
+    "dispatch": {
+     "days": 151,
+     "in_hour": 1.0,
+     "back15": 0.7880794701986755,
+     "back30": 1.0,
+     "back_p50": 4.982689301351774,
+     "back_p90": 18.0,
+     "back_p99": 22.774967131245056,
+     "hit": 1.509933774834437,
+     "cost": 13.589529865325389,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held before Paris": 0.5695364238410596,
+      "shorter stop": 0.3708609271523179,
+      "other platform track": 0.7483443708609272,
+      "held at a platform": 0.9403973509933775
+     }
+    }
+   },
+   "slow": {
+    "fcfs": {
+     "days": 83,
+     "in_hour": 0.2891566265060241,
+     "back15": 0.5301204819277109,
+     "back30": 0.7228915662650602,
+     "back_p50": 13.94434494835065,
+     "back_p90": 69.85200158856841,
+     "back_p99": 114.63439638924747,
+     "hit": 29.03614457831325,
+     "cost": 526.1652370745293,
+     "lost_days": 0.012048192771084338,
+     "lost": 0.024096385542168676,
+     "how": {
+      "other platform track": 19.746987951807228,
+      "shorter stop": 14.27710843373494,
+      "held before Paris": 20.10843373493976,
+      "held at a platform": 8.927710843373495
+     }
+    },
+    "dispatch": {
+     "days": 83,
+     "in_hour": 0.3373493975903614,
+     "back15": 0.5662650602409639,
+     "back30": 0.7590361445783133,
+     "back_p50": 9.511395608178402,
+     "back_p90": 55.02206039592174,
+     "back_p99": 123.73628491815292,
+     "hit": 27.518072289156628,
+     "cost": 442.3949943187564,
+     "lost_days": 0.012048192771084338,
+     "lost": 0.10843373493975904,
+     "how": {
+      "other platform track": 18.3855421686747,
+      "shorter stop": 18.289156626506024,
+      "held before Paris": 17.951807228915662,
+      "held at a platform": 9.566265060240964
+     }
+    }
+   },
+   "series": {
+    "fcfs": {
+     "days": 210,
+     "in_hour": 0.3476190476190476,
+     "back15": 0.8952380952380953,
+     "back30": 0.9904761904761905,
+     "back_p50": 0.0,
+     "back_p90": 15.563098239429852,
+     "back_p99": 29.130284663581673,
+     "hit": 3.0619047619047617,
+     "cost": 10.427680298999139,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held at a platform": 1.5952380952380953,
+      "other platform track": 1.9857142857142858,
+      "held before Paris": 1.4666666666666666,
+      "shorter stop": 0.638095238095238
+     }
+    },
+    "dispatch": {
+     "days": 210,
+     "in_hour": 0.3619047619047619,
+     "back15": 0.9619047619047619,
+     "back30": 1.0,
+     "back_p50": 0.0,
+     "back_p90": 0.0,
+     "back_p99": 28.798785015566924,
+     "hit": 1.938095238095238,
+     "cost": 6.911391126155615,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 1.180952380952381,
+      "held at a platform": 1.1476190476190475,
+      "held before Paris": 0.7904761904761904,
+      "shorter stop": 0.5666666666666667
+     }
+    }
+   },
+   "late_one": {
+    "fcfs": {
+     "days": 85,
+     "in_hour": 0.5176470588235295,
+     "back15": 0.9176470588235294,
+     "back30": 1.0,
+     "back_p50": 0.0,
+     "back_p90": 0.0,
+     "back_p99": 26.787954760961732,
+     "hit": 2.176470588235294,
+     "cost": 6.371031950242548,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "held at a platform": 1.1058823529411765,
+      "other platform track": 1.5411764705882354,
+      "held before Paris": 1.0705882352941176,
+      "shorter stop": 0.5882352941176471
+     }
+    },
+    "dispatch": {
+     "days": 85,
+     "in_hour": 0.5176470588235295,
+     "back15": 0.9176470588235294,
+     "back30": 1.0,
+     "back_p50": 0.0,
+     "back_p90": 0.0,
+     "back_p99": 27.067528976862057,
+     "hit": 1.2705882352941176,
+     "cost": 4.439794045354152,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 0.8352941176470589,
+      "held at a platform": 0.6941176470588235,
+      "held before Paris": 0.5764705882352941,
+      "shorter stop": 0.4470588235294118
+     }
+    }
+   },
+   "tunnel_stop": {
+    "fcfs": {
+     "days": 82,
+     "in_hour": 0.8780487804878049,
+     "back15": 0.3780487804878049,
+     "back30": 0.7073170731707317,
+     "back_p50": 23.603474447697227,
+     "back_p90": 42.77164106209202,
+     "back_p99": 70.02902955481704,
+     "hit": 10.585365853658537,
+     "cost": 93.41609801726187,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 5.2682926829268295,
+      "held at a platform": 4.853658536585366,
+      "other platform track": 6.573170731707317,
+      "held before Paris": 5.7317073170731705
+     }
+    },
+    "dispatch": {
+     "days": 82,
+     "in_hour": 0.926829268292683,
+     "back15": 0.45121951219512196,
+     "back30": 0.8414634146341463,
+     "back_p50": 16.516011623845557,
+     "back_p90": 36.4578914492254,
+     "back_p99": 48.519242384680034,
+     "hit": 10.414634146341463,
+     "cost": 82.41280054716488,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 6.487804878048781,
+      "held at a platform": 5.2439024390243905,
+      "other platform track": 5.963414634146342,
+      "held before Paris": 5.170731707317073
+     }
+    }
+   },
+   "level": {
+    "fcfs": {
+     "days": 37,
+     "in_hour": 0.2972972972972973,
+     "back15": 0.02702702702702703,
+     "back30": 0.10810810810810811,
+     "back_p50": 66.08710594725284,
+     "back_p90": 95.43625662606127,
+     "back_p99": 116.66714100800615,
+     "hit": 43.351351351351354,
+     "cost": 705.8299954597558,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "other platform track": 32.972972972972975,
+      "shorter stop": 26.35135135135135,
+      "held before Paris": 32.7027027027027,
+      "held at a platform": 10.64864864864865
+     }
+    },
+    "dispatch": {
+     "days": 37,
+     "in_hour": 0.5135135135135135,
+     "back15": 0.02702702702702703,
+     "back30": 0.32432432432432434,
+     "back_p50": 44.67428010722074,
+     "back_p90": 78.00844685495188,
+     "back_p99": 94.5631013982969,
+     "hit": 41.486486486486484,
+     "cost": 528.8241294225136,
+     "lost_days": 0.0,
+     "lost": 0.0,
+     "how": {
+      "shorter stop": 31.324324324324323,
+      "held at a platform": 14.108108108108109,
+      "other platform track": 29.756756756756758,
+      "held before Paris": 27.37837837837838
+     }
+    }
+   }
+  }
+ },
+ "by_count": {
+  "plain": {
+   "1": {
+    "fcfs": {
+     "days": 891,
+     "in_hour": 0.49270482603815935,
+     "back15": 0.49719416386083054,
+     "back30": 0.6801346801346801,
+     "back_p50": 15.227070644096981,
+     "back_p90": 80.52337768442219,
+     "back_p99": 155.1653440923929,
+     "hit": 23.891133557800224,
+     "cost": 325.9994843537271,
+     "lost_days": 0.001122334455667789,
+     "lost": 0.005611672278338945,
+     "how": {
+      "held at a platform": 5.3445566778900115,
+      "other platform track": 16.65432098765432,
+      "shorter stop": 11.526374859708193,
+      "held before Paris": 18.546576879910212
+     }
+    },
+    "dispatch": {
+     "days": 891,
+     "in_hour": 0.5858585858585859,
+     "back15": 0.5836139169472503,
+     "back30": 0.8024691358024691,
+     "back_p50": 8.206384805237667,
+     "back_p90": 49.114926001338596,
+     "back_p99": 112.56565791345164,
+     "hit": 18.75196408529742,
+     "cost": 225.4317439080113,
+     "lost_days": 0.001122334455667789,
+     "lost": 0.013468013468013467,
+     "how": {
+      "held at a platform": 6.094276094276094,
+      "other platform track": 12.297418630751965,
+      "held before Paris": 12.657687991021325,
+      "shorter stop": 13.237934904601572
+     }
+    }
+   },
+   "2": {
+    "fcfs": {
+     "days": 453,
+     "in_hour": 0.12141280353200883,
+     "back15": 0.3576158940397351,
+     "back30": 0.5187637969094923,
+     "back_p50": 29.078855498493187,
+     "back_p90": 94.71486774137132,
+     "back_p99": 157.18469376445103,
+     "hit": 43.23399558498896,
+     "cost": 649.9679549196022,
+     "lost_days": 0.008830022075055188,
+     "lost": 0.037527593818984545,
+     "how": {
+      "other platform track": 30.53421633554084,
+      "shorter stop": 21.11699779249448,
+      "held at a platform": 9.006622516556291,
+      "held before Paris": 34.22737306843267
+     }
+    },
+    "dispatch": {
+     "days": 453,
+     "in_hour": 0.17660044150110377,
+     "back15": 0.5320088300220751,
+     "back30": 0.7240618101545254,
+     "back_p50": 11.895009499527411,
+     "back_p90": 57.12453650471628,
+     "back_p99": 130.75412787286834,
+     "hit": 33.847682119205295,
+     "cost": 463.01832214263027,
+     "lost_days": 0.008830022075055188,
+     "lost": 0.03532008830022075,
+     "how": {
+      "other platform track": 22.70860927152318,
+      "shorter stop": 24.97792494481236,
+      "held at a platform": 10.620309050772628,
+      "held before Paris": 23.22737306843267
+     }
+    }
+   },
+   "3": {
+    "fcfs": {
+     "days": 156,
+     "in_hour": 0.02564102564102564,
+     "back15": 0.2564102564102564,
+     "back30": 0.44871794871794873,
+     "back_p50": 32.65200609097513,
+     "back_p90": 114.98247207914595,
+     "back_p99": 169.10089107741126,
+     "hit": 63.32051282051282,
+     "cost": 1144.893646821979,
+     "lost_days": 0.01282051282051282,
+     "lost": 0.038461538461538464,
+     "how": {
+      "other platform track": 45.916666666666664,
+      "shorter stop": 32.30128205128205,
+      "held at a platform": 11.807692307692308,
+      "held before Paris": 51.51282051282051
+     }
+    },
+    "dispatch": {
+     "days": 156,
+     "in_hour": 0.04487179487179487,
+     "back15": 0.46153846153846156,
+     "back30": 0.6923076923076923,
+     "back_p50": 16.928596596382217,
+     "back_p90": 77.72016471900778,
+     "back_p99": 155.90693636712768,
+     "hit": 47.705128205128204,
+     "cost": 810.368183226357,
+     "lost_days": 0.03205128205128205,
+     "lost": 0.28205128205128205,
+     "how": {
+      "shorter stop": 36.84615384615385,
+      "held before Paris": 34.17307692307692,
+      "other platform track": 32.91025641025641,
+      "held at a platform": 13.532051282051283
+     }
+    }
+   }
+  },
+  "extra": {
+   "1": {
+    "fcfs": {
+     "days": 891,
+     "in_hour": 0.5802469135802469,
+     "back15": 0.6184062850729517,
+     "back30": 0.7968574635241302,
+     "back_p50": 4.253253423105131,
+     "back_p90": 52.76245072094075,
+     "back_p99": 115.53512645495117,
+     "hit": 14.38047138047138,
+     "cost": 220.28670734912308,
+     "lost_days": 0.001122334455667789,
+     "lost": 0.002244668911335578,
+     "how": {
+      "shorter stop": 7.5993265993265995,
+      "held before Paris": 10.087542087542088,
+      "held at a platform": 4.292929292929293,
+      "other platform track": 10.071829405162738
+     }
+    },
+    "dispatch": {
+     "days": 891,
+     "in_hour": 0.6240179573512907,
+     "back15": 0.6655443322109988,
+     "back30": 0.8552188552188552,
+     "back_p50": 0.08063905865324159,
+     "back_p90": 41.32163850083904,
+     "back_p99": 94.5631013982969,
+     "hit": 12.922558922558922,
+     "cost": 176.6128296822958,
+     "lost_days": 0.001122334455667789,
+     "lost": 0.010101010101010102,
+     "how": {
+      "shorter stop": 9.033670033670033,
+      "held before Paris": 8.297418630751965,
+      "held at a platform": 4.625140291806958,
+      "other platform track": 8.539842873176207
+     }
+    }
+   },
+   "3": {
+    "fcfs": {
+     "days": 156,
+     "in_hour": 0.07051282051282051,
+     "back15": 0.42948717948717946,
+     "back30": 0.6538461538461539,
+     "back_p50": 22.0,
+     "back_p90": 80.79728157711725,
+     "back_p99": 158.15693636712768,
+     "hit": 39.90384615384615,
+     "cost": 775.1666288122874,
+     "lost_days": 0.00641025641025641,
+     "lost": 0.02564102564102564,
+     "how": {
+      "held before Paris": 29.108974358974358,
+      "held at a platform": 10.794871794871796,
+      "shorter stop": 22.608974358974358,
+      "other platform track": 28.724358974358974
+     }
+    },
+    "dispatch": {
+     "days": 156,
+     "in_hour": 0.08974358974358974,
+     "back15": 0.5833333333333334,
+     "back30": 0.7628205128205128,
+     "back_p50": 10.736377459498605,
+     "back_p90": 66.7005310770268,
+     "back_p99": 136.92065131801834,
+     "hit": 35.23717948717949,
+     "cost": 615.1832190789594,
+     "lost_days": 0.019230769230769232,
+     "lost": 0.1794871794871795,
+     "how": {
+      "other platform track": 24.26923076923077,
+      "held at a platform": 11.775641025641026,
+      "shorter stop": 26.378205128205128,
+      "held before Paris": 23.46153846153846
+     }
+    }
+   },
+   "2": {
+    "fcfs": {
+     "days": 453,
+     "in_hour": 0.15894039735099338,
+     "back15": 0.4988962472406181,
+     "back30": 0.6754966887417219,
+     "back_p50": 15.276755717752682,
+     "back_p90": 62.79674045819605,
+     "back_p99": 131.29349327563378,
+     "hit": 27.805739514348787,
+     "cost": 479.2841800324775,
+     "lost_days": 0.008830022075055188,
+     "lost": 0.033112582781456956,
+     "how": {
+      "shorter stop": 15.083885209713024,
+      "held at a platform": 7.891832229580574,
+      "other platform track": 19.6158940397351,
+      "held before Paris": 19.91390728476821
+     }
+    },
+    "dispatch": {
+     "days": 453,
+     "in_hour": 0.18763796909492272,
+     "back15": 0.5783664459161147,
+     "back30": 0.7792494481236203,
+     "back_p50": 10.127055279014803,
+     "back_p90": 48.611491451944616,
+     "back_p99": 119.18140824990854,
+     "hit": 25.218543046357617,
+     "cost": 392.68705890662176,
+     "lost_days": 0.008830022075055188,
+     "lost": 0.04856512141280353,
+     "how": {
+      "shorter stop": 18.205298013245034,
+      "held at a platform": 8.801324503311259,
+      "other platform track": 16.933774834437084,
+      "held before Paris": 16.417218543046356
+     }
+    }
+   }
+  }
+ },
+ "examples": [
+  {
+   "seed": 1322,
+   "items": [
+    {
+     "kind": "approach",
+     "where": "(('atlantic', 'in'), 'A MP')",
+     "start_min": 16.765236485695855,
+     "T": 61.605688949670224
+    }
+   ],
+   "fcfs": {
+    "hit": 273,
+    "back_min": 197.94104585654574,
+    "from_start_min": 259.54673480621597,
+    "lost": 0,
+    "how": {
+     "other platform track": 222,
+     "held before Paris": 272,
+     "shorter stop": 146,
+     "held at a platform": 1
+    },
+    "cost": 11588.092645126259,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 239,
+    "back_min": 170.94342374084906,
+    "from_start_min": 232.54911269051928,
+    "lost": 0,
+    "how": {
+     "other platform track": 171,
+     "shorter stop": 221,
+     "held before Paris": 236,
+     "held at a platform": 3
+    },
+    "cost": 7747.516252643285,
+    "rule": "tgv_first",
+    "stop": 4.0
+   }
+  },
+  {
+   "seed": 650,
+   "items": [
+    {
+     "kind": "series",
+     "where": "('S', 'Alps')",
+     "start_min": 63.65844275084143,
+     "T": 8.673822393488335
+    },
+    {
+     "kind": "approach",
+     "where": "(('atlantic', 'in'), 'A MP')",
+     "start_min": 25.178523960609603,
+     "T": 81.02177723305786
+    },
+    {
+     "kind": "series",
+     "where": "('N', 'Lille and the coast')",
+     "start_min": 31.4094078498095,
+     "T": 8.686967988275118
+    }
+   ],
+   "fcfs": {
+    "hit": 250,
+    "back_min": 179.8203012607515,
+    "from_start_min": 260.8420784938094,
+    "lost": 0,
+    "how": {
+     "other platform track": 188,
+     "shorter stop": 164,
+     "held before Paris": 249,
+     "held at a platform": 1
+    },
+    "cost": 14454.130736957986,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 202,
+    "back_min": 165.3203012607515,
+    "from_start_min": 246.3420784938094,
+    "lost": 16,
+    "how": {
+     "other platform track": 147,
+     "held before Paris": 189,
+     "shorter stop": 182,
+     "held at a platform": 13
+    },
+    "cost": 11683.744976698681,
+    "rule": "late_last+swap",
+    "stop": 4.0
+   }
+  },
+  {
+   "seed": 724,
+   "items": [
+    {
+     "kind": "series",
+     "where": "('E', 'Lorraine')",
+     "start_min": 32.236410274746774,
+     "T": 30.088967522900433
+    },
+    {
+     "kind": "approach",
+     "where": "(('atlantic', 'in'), 'A MP')",
+     "start_min": 16.058590978734234,
+     "T": 61.52167009432987
+    }
+   ],
+   "fcfs": {
+    "hit": 265,
+    "back_min": 178.9949180298614,
+    "from_start_min": 249.0252945740276,
+    "lost": 0,
+    "how": {
+     "other platform track": 220,
+     "held before Paris": 265,
+     "shorter stop": 164
+    },
+    "cost": 10186.65078504121,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 220,
+    "back_min": 157.66103247709955,
+    "from_start_min": 227.69140902126577,
+    "lost": 0,
+    "how": {
+     "other platform track": 156,
+     "shorter stop": 199,
+     "held before Paris": 211,
+     "held at a platform": 9
+    },
+    "cost": 7732.688163810919,
+    "rule": "arrival+swap",
+    "stop": 4.0
+   }
+  },
+  {
+   "seed": 218,
+   "items": [
+    {
+     "kind": "series",
+     "where": "('S', 'Burgundy and Franche-Comté')",
+     "start_min": 19.21784834910756,
+     "T": 9.061899055719419
+    },
+    {
+     "kind": "approach",
+     "where": "(('atlantic', 'in'), 'A MP')",
+     "start_min": 41.45518151422014,
+     "T": 90.0
+    },
+    {
+     "kind": "slow",
+     "where": "(('east', 'in'), 'E NE')",
+     "start_min": 55.32092065152768,
+     "T": 29.777623414514963
+    }
+   ],
+   "fcfs": {
+    "hit": 229,
+    "back_min": 162.65693636712768,
+    "from_start_min": 274.8942695322403,
+    "lost": 5,
+    "how": {
+     "other platform track": 165,
+     "shorter stop": 147,
+     "held before Paris": 226,
+     "held at a platform": 3
+    },
+    "cost": 16554.011349412016,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 232,
+    "back_min": 155.90693636712768,
+    "from_start_min": 268.14426953224023,
+    "lost": 4,
+    "how": {
+     "shorter stop": 205,
+     "held before Paris": 229,
+     "held at a platform": 3,
+     "other platform track": 178
+    },
+    "cost": 14565.029305779683,
+    "rule": "tgv_first+swap",
+    "stop": 4.0
+   }
+  },
+  {
+   "seed": 755,
+   "items": [
+    {
+     "kind": "series",
+     "where": "('S', 'Mediterranean')",
+     "start_min": 33.213250873568235,
+     "T": 15.600110075251175
+    },
+    {
+     "kind": "approach",
+     "where": "(('north', 'in'), 'N NE')",
+     "start_min": 35.715045772122814,
+     "T": 57.88294190852338
+    }
+   ],
+   "fcfs": {
+    "hit": 227,
+    "back_min": 163.90201231935382,
+    "from_start_min": 224.28674912643177,
+    "lost": 0,
+    "how": {
+     "other platform track": 180,
+     "shorter stop": 162,
+     "held before Paris": 226,
+     "held at a platform": 1
+    },
+    "cost": 6080.654544170547,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 168,
+    "back_min": 155.84821321008766,
+    "from_start_min": 216.2329500171656,
+    "lost": 0,
+    "how": {
+     "held before Paris": 160,
+     "held at a platform": 8,
+     "other platform track": 119,
+     "shorter stop": 149
+    },
+    "cost": 4055.551042863928,
+    "rule": "arrival",
+    "stop": 4.0
+   }
+  },
+  {
+   "seed": 1,
+   "items": [
+    {
+     "kind": "platform",
+     "where": "('MP', 'out', ('tgv', 2))",
+     "start_min": 26.287736949174132,
+     "T": 19.796442107243415
+    }
+   ],
+   "fcfs": {
+    "hit": 2,
+    "back_min": 31.236623059043964,
+    "from_start_min": 51.03306516628738,
+    "lost": 0,
+    "how": {
+     "other platform track": 2,
+     "held before Paris": 1,
+     "held at a platform": 1
+    },
+    "cost": 16.99999999999998,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 2,
+    "back_min": 1.9158209435824574,
+    "from_start_min": 21.712263050825868,
+    "lost": 0,
+    "how": {
+     "shorter stop": 1,
+     "held at a platform": 2
+    },
+    "cost": 9.5,
+    "rule": "arrival+swap",
+    "stop": 5.0
+   }
+  },
+  {
+   "seed": 2,
+   "items": [
+    {
+     "kind": "series",
+     "where": "('S', 'Mediterranean')",
+     "start_min": 87.2572072455006,
+     "T": 17.126851519690614
+    },
+    {
+     "kind": "slow",
+     "where": "(('atlantic', 'out'), 'MP A')",
+     "start_min": 33.06908456811834,
+     "T": 32.850016534954975
+    },
+    {
+     "kind": "track",
+     "where": "(('east', 'in'), 'E NE')",
+     "start_min": 23.212977395907835,
+     "T": 50.788937620701354
+    }
+   ],
+   "fcfs": {
+    "hit": 110,
+    "back_min": 47.79184550823199,
+    "from_start_min": 173.7057196320148,
+    "lost": 0,
+    "how": {
+     "other platform track": 83,
+     "shorter stop": 49,
+     "held at a platform": 34,
+     "held before Paris": 76
+    },
+    "cost": 1006.8359510995913,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 74,
+    "back_min": 21.623148480309375,
+    "from_start_min": 147.53702260409216,
+    "lost": 0,
+    "how": {
+     "shorter stop": 52,
+     "held before Paris": 40,
+     "other platform track": 53,
+     "held at a platform": 34
+    },
+    "cost": 522.0859510995913,
+    "rule": "tgv_first+swap",
+    "stop": 4.0
+   }
+  },
+  {
+   "seed": 3,
+   "items": [
+    {
+     "kind": "platform",
+     "where": "('LY', 'out', ('tgv', 3))",
+     "start_min": 44.54215494781911,
+     "T": 23.169789648961377
+    }
+   ],
+   "fcfs": {
+    "hit": 0,
+    "back_min": 0.0,
+    "from_start_min": 23.169789648961373,
+    "lost": 0,
+    "how": {},
+    "cost": 0.0,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 0,
+    "back_min": 0.0,
+    "from_start_min": 23.169789648961373,
+    "lost": 0,
+    "how": {},
+    "cost": 0.0,
+    "rule": "arrival",
+    "stop": 5.0
+   }
+  },
+  {
+   "seed": 4,
+   "items": [
+    {
+     "kind": "approach",
+     "where": "(('east', 'in'), 'E NE')",
+     "start_min": 2.338109404228021,
+     "T": 19.591951221120798
+    }
+   ],
+   "fcfs": {
+    "hit": 11,
+    "back_min": 16.0,
+    "from_start_min": 35.5919512211208,
+    "lost": 0,
+    "how": {
+     "held at a platform": 6,
+     "other platform track": 8,
+     "shorter stop": 3,
+     "held before Paris": 5
+    },
+    "cost": 81.91100508619536,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 10,
+    "back_min": 16.0,
+    "from_start_min": 35.5919512211208,
+    "lost": 0,
+    "how": {
+     "held at a platform": 4,
+     "other platform track": 8,
+     "held before Paris": 6,
+     "shorter stop": 3
+    },
+    "cost": 76.78600508619536,
+    "rule": "arrival+swap",
+    "stop": 5.0
+   }
+  },
+  {
+   "seed": 5,
+   "items": [
+    {
+     "kind": "track",
+     "where": "(('atlantic', 'out'), 'MP A')",
+     "start_min": 11.49611509800252,
+     "T": 26.301570197961816
+    }
+   ],
+   "fcfs": {
+    "hit": 66,
+    "back_min": 62.45231470403566,
+    "from_start_min": 88.75388490199748,
+    "lost": 0,
+    "how": {
+     "other platform track": 44,
+     "held before Paris": 51,
+     "held at a platform": 15,
+     "shorter stop": 34
+    },
+    "cost": 427.5,
+    "rule": "arrival",
+    "stop": 5.0
+   },
+   "dispatch": {
+    "hit": 47,
+    "back_min": 29.952314704035658,
+    "from_start_min": 56.25388490199748,
+    "lost": 0,
+    "how": {
+     "shorter stop": 38,
+     "held before Paris": 31,
+     "held at a platform": 16,
+     "other platform track": 33
+    },
+    "cost": 211.60540456548242,
+    "rule": "arrival",
+    "stop": 4.0
+   }
+  }
+ ]
+}

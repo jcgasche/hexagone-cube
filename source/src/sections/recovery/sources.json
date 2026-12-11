@@ -1,0 +1,17 @@
+{
+ "uic_4502": {
+  "publisher": "UIC (International Union of Railways), leaflet 450-2, Assessment of the performance of the network related to rail traffic operation for the purpose of quality analyses: delay coding and delay cause attribution",
+  "about": "The international list of delay causes by code: 10-19 operational planning, 20-29 infrastructure installations (signalling, telecom, power, track, structures), 30-39 civil engineering works, 40-49 other infrastructure manager causes, 50-59 commercial causes, 60-69 rolling stock, 70-79 other railway undertaking causes, 80-89 external causes (weather, people and objects on the track, authorities), 90-99 consequential delays; used here to group the library of disruptions",
+  "url": "https://railwaynews.net/uic-leaflet-no-450-2-chapter-4-operating-assessment-of-the-performance-of-the-network-related-to-rail-traffic-operation-for-the-purpose-of-quality-analyses-delay-coding-and-delay-cause-attrib.html"
+ },
+ "nr_dapr": {
+  "publisher": "Network Rail, Delay Attribution Principles and Rules, April 2025",
+  "about": "The British rule book for attributing each delay to a cause and an incident, with the cause codes used by the British industry; a worked example of a full library of incidents, used here as a check that no kind is missing",
+  "url": "https://www.networkrail.co.uk/wp-content/uploads/2025/06/April-2025-DAPR.pdf"
+ },
+ "sncf_drr": {
+  "publisher": "SNCF Réseau, Document de référence du réseau ferré national (network statement), timetable 2026",
+  "about": "How SNCF Réseau allocates train paths each year, and the rules they follow; the paths allocated to each operator are not published train by train: the timetable each operator publishes from them (SNCF's open timetable) is the public trace",
+  "url": "https://www.sncf-reseau.com/fr/drr/network-statement-national-rail-network-timetable-2026"
+ }
+}

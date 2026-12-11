@@ -70,5 +70,17 @@
  "back_to_normal": {
   "en": "Back to normal: the moment after which no train leaves Paris more than {{ d.resilience.params.back | 0 }} minutes later than it would have without the incident (the reserve the plan keeps after each stop). Later chance meetings of ordinary delays, after {{ d.resilience.params.gap | 0 }} minutes with none, do not count.",
   "fr": "Retour à la normale : le moment après lequel plus aucun train ne quitte Paris plus de {{ d.resilience.params.back | 0 }} minutes plus tard qu’il ne l’aurait fait sans l’incident (la réserve que le projet garde après chaque arrêt). Les rencontres fortuites de retards ordinaires plus tard, après {{ d.resilience.params.gap | 0 }} minutes sans aucun, ne comptent pas."
+ },
+ "dispatcher": {
+  "en": "Dispatcher: the software, and the people in the control centre, who decide in real time, when trains are late or a track is closed, which train goes first, on which platform track, and how long each waits. Here, a program (model/dispatch.py) that tries several orders of priority and shorter stops and keeps the resolution that delays passengers least.",
+  "fr": "Régulation : le logiciel, et les régulateurs du poste de commande, qui décident en temps réel, quand des trains sont en retard ou qu’une voie est fermée, quel train passe d’abord, sur quelle voie à quai, et combien de temps chacun attend. Ici, un programme (model/dispatch.py) qui essaie plusieurs ordres de priorité et des arrêts raccourcis et garde la solution qui retarde le moins les voyageurs."
+ },
+ "disruption_library": {
+  "en": "Library of disruptions: the list of every kind of disruption the stations and tunnels must withstand, each with its causes, its code in the international coding of delays (UIC leaflet 450-2), how often it comes, how long it lasts, what it takes away and how the timetable recovers.",
+  "fr": "Bibliothèque de perturbations : la liste de chaque type de perturbation que les gares et les tunnels doivent supporter, chacun avec ses causes, son code dans le codage international des retards (fiche UIC 450-2), sa fréquence, sa durée, ce qu’il retire et comment l’horaire se rétablit."
+ },
+ "single_track_working": {
+  "en": "Single-track working: when one track of a two-track tunnel is closed, trains of both directions take turns on the other track, passing from one track to the other through the crossovers (points joining the two tracks) at each end.",
+  "fr": "Circulation à contre-sens (voie unique temporaire) : quand une voie d’un tunnel à deux voies est fermée, les trains des deux sens passent tour à tour sur l’autre voie, en changeant de voie par les communications (aiguillages reliant les deux voies) à chaque extrémité."
  }
 }
