@@ -2242,7 +2242,7 @@ body[data-page="presentation"] .menu-btn { display: none }
 
 <section class="pz-slide" id="presentation.st3" data-dot="In 3D">
   <div class="pz-in">
-    <p class="pz-kicker">In three dimensions</p>
+    <p class="pz-kicker">3D model</p>
     <h2 class="pz-h">The stations, to explore</h2>
     <h3 class="pz-h2">The model the stations were designed with, on the real map, among the tunnels already there. Turn it, zoom in, hide or show each part</h3>
     <div class="pz-st3 borrow-stations"><div class="st3" id="pz-st3"></div></div>
@@ -10703,7 +10703,7 @@ PTS.section('presentation', function (root) {
     bs.slice(1).forEach(function (b, i) { setTimeout(function () { if (PTS.current() === 'presentation') b.click(); }, 2200 * (i + 1)); });
   });
   // the stations in three dimensions: the same viewer as in the chapter on the stations (stations/section.js), without its tables
-  if (PTS.st3view) PTS.st3view($('#pz-st3'), { compact: true });
+  if (PTS.st3view) PTS.st3view($('#pz-st3'), { compact: true, spin: !calm });
 });
 
 /* ---- summary */
@@ -11155,6 +11155,10 @@ PTS.st3view = function (host, opts) {
     const st = { key: 'nordest', yaw: -38, pitch: 32, zoom: 1, panx: 0, pany: 0, ez: 1, on: {}, cut: 1, slice: 0, view: 'iso', mode: 'project', variant: 'base' };
     const cur = function () { return st.variant === 'd' && VARIANT[st.key] ? VARIANT[st.key] : st.key; };
     LAYERS.forEach(function (l) { st.on[l[0]] = true; });
+    // on the presentation page (Charles, 14 Dec 2026): at first no dimensions and only the names of what exists (the stations of today, north);
+    // the 'Names' chip brings back every name
+    if (opts.compact) { st.on.dims = false; st.on.labels = false; }
+    const FEW = function (q) { return q.c === 'north' || (q.c === 'hall' && !/:/.test(say(q.txt) || '')); };
     (function () { const vv = view('iso'); st.yaw = vv[0]; st.pitch = vv[1]; })();
 
     // ---- meshes
@@ -11235,7 +11239,7 @@ PTS.st3view = function (host, opts) {
       const col = h('div', { class: 'st3-group' }), list = h('div', { class: 'st3-chips' });
       col.appendChild(h('div', { class: 'st3-gname', text: tr(g[0]) })); col.appendChild(list); groupsEl.appendChild(col);
       g[1].forEach(function (l) {
-        const b = h('button', { type: 'button', class: 'st3-chip', 'aria-pressed': 'true', 'data-l': l[0], text: tr(l[1]), onclick: function () { st.on[l[0]] = !st.on[l[0]]; b.setAttribute('aria-pressed', String(st.on[l[0]])); draw(); } });
+        const b = h('button', { type: 'button', class: 'st3-chip', 'aria-pressed': String(!!st.on[l[0]]), 'data-l': l[0], text: tr(l[1]), onclick: function () { st.on[l[0]] = !st.on[l[0]]; b.setAttribute('aria-pressed', String(st.on[l[0]])); draw(); } });
         chips[l[0]] = b; list.appendChild(b);
       });
     });
@@ -11285,6 +11289,30 @@ PTS.st3view = function (host, opts) {
       });
       k = Math.min((W - (st.slice ? 240 : 40)) / Math.max(1, b[0] - a[0]), (Hh - 70) / Math.max(1, b[1] - a[1]));
       ox = W / 2 - (a[0] + b[0]) / 2 * k - (st.slice ? 50 : 0); oy = Hh / 2 + (a[1] + b[1]) / 2 * k; st.zoom = 1; st.panx = st.pany = 0;
+      if (spin.on) st.zoom = 0.72;
+    }
+    // the slow turn of the presentation page: round the middle of the platforms, stopped for good by any touch, click, scroll or key
+    const spin = { on: !!opts.spin, t: 0, raf: 0 };
+    function centre() {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
+      mesh.faces.forEach(function (f) { if (!CORE[f.l] || f.k === 'fan') return; f.p.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); z0 = Math.min(z0, p[2]); z1 = Math.max(z1, p[2]); }); });
+      return [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+    }
+    function turn(now) {
+      spin.raf = 0; if (!spin.on) return;
+      const dt = spin.t ? Math.min(100, now - spin.t) : 0; spin.t = now;
+      const r = wrap.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight && r.width > 0 && !document.hidden;
+      if (seen && dt) {
+        const c = centre(), a = P(c);
+        st.yaw = (st.yaw + dt * 0.006) % 360;                 // 6 degrees a second: a full turn in a minute
+        const b = P(c); st.panx += a[0] - b[0]; st.pany += a[1] - b[1]; draw();
+      }
+      spin.raf = requestAnimationFrame(turn);
+    }
+    function stopSpin() { if (!spin.on) return; spin.on = false; if (spin.raf) cancelAnimationFrame(spin.raf); spin.raf = 0; }
+    if (spin.on) {
+      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { card.addEventListener(ev, stopSpin, { capture: true, passive: true }); });
+      spin.raf = requestAnimationFrame(turn);
     }
     const LIGHT = N([-0.4, -0.6, 0.8]);
     function shade(col, f) {
@@ -11336,7 +11364,7 @@ PTS.st3view = function (host, opts) {
       ctx.font = '12px ' + getComputedStyle(document.body).getPropertyValue('--body');
       ctx.lineJoin = 'round';
       mesh.marks.forEach(function (q) {
-        if (!visible(q.l)) return;
+        if (!visible(q.l) && !(opts.compact && q.l === 'labels' && st.on.labels === false && FEW(q) && (st.mode === 'project' || TODAY.labels))) return;
         if (st.mode === 'today' && !(q.c === 'hall' || q.c === 'old' || q.c === 'north')) return;
         if (q.only && q.only !== (st.slice ? 'across' : '')) return;
         if (!q.only && st.slice) return;
