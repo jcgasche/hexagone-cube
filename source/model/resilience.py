@@ -143,9 +143,11 @@ def laws():
             if r['gare_depart'] != st or r['date'][:4] not in YEARS: continue
             s2['ran'] += f(r['nb_train_prevu']) - f(r['nb_annulation']); s2['late'] += f(r['nb_train_depart_retard'])
             s2['min'] += f(r['nb_train_depart_retard']) * f(r['retard_moyen_depart'])
+            s2['all'] += (f(r['nb_train_prevu']) - f(r['nb_annulation'])) * f(r['retard_moyen_tous_trains_depart'])
         out[line] = {'station': st, 'trains': int(s['ran']), 'cancelled': 1 - s['ran'] / s['planned'], 'over15': s['15'] / s['ran'], 'over30': s['30'] / s['ran'],
                      'over60': s['60'] / s['ran'], 'mean_over15': s['m15'] / s['15'],
-                     'leave_late': s2['late'] / s2['ran'], 'leave_late_mean': s2['min'] / s2['late']}
+                     'leave_late': s2['late'] / s2['ran'], 'leave_late_mean': s2['min'] / s2['late'],
+                     'departures': int(s2['ran']), 'leave_mean_all': s2['all'] / s2['ran']}
     return out
 
 

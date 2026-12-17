@@ -481,7 +481,8 @@ def today():
     lw = R.laws(); ran = sum(v['trains'] for v in lw.values())
     return {'lines': lw, 'leave_late': sum(v['leave_late'] * v['trains'] for v in lw.values()) / ran,
             'leave_late_mean': sum(v['leave_late_mean'] * v['leave_late'] * v['trains'] for v in lw.values()) / sum(v['leave_late'] * v['trains'] for v in lw.values()),
-            'over15_in': sum(v['over15'] * v['trains'] for v in lw.values()) / ran}
+            'over15_in': sum(v['over15'] * v['trains'] for v in lw.values()) / ran,
+            'leave_mean_all': sum(v['leave_mean_all'] * v['departures'] for v in lw.values()) / sum(v['departures'] for v in lw.values())}
 
 
 def summarise(days, tag):
@@ -579,30 +580,43 @@ def solve_case(path):
 
 
 def fair_one(args):
-    """One ordinary day (no disruption) on one layout: for each train of the middle hours, the minutes Paris adds beyond what its own late
-    arrival explains and beyond the stop counted longer than timed (the 'mechanical' part: a TGV timed 7 minutes and counted 8 leaves 1
-    minutes after its time even on a perfect day, which is a counting choice, not a delay caused by the other trains)."""
-    seed, tag = args; c = WORLDS[tag]; tr = c['trains']; S = D.STOP_MIN
+    """One ordinary day (no disruption) on one layout: for each train of the middle hours, the minutes the other trains cost it in Paris,
+    which is its time out of Paris less the time out of the same train, as late on arrival, alone on the stations. The stop counted
+    longer than timed (a TGV timed 7 minutes and counted 8 leaves 1 minute after its time even alone and on time, a counting choice) is
+    in both and so is left out. Trains are split by their delay on reaching Paris: on time (5 minutes at most) or late."""
+    seed, tag = args; c = WORLDS[tag]; tr = c['trains']
     rng = random.Random(seed); bg = [DRAWS[t['from']][0](rng) for t in tr]
-    b = run(tr, c['need'], c['W'], bg, build(tr, c['lab'], []), order(tr, bg, 'arrival'), SHORT[0])
+    none = build(tr, c['lab'], [])
+    b = run(tr, c['need'], c['W'], bg, none, order(tr, bg, 'arrival'), SHORT[0])
+    alone = lambda t, late: run([t], c['need'], c['W'], [late], build([t], c['lab'], []), [0], SHORT[0])[0][3]
     tot = dict.fromkeys(FAIR_KEYS, 0.0)
     for i, t in enumerate(tr):
         if not 1 <= t['h'] <= HOURS - 2: continue
-        mech = max(0, S[t['kind']] * 60 - (t['d1'] - t['a1'])) + max(0, S[t['kind']] * 60 - (t['d2'] - t['a2']))
-        tot['n'] += 1; tot['in5'] += bg[i] > 300; tot['in15'] += bg[i] > 900
-        if b[i] is None: tot['o5'] += 1; tot['o15'] += 1; tot['late_n'] += 1; tot['late15'] += 1; continue
-        a = (b[i][3] - t['d2'] - bg[i] - mech) / 60.0; out = (b[i][3] - t['d2'] - mech) / 60.0
-        tot['m'] += max(a, 0); tot['o5'] += a > 5; tot['o15'] += a > 15
+        g = 'gon' if bg[i] <= 300 else 'glate'
+        tot['n'] += 1; tot[g + '_n'] += 1; tot['in5'] += bg[i] > 300; tot['in15'] += bg[i] > 900; tot['in_min'] += max(bg[i] / 60.0, 0.0)
+        if b[i] is None:
+            for k in ('o1', 'o5', 'o15', 'late_n', 'late15', g + '_o1', g + '_o5'): tot[k] += 1
+            continue
+        a = max(0.0, (b[i][3] - alone(t, bg[i])) / 60.0)          # what the other trains cost it
+        out = (b[i][3] - alone(t, 0.0)) / 60.0                     # its delay on leaving Paris, beside the same train alone and on time
+        tot['m'] += a; tot['o1'] += a > 1; tot['o5'] += a > 5; tot['o15'] += a > 15
+        tot[g + '_m'] += a; tot[g + '_o1'] += a > 1; tot[g + '_o5'] += a > 5
         if out > 5: tot['late_n'] += 1; tot['late_min'] += out
-        tot['late15'] += out > 15; tot['out_min'] += max(out, 0.0); tot['in_min'] += max(bg[i] / 60.0, 0.0)
-        for th in STANDBY:                              # a spare train leaves on time in the place of one more than th minutes late on arrival
-            o2 = max(a, 0.0) if bg[i] > th * 60 else max(out, 0.0)
-            tot['sb%d_min' % th] += o2; tot['sb%d_late5' % th] += o2 > 5; tot['sb%d_n' % th] += bg[i] > th * 60
+        tot['late15'] += out > 15; tot['out_min'] += max(out, 0.0)
     return tag, tot
 
 
-STANDBY = (15, 30)            # minutes late on arrival beyond which a spare train is tried in the place of the late one (ASSUMPTION, a test)
-FAIR_KEYS = ('n', 'o5', 'o15', 'm', 'late_n', 'late_min', 'late15', 'in5', 'in15', 'out_min', 'in_min') + tuple('sb%d_%s' % (t, k) for t in STANDBY for k in ('min', 'late5', 'n'))
+FAIR_KEYS = ('n', 'o1', 'o5', 'o15', 'm', 'late_n', 'late_min', 'late15', 'in5', 'in15', 'out_min', 'in_min') + tuple(g + k for g in ('gon', 'glate') for k in ('_n', '_m', '_o1', '_o5'))
+
+
+def perfect(tag):
+    """A day with every train on time, on one layout: what the trains cost one another (it should be nothing)."""
+    c = WORLDS[tag]; tr = c['trains']; z = [0.0] * len(tr)
+    b = run(tr, c['need'], c['W'], z, build(tr, c['lab'], []), order(tr, z, 'arrival'), SHORT[0])
+    rows = [(t['kind'], max(0.0, (b[i][3] - run([t], c['need'], c['W'], [0.0], build([t], c['lab'], []), [0], SHORT[0])[0][3]) / 60.0))
+            for i, t in enumerate(tr) if 1 <= t['h'] <= HOURS - 2 and b[i] is not None]
+    mean = lambda k: sum(a for kind, a in rows if k in (None, kind)) / max(1, sum(1 for kind, _ in rows if k in (None, kind)))
+    return {'mean': mean(None), 'tgv_mean': mean('tgv'), 'ter_mean': mean('ter'), 'over1': sum(a > 1 for _, a in rows) / len(rows), 'max': max(a for _, a in rows)}
 
 
 def fair():
@@ -621,13 +635,16 @@ def fair():
         with mp.get_context('fork').Pool(int(os.environ.get('JOBS', os.cpu_count() or 1))) as pool:
             for _, t in pool.imap_unordered(fair_one, [(s, tag) for s in range(1, n_days + 1)]):
                 for k in tot: tot[k] += t[k]
-        n = tot['n']; res[tag] = {'over5': tot['o5'] / n, 'over15': tot['o15'] / n, 'mean': tot['m'] / n, 'leave_late5': tot['late_n'] / n,
+        n = tot['n']; res[tag] = {'over1': tot['o1'] / n, 'over5': tot['o5'] / n, 'over15': tot['o15'] / n, 'mean': tot['m'] / n, 'leave_late5': tot['late_n'] / n,
                                   'leave_late5_mean': tot['late_min'] / max(tot['late_n'], 1), 'leave_late15': tot['late15'] / n,
-                                  'arrive_late5': tot['in5'] / n, 'arrive_late15': tot['in15'] / n, 'leave_mean': tot['out_min'] / n, 'arrive_mean': tot['in_min'] / n,
-                                  'standby': {str(t): {'leave_mean': tot['sb%d_min' % t] / n, 'leave_late5': tot['sb%d_late5' % t] / n, 'share': tot['sb%d_n' % t] / n,
-                                                       'per_hour': tot['sb%d_n' % t] / n * len(WORLDS[tag]['trains']) / HOURS} for t in STANDBY}}
+                                  'arrive_late5': tot['in5'] / n, 'arrive_late15': tot['in15'] / n, 'leave_mean': tot['out_min'] / n, 'arrive_mean': tot['in_min'] / n}
+        for g, name in (('gon', 'on_time'), ('glate', 'late')):          # by the train's own delay on reaching Paris
+            res[tag][name] = {'share': tot[g + '_n'] / n, 'mean': tot[g + '_m'] / max(tot[g + '_n'], 1), 'over1': tot[g + '_o1'] / max(tot[g + '_n'], 1),
+                              'over5': tot[g + '_o5'] / max(tot[g + '_n'], 1)}
+        res[tag]['perfect'] = perfect(tag)
         print(key, tag, res[tag], flush=True)
     out['params']['days'] = n_days
+    out['today'] = {k: v for k, v in today().items() if k != 'lines'}
     json.dump(out, open(path, 'w'), indent=1)
 
 
